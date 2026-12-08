@@ -26,6 +26,17 @@
   figure.mpl { width: fit-content; max-width: 100%; box-sizing: border-box; margin: 14px auto; padding: 12px 14px 10px; background: #fff; border-radius: 14px; text-align: center; }
   figure.mpl img { display: block; margin: 0 auto; max-width: 100%; height: auto; }
   figure.mpl figcaption { width: 0; min-width: 100%; margin-top: 8px; font-size: 14px; line-height: 1.6; color: #333; text-align: left; }
+  /* 英文作答範本 */
+  details.exam-en { background: var(--tile); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 14px; padding: 4px 18px 12px; margin: 14px 0; }
+  details.exam-en > summary { cursor: pointer; font-weight: 700; padding: 10px 0 6px; color: var(--accent); list-style: none; }
+  details.exam-en > summary::-webkit-details-marker { display: none; }
+  details.exam-en > summary .zh-sub { font-size: .85em; margin-left: .4em; }
+  details.exam-en .ee { font-family: "Times New Roman", Times, serif; font-size: 16.5px; line-height: 1.6; }
+  details.exam-en .ee p, details.exam-en .ee li { max-width: none; }
+  details.exam-en .ee .part { font-weight: 700; margin: 12px 0 2px; }
+  details.exam-en .ee .ans { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
+  details.exam-en .katex-display { margin: .5em 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; text-align: left; }
+  details.exam-en .katex-display > .katex { text-align: left; }
 </style>
 </head>
 <body data-page="final" data-root="" data-title="Final Exam Review">
@@ -102,6 +113,36 @@
       </ul>
     </div>
     <figure class="mpl"><img src="figs/final/f01_aniso.svg" alt="Ranked su/σ′vc of PSC, TC, DSS, PSE, TE and TC/TE stress paths" style="width:16cm"><figcaption>(a) Typical su/σ′<sub>vc</sub> of NC clay in ranked order: TC, DSS and TE from Ladd (1991); PSC and PSE back-calculated from the b-effect (TC is 8 % lower than PSC, TE is 18 % lower than PSE). (b) From the same K<sub>0</sub> state (F-7 numbers), the TE path must first reverse q, builds more pore pressure and ends at a much smaller |q|. 同一類中平面應變高於三軸，壓縮高於單剪高於伸張；(b) 的 TE 路徑只是示意。</figcaption></figure>
+    <details class="exam-en" open><summary>Exam Answer (English) <span class="zh-sub">英文作答範本</span></summary><div class="ee">
+      <p class="part">(a) Rank su(TC), su(PSC), su(TE), su(PSE), su(DSS) from the largest to the smallest (same effective stress).</p>
+      <p>\( s_u(\text{PSC}) \gt s_u(\text{TC}) \gt s_u(\text{DSS}) \gt s_u(\text{PSE}) \gt s_u(\text{TE}) \)</p>
+      <p>Reasons: (1) Compression modes are strongest, extension modes weakest, and DSS (δ ≈ 45°) lies in between; for K<sub>0</sub>-consolidated NC clay, su/σ′<sub>vc</sub> ≈ 0.32 (TC), 0.22–0.27 (DSS) and 0.13–0.25 (TE) (Ladd 1991). (2) Within the same mode, plane strain is stronger than triaxial because of the intermediate principal stress (b): modelling PSC by TC (b = 0) lowers su by 8 ± 5%, and modelling PSE by TE (b = 1) lowers su by 18 ± 2%.</p>
+
+      <p class="part">(b) Design su for an embankment (account for the strain rate effect).</p>
+      <p>The slip surface passes through three zones with different directions of σ<sub>1f</sub> (δ = angle of σ<sub>1f</sub> from the vertical), and a long embankment is in plane strain. Sketch: the circular slip surface with element C under the crest (active, σ<sub>1f</sub> vertical, δ = 0° → PSC), element D at the base (horizontal shearing, δ ≈ 45° → DSS) and element E at the toe (passive, σ<sub>1f</sub> horizontal, δ = 90° → PSE), as in the embankment figure above. The design su is the average over the slip surface, multiplied by the strain-rate correction:</p>
+      \[ s_{u,\text{design}} = \frac{s_u(\text{PSC}) + s_u(\text{DSS}) + s_u(\text{PSE})}{3}\left[1 + 0.1\log\frac{\dot\varepsilon_\text{field}}{\dot\varepsilon_\text{lab}}\right] \]
+      <p>The lab CK<sub>0</sub>U tests are sheared at about 1%/hr, while field failure takes days to weeks, so \( \dot\varepsilon_\text{field} \lt \dot\varepsilon_\text{lab} \) and the correction factor is less than 1 (su increases by 10% when the strain rate increases by 10 times). If only triaxial and DSS tests are available, the slides allow the average of su(TC) and su(TE), or su(DSS), as the isotropic su(Ave), with the same rate correction.</p>
+
+      <p class="part">(c) Design su for a retaining wall (account for the strain rate effect).</p>
+      <p>A long wall is also in plane strain. Behind the wall (active wedge) σ<sub>h</sub> decreases and σ<sub>1</sub> stays vertical → PSC; in front of the wall (passive zone) σ<sub>h</sub> increases and σ<sub>1</sub> becomes horizontal → PSE; along the nearly horizontal base of the failure surface → DSS. Sketch: the wall with the active wedge (C), the base slip surface (D) and the passive zone (E).</p>
+      \[ s_{u,\text{design}} = \frac{s_u(\text{PSC}) + s_u(\text{DSS}) + s_u(\text{PSE})}{3}\left[1 + 0.1\log\frac{\dot\varepsilon_\text{field}}{\dot\varepsilon_\text{lab}}\right] \]
+
+      <p class="part">(d) Design su for pile shaft resistance.</p>
+      <p>The soil next to the shaft is sheared along a vertical surface in the direction of the pile axis, so the principal stresses rotate by about 45°; this is the direct simple shear mode:</p>
+      \[ s_{u,\text{design}} = s_u(\text{DSS})\left[1 + 0.1\log\frac{\dot\varepsilon_\text{field}}{\dot\varepsilon_\text{lab}}\right] \]
+
+      <p class="part">(e) Explain why su(TE) is significantly less than su(TC).</p>
+      <ol>
+        <li><b>Initial shear stress.</b> After K<sub>0</sub>-consolidation (K<sub>0</sub> &lt; 1) the specimen already carries \( q_0 = \tfrac{1}{2}\sigma'_{vc}(1-K_0) \gt 0 \) on the compression side (MIT notation, q = (σ<sub>v</sub> − σ<sub>h</sub>)/2). In TC, q only has to increase from q<sub>0</sub> to q<sub>f</sub>(C): the shear stress change Δq<sub>f</sub> is small. In TE, q must first decrease from +q<sub>0</sub> to zero and then reverse to the extension failure line, so \( \Delta q_f = q_f(E) + q_0 \) is large.</li>
+        <li><b>Pore pressure.</b> The NC clay is contractive, so the larger shear stress change generates a much larger positive excess pore pressure (Δu<sub>L</sub> = A<sub>f</sub>·2Δq<sub>f</sub>). The effective stress path in extension therefore moves far to the left, p′<sub>f</sub> is small, and since q<sub>f</sub> = p′<sub>f</sub> sin φ′, su(TE) is small.</li>
+        <li><b>Direction of loading and b.</b> In TE the major principal stress is rotated by 90° (δ = 90°) relative to the deposition and K<sub>0</sub>-consolidation direction (inherent and induced anisotropy), and b = 1, which further lowers the strength.</li>
+      </ol>
+      <p>Quantitatively (L6, MIT notation):</p>
+      \[ \begin{aligned} \frac{q_f(C)}{\sigma'_{vc}} &= \frac{[K_0 + A_f(1-K_0)]\sin\phi'}{1 + (2A_f-1)\sin\phi'}, \qquad \frac{q_f(E)}{\sigma'_{vc}} = \frac{[1 - A_f(1-K_0)]\sin\phi'}{1 + (2A_f-1)\sin\phi'} \\ \text{e.g. } \phi' = 30^\circ,\ K_0 = 0.5,\ A_f = 1:\quad \frac{q_f(C)}{\sigma'_{vc}} &= \frac{(1.0)(0.5)}{1.5} = 0.333, \qquad \frac{q_f(E)}{\sigma'_{vc}} = \frac{(0.5)(0.5)}{1.5} = 0.167 \end{aligned} \]
+      <p>Sketch: on the MIT p′–q plot, from the K<sub>0</sub> point (p′<sub>0</sub>, q<sub>0</sub>) the TC path rises a short distance to K<sub>f</sub>(C), while the TE path drops through q = 0, bends strongly to the left and reaches K<sub>f</sub>(E) at a small p′<sub>f</sub> (see panel (b) of the anisotropy figure above).</p>
+
+      <p class="ans"><b>Answer:</b> (a) PSC &gt; TC &gt; DSS &gt; PSE &gt; TE. (b), (c) \( s_{u,\text{design}} = \tfrac{1}{3}[s_u(\text{PSC}) + s_u(\text{DSS}) + s_u(\text{PSE})]\,[1 + 0.1\log(\dot\varepsilon_\text{field}/\dot\varepsilon_\text{lab})] \). (d) \( s_u(\text{DSS})\,[1 + 0.1\log(\dot\varepsilon_\text{field}/\dot\varepsilon_\text{lab})] \). (e) Large reversal of shear stress from +q<sub>0</sub> in extension → large positive Δu → small p′<sub>f</sub> → small su, plus 90° rotation of σ<sub>1</sub> and b = 1.</p>
+    </div></details>
     <details class="derive"><summary>詳解：排序的依據與路堤三區</summary><div class="body">
       <ol class="steps">
         <li>L6 p.4 的路堤剖面：滑動面上 C（主動區，σ<sub>1f</sub> 垂直，δ = 0°）、D（底部，δ ≈ 45°）、E（被動區，σ<sub>1f</sub> 水平，δ = 90°）。現地是平面應變，所以「應該」做 CK<sub>0</sub>UPSC、DSS、CK<sub>0</sub>UPSE。</li>
@@ -129,6 +170,19 @@
       <p>su <b>increases</b> by <b>10</b> %（增加 100 倍約 20%）。</p>
     </div>
     <figure class="mpl"><img src="figs/final/f02_rate.svg" alt="Strain-rate factor versus strain rate with test types" style="width:9cm"><figcaption>su/su(1 %/hr) = 1 + 0.1 log ε̇ with each test placed at its typical strain rate (order of magnitude only). The field example, 7 % strain in 3 days (0.097 %/hr), gives a factor of 0.899. 越右越快：CPT &gt; FV &gt; UU、UC &gt; CU &gt; 現地破壞；每快 10 倍 su 增加約 10%。</figcaption></figure>
+    <details class="exam-en" open><summary>Exam Answer (English) <span class="zh-sub">英文作答範本</span></summary><div class="ee">
+      <p class="part">(a) Rank the strain rates (fastest to slowest): CU, FV, UU, UC, CPT &amp; field failure.</p>
+      <p>\( \text{CPT} \gt \text{FV} \gt \text{UU} \gt \text{UC} \gt \text{CU} \gt \text{field failure} \)</p>
+      <p>Reason (time to failure t<sub>f</sub>): CPT fails the soil in seconds (penetration at 2 cm/s); FV and lab UU/UC tests (ε̇ ≈ 1%/min) fail in minutes; lab CU tests are sheared slowly (ε̇ ≈ 0.5–1%/hr) so that the pore pressure equalizes within the specimen, and fail in hours; typical field loading (e.g. embankment construction) fails in days to weeks.</p>
+      <p><b>2020 version</b> (five blanks): CPT &gt; FV, UU &gt; UC &gt; CU &gt; field failure (FV and UU written in the same blank).</p>
+
+      <p class="part">(b) Rule of thumb for the strain rate effect on su.</p>
+      <p>su <b>increases</b> by <b>10</b>% when the strain rate increases by 10 times (about 20% for 100 times), i.e. with the CU rate of 1%/hr as reference:</p>
+      \[ \frac{s_u}{s_u(\dot\varepsilon = 1\%/\text{hr})} = 1 + 0.1\log\dot\varepsilon \qquad (\dot\varepsilon \text{ in } \%/\text{hr}) \]
+      <p>Consequently in situ CPT and FVT and lab UU-type tests overpredict the design su by about 30–60%, and lab strengths must be reduced for the slower field failure, e.g. 7% strain in 3 days gives \( \dot\varepsilon = 7/72 = 0.097\%/\text{hr} \) and a factor \( 1 + 0.1\log 0.097 = 0.90 \).</p>
+
+      <p class="ans"><b>Answer:</b> (a) CPT &gt; FV &gt; UU &gt; UC &gt; CU &gt; field failure. (b) su <b>increases</b> by <b>10</b>% per tenfold increase in strain rate.</p>
+    </div></details>
     <details class="derive"><summary>詳解：用時間尺度記</summary><div class="body">
       <div class="tablewrap"><table class="data">
         <tr><th>時間尺度</th><th>試驗</th></tr>
@@ -167,6 +221,22 @@
       <p><b>Recompression（NC 黏土）</b>：NC 黏土 σ′<sub>v0</sub> = σ′<sub>p</sub>，擾動後的試體再壓密回 σ′<sub>v0</sub> 會產生明顯的體積減少，w<sub>f</sub> &lt; w<sub>N</sub>，量到的 su 太高。所以 Recompression 對現地 OCR = 1 的黏土不安全；OC 黏土還在再壓縮段，影響小。</p>
     </div>
     <figure class="mpl"><img src="figs/final/f03_recompression.svg" alt="Schematic void ratio paths of Recompression and CIUC" style="width:9cm"><figcaption>Schematic e–log p′ paths. Sampling unloads the specimen; reconsolidating it to σ′<sub>v0</sub> (Recompression) ends below the in-situ void ratio, and isotropic consolidation to σ′<sub>c</sub> = σ′<sub>v0</sub> (CIUC) exceeds the in-situ mean stress, so the specimen gets even denser. 兩種做法都讓 w<sub>f</sub> &lt; w<sub>N</sub>，依原則 II 量到的 su 偏高，對設計不保守。</figcaption></figure>
+    <details class="exam-en" open><summary>Exam Answer (English) <span class="zh-sub">英文作答範本</span></summary><div class="ee">
+      <p class="part">(a) Why is su(CIUC) with σ′<sub>c</sub> = σ′<sub>v0</sub> unconservative for the design of an embankment? List 3 reasons.</p>
+      <p>By Principle II, su of a given clay depends only on its water content (void ratio), consolidation stress and OCR; the CIUC test overestimates the field su because:</p>
+      <ol>
+        <li><b>Too much volume decrease (w<sub>f</sub> ≪ w<sub>N</sub>).</b> In situ K<sub>0</sub> &lt; 1, so isotropic reconsolidation to σ′<sub>c</sub> = σ′<sub>v0</sub> applies a mean effective stress larger than the in situ one (σ′<sub>h</sub> = σ′<sub>v0</sub> instead of K<sub>0</sub>σ′<sub>v0</sub>). The disturbed specimen undergoes a significant volume decrease, its water content at failure is much lower than the natural water content, and su is too high.</li>
+        <li><b>Strength anisotropy.</b> CIUC is a compression test (δ = 0°), so it measures su(C), which is larger than the average strength mobilized along the embankment slip surface (compression, DSS and extension zones): su(C) &gt; su(Ave).</li>
+        <li><b>Strain rate.</b> The lab test is sheared in hours, much faster than field failure (days to weeks); su increases by 10% per tenfold increase in strain rate, so the lab su is too high.</li>
+      </ol>
+      <p>Sketch: ε<sub>v</sub> (or e) versus log σ′<sub>vc</sub>: the specimen unloaded by sampling to σ′<sub>s</sub> and isotropically reconsolidated to σ′<sub>v0</sub> ends below the in situ point, i.e. denser than in situ (see the e–log p′ figure above).</p>
+
+      <p class="part">(b) Why is the Recompression method of determining su of a NC clay unconservative for design?</p>
+      <p>Recompression reconsolidates the specimen (CK<sub>0</sub>) to the in situ stresses σ′<sub>v0</sub> and σ′<sub>h0</sub>, which corrects the initial stress, and shears it in different modes at a slow rate. However, for a NC clay σ′<sub>v0</sub> = σ′<sub>p</sub>: the sample disturbance has destroyed part of the structure, so reloading the specimen to σ′<sub>v0</sub> = σ′<sub>p</sub> brings it onto the virgin compression range and causes a significant decrease in volume. Then w<sub>f</sub> &lt; w<sub>N</sub>, and by Principle II the measured su is too high. Therefore Recompression is unsafe for in situ OCR = 1. For OC clay (σ′<sub>v0</sub> &lt; σ′<sub>p</sub>) reconsolidation stays on the recompression curve, the volume change is small, and the method is acceptable.</p>
+      <p><b>2020 version</b> ("Why can the recompression method be unconservative?"): same answer; it is unconservative when the in situ clay is NC (OCR = 1), because reconsolidation to σ′<sub>v0</sub> = σ′<sub>p</sub> gives a significant volume decrease, w<sub>f</sub> &lt; w<sub>N</sub>, and su too high.</p>
+
+      <p class="ans"><b>Answer:</b> (a) ① isotropic reconsolidation to σ′<sub>v0</sub> (K<sub>c</sub> = 1 &gt; K<sub>0</sub>) → large volume decrease, w<sub>f</sub> ≪ w<sub>N</sub>; ② compression test, su(C) &gt; su(Ave) (anisotropy); ③ lab strain rate ≫ field strain rate. All three make su too high. (b) For NC clay, reconsolidation of the disturbed specimen to σ′<sub>v0</sub> = σ′<sub>p</sub> causes a significant volume decrease → w<sub>f</sub> &lt; w<sub>N</sub> → su too high; Recompression is unsafe for in situ OCR = 1.</p>
+    </div></details>
     <div class="callout pitfall"><div class="ct">易錯</div>
       <p>兩題都回到原則 II：su 只由含水量、壓密應力與 OCR 決定，只要 w<sub>f</sub> 比現地 w<sub>N</sub> 小，強度就被高估。2020 有一份答案把 Recompression 答成「圍壓用 σ′<sub>v0</sub> 使平均有效應力偏高」，那是 CIUC 的問題；Recompression 是 CK<sub>0</sub> 再壓密，初始應力已經修正。</p>
     </div>
@@ -184,6 +254,17 @@
       <p>2021：\(s_u = 0.85 \times 50 = 42.5\) kPa；2020：\(s_u = 0.85 \times 30 = 25.5\) kPa。</p>
     </div>
     <figure class="mpl"><img src="figs/final/f04_bjerrum.svg" alt="Bjerrum correction factor mu versus plasticity index" style="width:9cm"><figcaption>Bjerrum (1972) correction μ versus PI, drawn with the approximation μ = 1.7 − 0.54 log PI, which gives 0.835 at PI = 40; the exam chart reads μ ≈ 0.85. 設計 su = μ × su(FV)；μ 已經包含速率與異向性修正，不要再乘一次 1 + 0.1 log ε̇。</figcaption></figure>
+    <details class="exam-en" open><summary>Exam Answer (English) <span class="zh-sub">英文作答範本</span></summary><div class="ee">
+      <p><b>Given:</b> embankment on clay; su(FV) = 50 kN/m², PL = 30, LL = 70; Bjerrum (1972) correction chart μ versus PI.</p>
+      <p class="part">(a) Plasticity index and Bjerrum correction factor.</p>
+      \[ \begin{aligned} PI &= LL - PL = 70 - 30 = 40 \\ \mu(PI = 40) &\approx 0.85 \quad \text{(read from Bjerrum's recommended curve)} \end{aligned} \]
+      <p>The field vane fails the soil in minutes (much faster than field failure, so su(FV) is too high) by rotating a cylinder on a vertical surface (an unusual failure mode, not the average mode on the slip surface). The factor μ, back-calculated from embankment failures, corrects su(FV) for both strain rate and anisotropy, so no additional rate correction is applied.</p>
+      <p class="part">(b) Design su.</p>
+      \[ \begin{aligned} s_{u,\text{design}} &= \mu\, s_u(\text{FV}) = 0.85 \times 50 = \boxed{42.5\ \text{kPa}} \end{aligned} \]
+      <p class="part">2020 version: su(FV) = 30 kN/m², PL = 20, LL = 60.</p>
+      \[ \begin{aligned} PI &= 60 - 20 = 40 \ \Rightarrow\ \mu \approx 0.85 \\ s_{u,\text{design}} &= \mu\, s_u(\text{FV}) = 0.85 \times 30 = \boxed{25.5\ \text{kPa}} \end{aligned} \]
+      <p class="ans"><b>Answer:</b> PI = 40, μ ≈ 0.85; \( \boxed{s_u = 42.5\ \text{kPa}} \) (2021); \( \boxed{s_u = 25.5\ \text{kPa}} \) (2020).</p>
+    </div></details>
     <div class="callout pitfall"><div class="ct">易錯</div>
       <p>μ 已經同時修正了應變速率與異向性，不要再乘一次 1 + 0.1 log ε̇。μ 讀 0.84–0.86 都合理；近似式 μ ≈ 1.7 − 0.54 log PI 在 PI = 40 給 0.835。μ 隨 PI 增加而降低（PI 20 約 1.0、PI 100 約 0.6）。</p>
     </div>
@@ -211,6 +292,24 @@
       </ol>
     </div>
     <figure class="mpl"><img src="figs/final/f05_shansep_path.svg" alt="Schematic SHANSEP consolidation and unloading path" style="width:9cm"><figcaption>Schematic SHANSEP path: the specimen is K<sub>0</sub>-consolidated along the virgin compression line to σ′<sub>vm</sub> = 1.5, 2.5 and 4 σ′<sub>p</sub>, then unloaded to the target OCR before CK<sub>0</sub>U shearing. 壓過 σ′<sub>p</sub> 讓試體回到 NC 狀態，取樣擾動被新的應力歷史覆蓋。</figcaption></figure>
+    <details class="exam-en" open><summary>Exam Answer (English) <span class="zh-sub">英文作答範本</span></summary><div class="ee">
+      <p class="part">(a) How does SHANSEP eliminate sampling disturbance?</p>
+      <p>SHANSEP (Stress History And Normalized Soil Engineering Properties) is based on the observation that, for a given clay and loading mode, the normalized soil parameter su/σ′<sub>vc</sub> depends only on the stress history (OCR). In the lab, each specimen is K<sub>0</sub>-consolidated well beyond the in situ preconsolidation stress, to σ′<sub>vm</sub> = 1.5, 2.5 and 4.0 σ′<sub>p</sub>. Loading on the virgin compression line makes the specimen truly normally consolidated and erases the effect of sampling disturbance: the stress history is now the one imposed in the lab, not the disturbed one. The specimen is then unloaded to a known OCR = σ′<sub>vm</sub>/σ′<sub>vc</sub> and sheared (CK<sub>0</sub>U). Only the normalized strength su/σ′<sub>vc</sub> versus OCR is used, so the result does not depend on how much the sample was disturbed.</p>
+      <p>Sketch: e (or ε<sub>v</sub>) versus log σ′<sub>v</sub>: K<sub>0</sub>-consolidation along the virgin compression line past σ′<sub>p</sub> to σ′<sub>vm</sub>, then unloading to σ′<sub>vc</sub> = σ′<sub>vm</sub>/OCR before shearing (see the SHANSEP path figure above).</p>
+
+      <p class="part">(b) Write down the three main steps for SHANSEP.</p>
+      <ol>
+        <li>Conduct 1-D consolidation (oedometer) tests to obtain the profile of preconsolidation stress σ′<sub>p</sub> and OCR = σ′<sub>p</sub>/σ′<sub>v0</sub> versus depth.</li>
+        <li>Obtain S and m for various loading conditions (TC, DSS, TE): run CK<sub>0</sub>U tests on specimens consolidated to σ′<sub>vm</sub> &gt; σ′<sub>p</sub> and unloaded to different OCRs, plot log(su/σ′<sub>vc</sub>) versus log OCR, and fit
+          \[ \log\frac{s_u}{\sigma'_{vc}} = \log S + m\log\text{OCR} \]
+          (S = su/σ′<sub>vc</sub> at OCR = 1, m = slope). Check that su/σ′<sub>vm</sub> is constant for the NC tests; otherwise SHANSEP does not apply.</li>
+        <li>Estimate su versus depth for each loading condition from the stress history profile:
+          \[ s_u = \sigma'_{v0}\, S\, \text{OCR}^{m} \]</li>
+      </ol>
+      <p>Limitation: SHANSEP is not applicable to highly sensitive (highly structured) clays, because loading to σ′<sub>vm</sub> may collapse the skeleton; the Recompression method is used for such clays.</p>
+
+      <p class="ans"><b>Answer:</b> (a) K<sub>0</sub>-consolidate the specimens to σ′<sub>vm</sub> = 1.5–4 σ′<sub>p</sub> (beyond σ′<sub>p</sub>, making them NC and erasing the disturbance), unload to a known OCR, shear, and use the normalized strength su/σ′<sub>vc</sub>, which depends only on OCR. (b) ① 1-D consolidation → σ′<sub>p</sub> and OCR profile; ② CK<sub>0</sub>U tests → S and m for each loading mode; ③ \( s_u/\sigma'_{v0} = S\cdot\text{OCR}^m \) → su versus depth.</p>
+    </div></details>
     <div class="callout pitfall"><div class="ct">易錯</div>
       <p>「加很大的圍壓」要講清楚是 K<sub>0</sub> 壓密、超過 σ′<sub>p</sub>。第 2 步要點出「不同加載模式各有一組 S、m」，2021 這題配 6 分。SHANSEP 不適用於高敏感黏土（壓到 σ′<sub>vm</sub> 會讓結構崩塌），這時改用 Recompression。</p>
     </div>
@@ -241,6 +340,36 @@
       </ul>
     </div>
     <figure class="mpl"><img src="figs/final/f06_shansep_fit.svg" alt="SHANSEP regression of the CK0UC table on log-log axes" style="width:16cm"><figcaption>(a) The three OCR = 1 tests give nearly the same su/σ′<sub>vc</sub> (0.306, 0.333, 0.313), so the clay shows normalized behaviour. (b) Least-squares line through all six tests: S = 0.320, m = 0.830; for σ′<sub>v0</sub> = 100 kPa it predicts su = 56.9 kPa at OCR = 2 and 79.7 kPa at OCR = 3. log–log 圖上 OCR = 1 的截距是 S，斜率是 m。</figcaption></figure>
+    <details class="exam-en" open><summary>Exam Answer (English) <span class="zh-sub">英文作答範本</span></summary><div class="ee">
+      <p><b>Given:</b> six CK<sub>0</sub>UC (SHANSEP) tests (σ′<sub>v0</sub> = σ′<sub>vc</sub>, σ′<sub>vm</sub>, su, all in kN/m²): HS-1 (252, 252, 77.0), RS-3 (420, 420, 140.0), HF-2 (672, 672, 210.0), RF-4 (210, 420, 126.0), RF-4 (105, 420, 105.0), RF-4 (70, 420, 98.0); in situ clay with σ′<sub>v0</sub> = 100 kN/m² and OCR = 2. Model: \( s_u/\sigma'_{v0} = S\cdot\text{OCR}^m \).</p>
+      <p>Normalize each test with OCR = σ′<sub>vm</sub>/σ′<sub>vc</sub>:</p>
+      <div class="tablewrap"><table class="data">
+        <tr><th>Test</th><th>OCR</th><th>su/σ′<sub>vc</sub></th><th>log OCR</th><th>log(su/σ′<sub>vc</sub>)</th></tr>
+        <tr><td>HS-1</td><td>252/252 = 1</td><td>77/252 = 0.306</td><td>0</td><td>−0.515</td></tr>
+        <tr><td>RS-3</td><td>420/420 = 1</td><td>140/420 = 0.333</td><td>0</td><td>−0.477</td></tr>
+        <tr><td>HF-2</td><td>672/672 = 1</td><td>210/672 = 0.313</td><td>0</td><td>−0.505</td></tr>
+        <tr><td>RF-4</td><td>420/210 = 2</td><td>126/210 = 0.600</td><td>0.301</td><td>−0.222</td></tr>
+        <tr><td>RF-4</td><td>420/105 = 4</td><td>105/105 = 1.000</td><td>0.602</td><td>0</td></tr>
+        <tr><td>RF-4</td><td>420/70 = 6</td><td>98/70 = 1.400</td><td>0.778</td><td>0.146</td></tr>
+      </table></div>
+
+      <p class="part">(a) Is SHANSEP applicable to this clay? Why?</p>
+      <p><b>Yes.</b> The three NC tests, consolidated to very different stresses (σ′<sub>vm</sub> = 252, 420 and 672 kN/m²), give almost the same su/σ′<sub>vc</sub> = 0.306, 0.333 and 0.313. The clay therefore shows normalized behaviour (su/σ′<sub>vm</sub> constant), which is the condition for SHANSEP; a highly sensitive clay would have its structure collapse at high σ′<sub>vm</sub> and the ratio would change with stress level.</p>
+
+      <p class="part">(b) Estimate S and m.</p>
+      <p>Fit a straight line to log(su/σ′<sub>vc</sub>) versus log OCR by least squares using all six tests; S is the value at OCR = 1 and m is the slope:</p>
+      \[ \begin{aligned} \log\frac{s_u}{\sigma'_{vc}} &= \log S + m\log\text{OCR} \\ m &= \frac{\sum (x_i-\bar x)(y_i-\bar y)}{\sum (x_i-\bar x)^2} = 0.830, \qquad \log S = \bar y - m\bar x = -0.2622 - 0.830(0.2802) = -0.495 \\ S &= 10^{-0.495} = 0.320 \\ \text{check: } m &= \frac{\log(1.400/1.000)}{\log(6/4)} = 0.830, \qquad \bar S_{\text{NC}} = \frac{0.306 + 0.333 + 0.313}{3} = 0.317 \end{aligned} \]
+      <p>\( \boxed{S \approx 0.32,\ m \approx 0.83} \)</p>
+
+      <p class="part">(c) su for σ′<sub>v0</sub> = 100 kN/m² and OCR = 2.</p>
+      \[ \begin{aligned} s_u &= \sigma'_{v0}\, S\, \text{OCR}^m = 100 \times 0.32 \times 2^{0.83} = 100 \times 0.32 \times 1.778 = \boxed{56.9\ \text{kPa}} \end{aligned} \]
+
+      <p class="part">2020 version: (a) Is the clay highly sensitive? Why? (c) σ′<sub>v0</sub> = 100 kN/m² and OCR = 3.</p>
+      <p>(a) <b>No.</b> su/σ′<sub>vc</sub> of the three NC tests is nearly constant (0.306, 0.333, 0.313) although σ′<sub>vm</sub> increases from 252 to 672 kN/m²; a highly sensitive clay would lose its structure when consolidated to high σ′<sub>vm</sub>, and su/σ′<sub>vm</sub> would not be constant. (b) S ≈ 0.32, m ≈ 0.83 as above.</p>
+      \[ \begin{aligned} s_u &= \sigma'_{v0}\, S\, \text{OCR}^m = 100 \times 0.32 \times 3^{0.83} = 100 \times 0.32 \times 2.489 = \boxed{79.7\ \text{kPa}} \end{aligned} \]
+
+      <p class="ans"><b>Answer:</b> (a) Yes, SHANSEP is applicable (2020: No, the clay is not highly sensitive): su/σ′<sub>vc</sub> of the NC tests is constant ≈ 0.32. (b) \( \boxed{S = 0.32,\ m = 0.83} \). (c) \( \boxed{s_u = 56.9\ \text{kPa}} \) for OCR = 2; \( \boxed{s_u = 79.7\ \text{kPa}} \) for OCR = 3 (2020).</p>
+    </div></details>
     <details class="derive"><summary>詳解：正規化 → log–log 迴歸</summary><div class="body">
       <div class="tablewrap"><table class="data">
         <tr><th>Boring</th><th>OCR = σ′<sub>vm</sub>/σ′<sub>v0</sub></th><th>su/σ′<sub>v0</sub></th><th>log OCR</th><th>log(su/σ′<sub>v0</sub>)</th></tr>
@@ -270,6 +399,25 @@
       <p><b>su = 33.33 kPa</b>（Δσ<sub>v</sub> = Δu<sub>f</sub> = 16.67 kPa）</p>
     </div>
     <figure class="mpl"><img src="figs/final/f07_mit_path.svg" alt="MIT p-q stress paths of CK0UC with Af = 1" style="width:9cm"><figcaption>MIT p′–q plane, p = (σ<sub>v</sub> + σ<sub>h</sub>)/2, q = (σ<sub>v</sub> − σ<sub>h</sub>)/2. The total path rises at 45° from the K<sub>0</sub> state (75, 25); with A<sub>f</sub> = 1 the pore pressure equals Δσ<sub>v</sub>, so the effective path goes up-left at slope −1 and meets the K<sub>f</sub> line at (66.67, 33.33). MIT 記號下 su = q<sub>f</sub> = 33.33 kPa，不用再除以 2。</figcaption></figure>
+    <details class="exam-en" open><summary>Exam Answer (English) <span class="zh-sub">英文作答範本</span></summary><div class="ee">
+      <p><b>Given:</b> NC clay, φ′ = 30°; K<sub>0</sub>-consolidated with K<sub>0</sub> = 0.5 to σ′<sub>v0</sub> = 100 kN/m²; undrained compression with σ<sub>h</sub> constant and σ<sub>v</sub> increasing (CK<sub>0</sub>UC); A<sub>f</sub> = 1, Δu<sub>f</sub> = A<sub>f</sub>Δσ<sub>v</sub>.</p>
+      <p>Use MIT notation: p′ = (σ′<sub>1</sub> + σ′<sub>3</sub>)/2, q = (σ<sub>1</sub> − σ<sub>3</sub>)/2, so su = q<sub>f</sub>. The failure line is K<sub>f</sub>: q = p′ tan α with tan α = sin φ′.</p>
+
+      <p class="part">(a) Initial (K<sub>0</sub>) stress state and failure line.</p>
+      \[ \begin{aligned} \sigma'_{h0} &= K_0\,\sigma'_{v0} = 0.5 \times 100 = 50\ \text{kPa} \\ p'_0 &= \frac{\sigma'_{v0} + \sigma'_{h0}}{2} = \frac{100 + 50}{2} = 75\ \text{kPa}, \qquad q_0 = \frac{\sigma'_{v0} - \sigma'_{h0}}{2} = \frac{100 - 50}{2} = 25\ \text{kPa} \\ \tan\alpha &= \sin\phi' = \sin 30^\circ = 0.5 \end{aligned} \]
+
+      <p class="part">(b) Stresses at failure with Δσ<sub>v</sub> = x.</p>
+      <p>With σ<sub>h</sub> constant, Δp = Δq = x/2 (total stress path at 45°), and Δu<sub>f</sub> = A<sub>f</sub>x = x:</p>
+      \[ \begin{aligned} q_f &= q_0 + \frac{x}{2} = 25 + \frac{x}{2} \\ p'_f &= p'_0 + \frac{x}{2} - \Delta u_f = 75 + \frac{x}{2} - x = 75 - \frac{x}{2} \end{aligned} \]
+
+      <p class="part">(c) Failure on the K<sub>f</sub> line, q<sub>f</sub> = p′<sub>f</sub> tan α.</p>
+      \[ \begin{aligned} 25 + \frac{x}{2} &= 0.5\left(75 - \frac{x}{2}\right) \;\Rightarrow\; \frac{3}{4}x = 12.5 \;\Rightarrow\; x = \Delta\sigma_v = \Delta u_f = 16.67\ \text{kPa} \\ p'_f &= 75 - \frac{16.67}{2} = 66.67\ \text{kPa} \\ s_u &= q_f = 25 + \frac{16.67}{2} = \boxed{33.33\ \text{kPa}} \end{aligned} \]
+      <p>Check with the general CK<sub>0</sub>UC expression (L6):</p>
+      \[ \begin{aligned} \frac{q_f(C)}{\sigma'_{vc}} &= \frac{[K_0 + A_f(1-K_0)]\sin\phi'}{1 + (2A_f-1)\sin\phi'} = \frac{[0.5 + 1(1-0.5)](0.5)}{1 + (2-1)(0.5)} = \frac{0.5}{1.5} = 0.3333 \\ s_u &= 0.3333 \times 100 = 33.33\ \text{kPa} \end{aligned} \]
+      <p>Sketch: MIT p′–q plot with the K<sub>f</sub> line (slope 0.5); the total stress path rises at 45° from (75, 25), and the effective stress path goes up and to the left at slope −1 (because Δu = Δσ<sub>v</sub> = 2Δp) and meets K<sub>f</sub> at (66.67, 33.33) (see the stress path figure above). In MIT notation su = q<sub>f</sub>; no further division by 2.</p>
+
+      <p class="ans"><b>Answer:</b> \( \boxed{s_u = q_f = 33.33\ \text{kPa}} \) (Δσ<sub>v</sub> = Δu<sub>f</sub> = 16.67 kPa, p′<sub>f</sub> = 66.67 kPa).</p>
+    </div></details>
     <details class="derive"><summary>詳解（MIT 記號 p = (σ′1 + σ′3)/2、q = (σ′1 − σ′3)/2）</summary><div class="body">
       <ol class="steps">
         <li>初始：σ′<sub>v0</sub> = 100、σ′<sub>h0</sub> = 50 → p′<sub>0</sub> = 75、q<sub>0</sub> = 25。K<sub>f</sub> 線 q = p′ tan α，tan α = sin φ′ = 0.5。</li>
@@ -304,6 +452,29 @@
     </div>
     <figure class="mpl"><img src="figs/final/f09_cidc.svg" alt="CIDC path of NC clay in p-q and v-ln p planes" style="width:16cm"><figcaption>(a) The drained path leaves (200, 0) at slope 3 and reaches the CSL at (300, 300). (b) In v–ln p′ the Cam-clay path drops from v<sub>0</sub> = 2.1903 on the NCL to v<sub>f</sub> = 1.959 on the CSL; the equivalent pressure at failure, read on the NCL at the same v, is p′<sub>e</sub> = 635.1 kPa. 排水試驗 v 一直變，正規化時每一點都要用當下的 p′<sub>e</sub>。</figcaption></figure>
     <div class="wide"><div id="w-f9-sbs3d" class="sbs3d" data-preset="nc" data-title="State Boundary Surface in p′–q–v Space · 三維狀態邊界面（F-9 NC CIDC／CIUC）"></div></div>
+    <details class="exam-en" open><summary>Exam Answer (English) <span class="zh-sub">英文作答範本</span></summary><div class="ee">
+      <p><b>Given:</b> N = 3.25, Γ = 3.1, λ = 0.2, h = 0.6, M = 1; isotropically normally consolidated to p′0 = 200 kPa, then CIDC to failure. Cambridge notation p′ = (σ′1 + 2σ′3)/3, q = σ′1 − σ′3. (h describes the Hvorslev surface on the dry side and is not needed for an NC sample.)</p>
+
+      <p class="part">(a) Stress path in the p′–q plane</p>
+      <p>Drained triaxial compression: σ3 is constant and u = 0, so δp′ = δq/3 and the effective stress path is a straight line of slope 3 from (200, 0). Failure occurs on the CSL, q = Mp′.</p>
+      \[ \begin{aligned} \text{ESP: } q &= 3(p' - p'_0) = 3(p' - 200) \\ \text{CSL: } q &= Mp' = p' \\ 3(p'_f - 200) &= p'_f \ \Rightarrow\ p'_f = 300\ \text{kPa},\quad q_f = Mp'_f = 300\ \text{kPa} \end{aligned} \]
+      <p>Sketch: draw the CSL q = p′ through the origin and the straight ESP from A(200, 0) with slope 3 up to F(300, 300) on the CSL (see the figure above). The NC sample hardens and contracts all the way; there is no peak.</p>
+
+      <p class="part">(b) Stress path in the p′/p′e – q/p′e plane; coordinates of NCL and CSL</p>
+      <p>Normalize by the equivalent pressure p′e, the pressure on the NCL at the current specific volume v:</p>
+      \[ p'_e = \exp\!\left(\frac{N - v}{\lambda}\right) \]
+      <p>NCL point: a state on the NCL has p′ = p′e and q = 0, so it plots at (1, 0). The NC sample starts here.</p>
+      <p>CSL point: at critical state \( v = \Gamma - \lambda\ln p'_f = N - \lambda\ln p'_e \), hence</p>
+      \[ \begin{aligned} \frac{p'_f}{p'_{e}} &= \exp\!\left(\frac{\Gamma - N}{\lambda}\right) = \exp\!\left(\frac{3.1 - 3.25}{0.2}\right) = e^{-0.75} = 0.472 \\ \frac{q_f}{p'_{e}} &= M\,\frac{p'_f}{p'_e} = 1 \times 0.472 = 0.472 \end{aligned} \]
+      <p>During drained shearing v decreases, so p′e increases (from 200 to 635.1 kPa, see (c)) and p′/p′e decreases from 1 to 0.472. The NC sample travels on the Roscoe surface; drained and undrained NC paths coincide in this plane.</p>
+      <p>Sketch: plot the NCL point (1, 0), the CSL point (0.472, 0.472) on the line q/p′e = M p′/p′e, and the ESP as a curve rising from (1, 0) up and to the left to (0.472, 0.472) (the Roscoe surface; see the normalized-plane figure above).</p>
+
+      <p class="part">(c) Specific volume at failure v<sub>f</sub></p>
+      \[ \begin{aligned} v_0 &= N - \lambda\ln p'_0 = 3.25 - 0.2\ln 200 = 2.1903 \\ v_f &= \Gamma - \lambda\ln p'_f = 3.1 - 0.2\ln 300 = 1.959 \\ p'_{e,f} &= \exp\!\left(\frac{N - v_f}{\lambda}\right) = \exp\!\left(\frac{3.25 - 1.9592}{0.2}\right) = 635.1\ \text{kPa} \\ \text{check: } \frac{p'_f}{p'_{e,f}} &= \frac{300}{635.1} = 0.472 \end{aligned} \]
+      <p>Δv = 1.959 − 2.190 = −0.231: the NC sample compresses during drained shearing.</p>
+
+      <p class="ans"><b>Answer:</b> (a) ESP slope 3 from (200, 0) to \( \boxed{(p'_f,\ q_f) = (300,\ 300)\ \text{kPa}} \); (b) NCL \( \boxed{(1,\ 0)} \), CSL \( \boxed{(0.472,\ 0.472)} \); (c) \( \boxed{v_f = 1.959} \) (with \( p'_{e,f} = 635.1 \) kPa).</p>
+    </div></details>
     <details class="derive"><summary>詳解</summary><div class="body">
       \[ q = 3(p' - 200),\ q = Mp' \Rightarrow p'_f = 300,\ q_f = 300 \]
       \[ v_f = \Gamma - \lambda\ln p'_f = 3.1 - 0.2\ln 300 = 1.959 \]
@@ -338,6 +509,37 @@
     </div>
     <figure class="mpl"><img src="figs/final/f10_cssm_oc.svg" alt="CIUC of heavily OC clay in p-q and v-ln p planes" style="width:16cm"><figcaption>(a) Effective path: vertical elastic segment at p′ = 10 up to the Hvorslev surface q = 0.6p′ + 17.87 at q = 23.87, then along it to the CSL point (44.67, 44.67). The total path has slope 3, so u<sub>f</sub> = 24.89 − 44.67 = −19.78 kPa. (b) Swelling from 200 to 10 kPa gives v<sub>0</sub> = 2.3401; undrained shearing keeps v constant until the CSL. 重壓密黏土剪動有膨脹趨勢，所以 u<sub>f</sub> 為負。</figcaption></figure>
     <div class="wide"><div id="w-f10-sbs3d" class="sbs3d" data-preset="oc" data-title="Complete State Boundary Surface O–A–B–C · 完整狀態邊界面與 F-10 路徑"></div></div>
+    <details class="exam-en" open><summary>Exam Answer (English) <span class="zh-sub">英文作答範本</span></summary><div class="ee">
+      <p><b>Given (2020):</b> N = 3.25, Γ = 3.1, λ = 0.2, κ = 0.05, M = 1; isotropically NC to p′ = 200 kPa, swelled to p′0 = 10 kPa with u = 0 (OCR = 20), then CIUC to failure. Cambridge notation p′ = (σ′1 + 2σ′3)/3, q = σ′1 − σ′3, s<sub>u</sub> = q<sub>f</sub>/2.</p>
+
+      <p class="part">(a) Undrained shear strength s<sub>u</sub></p>
+      <p>Initial state: on the NCL at 200 kPa, then along the swelling line (slope −κ) to 10 kPa.</p>
+      \[ \begin{aligned} v_0 &= N - \lambda\ln p'_m + \kappa\ln\frac{p'_m}{p'_0} = 3.25 - 0.2\ln 200 + 0.05\ln 20 = 2.1903 + 0.1498 = 2.34012 \end{aligned} \]
+      <p>Undrained: v stays constant, so the specimen fails where the undrained plane v = v0 meets the CSL.</p>
+      \[ \begin{aligned} p'_f &= \exp\!\left(\frac{\Gamma - v_0}{\lambda}\right) = \exp\!\left(\frac{3.1 - 2.34012}{0.2}\right) = 44.67\ \text{kPa} \\ q_f &= Mp'_f = 1 \times 44.67 = 44.67\ \text{kPa} \\ s_u &= \frac{q_f}{2} = \frac{44.67}{2} = 22.34\ \text{kPa} \end{aligned} \]
+
+      <p class="part">(b) Pore pressure at failure u<sub>f</sub></p>
+      <p>CIUC: σ3 is constant, so the total stress path has slope 3, δp = δq/3. With u0 = 0, p0 = p′0 = 10 kPa.</p>
+      \[ \begin{aligned} p_f &= p_0 + \frac{q_f}{3} = 10 + \frac{44.67}{3} = 24.89\ \text{kPa} \\ u_f &= p_f - p'_f = 24.89 - 44.67 = -19.78\ \text{kPa} \end{aligned} \]
+      <p>u<sub>f</sub> is negative: the heavily overconsolidated sample (dry side) tends to dilate, and in undrained shearing this appears as negative pore pressure.</p>
+
+      <p class="part">(c) Stress path in the p′/p′e – q/p′e plane; coordinates of NCL and CSL</p>
+      <p>Undrained: v is constant, so p′e is constant and every point is simply divided by the same p′e.</p>
+      \[ \begin{aligned} p'_e &= \exp\!\left(\frac{N - v_0}{\lambda}\right) = \exp\!\left(\frac{3.25 - 2.34012}{0.2}\right) = 94.57\ \text{kPa} \\ \text{start: } \left(\frac{p'_0}{p'_e},\ 0\right) &= \left(\frac{10}{94.57},\ 0\right) = (0.106,\ 0) \\ \text{NCL: } &\ (1,\ 0) \\ \text{CSL: } \left(\frac{p'_f}{p'_e},\ \frac{q_f}{p'_e}\right) &= \left(\frac{44.67}{94.57},\ \frac{44.67}{94.57}\right) = (0.472,\ 0.472) = \left(e^{(\Gamma - N)/\lambda},\ Me^{(\Gamma - N)/\lambda}\right) \end{aligned} \]
+      <p>Inside the state boundary surface the sample is elastic; undrained means δεv = κδp′/(vp′) = 0, so p′ is constant and the ESP rises vertically until it meets the Hvorslev surface (normalized form; h = 0.6 is given for this clay in the 2021 version):</p>
+      \[ \frac{q}{p'_e} = h\frac{p'}{p'_e} + (M - h)e^{(\Gamma - N)/\lambda} = 0.6(0.106) + 0.4(0.472) = 0.252 \]
+      <p>Sketch: mark NCL (1, 0) and CSL (0.472, 0.472); draw the ESP vertically from (0.106, 0) to (0.106, 0.252), then along the straight Hvorslev line (slope h = 0.6) to the CSL point (0.472, 0.472); the TSP is a straight line of slope 3 from (0.106, 0) to (24.89/94.57, 0.472) = (0.263, 0.472) (see the normalized-plane figure above).</p>
+
+      <p class="ans"><b>Answer:</b> \( \boxed{p'_f = q_f = 44.67\ \text{kPa}},\ \boxed{s_u = 22.34\ \text{kPa}},\ \boxed{u_f = -19.78\ \text{kPa}} \); normalized plane: start \( \boxed{(0.106,\ 0)} \), NCL \( \boxed{(1,\ 0)} \), CSL \( \boxed{(0.472,\ 0.472)} \).</p>
+
+      <p class="part">2021 version (κ not given, h = 0.6; sketch the path in the p′–q plane)</p>
+      <p>κ from the original Cam-clay relation N − Γ = λ − κ:</p>
+      \[ \kappa = \lambda - (N - \Gamma) = 0.2 - (3.25 - 3.1) = 0.05 \]
+      <p>Hence v0, s<sub>u</sub> and u<sub>f</sub> are the same as above. Path: elastic and undrained, so p′ = 10 kPa stays constant (vertical ESP) until the Hvorslev surface at v = v0:</p>
+      \[ \begin{aligned} q &= hp' + (M - h)\exp\!\left(\frac{\Gamma - v_0}{\lambda}\right) = 0.6p' + 0.4(44.67) = 0.6p' + 17.87 \\ q_H &= 0.6(10) + 17.87 = 23.87\ \text{kPa} \\ \text{check at CSL: } &\ 0.6(44.67) + 17.87 = 44.67 = q_f \end{aligned} \]
+      <p>Sketch (p′–q plane): CSL q = p′ through the origin; ESP vertical from (10, 0) to H(10, 23.87), then along the Hvorslev line q = 0.6p′ + 17.87 to the critical state F(44.67, 44.67); TSP straight with slope 3 from (10, 0) to (24.89, 44.67). The horizontal distance between TSP and ESP at failure is u<sub>f</sub> = −19.78 kPa (see the figure above).</p>
+      <p class="ans"><b>Answer (2021):</b> \( \boxed{\kappa = 0.05} \), Hvorslev point \( \boxed{(10,\ 23.87)} \), \( \boxed{s_u = 22.34\ \text{kPa}},\ \boxed{u_f = -19.78\ \text{kPa}} \).</p>
+    </div></details>
     <details class="derive"><summary>詳解</summary><div class="body">
       \[ v_0 = 3.25 - 0.2\ln 200 + 0.05\ln\frac{200}{10} = 2.1903 + 0.1498 = 2.3401 \]
       \[ p'_f = \exp\!\left(\frac{3.1 - 2.3401}{0.2}\right) = 44.67,\qquad q_f = 44.67,\qquad s_u = 22.34 \]
@@ -361,6 +563,28 @@
       <p><b>su(σ′ = 1) = 0.236 kPa，S = 0.236，m = 0.75</b></p>
     </div>
     <figure class="mpl"><img src="figs/final/f11_cssm_shansep.svg" alt="su/p0 versus OCR from the critical state model" style="width:9cm"><figcaption>su/p′<sub>0</sub> computed from the critical state model at OCR = 1, 2, 4, 8, 16 (open circles) lies exactly on S·OCR<sup>m</sup> with S = 0.5 exp[(Γ − N)/λ] = 0.236 and m = 1 − κ/λ = 0.75. The F-6 laboratory fit is shown only for comparison (it is normalized by σ′<sub>v0</sub>, not p′<sub>0</sub>). m 是 Λ = 1 − κ/λ，不是 κ/λ。</figcaption></figure>
+    <details class="exam-en" open><summary>Exam Answer (English) <span class="zh-sub">英文作答範本</span></summary><div class="ee">
+      <p><b>Given:</b> N = 3.25, Γ = 3.1, λ = 0.2, κ = 0.05, M = 1; CIUC (isotropic consolidation, so σ′ = p′). SHANSEP: s<sub>u</sub>/σ′0 = S × OCR<sup>m</sup>. Cambridge notation p′ = (σ′1 + 2σ′3)/3, q = σ′1 − σ′3, s<sub>u</sub> = q<sub>f</sub>/2.</p>
+
+      <p class="part">(a) s<sub>u</sub> of the clay isotropically NC to σ′ = p′0 = 1 kPa</p>
+      <p>The NC sample lies on the NCL. Undrained: v stays constant, so it fails where v = v0 meets the CSL.</p>
+      \[ \begin{aligned} v_0 &= N - \lambda\ln p'_0 = 3.25 - 0.2\ln 1 = 3.25 \\ p'_f &= \exp\!\left(\frac{\Gamma - v_0}{\lambda}\right) = \exp\!\left(\frac{3.1 - 3.25}{0.2}\right) = e^{-0.75} = 0.4724\ \text{kPa} \\ q_f &= Mp'_f = 0.4724\ \text{kPa},\qquad s_u = \frac{q_f}{2} = 0.236\ \text{kPa} \end{aligned} \]
+
+      <p class="part">(b) SHANSEP parameters S and m</p>
+      <p>General OC sample: consolidated to p′m on the NCL and swelled to p′0 = p′m/OCR along the swelling line (slope −κ); undrained, so v<sub>f</sub> = v0 on the CSL.</p>
+      \[ \begin{aligned} v_0 &= N - \lambda\ln p'_m + \kappa\ln\text{OCR} \\ p'_f &= \exp\!\left(\frac{\Gamma - v_0}{\lambda}\right) = p'_m\,e^{(\Gamma - N)/\lambda}\,\text{OCR}^{-\kappa/\lambda} \\ \frac{s_u}{p'_0} &= \frac{Mp'_f}{2p'_0} = \frac{M}{2}\,e^{(\Gamma - N)/\lambda}\,\text{OCR}^{\,1 - \kappa/\lambda} \end{aligned} \]
+      <p>Comparing with s<sub>u</sub>/σ′0 = S × OCR<sup>m</sup>:</p>
+      \[ \begin{aligned} S &= \frac{M}{2}\,e^{(\Gamma - N)/\lambda} = 0.5\,e^{-0.75} = 0.236 \quad (= s_u/p'_0 \text{ at OCR} = 1,\ \text{part (a)}) \\ m &= 1 - \frac{\kappa}{\lambda} = 1 - \frac{0.05}{0.2} = 0.75 \end{aligned} \]
+      <p>Numerical check with OCR = 2 (p′m = 1, p′0 = 0.5 kPa):</p>
+      \[ \begin{aligned} v_0 &= 3.25 + 0.05\ln 2 = 3.2847 \\ p'_f &= \exp\!\left(\frac{3.1 - 3.2847}{0.2}\right) = 0.3972,\quad s_u = 0.1986,\quad \frac{s_u}{p'_0} = 0.3972 \\ 0.236 \times 2^m &= 0.3972 \ \Rightarrow\ m = \frac{\ln(0.3972/0.2362)}{\ln 2} = 0.75 \end{aligned} \]
+
+      <p class="ans"><b>Answer:</b> (a) \( \boxed{s_u = 0.236\ \text{kPa}} \); (b) \( \boxed{S = 0.236},\ \boxed{m = 0.75} \) (m = 1 − κ/λ, not κ/λ).</p>
+
+      <p class="part">2020 version (κ not given)</p>
+      <p>Use the original Cam-clay relation N − Γ = λ − κ:</p>
+      \[ \kappa = \lambda - (N - \Gamma) = 0.2 - 0.15 = 0.05 \ \Rightarrow\ m = 1 - \frac{0.05}{0.2} = 0.75,\qquad S = 0.236 \]
+      <p class="ans"><b>Answer (2020):</b> \( \boxed{s_u = 0.236\ \text{kPa}},\ \boxed{S = 0.236},\ \boxed{m = 0.75} \).</p>
+    </div></details>
     <details class="derive"><summary>詳解</summary><div class="body">
       \[ v_0 = N = 3.25 \Rightarrow p'_f = e^{(3.1 - 3.25)/0.2} = 0.4724,\quad s_u = 0.236 \]
       <p>一般式：</p>
@@ -392,6 +616,29 @@
       </ul>
     </div>
     <figure class="mpl"><img src="figs/final/f12_sand.svg" alt="Dense sand CIDC peak on the Hvorslev surface and v-lambda" style="width:16cm"><figcaption>(a) With v<sub>λ</sub> = 1.6151 the Hvorslev peak stress ratio is 1.805, so the drained path p′ = 10 + q/3 peaks at (25.1, 45.3); after the peak the sample softens toward the critical state (16.7, 20). (b) Projecting the state (10, 1.50) to p′ = 1 along a line of slope −λ gives v<sub>λ</sub> = 1.6151 &lt; Γ = 1.65, the dry side. 峰值後回到臨界狀態是 CSSM 的推論，考題只問峰值。</figcaption></figure>
+    <details class="exam-en" open><summary>Exam Answer (English) <span class="zh-sub">英文作答範本</span></summary><div class="ee">
+      <p><b>Given:</b> sand with Γ = 1.65, λ = 0.05, h = 0.6, M = 1.2; isotropically NC to 100 kPa, swelled to p′0 = 10 kPa with v = 1.5, then CIDC. Cambridge notation p′ = (σ′1 + 2σ′3)/3, q = σ′1 − σ′3.</p>
+
+      <p class="part">(a) v<sub>λ</sub> right after the swell; dry or wet side?</p>
+      <p>v<sub>λ</sub> is the specific volume projected to p′ = 1 kPa along a line of slope −λ (parallel to the CSL), so it can be compared directly with Γ.</p>
+      \[ v_\lambda = v + \lambda\ln p' = 1.5 + 0.05\ln 10 = 1.5 + 0.11513 = 1.61513 \approx 1.615 \lt \Gamma = 1.65 \]
+      <p>v<sub>λ</sub> &lt; Γ: the state lies below the CSL, i.e. on the dry side. The sand is dense and dilatant: it will show a peak and then soften toward the critical state.</p>
+
+      <p class="part">(b) Peak strength q<sub>f</sub> on the Hvorslev surface</p>
+      <p>N is not given, so use the Hvorslev surface written with v<sub>λ</sub>; v<sub>λ</sub> is taken constant (1.61513) up to the peak.</p>
+      \[ \begin{aligned} \frac{q}{p'} &= h + (M - h)\exp\!\left(\frac{\Gamma - v_\lambda}{\lambda}\right) = 0.6 + 0.6\exp\!\left(\frac{1.65 - 1.61513}{0.05}\right) = 0.6 + 0.6e^{0.6974} = 0.6 + 0.6(2.0085) = 1.805 \end{aligned} \]
+      <p>Drained triaxial compression: σ′3 = 10 kPa constant, so the ESP is p′ = 10 + q/3. Intersect with q = 1.805p′:</p>
+      \[ \begin{aligned} p'_f &= 10 + \frac{1.805\,p'_f}{3} \ \Rightarrow\ p'_f = \frac{30}{3 - 1.805} = 25.11\ \text{kPa} \\ q_f &= 1.805 \times 25.11 = 45.3\ \text{kPa} \end{aligned} \]
+      <p>(Keep v<sub>λ</sub> to at least three decimals: the exponent is divided by λ = 0.05. With v<sub>λ</sub> = 1.615, q/p′ = 1.808 and q<sub>f</sub> = 45.5 kPa, also acceptable.)</p>
+
+      <p class="part">(c) Peak friction angle φ′, critical state friction angle φ′<sub>cv</sub>, dilation angle φ′<sub>d</sub></p>
+      <p>Triaxial compression: q/p′ = 6 sin φ′/(3 − sin φ′), i.e. sin φ′ = 3η/(6 + η).</p>
+      \[ \begin{aligned} \text{peak: } \sin\phi' &= \frac{3(1.805)}{6 + 1.805} = 0.694 \ \Rightarrow\ \phi' = 43.9^\circ \approx 44^\circ \\ \text{critical state } (\eta = M = 1.2):\ \sin\phi'_{cv} &= \frac{3(1.2)}{6 + 1.2} = 0.5 \ \Rightarrow\ \phi'_{cv} = 30^\circ \\ \phi'_d &= \phi' - \phi'_{cv} = 43.9^\circ - 30^\circ = 13.9^\circ \approx 14^\circ \end{aligned} \]
+      <p>Check with principal stresses: σ′3 = 10, σ′1 = 10 + 45.3 = 55.3 kPa, sin φ′ = (55.3 − 10)/(55.3 + 10) = 0.694, φ′ = 43.9°.</p>
+
+      <p class="ans"><b>Answer:</b> (a) \( \boxed{v_\lambda = 1.615 \lt \Gamma = 1.65} \), dry side (dilatant); (b) \( \boxed{q_f \approx 45.3\ \text{kPa}} \) at \( p'_f = 25.1 \) kPa (q/p′ = 1.805); (c) \( \boxed{\phi' \approx 44^\circ},\ \boxed{\phi'_{cv} = 30^\circ},\ \boxed{\phi'_d \approx 14^\circ} \).</p>
+      <p>2020 version: identical data; (a) asks only v<sub>λ</sub> and (c) only the peak φ′, so the answers are v<sub>λ</sub> = 1.615, q<sub>f</sub> ≈ 45.3 kPa, φ′ ≈ 44°.</p>
+    </div></details>
     <details class="derive"><summary>詳解</summary><div class="body">
       \[ v_\lambda = v + \lambda\ln p' = 1.5 + 0.05\ln 10 = 1.6151 \]
       \[ \frac{q}{p'} = h + (M - h)\exp\!\left(\frac{\Gamma - v_\lambda}{\lambda}\right) = 0.6 + 0.6e^{0.698} = 1.805 \]
@@ -419,6 +666,32 @@
       <p><b>M ≈ 0.9、λ ≈ 0.09、N ≈ 2.11、Γ ≈ 2.07、κ ≈ 0.05</b>；彙編卷預填 N = 2.096、Γ = 2.056、λ = 0.086、M = 0.9、κ = 0.046，也對。</p>
     </div>
     <figure class="mpl"><img src="figs/final/f08_cam_params.svg" alt="How M, lambda, N, Gamma and kappa are read from TC test plots" style="width:16cm"><figcaption>How each parameter is read: M is the CSL slope in q′–p′; λ is the NCL slope against ln p′ (0.12/ln 4 = 0.086); N and Γ are the values of v on the NCL and CSL at p′ = 1; κ follows from N − Γ = λ − κ. Lines drawn with the page values N = 2.096, Γ = 2.056, κ = 0.046, M = 0.9. 讀圖題沒有唯一答案，寫出讀了哪兩個點就好。</figcaption></figure>
+    <details class="exam-en" open><summary>Exam Answer (English) <span class="zh-sub">英文作答範本</span></summary><div class="ee">
+      <p><b>Given:</b> left figure, critical states of drained and undrained TC tests in the q′–p′ plane; right figure, NCL and CSL in the v–ln p′ plane (p′ on a logarithmic scale). Cam-clay: NCL \( v = N - \lambda\ln p' \), CSL \( v = \Gamma - \lambda\ln p' \), \( q = Mp' \); Cambridge notation p′ = (σ′1 + 2σ′3)/3, q = σ′1 − σ′3.</p>
+      <p>Sketch: on the given figures, draw the straight CSL through the origin in the q′–p′ plot and mark the point read on it; in the v–ln p′ plot draw the two parallel straight lines (NCL above, CSL below) and mark the points read on each (see the figure above). Values read from plots are approximate; the reading points are stated so the calculation can be checked.</p>
+
+      <p class="part">M: slope of the CSL in the q′–p′ plane</p>
+      <p>All critical states (drained and undrained) lie on one straight line through the origin. A point on that line: (p′, q′) ≈ (500, 450) kPa.</p>
+      \[ M = \frac{q'}{p'} = \frac{450}{500} = 0.90 \]
+
+      <p class="part">λ: slope of the NCL in the v–ln p′ plane</p>
+      <p>Two points on the NCL: (p′, v) ≈ (100, 1.70) and (1000, 1.49). The horizontal axis is ln p′, so use the difference of ln p′, not of p′.</p>
+      \[ \lambda = \frac{v_1 - v_2}{\ln p'_2 - \ln p'_1} = \frac{1.70 - 1.49}{\ln 1000 - \ln 100} = \frac{0.21}{2.303} = 0.091 \approx 0.09 \]
+
+      <p class="part">N: v on the NCL at p′ = 1 kPa</p>
+      \[ N = v + \lambda\ln p' = 1.70 + 0.09\ln 100 = 1.70 + 0.414 = 2.114 \approx 2.11 \]
+
+      <p class="part">Γ: v on the CSL at p′ = 1 kPa</p>
+      <p>The CSL is parallel to the NCL (same λ). Point on the CSL: (p′, v) ≈ (100, 1.66).</p>
+      \[ \Gamma = v + \lambda\ln p' = 1.66 + 0.09\ln 100 = 1.66 + 0.414 = 2.074 \approx 2.07 \]
+
+      <p class="part">κ: from the original Cam-clay relation N − Γ = λ − κ</p>
+      <p>κ is not read from the plots; in original Cam-clay the vertical distance between the NCL and the CSL equals λ − κ.</p>
+      \[ \kappa = \lambda - (N - \Gamma) = 0.09 - (2.11 - 2.07) = 0.05 \]
+
+      <p class="ans"><b>Answer:</b> \( \boxed{N \approx 2.11},\ \boxed{\Gamma \approx 2.07},\ \boxed{\lambda \approx 0.09},\ \boxed{M \approx 0.9},\ \boxed{\kappa \approx 0.05} \)</p>
+      <p>Equivalent reading: NCL points (100, 1.70) and (400, 1.58) give λ = 0.12/ln 4 = 0.086, N = 2.096; CSL at (100, 1.66) gives Γ = 2.056; κ = 0.086 − 0.040 = 0.046; M = 0.9. Any reading within about M = 0.88–0.92, λ = 0.085–0.094, N = 2.09–2.14, Γ = 2.05–2.10, κ = 0.045–0.055 is acceptable.</p>
+    </div></details>
     <details class="derive"><summary>詳解：讀圖步驟</summary><div class="body">
       <ol class="steps">
         <li><b>M</b>：左圖 CSL 過原點，取好讀的點算斜率，例如 p′ = 100 時 q = 90，M = 0.9。</li>
@@ -448,12 +721,43 @@
         <tr><td>a</td><td>v</td><td>2.1795</td><td>2.1787</td></tr>
         <tr><td>b</td><td>Δε<sub>v</sub>（彈性）</td><td>−0.000376</td><td>−0.000376</td></tr>
         <tr><td>b</td><td>Δε<sub>s</sub>（彈性）</td><td>−0.000815</td><td>−0.000815</td></tr>
-        <tr><td>b</td><td>v</td><td>2.1803</td><td>2.1796</td></tr>
+        <tr><td>b</td><td>v</td><td>2.1803</td><td>2.1795</td></tr>
         <tr><td>c</td><td>p′、Δu</td><td>192.35、<b>10.98</b></td><td>191.48、11.85</td></tr>
         <tr><td>c</td><td>Δε<sub>s</sub></td><td>≈ 9 × 10<sup>−4</sup></td><td>≈ 1.1 × 10<sup>−3</sup></td></tr>
       </table></div>
     </div>
     <figure class="mpl"><img src="figs/final/f13_flow_rule.svg" alt="Cam-clay yield curve with normal plastic strain increments" style="width:16cm"><figcaption>(a) Normality: the plastic strain increment (δε<sub>v</sub><sup>p</sup>, δε<sub>s</sub><sup>p</sup>), drawn on the same axes as (p′, q), is normal to the yield curve: compressive for η &lt; M, purely distortional at η = M, dilative for η &gt; M. (b) F-13 with M = 1: a, drained loading to (203.33, 10) expands the yield curve, Δε<sub>v</sub> = 0.00495; b, unloading stays inside the new curve and is elastic; c, undrained loading reaches (192.35, 10), Δu = 10.98 kPa. (b) 為了看清楚把 p′ = 200 附近放大。</figcaption></figure>
+    <details class="exam-en" open><summary>Exam Answer (English) <span class="zh-sub">英文作答範本</span></summary><div class="ee">
+      <p><b>Given (2021):</b> Cam-clay, N = 3.25, Γ = 3.1, λ = 0.2, M = 1, ν′ = 0.3. Cambridge notation p′ = (σ′1 + 2σ′3)/3, q = σ′1 − σ′3, ε<sub>v</sub> = ε1 + 2ε3, ε<sub>s</sub> = 2(ε1 − ε3)/3; compression positive.</p>
+      <p>κ is not given; from the original Cam-clay relation N − Γ = λ − κ, and the initial state on the NCL:</p>
+      \[ \begin{aligned} \kappa &= \lambda - (N - \Gamma) = 0.2 - 0.15 = 0.05,\qquad \lambda - \kappa = 0.15 \\ v_0 &= N - \lambda\ln 200 = 3.25 - 0.2\ln 200 = 2.1903 \end{aligned} \]
+      <p>Governing equations (original Cam-clay): state boundary surface, its differential, the elastic strains and the flow rule.</p>
+      \[ \begin{aligned} v &= \Gamma + \lambda - \kappa - \lambda\ln p' - \frac{(\lambda - \kappa)\,q}{Mp'} \\ \delta v &= -\lambda\frac{\delta p'}{p'} - \frac{(\lambda - \kappa)\,\delta q}{Mp'} + \frac{(\lambda - \kappa)\,q\,\delta p'}{Mp'^2},\qquad \delta\varepsilon_v = -\frac{\delta v}{v} \\ \delta\varepsilon_v^e &= \frac{\kappa\,\delta p'}{vp'},\qquad \delta\varepsilon_v^p = \delta\varepsilon_v - \delta\varepsilon_v^e,\qquad \delta\varepsilon_s^p = \frac{\delta\varepsilon_v^p}{M - \eta} \\ \delta\varepsilon_s^e &= \frac{\delta q}{3G'} = \frac{2\kappa(1 + \nu')}{9vp'(1 - 2\nu')}\,\delta q \end{aligned} \]
+
+      <p class="part">(a) Sample A: NC to 200 kPa, drained loading Δσ<sub>v</sub> = 10 kPa</p>
+      <p>The NC sample sits on the state boundary surface at (200, 0), so any outward loading causes immediate yielding (elastic + plastic strains). CIDC: σ3 constant, so δq = 10 kPa, δp′ = 10/3 = 3.333 kPa; at the start q = 0, η = 0.</p>
+      \[ \begin{aligned} \delta v &= -0.2\left(\frac{3.333}{200}\right) - \frac{0.15(10)}{1(200)} + 0 = -0.003333 - 0.0075 = -0.010833 \\ \Delta\varepsilon_v &= -\frac{\delta v}{v_0} = \frac{0.010833}{2.1903} = 0.004946 \\ \delta\varepsilon_v^e &= \frac{0.05(3.333)}{2.1903(200)} = 0.000380,\qquad \delta\varepsilon_v^p = 0.004946 - 0.000380 = 0.004566 \\ \Delta\varepsilon_s &= \delta\varepsilon_s^p = \frac{0.004566}{1 - 0} = 0.004566 \\ v &= v_0 + \delta v = 2.1903 - 0.0108 = 2.1795 \end{aligned} \]
+      <p>Cam-clay assumes δε<sub>s</sub><sup>e</sup> = 0 during yielding, so Δε<sub>s</sub> = δε<sub>s</sub><sup>p</sup>. (Check: the state boundary surface at p′ = 203.33, q = 10 gives v = 2.1797, consistent.)</p>
+      <p class="ans"><b>Answer (a):</b> \( \boxed{\Delta\varepsilon_v = 0.00495} \) (elastic 0.00038, plastic 0.00457), \( \boxed{\Delta\varepsilon_s = 0.00457} \), \( \boxed{v = 2.1795} \)</p>
+
+      <p class="part">(b) Sample A unloaded (drained) Δσ<sub>v</sub> = −10 kPa back to (200, 0)</p>
+      <p>Loading in (a) expanded the yield curve; unloading moves the stress point inside the new yield curve, so the response is purely elastic (on the new elastic wall). δq = −10, δp′ = −3.333 kPa; start of the step: v = 2.1795, p′ = 203.33 kPa.</p>
+      \[ \begin{aligned} \Delta\varepsilon_v &= \frac{\kappa\,\delta p'}{vp'} = \frac{0.05(-3.333)}{2.1795(203.33)} = -0.000376 \\ \Delta\varepsilon_s &= \frac{2\kappa(1 + \nu')\,\delta q}{9vp'(1 - 2\nu')} = \frac{2(0.05)(1.3)(-10)}{9(2.1795)(203.33)(0.4)} = -0.000815 \\ v &= 2.1795 + \kappa\ln\frac{203.33}{200} = 2.1795 + 0.05(0.01653) = 2.1803 \end{aligned} \]
+      <p>v does not return to 2.1903: the plastic volumetric strain of (a) is irrecoverable. Δε<sub>s</sub> is negative because δq is negative, and it is not zero because ν′ (hence G′) is given.</p>
+      <p class="ans"><b>Answer (b):</b> \( \boxed{\Delta\varepsilon_v = -0.000376},\ \boxed{\Delta\varepsilon_s = -0.000815},\ \boxed{v = 2.1803} \)</p>
+
+      <p class="part">(c) Sample B: NC to 200 kPa, undrained loading Δσ<sub>v</sub> = 10 kPa</p>
+      <p>Undrained: v stays constant at v0 = 2.1903. The NC sample yields at once, so the stress point moves along the intersection of the state boundary surface with the undrained plane v = 2.1903. With q = Δσ<sub>v</sub> = 10 kPa:</p>
+      \[ \begin{aligned} 2.1903 &= 3.25 - 0.2\ln p' - \frac{0.15(10)}{1 \cdot p'} \ \Rightarrow\ p' = 192.35\ \text{kPa} \quad \text{(by trial)} \\ p &= p_0 + \frac{\Delta\sigma_v}{3} = 200 + \frac{10}{3} = 203.33\ \text{kPa} \quad (\text{CIUC total stress path slope 3},\ u_0 = 0) \\ \Delta u &= p - p' = 203.33 - 192.35 = 10.98\ \text{kPa} \end{aligned} \]
+      <p>Shear strain: undrained, Δε<sub>v</sub> = 0, so δε<sub>v</sub><sup>p</sup> = −δε<sub>v</sub><sup>e</sup>; with δε<sub>s</sub><sup>e</sup> = 0 at yield, δε<sub>s</sub> = δε<sub>v</sub><sup>p</sup>/(M − η). First-order estimate with p′ = 200, η = 0, δp′ = 192.35 − 200 = −7.65 kPa:</p>
+      \[ \begin{aligned} \delta\varepsilon_v^e &= \frac{0.05(-7.65)}{2.1903(200)} = -0.000873,\qquad \delta\varepsilon_v^p = +0.000873 \\ \Delta\varepsilon_s &= \frac{0.000873}{1 - 0} = 8.7\times 10^{-4} \end{aligned} \]
+      <p>(Integrating along the path, where η grows to 10/192.35 = 0.052, gives 9.1 × 10<sup>−4</sup>; Δε<sub>s</sub> ≈ 9 × 10<sup>−4</sup>.)</p>
+      <p class="ans"><b>Answer (c):</b> \( \boxed{\Delta u = 10.98\ \text{kPa}} \) (p′ = 192.35 kPa), \( \boxed{\Delta\varepsilon_s \approx 9\times 10^{-4}} \)</p>
+
+      <p class="part">2020 version (M = 0.9; a and b, also asks v)</p>
+      \[ \begin{aligned} \text{(a)}\ \delta v &= -0.2\left(\frac{3.333}{200}\right) - \frac{0.15(10)}{0.9(200)} = -0.003333 - 0.008333 = -0.011667 \\ \Delta\varepsilon_v &= \frac{0.011667}{2.1903} = 0.005326,\qquad \delta\varepsilon_v^p = 0.005326 - 0.000380 = 0.004946 \\ \Delta\varepsilon_s &= \frac{0.004946}{0.9 - 0} = 0.005496,\qquad v = 2.1903 - 0.0117 = 2.1787 \\ \text{(b)}\ \Delta\varepsilon_v &= \frac{0.05(-3.333)}{2.1787(203.33)} = -0.000376,\qquad \Delta\varepsilon_s = \frac{2(0.05)(1.3)(-10)}{9(2.1787)(203.33)(0.4)} = -0.000815 \\ v &= 2.1787 + 0.05\ln\frac{203.33}{200} = 2.1795 \end{aligned} \]
+      <p class="ans"><b>Answer (2020):</b> (a) \( \boxed{\Delta\varepsilon_v = 0.00533},\ \boxed{\Delta\varepsilon_s = 0.00550},\ \boxed{v = 2.1787} \); (b) \( \boxed{\Delta\varepsilon_v = -0.000376},\ \boxed{\Delta\varepsilon_s = -0.000815},\ \boxed{v = 2.1795} \). (If part c is asked with M = 0.9: p′ = 191.48 kPa, Δu = 11.85 kPa, Δε<sub>s</sub> ≈ 1.1 × 10<sup>−3</sup>.)</p>
+    </div></details>
     <details class="derive"><summary>詳解（以 M = 1 為例）</summary><div class="body">
       <p>狀態邊界面與應變：</p>
       \[ v = \Gamma + \lambda - \kappa - \lambda\ln p' - \frac{(\lambda - \kappa)q}{Mp'} \]
@@ -489,6 +793,33 @@
     </div>
     <figure class="mpl"><img src="figs/final/f14_elastic_wall.svg" alt="Elastic wall yield curves and undrained yield at p = 10" style="width:16cm"><figcaption>(a) Yield curve on the elastic wall after swelling to v = 2.3401: q = Mp′ ln(200/p′), for M = 1 and 0.9. (b) The undrained elastic path is vertical at p′ = 10 and yields at q<sub>y</sub> = 29.96 (M = 1) or 26.96 (M = 0.9), with u<sub>y</sub> = q<sub>y</sub>/3. Loading 5 kPa further (M = 0.9) moves along the state boundary surface to p′ = 13.88; the other root, 61.2, is unreachable. 題目問降伏不是破壞，不要把 v<sub>0</sub> 代進 CSL。</figcaption></figure>
     <div class="wide"><div id="w-f14-sbs3d" class="sbs3d" data-preset="wall" data-title="Elastic Wall and Yield Curve in p′–q–v Space · 彈性牆與降伏曲線（F-14）"></div></div>
+    <details class="exam-en" open><summary>Exam Answer (English) <span class="zh-sub">英文作答範本</span></summary><div class="ee">
+      <p><b>Given (2021):</b> Cam-clay, N = 3.25, Γ = 3.1, λ = 0.2, M = 1, ν′ = 0.3; isotropically NC to p′m = 200 kPa, swelled to p′0 = 10 kPa (u = 0), then CIUC. Cambridge notation p′ = (σ′1 + 2σ′3)/3, q = σ′1 − σ′3.</p>
+      <p>κ from the original Cam-clay relation N − Γ = λ − κ: κ = 0.2 − 0.15 = 0.05.</p>
+
+      <p class="part">(a) Elastic wall after the swell</p>
+      <p>The elastic wall is the vertical surface (in p′–q–v space) standing on the swelling line through the state at the end of consolidation; inside it the soil is elastic.</p>
+      \[ \begin{aligned} v_{NCL}(200) &= N - \lambda\ln 200 = 3.25 - 0.2\ln 200 = 2.1903 \\ v_\kappa &= v_{NCL} + \kappa\ln 200 = 2.1903 + 0.05\ln 200 = 2.4553 \\ \text{elastic wall: } v &= v_\kappa - \kappa\ln p' = 2.455 - 0.05\ln p' \\ v_0 &= 2.4553 - 0.05\ln 10 = 2.3401 \quad (\text{after the swell}) \end{aligned} \]
+      <p>Its intersection with the state boundary surface is the current yield curve. Substituting the wall into \( v = \Gamma + \lambda - \kappa - \lambda\ln p' - (\lambda - \kappa)q/(Mp') \), with Γ + λ − κ = N = 3.25:</p>
+      \[ \frac{0.15\,q}{Mp'} = 3.25 - 2.4553 - 0.15\ln p' = 0.15(\ln 200 - \ln p') \ \Rightarrow\ q = Mp'\ln\frac{200}{p'} \]
+      <p class="ans"><b>Answer (a):</b> \( \boxed{v = 2.455 - 0.05\ln p'} \) (yield curve on this wall: \( q = Mp'\ln(200/p') \))</p>
+
+      <p class="part">(b) Δσ<sub>v</sub> at which the undrained path hits the yield surface</p>
+      <p>Inside the elastic wall the response is elastic; undrained means δε<sub>v</sub> = κδp′/(vp′) = 0, so δp′ = 0 and p′ stays at 10 kPa: the ESP rises vertically. Triaxial compression with σ3 constant: Δq = Δσ<sub>v</sub>. Yield when the ESP meets the yield curve (state boundary surface with v = v0):</p>
+      \[ \begin{aligned} q_y &= \frac{Mp'}{\lambda - \kappa}\left(\Gamma + \lambda - \kappa - v_0 - \lambda\ln p'\right) = \frac{1(10)}{0.15}\left(3.25 - 2.3401 - 0.2\ln 10\right) = \frac{10}{0.15}(0.4494) = 29.96\ \text{kPa} \\ &= Mp'\ln\frac{200}{p'} = 1(10)\ln 20 = 29.96\ \text{kPa} \\ \Delta\sigma_v &= q_y = 29.96\ \text{kPa},\qquad u_y = p_y - p'_y = \left(10 + \frac{29.96}{3}\right) - 10 = 9.99\ \text{kPa} \end{aligned} \]
+      <p>η<sub>y</sub> = 29.96/10 = 3.0 &gt; M: the heavily overconsolidated sample yields on the dry side. The question asks for yielding, not failure, so the CSL is not used here.</p>
+      <p>Sketch (p′–q plane): CSL q = Mp′; yield curve q = Mp′ ln(200/p′) through (200, 0); ESP vertical from (10, 0) to Y(10, 29.96); TSP of slope 3 from (10, 0) to (19.99, 29.96) (see the figure above).</p>
+      <p class="ans"><b>Answer (b):</b> \( \boxed{\Delta\sigma_v = 29.96\ \text{kPa}} \) (u at yield = 9.99 kPa)</p>
+
+      <p class="part">2020 version (M = 0.9; a: Δσ<sub>v</sub> and u at yielding; b: extra Δσ<sub>v</sub> = 5 kPa, find Δε<sub>v</sub>, Δε<sub>s</sub>, u)</p>
+      \[ \begin{aligned} \text{(a)}\ q_y &= \frac{0.9(10)}{0.15}\left(3.25 - 2.3401 - 0.2\ln 10\right) = 0.9(10)\ln 20 = 26.96\ \text{kPa} = \Delta\sigma_v \\ u_y &= \left(10 + \frac{26.96}{3}\right) - 10 = \frac{26.96}{3} = 8.99\ \text{kPa} \end{aligned} \]
+      <p>(b) After yielding the state moves on the state boundary surface, still undrained (v = 2.3401). With q = 26.96 + 5 = 31.96 kPa:</p>
+      \[ \begin{aligned} 31.96 &= \frac{0.9\,p'}{0.15}\left(3.25 - 2.3401 - 0.2\ln p'\right) = 6p'\left(0.9099 - 0.2\ln p'\right) \\ \Rightarrow\ p' &= 13.88\ \text{kPa} \quad (\text{other root } 61.2\ \text{kPa rejected}) \end{aligned} \]
+      <p>Choose the nearer root: the stress point moves continuously from p′ = 10 kPa along the dry side; 61.2 kPa lies on the wet side of the CSL and cannot be reached.</p>
+      \[ \begin{aligned} p &= 10 + \frac{31.96}{3} = 20.65\ \text{kPa},\qquad u = p - p' = 20.65 - 13.88 = 6.77\ \text{kPa} \\ \Delta\varepsilon_v &= 0 \quad (\text{undrained}) \ \Rightarrow\ \delta\varepsilon_v^p = -\delta\varepsilon_v^e \\ \delta\varepsilon_v^e &= \frac{\kappa\,\delta p'}{vp'} = \frac{0.05(13.88 - 10)}{2.3401(10)} = 0.0083,\qquad \delta\varepsilon_v^p = -0.0083 \\ \Delta\varepsilon_s &= \delta\varepsilon_s^p = \frac{\delta\varepsilon_v^p}{M - \eta} = \frac{-0.0083}{0.9 - 2.696} = 0.0046 \end{aligned} \]
+      <p>Here η = 26.96/10 = 2.696 at yield, and δε<sub>s</sub><sup>e</sup> = 0 during yielding (Cam-clay assumption). Since η &gt; M the plastic volumetric strain is dilative and the shear strain is positive; integrating along the path gives 0.0044, so Δε<sub>s</sub> ≈ 0.0044–0.0046. u drops from 8.99 to 6.77 kPa because the dry-side sample tends to dilate.</p>
+      <p class="ans"><b>Answer (2020):</b> (a) \( \boxed{\Delta\sigma_v = 26.96\ \text{kPa}},\ \boxed{u_y = 8.99\ \text{kPa}} \); (b) \( \boxed{\Delta\varepsilon_v = 0},\ \boxed{\Delta\varepsilon_s \approx 0.0046},\ \boxed{u = 6.77\ \text{kPa}} \) (p′ = 13.88 kPa).</p>
+    </div></details>
     <details class="derive"><summary>詳解</summary><div class="body">
       \[ v_\kappa = 2.1903 + 0.05\ln 200 = 2.4553 \Rightarrow v = 2.455 - 0.05\ln p',\qquad v_0 = 2.4553 - 0.05\ln 10 = 2.3401 \]
       <p>不排水且在牆內：δε<sub>v</sub> = κδp′/(vp′) = 0，所以 p′ 不變，ESP 在 p′ = 10 垂直上升。碰到狀態邊界面：</p>
@@ -523,6 +854,28 @@
     </div>
     <figure class="mpl"><img src="figs/final/f15_k0_ncl.svg" alt="K0 normal compression line and undrained path to failure" style="width:16cm"><figcaption>2020 data (N = 3.32, Γ = 3.17, M = 1.2, κ = 0.05). (a) The K<sub>0</sub> state (133.33, 100) lies on the yield curve with η<sub>0</sub> = 0.75; the undrained path follows the state boundary surface to the CSL at (100.6, 120.8): su = 60.4 kPa, u<sub>f</sub> = 39.6 kPa. (b) The K<sub>0</sub>-NCL is parallel to the isotropic NCL and lies (λ − κ)η<sub>0</sub>/M = 0.094 below it, so N<sub>K0</sub> = 3.2263 (2021: N = 3.25, M = 1 gives 3.1375). K<sub>0</sub> 壓密的狀態一直在狀態邊界面上，所以 N<sub>K0</sub> 用邊界面推，不是彈性牆。</figcaption></figure>
     <div class="wide"><div id="w-f15-sbs3d" class="sbs3d" data-preset="k0" data-title="K0-NCL on the State Boundary Surface · K0-NCL 在狀態邊界面上（F-15）"></div></div>
+    <details class="exam-en" open><summary>Exam Answer (English) <span class="zh-sub">英文作答範本</span></summary><div class="ee">
+      <p><b>Given (2021):</b> Cam-clay, κ = 0.05, N = 3.25, λ = 0.2, M = 1; normally consolidated under K0 = 0.5; K0-NCL: v = N<sub>K0</sub> − λ ln p′. Cambridge notation p′ = (σ′1 + 2σ′3)/3, q = σ′1 − σ′3.</p>
+
+      <p class="part">Stress ratio during K0 consolidation</p>
+      \[ \begin{aligned} p' &= \frac{\sigma'_v(1 + 2K_0)}{3},\qquad q = \sigma'_v(1 - K_0) \\ \eta_0 &= \frac{q}{p'} = \frac{3(1 - K_0)}{1 + 2K_0} = \frac{3(0.5)}{2} = 0.75 \end{aligned} \]
+
+      <p class="part">N<sub>K0</sub></p>
+      <p>During K0 normal consolidation the soil is yielding continuously, so every state on the K0-NCL lies on the state boundary surface (yield surface) with constant η = η0. From N − Γ = λ − κ, Γ = 3.25 − 0.15 = 3.10, so Γ + λ − κ = N.</p>
+      \[ \begin{aligned} v &= \Gamma + \lambda - \kappa - \lambda\ln p' - \frac{(\lambda - \kappa)\,q}{Mp'} = N - \frac{(\lambda - \kappa)\,\eta_0}{M} - \lambda\ln p' \\ N_{K0} &= N - \frac{(\lambda - \kappa)\,\eta_0}{M} = 3.25 - \frac{0.15(0.75)}{1} = 3.25 - 0.1125 = 3.1375 \end{aligned} \]
+      <p>The K0-NCL is parallel to the isotropic NCL (slope λ) and lies 0.1125 below it. (Treating the K0 state as elastic unloading inside the wall, N + (λ − κ) ln[(1 + 2K0)/3] = 3.189, is wrong: it contradicts that K0-NC soil is on the yield surface and never uses M.)</p>
+      <p class="ans"><b>Answer (2021):</b> \( \boxed{N_{K0} = 3.1375} \)</p>
+
+      <p class="part">2020 version (κ = 0.05, N = 3.32, λ = 0.2, φ′ = 30°)</p>
+      <p>(a) N<sub>K0</sub> (hint: the K0-NCL is also on the yield surface). Triaxial compression:</p>
+      \[ \begin{aligned} M &= \frac{6\sin\phi'}{3 - \sin\phi'} = \frac{6(0.5)}{3 - 0.5} = 1.2,\qquad \Gamma = N - (\lambda - \kappa) = 3.32 - 0.15 = 3.17 \\ N_{K0} &= N - \frac{(\lambda - \kappa)\,\eta_0}{M} = 3.32 - \frac{0.15(0.75)}{1.2} = 3.32 - 0.09375 = 3.2263 \end{aligned} \]
+      <p>(b) K0-consolidated to σ′v0 = 200, σ′h0 = 100 kPa, then undrained shear to failure. Undrained: v stays constant, so the sample fails where v = v0 meets the CSL.</p>
+      \[ \begin{aligned} p'_0 &= \frac{200 + 2(100)}{3} = 133.33\ \text{kPa},\qquad q_0 = 200 - 100 = 100\ \text{kPa} \quad (\eta_0 = 0.75,\ \text{on the K}_0\text{-NCL}) \\ v_0 &= N_{K0} - \lambda\ln p'_0 = 3.2263 - 0.2\ln 133.33 = 2.2477 = v_f \\ p'_f &= \exp\!\left(\frac{\Gamma - v_f}{\lambda}\right) = \exp\!\left(\frac{3.17 - 2.2477}{0.2}\right) = 100.6\ \text{kPa} \\ q_f &= Mp'_f = 1.2(100.6) = 120.8\ \text{kPa},\qquad s_u = \frac{q_f}{2} = 60.4\ \text{kPa} \end{aligned} \]
+      <p>Pore pressure: assume triaxial compression with σh constant (total stress path slope 3) and u = 0 at the end of consolidation, so p0 = p′0 and u<sub>f</sub> is the excess pore pressure.</p>
+      \[ \begin{aligned} p_f &= p_0 + \frac{q_f - q_0}{3} = 133.33 + \frac{120.8 - 100}{3} = 140.3\ \text{kPa} \\ u_f &= p_f - p'_f = 140.3 - 100.6 = 39.6\ \text{kPa} \end{aligned} \]
+      <p>u<sub>f</sub> is positive: the normally consolidated sample (wet side) tends to contract.</p>
+      <p class="ans"><b>Answer (2020):</b> (a) \( \boxed{N_{K0} = 3.2263} \) (M = 1.2, Γ = 3.17); (b) \( \boxed{s_u = 60.4\ \text{kPa}},\ \boxed{u_f = 39.6\ \text{kPa}},\ \boxed{v_f = 2.248} \) (p′<sub>f</sub> = 100.6 kPa, q<sub>f</sub> = 120.8 kPa).</p>
+    </div></details>
     <details class="derive"><summary>詳解</summary><div class="body">
       <p>K<sub>0</sub> 正常壓密時應力比固定，且一直在狀態邊界面上。把 q = η<sub>0</sub>p′ 代入：</p>
       \[ v = N - \frac{(\lambda - \kappa)\eta_0}{M} - \lambda\ln p' \Rightarrow N_{K0} = N - \frac{(\lambda-\kappa)\eta_0}{M} \]
