@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12. 臨界狀態：OC 黏土與 Hvorslev 面 · Intermediate Soil Mechanics</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="u12" data-root="../" data-title="12. OC 黏土 CSSM">
+
+<main>
+
+<header class="hero" id="top">
+  <div class="eyebrow">Part 5 臨界狀態土壤力學 · 單元 12 · Overconsolidated Clays and the Hvorslev Surface</div>
+  <h1>臨界狀態：OC 黏土與 Hvorslev 面</h1>
+  <p class="lede"><b>同一個比體積，卸載過的試體強度不會比較高，但會出現尖峰。</b>回脹過的黏土位在 CSL 的哪一側，決定它剪動時是壓縮還是膨脹、孔隙水壓是正是負。這個單元把 κ、Hvorslev 面和無拉力線補進單元 11 的模型，拼成完整的狀態邊界面，最後推出 SHANSEP 的 S 和 m。</p>
+  <div class="callout question"><div class="ct">這個單元要回答</div><p>一個壓密到 200 kPa、回脹到 10 kPa 的試體做 CIUC，有效應力路徑長什麼樣子？\(s_u\)、\(u_f\) 多少？為什麼 SHANSEP 的 m 大約是 0.8？</p></div>
+
+  <h3>讀完這個單元，你應該能夠</h3>
+  <ol class="goals">
+    <li>用膨脹線算回脹後的 \(v_0\)、\(p'_e\)，推出 \(p'_0/p'_e = R_p^{-(1-\kappa/\lambda)}\)</li>
+    <li>判斷試體在 CSL 的濕側或乾側，說出兩側在排水與不排水試驗的行為差異</li>
+    <li>從「Hvorslev 面必須通過 CSL」推出 \(g = (M-h)e^{(\Gamma-N)/\lambda}\)，並在 q–p′ 平面上寫出固定 v 的 Hvorslev 線</li>
+    <li>畫出正規化平面上的完整狀態邊界 O–A–B–C，標出各點座標</li>
+    <li>完整解 F-9、F-10、F-11：不排水的 \(s_u\)、\(u_f\)、碰到 Hvorslev 面的 q，以及 SHANSEP 的 S、m</li>
+  </ol>
+
+  <h3>和前後單元的關係</h3>
+  <div class="grid2">
+    <a class="card" href="../units/u11.html"><h4>上一單元 · 臨界狀態：NC 黏土</h4><p>NCL、CSL、不排水平面、排水平面、Roscoe 面與 \(p'_e\)。這個單元直接沿用那些公式，只多了 κ、h 兩個參數。</p></a>
+    <a class="card" href="../units/u13.html"><h4>下一單元 · 臨界狀態：砂土</h4><p>砂土在一般應力下幾乎都在乾側。Hvorslev 面改寫成 \(v_\lambda\) 的形式，用來算 F-12 的峰值強度與 φ′。</p></a>
+  </div>
+  <div class="callout pitfall"><div class="ct">符號提醒</div>
+    <p>本單元沿用 Cambridge 記號：\(p' = (\sigma'_1+2\sigma'_3)/3\)、\(q = \sigma'_1-\sigma'_3\)、\(s_u = q_f/2\)。A&amp;B 用 \(R_p = p'_m/p'_0\) 表示等向的過壓密比，和單元 10 SHANSEP 用 \(\sigma'_v\) 定義的 OCR 意思相同，但一個是平均應力、一個是垂直應力。</p>
+  </div>
+</header>
+
+<section class="sec" id="s12-1" data-num="12.1" data-short="膨脹線與 Rp" data-title="膨脹線、Rp 與 p′0/p′e">
+  <div class="sec-head"><span class="sec-num">12.1</span><h2>膨脹線、Rp 與 p′0/p′e</h2></div>
+  <p class="src">出處：L7 講義 p.19（Fig. 10-25、10-26，Loudon 1967）；考古 F-10、F-11</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>試體壓密到 200 kPa 再卸載到 10 kPa，它的 \(p'_e\) 是 200、10，還是別的數字？</p>
+  </div>
+
+  <p>卸載時試體不會沿 NCL 退回去，而是沿一條比較平的<b>膨脹線（swelling line）</b>回彈。它在 v–ln p′ 上也是直線，斜率是<b>膨脹指數 κ</b>（\(\kappa \ll \lambda\)，大約是 \(C_r/2.303\)）：</p>
+  <div class="eqbox">\[ v = v_\kappa - \kappa\ln p',\qquad R_p = \frac{p'_m}{p'_0} \]</div>
+  <p>\(v_\kappa\) 是這條膨脹線在 \(p' = 1\) kPa 的截距，每一個卸載起點 \(p'_m\) 都有自己的 \(v_\kappa\)。從 NCL 上的 \(p'_m\) 卸載到 \(p'_0\)：</p>
+  <div class="fcards">
+    <div class="fcard"><div class="ft">回脹後的比體積</div>\[ v_0 = N - \lambda\ln p'_m + \kappa\ln R_p \]</div>
+    <div class="fcard"><div class="ft">等效壓力與正規化起點</div>\[ p'_e = p'_m R_p^{-\kappa/\lambda},\qquad \frac{p'_0}{p'_e} = R_p^{-(1-\kappa/\lambda)} \]</div>
+  </div>
+
+  <details class="derive"><summary>推導：p′0/p′e 只跟 Rp 有關</summary><div class="body">
+    <ol class="steps">
+      <li>\(p'_e = \exp[(N - v_0)/\lambda]\)（<a href="u11.html#s11-5">單元 11.5</a> 的定義）。</li>
+      <li>代入 \(v_0\)：\((N - v_0)/\lambda = \ln p'_m - (\kappa/\lambda)\ln R_p\)，所以 \(p'_e = p'_m R_p^{-\kappa/\lambda}\)。</li>
+      <li>\(p'_0 = p'_m/R_p\)，相除得 \(p'_0/p'_e = R_p^{-1}\cdot R_p^{\kappa/\lambda} = R_p^{-(1-\kappa/\lambda)}\)。\(p'_m\) 消掉了：同一個 \(R_p\) 的試體在正規化平面上起點相同。</li>
+    </ol>
+  </div></details>
+
+  <div class="callout example"><div class="ct">例：F-10 的試體（N = 3.25、λ = 0.2、κ = 0.05，200 → 10）<span class="xtag">考古 F-10</span></div>
+    <div class="tablewrap"><table class="data">
+      <tr><th>量</th><th>計算</th><th class="num">結果</th></tr>
+      <tr><td>NCL 上的 v</td><td>\(3.25 - 0.2\ln 200\)</td><td class="num">2.1903</td></tr>
+      <tr><td>\(v_0\)</td><td>\(2.1903 + 0.05\ln 20\)</td><td class="num">2.3401</td></tr>
+      <tr><td>\(p'_e\)</td><td>\(\exp[(3.25 - 2.3401)/0.2]\)，或 \(200 \times 20^{-0.25}\)</td><td class="num">94.57 kPa</td></tr>
+      <tr><td>\(p'_0/p'_e\)</td><td>\(10/94.57\)，或 \(20^{-0.75}\)</td><td class="num">0.106</td></tr>
+    </table></div>
+    <p>\(p'_e = 94.57\) 介於 10 和 200 之間：卸載讓 v 變大一點，對應的 NCL 壓力就比 200 小。把 \(p'_e\) 當成 200 是 2020 年某份參考答案把正規化起點寫成 0.05 的原因。</p>
+  </div>
+
+  <p>Loudon（1967）的高嶺土資料可以反過來讀 κ/λ：\(R_p = 2.2\) 的起點約在 0.6、1.5 約 0.75、1.2 約 0.87，相當於 \(1 - \kappa/\lambda \approx 0.65\)（讀圖估計）。</p>
+
+  <div class="callout pitfall"><div class="ct">題目沒給 κ 怎麼辦</div>
+    <p>2021 年的 F-10 只給 N、Γ、λ、h、M。這時用 Cam-clay 的關係 \(N - \Gamma = \lambda - \kappa\)，得 \(\kappa = 0.2 - 0.15 = 0.05\)。這個關係從哪裡來，見 <a href="#s12-7">12.7</a>。</p>
+  </div>
+
+  <div class="quiz" data-num="0.354" data-tol="0.01">
+    <div class="qh">小測驗</div>
+    <div class="qq">κ/λ = 0.25 的黏土，等向壓密後回脹到 \(R_p = 4\)。正規化起點 \(p'_0/p'_e\) 是多少？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="p′0/p′e"><button class="btn">檢查</button></div>
+    <div class="fb">\(4^{-(1-0.25)} = 4^{-0.75} = 0.354\)。注意不是 \(1/4 = 0.25\)：回脹時 v 增加，\(p'_e\) 也跟著變小。</div>
+  </div>
+</section>
+
+<section class="sec" id="s12-2" data-num="12.2" data-short="濕側與乾側" data-title="濕側、乾側與 OC 排水試驗的尖峰">
+  <div class="sec-head"><span class="sec-num">12.2</span><h2>濕側、乾側與 OC 排水試驗的尖峰</h2></div>
+  <p class="src">出處：L7 講義 p.20（Fig. 11-2、11-3，Bishop &amp; Henkel 1962）、p.26（Fig. 11-21）、p.28（Fig. 11-25）</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>同樣是 OC 試體，為什麼有的剪起來像 NC（壓縮、正孔隙水壓），有的卻膨脹、出現尖峰？</p>
+  </div>
+
+  <p>Bishop &amp; Henkel 的重度 OC 試體（\(R_p = 24\)、\(\sigma_3 = 34.5\) kPa）做排水試驗：q′ 在 \(\varepsilon_a \approx 8\%\) 達到尖峰約 52 kPa，之後軟化，到 24 % 剩約 40 kPa；體積先微縮，隨即一路膨脹到 \(\varepsilon_v \approx -2.7\%\)（讀圖）。路徑在 q′–p′ 上沿斜率 3 衝過 CSL，在 CSL <b>上方</b>到達尖峰，再沿原路退回 CSL 附近。NC 試體完全不會這樣。</p>
+
+  <h3>以 CSL 為界分兩側</h3>
+  <p>把剪前狀態 \((p'_0, v_0)\) 和 CSL 比較。CSL 在 v–ln p′ 上位於 NCL 下方，膨脹線從 NCL 往左上走，會在某處穿過 CSL：</p>
+  <ul>
+    <li><b>濕側（wet side）</b>：剪前的 v 比同一 p′ 的 CSL 大（比臨界狀態鬆），在 NCL 與 CSL 之間。NC 與輕度 OC。</li>
+    <li><b>乾側（dry side）</b>：剪前的 v 比同一 p′ 的 CSL 小（比臨界狀態密），在 CSL 下方。重度 OC。</li>
+  </ul>
+  <p>「濕、乾」指的是含水量：同一個 p′ 下，濕側的 v（也就是 w）比臨界狀態高。</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 600 300" width="600" role="img" aria-label="v–ln p′ 上的 NCL、CSL、膨脹線與濕側、乾側">
+      <g class="s-ink" fill="none" stroke-width="1.3">
+        <line x1="60" y1="20" x2="60" y2="262"/><line x1="60" y1="262" x2="580" y2="262"/>
+      </g>
+      <text x="40" y="30" class="txt" font-style="italic">v</text>
+      <text x="520" y="288" class="txt">ln p′</text>
+      <line x1="80" y1="40" x2="540" y2="190" class="s-ink" stroke-width="2"/>
+      <text x="548" y="194" class="txt">NCL</text>
+      <line x1="80" y1="90" x2="520" y2="233.5" class="s-red" stroke-width="2"/>
+      <text x="528" y="238" class="txt-red">CSL</text>
+      <line x1="120" y1="131.3" x2="440" y2="157.4" class="s-gray" stroke-width="1.8" stroke-dasharray="6 4"/>
+      <circle cx="440" cy="157.4" r="4.5" class="s-ink f-ink"/>
+      <text x="446" y="150" class="txt">p′<tspan baseline-shift="sub" font-size="75%">m</tspan></text>
+      <text x="100" y="164" class="txt-muted">膨脹線（斜率 κ）</text>
+      <circle cx="236" cy="140.8" r="3.5" class="s-red f-surface" stroke-width="1.3"/>
+      <!-- wet sample W -->
+      <circle cx="380" cy="152.5" r="5" class="s-blue f-blue"/>
+      <text x="384" y="141" class="txt-blue">W</text>
+      <line x1="374" y1="152.5" x2="272" y2="152.5" class="s-blue" stroke-width="1.6"/>
+      <circle cx="272" cy="152.5" r="3.5" class="s-blue f-surface" stroke-width="1.3"/>
+      <!-- dry sample D -->
+      <circle cx="150" cy="133.8" r="5" class="s-blue f-blue"/>
+      <text x="140" y="124" class="txt-blue" text-anchor="end">D</text>
+      <line x1="156" y1="133.8" x2="214" y2="133.8" class="s-blue" stroke-width="1.6"/>
+      <circle cx="214" cy="133.8" r="3.5" class="s-blue f-surface" stroke-width="1.3"/>
+      <text x="470" y="212" class="txt">濕側（wet）</text>
+      <text x="90" y="215" class="txt">乾側（dry）</text>
+      <text x="236" y="250" class="txt-muted" text-anchor="middle">← R<tspan baseline-shift="sub" font-size="75%">p</tspan> 變大</text>
+    </svg>
+    <figcaption>從 NCL 上的 p′m 沿膨脹線卸載。W 在 CSL 上方（濕側），不排水時水平往左碰到 CSL，p′ 減少；D 在 CSL 下方（乾側），不排水時往右碰到 CSL，p′ 增加。紅色空心圈是膨脹線與 CSL 的交點。</figcaption>
+  </figure>
+
+  <h3>換成正規化座標</h3>
+  <p>乾側的條件是 \(p'_0 &lt; p'_{cs}(v_0) = \exp[(\Gamma - v_0)/\lambda]\)。兩邊除以 \(p'_e\)：</p>
+  <div class="eqbox">\[ \text{dry side}\iff \frac{p'_0}{p'_e} &lt; e^{(\Gamma-N)/\lambda}\iff R_p &gt; \exp\!\left[\frac{N-\Gamma}{\lambda-\kappa}\right] \]</div>
+  <p>考古參數 \(e^{(\Gamma-N)/\lambda} = 0.472\)。F-10 的起點 0.106 遠小於 0.472，是很乾的乾側。若參數滿足 Cam-clay 的 \(N - \Gamma = \lambda - \kappa\)，分界剛好是 \(R_p = e \approx 2.72\)；HW6 的參數（κ = 0.04、Γ = 3.16）分界是 \(R_p = e^{0.09/0.16} = 1.76\)。</p>
+
+  <div class="tablewrap"><table class="data">
+    <tr><th></th><th>濕側（NC、輕度 OC）</th><th>乾側（重度 OC）</th></tr>
+    <tr><td>排水剪</td><td>v 減小（壓縮），q 單調上升，無尖峰</td><td>先微縮再膨脹，在 Hvorslev 面出現尖峰後軟化</td></tr>
+    <tr><td>不排水剪</td><td>p′ 減少，\(\Delta u_f &gt; 0\)</td><td>p′ 增加，\(R_p\) 夠大時 \(\Delta u_f &lt; 0\)</td></tr>
+    <tr><td>碰到的邊界</td><td>Roscoe 面</td><td>Hvorslev 面</td></tr>
+  </table></div>
+
+  <div class="callout pitfall"><div class="ct">易錯：OC 不等於乾側，乾側也不保證 Δu 為負</div>
+    <p>① \(1 &lt; R_p &lt; 2.72\) 的輕度 OC 試體仍在濕側。② 乾側只保證不排水時 p′ 會增加。\(\Delta u_f = p'_0 + q_f/3 - p'_f\) 要小於 0，還需要 \(p'_0 &lt; (1 - M/3)p'_f\)；考古參數要 \(R_p &gt; 4.67\) 左右。例如 200 → 50（\(R_p = 4\)）的 CIUC：\(p'_f = 66.8\)，比 50 大，但 \(\Delta u_f = 50 + 22.3 - 66.8 = +5.5\) kPa。排水試驗的條件相同，這個試體排水剪仍會微縮（\(\Delta v = -0.023\)）。考古題的 \(R_p\) 都是 10、20，不會落在這個灰色地帶。</p>
+  </div>
+
+  <div class="quiz" data-answer="2">
+    <div class="qh">小測驗</div>
+    <div class="qq">考古參數（N = 3.25、Γ = 3.1、λ = 0.2、κ = 0.05）下，下列哪個試體在乾側？</div>
+    <div class="opts">
+      <button class="opt">NC 試體，\(p'_0 = 200\) kPa</button>
+      <button class="opt">200 → 100（\(R_p = 2\)）</button>
+      <button class="opt">200 → 50（\(R_p = 4\)）</button>
+    </div>
+    <div class="fb">分界 \(R_p = e \approx 2.72\)。\(R_p = 2\)：\(p'_0/p'_e = 2^{-0.75} = 0.595 &gt; 0.472\)，仍在濕側；\(R_p = 4\)：\(0.354 &lt; 0.472\)，乾側。</div>
+  </div>
+</section>
+
+<section class="sec" id="s12-3" data-num="12.3" data-short="Hvorslev 面" data-title="Hvorslev 面：方程式與 g 的推導">
+  <div class="sec-head"><span class="sec-num">12.3</span><h2>Hvorslev 面：方程式與 g 的推導</h2></div>
+  <p class="src">出處：L7 講義 p.21（Fig. 11-4，Parry 1960）、p.22（EX 11-1，Fig. 11-7）；考古 F-10</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>OC 試體的尖峰不在 Roscoe 面上。這些尖峰點有沒有規律？</p>
+  </div>
+
+  <p>Parry 把 Weald 黏土 OC 試體的排水與不排水尖峰點，都用 \(p'_e\) 正規化，結果排成<b>一條直線</b>：左下是重度 OC，右上是輕度 OC，右端接到 Roscoe 面的頂點（臨界狀態）。這條直線就是 <b>Hvorslev 面</b>的正規化截面：</p>
+  <div class="eqbox">\[ \frac{q}{p'_e} = g + h\,\frac{p'}{p'_e} \;\Longrightarrow\; q = (M-h)\exp\!\left(\frac{\Gamma - v}{\lambda}\right) + h\,p' \]</div>
+  <p>h 是斜率，由試驗決定（考古與 HW6 都給 h = 0.6）。截距 g 不是獨立參數，由「Hvorslev 面必須通過 CSL」決定：</p>
+
+  <details class="derive" open><summary>推導：g = (M − h)·exp[(Γ − N)/λ]</summary><div class="body">
+    <ol class="steps">
+      <li>乘回 \(p'_e = \exp[(N - v)/\lambda]\)：\(q = g\exp[(N-v)/\lambda] + hp'\)。</li>
+      <li>臨界狀態點必須在面上：\(q = Mp'_f\)、\(v = \Gamma - \lambda\ln p'_f\)。代入：\(Mp'_f = g\exp\!\big[(N - \Gamma)/\lambda + \ln p'_f\big] + hp'_f\)。</li>
+      <li>右邊第一項 \(= g\,p'_f\,e^{(N-\Gamma)/\lambda}\)。整理：\((M-h)p'_f = g\,p'_f\,e^{(N-\Gamma)/\lambda}\)。</li>
+      <li>\(p'_f\) 消去：\(g = (M-h)e^{(\Gamma-N)/\lambda}\)，與 \(p'_f\) 無關，所以 Hvorslev 面是唯一的。</li>
+      <li>代回第 1 步，\(e^{(\Gamma-N)/\lambda}e^{(N-v)/\lambda} = e^{(\Gamma - v)/\lambda}\)，得到右邊的式子。</li>
+    </ol>
+  </div></details>
+
+  <h3>固定 v 時是一條直線</h3>
+  <p>\(\exp[(\Gamma - v)/\lambda]\) 正是比體積 v 在 CSL 上對應的 \(p'_{cs}(v)\)。所以：</p>
+  <div class="fcards">
+    <div class="fcard"><div class="ft">q–p′ 平面上（v 固定）</div>\[ q = (M-h)\,p'_{cs}(v) + h\,p' \]</div>
+    <div class="fcard"><div class="ft">正規化平面上</div>\[ g = (M-h)\times 0.472 = 0.189 \quad(\text{考古參數}) \]</div>
+  </div>
+  <p>在不排水平面（v 固定）上，Hvorslev 面就是斜率 h、截距 \((M-h)p'_{cs}\) 的直線，在 \(p' = p'_{cs}\) 時回到 \(q = Mp'_{cs}\)。它像一條有凝聚力的 Mohr–Coulomb 線，但「凝聚力」隨 v 改變：v 越小，截距越大。這正是 Hvorslev 原本把凝聚力解釋成含水量函數的想法。</p>
+
+  <div class="callout example"><div class="ct">EX 11-1：同一個 p′ 破壞，v 不同</div>
+    <p>兩個 OC 試體在 \(p' = 60\) kPa 達到尖峰，\(v_1 = 2.20\)、\(v_2 = 2.10\)（HW6 參數：Γ = 3.16、λ = 0.2、M − h = 0.34、h = 0.6；講義筆記自設的數值）：</p>
+    <p>\(q_1 = 0.34\,e^{(3.16-2.20)/0.2} + 0.6(60) = 0.34(121.5) + 36 = 77.3\) kPa；\(q_2 = 0.34(200.3) + 36 = 104.1\) kPa。</p>
+    <p>破壞時 p′ 一樣，比較密的試體尖峰高 35 %。OC 黏土的尖峰強度不能只用一條 q–p′ 包絡線描述，必須把 v 放進來。</p>
+  </div>
+
+  <div class="callout pitfall"><div class="ct">易錯：截距要乘 p′e <span class="xtag">考古 F-10</span></div>
+    <p>2021 年兩份學長姐詳解把 F-10 的 Hvorslev 交點寫成 \(q = 0.4e^{(3.1-3.25)/0.2} + 0.6\times 10 = 6.189\)。\(0.4e^{-0.75} = 0.189\) 是<b>正規化</b>的截距 g，要乘 \(p'_e = 94.57\) 才是 kPa：\(0.189\times 94.57 = 17.87\)。用右邊的 \(p'_{cs}\) 形式就不會錯：\((M-h)p'_{cs} = 0.4\times 44.67 = 17.87\)。</p>
+  </div>
+
+  <div class="quiz" data-num="0.2168" data-tol="0.01">
+    <div class="qh">小測驗</div>
+    <div class="qq">HW6 的參數 N = 3.25、Γ = 3.16、λ = 0.2、M = 0.94、h = 0.6。正規化 Hvorslev 線的截距 g 是多少？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="g"><button class="btn">檢查</button></div>
+    <div class="fb">\(e^{(3.16-3.25)/0.2} = e^{-0.45} = 0.6376\)，\(g = 0.34\times 0.6376 = 0.2168\)。</div>
+  </div>
+</section>
+
+<section class="sec" id="s12-4" data-num="12.4" data-short="完整狀態邊界" data-title="完整狀態邊界面 O–A–B–C">
+  <div class="sec-head"><span class="sec-num">12.4</span><h2>完整狀態邊界面 O–A–B–C</h2></div>
+  <p class="src">出處：L7 講義 p.21（Fig. 11-5）、p.23（Fig. 11-13、11-14）；HW6 Q1</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>Hvorslev 線往左延伸會碰到 q 軸。真的有 \(p' \to 0\)、q 卻大於 0 的狀態嗎？</p>
+  </div>
+
+  <p>不行。土壤不能承受有效拉應力，\(\sigma'_3 \ge 0\)。三軸壓縮時 \(\sigma'_3 = 0\) 代表 \(q = \sigma'_1\)、\(p' = \sigma'_1/3\)，所以 \(q/p' \le 3\)。這條過原點、斜率 3 的線叫<b>無拉力（no-tension，tension cut-off）</b>線，把 Hvorslev 線在左邊截斷。完整的狀態邊界由三片組成：</p>
+  <div class="tablewrap"><table class="data">
+    <tr><th>段</th><th>名稱</th><th>方程式（正規化）</th><th>考古參數座標</th></tr>
+    <tr><td>O–A</td><td>無拉力面</td><td>\(q/p'_e = 3\,p'/p'_e\)</td><td>O (0, 0)</td></tr>
+    <tr><td>A–B</td><td>Hvorslev 面</td><td>\(q/p'_e = g + h\,p'/p'_e\)</td><td>A (0.079, 0.236)</td></tr>
+    <tr><td>B</td><td>臨界狀態</td><td>\(\big(e^{(\Gamma-N)/\lambda},\ Me^{(\Gamma-N)/\lambda}\big)\)</td><td>B (0.472, 0.472)</td></tr>
+    <tr><td>B–C</td><td>Roscoe 面</td><td>形狀由本構模型決定（<a href="u14.html">單元 14</a>）</td><td>C (1, 0)</td></tr>
+  </table></div>
+  <h3>A 點的座標</h3>
+  <p>A 點是 Hvorslev 線和無拉力線的交點：\(3x = g + hx\Rightarrow x_A = g/(3-h) = 0.189/2.4 = 0.0787\)，\(q/p'_e = 0.236\)。</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 580 292" width="580" role="img" aria-label="正規化平面上的完整狀態邊界 O–A–B–C">
+      <g class="s-ink" fill="none" stroke-width="1.3">
+        <line x1="60" y1="20" x2="60" y2="250"/><line x1="60" y1="250" x2="560" y2="250"/>
+      </g>
+      <text x="14" y="30" class="txt">q/p′e</text>
+      <text x="300" y="284" class="txt" text-anchor="middle">p′/p′e</text>
+      <line x1="60" y1="250" x2="96" y2="163.6" class="s-gray" stroke-width="2" stroke-dasharray="6 4"/>
+      <line x1="96" y1="163.6" x2="60" y2="180.8" class="s-gray" stroke-width="1" stroke-dasharray="2 3"/>
+      <line x1="96" y1="163.6" x2="275.9" y2="77.1" class="s-ink" stroke-width="2.2"/>
+      <path d="M275.9 77.1 L283.9 79.4 L291.9 82.0 L300.0 84.9 L308.0 88.1 L316.1 91.6 L324.1 95.4 L332.1 99.4 L340.2 103.6 L348.2 108.1 L356.2 112.9 L364.3 117.8 L372.3 123.1 L380.4 128.5 L388.4 134.1 L396.4 140.0 L404.5 146.0 L412.5 152.3 L420.5 158.7 L428.6 165.4 L436.6 172.2 L444.7 179.2 L452.7 186.4 L460.7 193.8 L468.8 201.3 L476.8 209.0 L484.8 216.9 L492.9 224.9 L500.9 233.1 L509.0 241.5 L517.0 250.0" class="s-ink" fill="none" stroke-width="2.2"/>
+      <circle cx="60" cy="250" r="4" class="s-ink f-ink"/>
+      <text x="50" y="266" class="txt" text-anchor="end">O</text>
+      <circle cx="96" cy="163.6" r="4.5" class="s-ink f-ink"/>
+      <text x="106" y="184" class="txt">A (0.079, 0.236)</text>
+      <circle cx="275.9" cy="77.1" r="5" class="s-red f-red"/>
+      <text x="276" y="62" class="txt-red" text-anchor="middle">B (0.472, 0.472)</text>
+      <circle cx="517" cy="250" r="5" class="s-ink f-ink"/>
+      <text x="517" y="268" class="txt" text-anchor="middle">C (1, 0)</text>
+      <text x="52" y="185" class="txt-muted" text-anchor="end">g</text>
+      <text x="70" y="98" class="txt">Hvorslev 面（斜率 h）</text>
+      <line x1="150" y1="104" x2="164" y2="128" class="s-ink" stroke-width="0.8"/>
+      <text x="84" y="216" class="txt-muted">無拉力 q = 3p′</text>
+      <text x="430" y="130" class="txt">Roscoe 面</text>
+      <text x="210" y="222" class="txt-muted">可能的狀態（面內與面上）</text>
+      <text x="380" y="58" class="txt-muted">不可能的狀態</text>
+    </svg>
+    <figcaption>考古參數（N = 3.25、Γ = 3.1、λ = 0.2、M = 1、h = 0.6）的完整狀態邊界。Hvorslev 線延長到 q 軸的截距就是 g = 0.189（點線）。B–C 用原始 Cam-clay 的形狀示意。</figcaption>
+  </figure>
+
+  <p>真實的狀態邊界是 q′–p′–v 空間裡的一個曲面（Fig. 11-14）。每一個等 v 截面都是上圖按 \(p'_e\) 放大的同形曲線；CSL 是 Roscoe 面和 Hvorslev 面交界的脊線，NCL 是 Roscoe 面在 \(q = 0\) 底面上的邊。土壤狀態只能在面上或面內，任何試驗路徑都穿不出去。</p>
+
+  <div class="callout example"><div class="ct">HW6 Q1 的座標（Γ = 3.16、M = 0.94、h = 0.6）</div>
+    <p>B = \((e^{-0.45},\ 0.94e^{-0.45}) = (0.638,\ 0.599)\)；C = (1, 0)；\(g = 0.2168\)；A = \((0.2168/2.4,\ 3\times 0.0903) = (0.090,\ 0.271)\)。</p>
+  </div>
+
+  <div class="quiz" data-answer="1">
+    <div class="qh">小測驗</div>
+    <div class="qq">正規化平面上，臨界狀態點 B 的座標由哪些參數決定？</div>
+    <div class="opts">
+      <button class="opt">N、Γ、λ、M，以及試體的 \(R_p\)</button>
+      <button class="opt">只有 N、Γ、λ、M</button>
+      <button class="opt">N、Γ、λ、M、h</button>
+    </div>
+    <div class="fb">\(B = (e^{(\Gamma-N)/\lambda}, Me^{(\Gamma-N)/\lambda})\)，與應力歷史無關，也與 h 無關。h 只影響 Hvorslev 線的斜率和 A 點的位置。</div>
+  </div>
+</section>
+
+<section class="sec" id="s12-5" data-num="12.5" data-short="OC 不排水" data-title="不同 OCR 的不排水試驗：EX 11-2 與 F-10">
+  <div class="sec-head"><span class="sec-num">12.5</span><h2>不同 OCR 的不排水試驗：EX 11-2 與 F-10</h2></div>
+  <p class="src">出處：L7 講義 p.24（Fig. 11-15、11-16，Loudon 1967）、p.28（EX 11-2，Fig. 11-24）；考古 F-10；HW6 Q3</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>OC 試體不排水剪，有效應力路徑為什麼一開始是垂直往上？</p>
+  </div>
+
+  <h3>彈性段：垂直上升</h3>
+  <p>狀態邊界面<b>內部</b>假設是彈性。彈性時 v 只隨 p′ 變（沿膨脹線，\(\delta\varepsilon_v = \kappa\,\delta p'/(vp')\)）。不排水 v 固定，所以 p′ 也固定，有效應力路徑在 q–p′ 上<b>垂直</b>上升，直到碰到狀態邊界。膨脹線正上方這面垂直的牆叫<b>彈性牆（elastic wall）</b>，<a href="u14.html">單元 14</a> 會用它定義降伏。</p>
+  <ul>
+    <li><b>輕度 OC（濕側）</b>：垂直上升碰到 Roscoe 面，再沿 Roscoe 面往左上走到 CSL。p′ 減少，正的超額孔隙水壓。</li>
+    <li><b>重度 OC（乾側）</b>：垂直上升碰到 Hvorslev 面，再沿 Hvorslev 面往右上走到 CSL。p′ 增加，後段孔隙水壓下降。</li>
+    <li>不論哪種，同一個 v 只有一個臨界狀態點，正規化後全部停在 B。不排水試驗沿 Hvorslev 面時 q 一直增加，<b>沒有尖峰</b>。</li>
+  </ul>
+  <figure class="diagram">
+    <svg viewBox="0 0 580 292" width="580" role="img" aria-label="不同 Rp 的不排水有效應力路徑">
+      <g class="s-ink" fill="none" stroke-width="1.3">
+        <line x1="60" y1="20" x2="60" y2="250"/><line x1="60" y1="250" x2="560" y2="250"/>
+      </g>
+      <text x="14" y="30" class="txt">q/p′e</text>
+      <text x="300" y="284" class="txt" text-anchor="middle">p′/p′e</text>
+      <line x1="60" y1="250" x2="96" y2="163.6" class="s-gray" stroke-width="1.4" stroke-dasharray="6 4"/>
+      <line x1="96" y1="163.6" x2="275.9" y2="77.1" class="s-gray" stroke-width="1.6"/>
+      <path d="M275.9 77.1 L283.9 79.4 L291.9 82.0 L300.0 84.9 L308.0 88.1 L316.1 91.6 L324.1 95.4 L332.1 99.4 L340.2 103.6 L348.2 108.1 L356.2 112.9 L364.3 117.8 L372.3 123.1 L380.4 128.5 L388.4 134.1 L396.4 140.0 L404.5 146.0 L412.5 152.3 L420.5 158.7 L428.6 165.4 L436.6 172.2 L444.7 179.2 L452.7 186.4 L460.7 193.8 L468.8 201.3 L476.8 209.0 L484.8 216.9 L492.9 224.9 L500.9 233.1 L509.0 241.5 L517.0 250.0" class="s-gray" fill="none" stroke-width="1.6"/>
+      <!-- heavy OC (F-10) -->
+      <line x1="108.3" y1="250" x2="108.3" y2="157.6" class="s-blue" stroke-width="2.2"/>
+      <line x1="108.3" y1="157.6" x2="275.9" y2="77.1" class="s-blue" stroke-width="2.2"/>
+      <line x1="108.3" y1="250" x2="180.3" y2="77.1" class="s-gray" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <text x="140" y="105" class="txt-muted">TSP</text>
+      <circle cx="108.3" cy="157.6" r="3.5" class="s-blue f-surface" stroke-width="1.3"/>
+      <text x="102" y="150" class="txt-blue" text-anchor="end">Y</text>
+      <!-- Rp = e -->
+      <line x1="275.9" y1="250" x2="275.9" y2="82" class="s-blue" stroke-width="2.2"/>
+      <!-- light OC -->
+      <line x1="425.6" y1="250" x2="425.6" y2="162.9" class="s-blue" stroke-width="2.2"/>
+      <path d="M425.6 162.9 L418.1 156.8 L410.6 150.8 L403.1 145.0 L395.7 139.4 L388.2 134.0 L380.7 128.7 L373.2 123.6 L365.7 118.8 L358.2 114.1 L350.7 109.6 L343.2 105.3 L335.8 101.3 L328.3 97.4 L320.8 93.8 L313.3 90.4 L305.8 87.2 L298.3 84.3 L290.8 81.7 L283.4 79.2 L275.9 77.1" class="s-blue" fill="none" stroke-width="2.2"/>
+      <circle cx="275.9" cy="77.1" r="5" class="s-red f-red"/>
+      <text x="276" y="62" class="txt-red" text-anchor="middle">B（臨界狀態）</text>
+      <circle cx="108.3" cy="250" r="4.5" class="s-ink f-surface" stroke-width="1.3"/>
+      <circle cx="275.9" cy="250" r="4.5" class="s-ink f-surface" stroke-width="1.3"/>
+      <circle cx="425.6" cy="250" r="4.5" class="s-ink f-surface" stroke-width="1.3"/>
+      <circle cx="517" cy="250" r="4.5" class="s-ink f-ink"/>
+      <text x="108" y="268" class="txt" text-anchor="middle">R<tspan baseline-shift="sub" font-size="75%">p</tspan> = 20</text>
+      <text x="276" y="268" class="txt" text-anchor="middle">R<tspan baseline-shift="sub" font-size="75%">p</tspan> = e</text>
+      <text x="426" y="268" class="txt" text-anchor="middle">R<tspan baseline-shift="sub" font-size="75%">p</tspan> = 1.35</text>
+      <text x="517" y="268" class="txt" text-anchor="middle">NC</text>
+      <text x="460" y="130" class="txt-muted">Roscoe 面</text>
+    </svg>
+    <figcaption>考古參數下三個 OC 試體的不排水有效應力路徑（實線）。R_p = 20 是 F-10：垂直升到 Hvorslev 面上的 Y (0.106, 0.252)，再沿 Hvorslev 面到 B。R_p = e 剛好在 CSL 正下方，直直升到 B。灰色虛線是 F-10 的總應力路徑，終點 (0.263, 0.472) 在 B 的左邊，所以 Δu_f &lt; 0。</figcaption>
+  </figure>
+
+  <p>Loudon（1967）的實測：\(R_p = 1.0\)–1.5 向左彎沿 Roscoe 面到臨界狀態；2.2、2.5 接近垂直；4.0–8.1 先略往左再往右上沿 Hvorslev 面爬升。面內並非完全垂直，彈性假設只是近似。</p>
+
+  <h3>EX 11-2：同一個 v，正負孔隙水壓</h3>
+  <p>A（NC）與 B（OC）有相同的 v，在同一個不排水平面上，終點是同一個 C。總應力路徑都從起點以斜率 3 升到 \(q_C\)，孔隙水壓是總應力點和有效應力點 C 的水平距離：</p>
+  <div class="eqbox">\[ \Delta u_f = p_f - p'_f = p'_0 + \frac{q_f}{3} - p'_f\qquad(u_0 = 0) \]</div>
+  <p>A 在 C 右邊很遠，\(\Delta u_A &gt; 0\)；B 在 C 左邊夠遠，\(\Delta u_B &lt; 0\)。不排水時「想膨脹但不能」就表現成負孔隙水壓。</p>
+
+  <div class="callout example"><div class="ct">F-10 完整解（2020 Q14、2021 Q14）<span class="xtag">考古 F-10</span></div>
+    <p>N = 3.25、Γ = 3.1、λ = 0.2、M = 1，等向壓密到 200 kPa、回脹到 10 kPa（u = 0），CIUC。2020 年給 κ = 0.05；2021 年改給 h = 0.6、沒給 κ，用 \(\kappa = \lambda - (N - \Gamma) = 0.05\)。</p>
+    <div class="tablewrap"><table class="data">
+      <tr><th>步驟</th><th>計算</th><th class="num">結果</th></tr>
+      <tr><td>1. 起始 v</td><td>\(v_0 = 3.25 - 0.2\ln 200 + 0.05\ln 20\)</td><td class="num">2.3401</td></tr>
+      <tr><td>2. 臨界狀態</td><td>\(p'_f = \exp[(3.1 - 2.3401)/0.2]\)，\(q_f = Mp'_f\)</td><td class="num">44.67；44.67 kPa</td></tr>
+      <tr><td>3. 不排水強度</td><td>\(s_u = q_f/2\)</td><td class="num"><b>22.34 kPa</b></td></tr>
+      <tr><td>4. 孔隙水壓</td><td>\(p_f = 10 + 44.67/3 = 24.89\)；\(u_f = 24.89 - 44.67\)</td><td class="num"><b>−19.78 kPa</b></td></tr>
+      <tr><td>5. 正規化（2020 c）</td><td>\(p'_e = 94.57\)：起點 \(10/94.57\)；CSL \(44.67/94.57\)</td><td class="num">(0.106, 0)；(0.472, 0.472)</td></tr>
+      <tr><td>6. Hvorslev 線（2021 a）</td><td>\(q = 0.6p' + 0.4\times 44.67 = 0.6p' + 17.87\)</td><td class="num">—</td></tr>
+      <tr><td>7. 碰到 Hvorslev 面</td><td>彈性段 \(p' = 10\)：\(q_Y = 0.6(10) + 17.87\)</td><td class="num"><b>23.87 kPa</b></td></tr>
+    </table></div>
+    <p>p′–q 平面的路徑：從 (10, 0) 垂直升到 Y (10, 23.87)，再沿斜率 0.6 的直線到 (44.67, 44.67)（驗算 \(0.6\times 44.67 + 17.87 = 44.67\)）。總應力路徑從 (10, 0) 以斜率 3 到 (24.89, 44.67)。在 Y 點孔隙水壓還是正的：\(\Delta u_Y = 23.87/3 = +7.96\) kPa；沿 Hvorslev 面 p′ 增加後才轉負，破壞時 −19.78。正規化座標：Y = (0.106, 0.252)，TSP 終點 (0.263, 0.472)。</p>
+    <p>v₀ 四捨五入成 2.34 會得到 \(s_u = 22.35\)、\(u_f = -19.80\)，同樣算對。\(A_f = -19.78/44.67 = -0.44\)。</p>
+  </div>
+
+  <h3>用計算器重現 F-10</h3>
+  <p>計算器預設就是 F-10。統計欄的「補充」會顯示彈性段碰到邊界的 q = 23.87；正規化圖上藍線從 (0.106, 0) 垂直升到 Hvorslev 面，再沿它走到 (0.472, 0.472)。按「HW6 Q3」可以看 Γ = 3.16、M = 0.94 的同型題：\(q_Y = 78.71\)、\(q_f = 151.27\)、\(u_f = -70.50\) kPa。把 \(p'_0\) 從 10 慢慢拉到 200，可以看到起點跨過 \(R_p = e\) 時從乾側變成濕側、路徑改走 Roscoe 面。</p>
+  <div id="w-cssm" data-title="CSSM 計算器：F-10 重壓密黏土 CIUC（也可切成 CIDC）"></div>
+
+
+  <ul class="pitfalls">
+    <li><b>正規化要除以 p′e</b>：起點寫成 10/200 = 0.05、CSL 寫成 44.7/200 = 0.223，是把最大壓密壓力當成 \(p'_e\)。不排水時 \(p'_e\) 固定為 94.57。</li>
+    <li><b>κ 取 0.05 不是 0.04</b>：HW6 的提示 κ ≈ 0.2λ 只適用 HW6。F-10 有 N、Γ，用 \(\kappa = \lambda - (N-\Gamma)\)；取 0.04 會得到 \(s_u \approx 25.95\)。</li>
+    <li><b>v 要留 4 位小數</b>：λ = 0.2 時 v 差 0.004，\(p'_f\) 就差 2 %。</li>
+    <li><b>\(s_u = q_f/2\)</b>：Cambridge 的 q 沒有除以 2。</li>
+  </ul>
+
+  <div class="quiz" data-num="-19.78" data-tol="0.01">
+    <div class="qh">小測驗</div>
+    <div class="qq">F-10 的試體破壞時孔隙水壓 \(u_f\) 是多少 kPa？（含正負號）</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="uf (kPa)"><button class="btn">檢查</button></div>
+    <div class="fb">\(u_f = p'_0 + q_f/3 - p'_f = 10 + 14.89 - 44.67 = -19.78\) kPa。</div>
+  </div>
+</section>
+
+<section class="sec" id="s12-6" data-num="12.6" data-short="OC 排水" data-title="不同 OCR 的排水試驗：EX 11-3 與 F-9">
+  <div class="sec-head"><span class="sec-num">12.6</span><h2>不同 OCR 的排水試驗：EX 11-3 與 F-9</h2></div>
+  <p class="src">出處：L7 講義 p.25–27（Fig. 11-17 到 11-23）、p.28（EX 11-3，Fig. 11-25）；考古 F-9；HW6 Q4</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>排水試驗的路徑在 q–p′ 上永遠是斜率 3 的直線。濕側和乾側的差別要從哪裡看出來？</p>
+  </div>
+
+  <p>從 v 看。排水平面 \(q = 3(p' - p'_0)\) 平行 v 軸，它和完整狀態邊界的交線從 NCL 上的點出發，經 Roscoe 面、CSL、Hvorslev 面，接到無拉力面（Fig. 11-17、11-19）。底線上每一點都是從不同 \(p'_m\) 卸載回同一個 \(p'_0\) 的試體：越往左 v 越小、\(R_p\) 越大。</p>
+  <ul>
+    <li><b>濕側</b>：垂直上升碰到 Roscoe 面，沿面往 v 減小的方向走到 CSL。壓縮，無尖峰。</li>
+    <li><b>乾側</b>：沿斜率 3 先碰到 Hvorslev 面，這就是<b>尖峰</b>；之後試體膨脹、v 增加，\(p'_e\) 變小，Hvorslev 線往下縮，應力沿<b>同一條</b>斜率 3 的線往回退到 CSL。講義手寫：「v 先減後增、p′ 先增後減」。</li>
+  </ul>
+
+  <h3>EX 11-3：同一個 v，壓縮與膨脹</h3>
+  <p>D（NC，濕側）與 E（OC，乾側）初始 v 相同。D → F 沿斜率 3 到 CSL，v 減少。E → H 先到 Hvorslev 面的尖峰 H（之前體積變化很小），再 H → G 膨脹回到 CSL，\(v_G &gt; v_E\)。排水臨界狀態的公式和 NC 完全一樣（<a href="u11.html#s11-4">單元 11.4</a>）：</p>
+  <div class="eqbox">\[ p'_f = \frac{3p'_0}{3-M},\qquad v_f = \Gamma - \lambda\ln p'_f;\qquad \text{peak: } 3(p'-p'_0) = (M-h)\,p'_{cs}(v_0) + hp' \]</div>
+  <p>尖峰那一式假設尖峰前 \(v \approx v_0\)（HW6 Q4 題目允許的假設）。</p>
+
+  <div class="callout example"><div class="ct">F-9 完整解（2021 Q13、2019 彙編 Q16）<span class="xtag">考古 F-9</span></div>
+    <p>N = 3.25、Γ = 3.1、λ = 0.2、h = 0.6、M = 1，等向 NC 到 200 kPa，CIDC。</p>
+    <div class="tablewrap"><table class="data">
+      <tr><th>小題</th><th>計算</th><th class="num">答案</th></tr>
+      <tr><td>a. p′–q 路徑</td><td>\(q = 3(p'-200)\) 與 \(q = p'\) 聯立</td><td class="num">(200, 0) → (300, 300)</td></tr>
+      <tr><td>b. 正規化平面</td><td>起點在 NCL：\(p'_e = p'_0\)；終點 \(p'_{e,f} = \exp[(3.25-1.959)/0.2] = 635.1\)</td><td class="num">NCL (1, 0)；CSL (0.472, 0.472)</td></tr>
+      <tr><td>c. 破壞時 v</td><td>\(v_f = 3.1 - 0.2\ln 300\)</td><td class="num"><b>1.959</b></td></tr>
+    </table></div>
+    <p>剪前 \(v_0 = 2.1903\)，\(\Delta v = -0.231\)：濕側，壓縮。正規化路徑沿 Roscoe 面從 (1, 0) 彎到 (0.472, 0.472)，和不排水的 NC 路徑重合。h = 0.6 是給下一題（F-10）用的，NC 用不到。</p>
+  </div>
+
+  <div class="callout example"><div class="ct">對照：同一黏土 200 → 10 改做 CIDC（自算延伸，乾側）</div>
+    <p>\(v_0 = 2.3401\)、\(p'_{cs}(v_0) = 44.67\)。尖峰：\(3(p'-10) = 17.87 + 0.6p'\Rightarrow p' = 47.87/2.4 = 19.95\)，\(q = 29.84\) kPa，\(q/p' = 1.50 &gt; M\)。臨界狀態：\(p'_f = 30/2 = 15\)，\(q_f = 15\) kPa，\(v_f = 3.1 - 0.2\ln 15 = 2.5584\)，\(\Delta v = +0.218\)（\(\varepsilon_v \approx -9.3\%\)，膨脹）。尖峰強度是臨界強度的 2 倍。HW6 Q4（400 → 40）同理：尖峰 (72.80, 98.39)，臨界 (58.25, 54.76)，\(v_f = 2.347\)。</p>
+  </div>
+
+  <div class="callout pitfall"><div class="ct">易錯</div>
+    <p>① 乾側排水試驗要報<b>兩組</b>答案：尖峰（Hvorslev 面）與臨界狀態（CSL）。② 尖峰之後 q 和 p′ 都減小，是沿斜率 3 往回走，不是沿 CSL 往下。③ 排水正規化要用當下的 v 算 \(p'_e\)：F-9 終點的 \(p'_e\) 是 635，不是 200。</p>
+  </div>
+
+  <div class="quiz" data-num="2.347" data-tol="0.003">
+    <div class="qh">小測驗</div>
+    <div class="qq">HW6 參數（Γ = 3.16、λ = 0.2、M = 0.94），400 → 40 的試體做 CIDC。臨界狀態的 \(v_f\) 是多少？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="vf"><button class="btn">檢查</button></div>
+    <div class="fb">\(p'_f = 120/2.06 = 58.25\)，\(v_f = 3.16 - 0.2\ln 58.25 = 2.347\)。剪前 \(v_0 = 2.1438\)，所以膨脹 \(\Delta v = +0.203\)。</div>
+  </div>
+</section>
+
+<section class="sec" id="s12-7" data-num="12.7" data-short="連到 SHANSEP" data-title="與 SHANSEP 的連結：S、m 與從 N − Γ 推 κ">
+  <div class="sec-head"><span class="sec-num">12.7</span><h2>與 SHANSEP 的連結：S、m 與從 N − Γ 推 κ</h2></div>
+  <p class="src">出處：L7 講義 p.29（Connection to SHANSEP，投影片只有標題，推導依本課公式）；考古 F-11、F-10（2021）</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p><a href="u10.html">單元 10</a> 的 \(s_u/\sigma'_v = S\cdot\text{OCR}^m\) 是經驗式。CSSM 能不能直接推出它？</p>
+  </div>
+
+  <p>可以，只要三步：OC 試體的 \(v_0\)（12.1）、不排水 v 不變（<a href="u11.html#s11-3">單元 11.3</a>）、\(s_u = Mp'_f/2\)。</p>
+  <details class="derive" open><summary>推導：su/p′0 = S · Rp^m</summary><div class="body">
+    <ol class="steps">
+      <li>\(v_0 = N - \lambda\ln p'_m + \kappa\ln R_p\)。</li>
+      <li>\(p'_f = \exp[(\Gamma - v_0)/\lambda] = p'_m\,e^{(\Gamma-N)/\lambda}R_p^{-\kappa/\lambda}\)。</li>
+      <li>\(s_u = \tfrac{M}{2}p'_f\)，除以 \(p'_0 = p'_m/R_p\)：\(s_u/p'_0 = \tfrac{M}{2}e^{(\Gamma-N)/\lambda}R_p^{1-\kappa/\lambda}\)。</li>
+    </ol>
+  </div></details>
+  <div class="eqbox">\[ \frac{s_u}{p'_0} = S\,R_p^{\,m},\qquad S = \frac{M}{2}\exp\!\left(\frac{\Gamma-N}{\lambda}\right),\qquad m = \Lambda = 1-\frac{\kappa}{\lambda} \]</div>
+  <p>S 是 NC 黏土的正規化強度，只由土壤參數決定；m 就是 A&amp;B 書中的 \(\Lambda = 1-\kappa/\lambda\)。κ/λ 約 0.2 時 m ≈ 0.8，和 Ladd 建議的典型值一致。</p>
+
+  <div class="callout example"><div class="ct">F-11 完整解（2020 Q15、2021 Q16、彙編 Q19、Q21）<span class="xtag">考古 F-11</span></div>
+    <p>N = 3.25、Γ = 3.1、λ = 0.2、M = 1（2021 加給 κ = 0.05；彙編 Q19 給 h = 0.6、沒給 κ）。</p>
+    <p><b>2020 a：NC 到 σ′ = 1 kPa 做 CIUC。</b>\(v_0 = N - 0.2\ln 1 = 3.25\)，\(p'_f = e^{(3.1-3.25)/0.2} = 0.4724\)，\(s_u = 0.236\) kPa。</p>
+    <p><b>S、m 的公式解：</b>\(S = 0.5\,e^{-0.75} = \mathbf{0.236}\)；\(m = 1 - 0.05/0.2 = \mathbf{0.75}\)。</p>
+    <p><b>兩個 OCR 聯立（2020 b 沒給 κ 時的作法，先用 κ = 0.05）：</b>卸到 \(p'_0 = 0.5\)（OCR = 2）：\(v_0 = 3.25 + 0.05\ln 2 = 3.2847\)，\(p'_f = 0.3972\)，\(s_u/p'_0 = 0.3972\)。\(0.3972/0.236 = 2^m\Rightarrow m = \ln 1.683/\ln 2 = 0.75\)。</p>
+    <p>學長姐答案的 m 在 0.743–0.754 之間，都是四捨五入造成；用公式最乾淨。</p>
+  </div>
+
+  <h3>從 N − Γ 推 κ</h3>
+  <p>2021 年的 F-10、彙編 Q19 的 F-11 都沒給 κ。這時用原始 Cam-clay 的關係：</p>
+  <div class="fcards">
+    <div class="fcard"><div class="ft">Cam-clay 的參數關係</div>\[ N - \Gamma = \lambda - \kappa\quad\Rightarrow\quad \kappa = \lambda - (N - \Gamma) \]</div>
+    <div class="fcard"><div class="ft">考古參數</div>\[ \kappa = 0.2 - 0.15 = 0.05,\qquad m = 1 - \frac{0.05}{0.2} = 0.75 \]</div>
+  </div>
+  <p>來源：原始 Cam-clay 的 Roscoe 面是 \(q = \dfrac{Mp'}{\lambda-\kappa}\,(\Gamma + \lambda - \kappa - v - \lambda\ln p')\)（<a href="u14.html">單元 14</a>）。令 \(q = 0\) 得 \(v = (\Gamma + \lambda - \kappa) - \lambda\ln p'\)，這必須就是 NCL \(v = N - \lambda\ln p'\)，所以 \(N = \Gamma + \lambda - \kappa\)。換個說法：\(m = 1 - \kappa/\lambda = (N-\Gamma)/\lambda\)，不必先算 κ。</p>
+
+  <div class="callout pitfall"><div class="ct">易錯</div>
+    <p>① 題目有給 κ 就用給的。HW6 的 N − Γ = 0.09，但 λ − κ = 0.16，兩者不相等，因為 HW6 直接指定 κ = 0.2λ。② 這裡的 S、m 是<b>等向壓密 CIUC</b>、以 \(p'_0\) 正規化；SHANSEP 用 \(K_0\) 壓密、以 \(\sigma'_{v0}\) 正規化，量級可比、數值不直接相同（K0 版見 <a href="u14.html">單元 14</a> 與 F-15）。③ 何博 2020 的 m = 0.35 是錯的。</p>
+  </div>
+
+  <div class="callout example"><div class="ct">用 HW6 驗算</div>
+    <p>\(S = 0.47\,e^{-0.45} = 0.300\)，\(m = 0.8\)。\(R_p = 10\)：\(s_u/p'_0 = 0.300\times 10^{0.8} = 1.891\)，和 12.5 的 HW6 Q3 \(s_u = 75.6\)、\(p'_0 = 40\)（75.6/40 = 1.89）一致。</p>
+  </div>
+
+  <div class="quiz" data-num="0.65" data-tol="0.01">
+    <div class="qh">小測驗</div>
+    <div class="qq">某黏土 N = 3.25、Γ = 3.12、λ = 0.2、M = 1，題目沒給 κ。CIUC 的 SHANSEP 指數 m 是多少？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="m"><button class="btn">檢查</button></div>
+    <div class="fb">\(\kappa = 0.2 - 0.13 = 0.07\)，\(m = 1 - 0.07/0.2 = 0.65\)；或直接 \(m = (N-\Gamma)/\lambda = 0.13/0.2 = 0.65\)。對應 \(S = 0.5\,e^{-0.65} = 0.261\)。</div>
+  </div>
+</section>
+
+<section class="sec" id="s12-8" data-num="12.8" data-short="綜合練習" data-title="綜合練習">
+  <div class="sec-head"><span class="sec-num">12.8</span><h2>綜合練習</h2></div>
+  <p class="src">出處：期末考古 F-9、F-10、F-11；HW6</p>
+
+  <div class="quiz" data-num="23.87" data-tol="0.005">
+    <div class="qh">綜合題 1（F-10 2021 a）</div>
+    <div class="qq">N = 3.25、Γ = 3.1、λ = 0.2、h = 0.6、M = 1 的黏土，NC 到 200 kPa、回脹到 10 kPa 後做 CIUC。有效應力路徑垂直上升，碰到 Hvorslev 面時 q 是多少 kPa？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="q (kPa)"><button class="btn">檢查</button></div>
+    <div class="fb">先推 \(\kappa = 0.2 - 0.15 = 0.05\)，\(v_0 = 2.3401\)，\(p'_{cs} = 44.67\)。Hvorslev 線 \(q = 0.4(44.67) + 0.6p'\)，在 \(p' = 10\) 得 \(q = 17.87 + 6 = 23.87\) kPa。寫成 6.189 是漏乘 \(p'_e\)。</div>
+  </div>
+  <div class="quiz" data-num="0.668" data-tol="0.01">
+    <div class="qh">綜合題 2</div>
+    <div class="qq">同一黏土（κ = 0.05）壓密到 200 kPa、回脹到 50 kPa（\(R_p = 4\)）做 CIUC，\(s_u/p'_0\) 是多少？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="su/p′0"><button class="btn">檢查</button></div>
+    <div class="fb">\(S\cdot R_p^m = 0.236\times 4^{0.75} = 0.236\times 2.828 = 0.668\)。逐步算：\(v_0 = 2.2597\)，\(p'_f = 66.80\)，\(s_u = 33.40\)，\(33.40/50 = 0.668\)。</div>
+  </div>
+  <div class="quiz" data-answer="0">
+    <div class="qh">綜合題 3</div>
+    <div class="qq">F-10 的試體（200 → 10）改做 CIDC。下列敘述何者正確？</div>
+    <div class="opts">
+      <button class="opt">路徑先在 Hvorslev 面達到尖峰 q ≈ 29.8 kPa，之後膨脹並沿斜率 3 退回臨界狀態 q = 15 kPa</button>
+      <button class="opt">路徑沿斜率 3 一路上升到 CSL，q = 15 kPa，過程中體積壓縮</button>
+      <button class="opt">排水試驗沒有孔隙水壓，所以正規化平面上的終點和 F-9 不同</button>
+    </div>
+    <div class="fb">乾側試體排水剪先碰 Hvorslev 面：\(3(p'-10) = 17.87 + 0.6p'\)，\(p' = 19.95\)、\(q = 29.84\)；之後 v 增加到 2.5584，終點 (15, 15)。正規化終點仍是 (0.472, 0.472)，與 F-9 相同。</div>
+  </div>
+
+  <div class="callout link"><div class="ct">考前複習</div>
+    <p>考古題與詳解：<a href="../final.html#f9">F-9 NC 黏土 CIDC</a>、<a href="../final.html#f10">F-10 重壓密黏土 CIUC</a>、<a href="../final.html#f11">F-11 CSSM 推 SHANSEP</a>。公式整理：<a href="../final-formulas.html#g-norm">正規化平面</a>、<a href="../final-formulas.html#g-hvorslev">Hvorslev 面</a>、<a href="../final-formulas.html#g-cssm-shansep">CSSM 與 SHANSEP</a>。</p>
+  </div>
+  <div class="callout link"><div class="ct">下一步</div>
+    <p>砂土在一般應力下離 NCL 很遠，幾乎都在乾側，N 也量不準。下一單元把 Hvorslev 面改寫成只用 \(v_\lambda = v + \lambda\ln p'\) 的形式，算 F-12 的峰值強度與摩擦角。</p>
+  </div>
+</section>
+
+</main>
+<div class="pager-wrap"><nav class="pager">
+  <a href="../units/u11.html"><span class="dir">← 單元 11</span>臨界狀態：NC 黏土</a>
+  <a class="next" href="../units/u13.html"><span class="dir">單元 13 →</span>臨界狀態：砂土</a>
+</nav></div>
+<footer class="site">Intermediate Soil Mechanics · Personal Study Notes · From Prof. Jianye Ching 2026 Slides、Homework and Past Exams</footer>
+
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/katex/auto-render.min.js"></script>
+<script src="../assets/plot.js"></script>
+<script src="../assets/common.js"></script>
+<script src="../assets/widgets/cssm.js"></script>
+</body>
+</html>

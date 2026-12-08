@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11. 臨界狀態：NC 黏土 · Intermediate Soil Mechanics</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="u11" data-root="../" data-title="11. NC 黏土 CSSM">
+
+<main>
+
+<header class="hero" id="top">
+  <div class="eyebrow">Part 5 臨界狀態土壤力學 · 單元 11 · Critical State Soil Mechanics for NC Clays</div>
+  <h1>臨界狀態：NC 黏土</h1>
+  <p class="lede"><b>同一種黏土，排水剪和不排水剪的強度可以差兩倍。</b>臨界狀態土壤力學（CSSM）用 q′–p′–v 三維空間裡的兩條線和一個曲面，把這兩種結果放進同一個模型：破壞一定落在臨界狀態線（CSL）上，排水與否只決定怎麼走到那裡。</p>
+  <div class="callout question"><div class="ct">這個單元要回答</div><p>只知道 N、Γ、λ、M 四個參數，能不能算出任何 NC 試體的排水與不排水強度？</p></div>
+
+  <h3>讀完這個單元，你應該能夠</h3>
+  <ol class="goals">
+    <li>分清楚 Cambridge 記號（\(p' = (\sigma'_1+\sigma'_2+\sigma'_3)/3\)、\(q = \sigma'_1-\sigma'_3\)）和前幾個單元的 MIT 記號</li>
+    <li>寫出 NCL、CSL 的方程式，說明 N、Γ、λ、M 的意義</li>
+    <li>用「不排水平面」算 NC 試體的 \(p'_f\)、\(q_f\)、\(s_u\)、\(\Delta u_f\)（EX 10-1）</li>
+    <li>用「排水平面」算排水試驗的 \(p'_f\)、\(q_f\)、\(v_f\)（EX 10-2）</li>
+    <li>說明 Roscoe 面與等效壓力 \(p'_e\)，畫出 \(p'/p'_e\)–\(q/p'_e\) 正規化平面上 NCL 與 CSL 的座標</li>
+  </ol>
+
+  <h3>和前後單元的關係</h3>
+  <div class="grid2">
+    <a class="card" href="../units/u10.html"><h4>上一單元 · 估計設計 su 與 SHANSEP</h4><p>SHANSEP 說 \(s_u/\sigma'_{v0}\) 只跟 OCR 有關。這個單元先處理 OCR = 1 的情形，解釋這個比值從哪裡來。</p></a>
+    <a class="card" href="../units/u12.html"><h4>下一單元 · OC 黏土與 Hvorslev 面</h4><p>把 NC 的結果推到回脹過的試體：尖峰強度、負孔隙水壓，以及 SHANSEP 的 S 和 m 怎麼從 CSSM 推出來。</p></a>
+  </div>
+  <div class="callout pitfall"><div class="ct">符號提醒</div>
+    <p>單元 3–10 用 MIT 記號：\(p = (\sigma_1+\sigma_3)/2\)、\(q = (\sigma_1-\sigma_3)/2\)。從這個單元開始改用 Atkinson &amp; Bransby 的 Cambridge 記號，<b>q 不再除以 2</b>，所以 \(s_u = q_f/2\)。期末考卷在 CSSM 題前面會寫「After this point, p′ = (σ′1 + σ′2 + σ′3)/3, q = σ′1 − σ′3」，看到這行就要換記號。</p>
+  </div>
+</header>
+
+<section class="sec" id="s11-1" data-num="11.1" data-short="三原則變成幾何" data-title="從三原則到一個幾何模型">
+  <div class="sec-head"><span class="sec-num">11.1</span><h2>從三原則到一個幾何模型</h2></div>
+  <p class="src">出處：L7 講義 p.2–4（Atkinson &amp; Bransby Ch.10）</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>單元 8 的 Ladd 三原則都是文字敘述。能不能把它們變成方程式，直接拿來算？</p>
+  </div>
+
+  <p>CSSM 把三原則各對應到一個幾何物件：</p>
+  <div class="tablewrap"><table class="data">
+    <tr><th>原則（<a href="u08.html">單元 8</a>）</th><th>CSSM 的幾何實現</th><th>方程式</th></tr>
+    <tr><td>I：破壞時 \(q_f\)–\(p'_f\) 關係唯一</td><td>CSL 在 q′–p′ 平面的投影</td><td>\(q' = Mp'\)</td></tr>
+    <tr><td>II：不排水強度只由剪前狀態決定</td><td>不排水平面：v 固定</td><td>\(v_f = v_0\)</td></tr>
+    <tr><td>III：\(q\)–\(p'\)–\(w\) 關係唯一</td><td>CSL 在 v–ln p′ 的投影、Roscoe 面</td><td>\(v = \Gamma - \lambda\ln p'\)</td></tr>
+  </table></div>
+  <p>原則 III 能換成 v，是因為飽和土 \(v = 1 + e = 1 + wG_s\)：含水量和比體積一一對應。</p>
+
+  <h3>換記號</h3>
+  <div class="eqbox">\[ p' = \frac{\sigma'_1+\sigma'_2+\sigma'_3}{3},\qquad q = \sigma'_1-\sigma'_3 = q',\qquad v = 1+e \]</div>
+  <p>三軸壓縮 \(\sigma_2 = \sigma_3\)，所以 \(p' = (\sigma'_1 + 2\sigma'_3)/3\)。孔隙水壓在 \(q\) 裡相減抵消，所以 \(q = q'\)。最常用的結果是：<b>標準三軸壓縮（\(\sigma_3\) 固定）的總應力路徑斜率是 3</b>，因為 \(\Delta q = \Delta\sigma_1\)、\(\Delta p = \Delta\sigma_1/3\)。</p>
+
+  <div class="quiz" data-answer="1">
+    <div class="qh">小測驗</div>
+    <div class="qq">CIUC 試驗破壞時 \(\sigma'_1 = 120\)、\(\sigma'_3 = 40\) kPa。用 Cambridge 記號，\(p'_f\) 和 \(q_f\) 是多少？</div>
+    <div class="opts">
+      <button class="opt">\(p'_f = 80\)、\(q_f = 40\)</button>
+      <button class="opt">\(p'_f = 66.7\)、\(q_f = 80\)</button>
+      <button class="opt">\(p'_f = 66.7\)、\(q_f = 40\)</button>
+    </div>
+    <div class="fb">\(p' = (120 + 40 + 40)/3 = 66.7\)，\(q = 120 - 40 = 80\)。第一個選項是 MIT 記號：\((120+40)/2 = 80\)、\((120-40)/2 = 40\)。</div>
+  </div>
+</section>
+
+<section class="sec" id="s11-2" data-num="11.2" data-short="NCL 與 CSL" data-title="NCL 與 CSL：兩條平行線">
+  <div class="sec-head"><span class="sec-num">11.2</span><h2>NCL 與 CSL：兩條平行線</h2></div>
+  <p class="src">出處：L7 講義 p.5–9（Fig. 10-1 到 10-8，Parry 1960 Weald clay）</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>把排水與不排水試驗的破壞點畫在一起，會散成一片，還是排成一條線？</p>
+  </div>
+
+  <p>Parry 的 Weald 黏土資料顯示，排水和不排水的破壞點在 q′–p′ 上落在同一條過原點的直線上，在 v–ln p′ 上也落在同一條直線上。這條三維空間裡的線就是<b>臨界狀態線（CSL）</b>。它在 v–ln p′ 上和正常壓密線（NCL）平行：</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 640 260" width="640" role="img" aria-label="v–ln p′ 上的 NCL 與 CSL，以及排水與不排水路徑">
+      <g class="s-ink" fill="none" stroke-width="1.3">
+        <line x1="60" y1="20" x2="60" y2="220"/><line x1="60" y1="220" x2="380" y2="220"/>
+      </g>
+      <text x="40" y="30" class="txt" font-style="italic">v</text>
+      <text x="300" y="248" class="txt">ln p′</text>
+      <line x1="80" y1="40" x2="360" y2="180" class="s-ink" stroke-width="2"/>
+      <text x="365" y="183" class="txt">NCL（N）</text>
+      <line x1="80" y1="80" x2="340" y2="210" class="s-red" stroke-width="2"/>
+      <text x="346" y="222" class="txt-red">CSL（Γ）</text>
+      <!-- A on NCL -->
+      <circle cx="240" cy="120" r="4.5" class="s-ink f-surface" stroke-width="1.3"/>
+      <text x="246" y="112" class="txt">A</text>
+      <!-- undrained: horizontal to CSL -->
+      <line x1="240" y1="120" x2="160" y2="120" class="s-blue" stroke-width="2"/>
+      <circle cx="160" cy="120" r="4.5" class="s-blue f-blue" stroke-width="1.3"/>
+      <text x="150" y="104" class="txt-blue" text-anchor="end">B（不排水）</text>
+      <!-- drained: down to CSL -->
+      <line x1="240" y1="120" x2="270" y2="175" class="s-blue" stroke-width="2" stroke-dasharray="6 4"/>
+      <circle cx="270" cy="175" r="4.5" class="s-blue f-blue" stroke-width="1.3"/>
+      <text x="278" y="168" class="txt-blue">C（排水）</text>
+      <!-- right panel: q-p -->
+      <g class="s-ink" fill="none" stroke-width="1.3">
+        <line x1="430" y1="20" x2="430" y2="220"/><line x1="430" y1="220" x2="630" y2="220"/>
+      </g>
+      <text x="412" y="30" class="txt" font-style="italic">q</text>
+      <text x="610" y="248" class="txt">p′</text>
+      <line x1="430" y1="220" x2="610" y2="40" class="s-red" stroke-width="2"/>
+      <text x="600" y="60" class="txt-red" text-anchor="end">q = Mp′</text>
+      <path d="M540 220 C 538 170, 520 150, 495 155" class="s-blue" fill="none" stroke-width="2"/>
+      <line x1="540" y1="220" x2="585" y2="85" class="s-blue" stroke-width="2" stroke-dasharray="6 4"/>
+      <circle cx="540" cy="220" r="4.5" class="s-ink f-surface" stroke-width="1.3"/>
+      <text x="546" y="214" class="txt">A</text>
+      <text x="488" y="150" class="txt-blue" text-anchor="end">B</text>
+      <text x="592" y="88" class="txt-blue">C（斜率 3）</text>
+    </svg>
+    <figcaption>NC 試體從 NCL 上的 A 出發。不排水（實線）v 不變，水平走到 CSL 上的 B；排水（虛線）沿斜率 3 的總應力路徑，v 變小，在 CSL 上的 C 破壞。B、C 都在同一條 CSL 上。</figcaption>
+  </figure>
+
+  <p>兩條線的方程式：</p>
+  <div class="eqbox">\[ \text{NCL：}\; v = N - \lambda\ln p' \qquad\quad \text{CSL：}\; q' = Mp',\quad v = \Gamma - \lambda\ln p' \]</div>
+
+  <h3>四個參數</h3>
+  <div class="tablewrap"><table class="data">
+    <tr><th>參數</th><th>意義</th><th>考古常用值</th></tr>
+    <tr><td>N</td><td>NCL 在 \(p' = 1\) kPa 時的 v</td><td>3.25</td></tr>
+    <tr><td>Γ</td><td>CSL 在 \(p' = 1\) kPa 時的 v；兩線平行，所以 \(\Gamma &lt; N\)</td><td>3.1</td></tr>
+    <tr><td>λ</td><td>NCL 與 CSL 在 v–ln p′ 的斜率（相當於 \(C_c/2.303\)）</td><td>0.2</td></tr>
+    <tr><td>M</td><td>CSL 在 q′–p′ 的斜率，三軸壓縮時 \(M = 6\sin\phi'_{cs}/(3-\sin\phi'_{cs})\)</td><td>1（或 0.9）</td></tr>
+  </table></div>
+  <p>N、Γ 的值和 p′ 的單位綁在一起，本課一律用 kPa。M = 1 相當於 \(\phi'_{cs} \approx 25.4°\)；\(\phi' = 30°\) 時 \(M = 1.2\)。</p>
+
+  <div class="callout intuition"><div class="ct">兩條平行線的一個結論</div>
+    <p>同一個 v 下，CSL 上的 p′ 和 NCL 上的 p′ 之比是定值：\(p'_{cs}/p'_{NCL} = \exp[(\Gamma - N)/\lambda]\)。考古參數 \((3.1 - 3.25)/0.2 = -0.75\)，比值 \(e^{-0.75} = 0.472\)。這個數字會在 11.3、11.6、<a href="u12.html">單元 12</a> 反覆出現。</p>
+  </div>
+
+  <div class="quiz" data-num="0.472" data-tol="0.01">
+    <div class="qh">小測驗</div>
+    <div class="qq">N = 3.25、Γ = 3.1、λ = 0.2。NC 試體不排水剪到破壞，\(p'_f/p'_0\) 是多少？（填小數）</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="p′f / p′0"><button class="btn">檢查</button></div>
+    <div class="fb">不排水 v 不變，起點在 NCL、終點在 CSL，比值就是 \(\exp[(\Gamma-N)/\lambda] = e^{-0.75} = 0.472\)，與 \(p'_0\) 無關。</div>
+  </div>
+</section>
+
+<section class="sec" id="s11-3" data-num="11.3" data-short="不排水平面" data-title="不排水平面：EX 10-1">
+  <div class="sec-head"><span class="sec-num">11.3</span><h2>不排水平面：EX 10-1</h2></div>
+  <p class="src">出處：L7 講義 p.10（Fig. 10-9、10-10）；考古 F-10、F-11</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>不排水試驗只知道起點，怎麼知道它會停在 CSL 的哪一點？</p>
+  </div>
+
+  <p>不排水就是體積不變，路徑被限制在 \(v = v_0\) 這個平面上，也就是<b>不排水平面</b>。這個平面和 CSL 只有一個交點，所以終點唯一（原則 II）：</p>
+  <div class="eqbox">\[ v_f = v_0 \;\Rightarrow\; p'_f = \exp\!\left[\frac{\Gamma - v_0}{\lambda}\right],\qquad q_f = Mp'_f,\qquad s_u = \frac{q_f}{2} \]</div>
+  <p>孔隙水壓由總應力路徑求。CIUC 的 \(\sigma_3\) 固定，總應力 \(p = p_0 + q/3\)；起始 \(u_0 = 0\) 時 \(p_0 = p'_0\)：</p>
+  <div class="eqbox">\[ \Delta u_f = p_f - p'_f = p'_0 + \frac{q_f}{3} - p'_f \]</div>
+
+  <div class="callout example"><div class="ct">例：NC 試體 p′0 = 200 kPa 做 CIUC（N = 3.25、Γ = 3.1、λ = 0.2、M = 1）</div>
+    <div class="tablewrap"><table class="data">
+      <tr><th>量</th><th>計算</th><th class="num">結果</th></tr>
+      <tr><td>\(v_0\)</td><td>\(3.25 - 0.2\ln 200\)</td><td class="num">2.1903</td></tr>
+      <tr><td>\(p'_f\)</td><td>\(\exp[(3.1 - 2.1903)/0.2]\)</td><td class="num">94.47 kPa</td></tr>
+      <tr><td>\(q_f\)、\(s_u\)</td><td>\(1 \times 94.47\)；\(q_f/2\)</td><td class="num">94.47；47.24 kPa</td></tr>
+      <tr><td>\(p_f\)</td><td>\(200 + 94.47/3\)</td><td class="num">231.49 kPa</td></tr>
+      <tr><td>\(\Delta u_f\)、\(A_f\)</td><td>\(231.49 - 94.47\)；\(\Delta u_f/q_f\)</td><td class="num">137.0 kPa；1.45</td></tr>
+    </table></div>
+    <p>\(s_u/p'_0 = 0.236\)，等於 \(\tfrac{M}{2}e^{-0.75}\)。這就是 SHANSEP 的 S（F-11）：NC 黏土的 \(s_u/\sigma'\) 是常數，數值只由土壤參數決定。</p>
+  </div>
+
+  <details class="derive"><summary>推導：為什麼 NC 黏土的 su/p′0 與 p′0 無關</summary><div class="body">
+    <ol class="steps">
+      <li>起點在 NCL：\(v_0 = N - \lambda\ln p'_0\)。</li>
+      <li>不排水終點在 CSL：\(v_0 = \Gamma - \lambda\ln p'_f\)。</li>
+      <li>兩式相減：\(\lambda\ln(p'_0/p'_f) = N - \Gamma\)，所以 \(p'_f/p'_0 = \exp[(\Gamma - N)/\lambda]\)。</li>
+      <li>\(s_u/p'_0 = \tfrac{M}{2}\,p'_f/p'_0 = \tfrac{M}{2}\exp[(\Gamma-N)/\lambda]\)，與 \(p'_0\) 無關。這是單元 6「正規化土壤行為」的理論依據。</li>
+    </ol>
+  </div></details>
+
+  <div class="callout pitfall"><div class="ct">易錯</div>
+    <p>① \(s_u = q_f/2\)，不是 \(q_f\)。② \(\Delta u_f\) 要用<b>總應力</b> \(p_f = p_0 + q_f/3\) 減有效應力，不是 \(p'_0 - p'_f\)。③ 考題若只給 σ′ = 1 kPa（F-11），照樣代 \(\ln 1 = 0\)，\(v_0 = N\)。</p>
+  </div>
+
+  <div class="quiz" data-num="23.62" data-tol="0.01">
+    <div class="qh">小測驗</div>
+    <div class="qq">同一組參數，NC 試體 \(p'_0 = 100\) kPa 做 CIUC，\(s_u\) 是多少 kPa？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="su (kPa)"><button class="btn">檢查</button></div>
+    <div class="fb">\(s_u = 0.236 \times 100 = 23.62\) kPa。也可以照步驟算：\(v_0 = 3.25 - 0.2\ln 100 = 2.3290\)，\(p'_f = \exp[(3.1-2.3290)/0.2] = 47.24\)，\(s_u = 23.62\)。</div>
+  </div>
+</section>
+
+<section class="sec" id="s11-4" data-num="11.4" data-short="排水平面" data-title="排水平面：EX 10-2">
+  <div class="sec-head"><span class="sec-num">11.4</span><h2>排水平面：EX 10-2</h2></div>
+  <p class="src">出處：L7 講義 p.7–8、11（Fig. 10-4、10-11、10-12）；考古 F-9</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>排水試驗的 v 會變。終點既不在固定的 v 上，要怎麼找？</p>
+  </div>
+
+  <p>排水三軸壓縮的有效應力路徑就是總應力路徑：q′–p′ 上斜率 3 的直線。v 可以自由變化，所以路徑被限制在「包含這條直線、平行 v 軸」的<b>排水平面</b>上。把這條直線和 \(q' = Mp'\) 聯立：</p>
+  <div class="eqbox">\[ q' = 3(p' - p'_0),\quad q' = Mp' \;\Rightarrow\; p'_f = \frac{3p'_0}{3-M},\qquad q_f = \frac{3Mp'_0}{3-M},\qquad v_f = \Gamma - \lambda\ln p'_f \]</div>
+
+  <div class="callout example"><div class="ct">例（2021 Q13、F-9）：NC 試體 p′0 = 200 kPa 做 CIDC</div>
+    <p>\(p'_f = 3(200)/(3-1) = 300\) kPa，\(q_f = 300\) kPa。\(v_f = 3.1 - 0.2\ln 300 = 1.959\)。剪前 \(v_0 = 2.190\)，所以 \(\Delta v = -0.231\)，壓縮約 10.6 %。</p>
+    <p>和 11.3 的不排水比較：同一個試體，排水 \(q_f = 300\)，不排水只有 94.5，相差三倍多。差別全在 v：排水試體被壓密到較小的 v，CSL 上對應的 p′ 較大。</p>
+  </div>
+
+  <div class="callout intuition"><div class="ct">為什麼三個排水試驗的體積變化一樣</div>
+    <p>起點在 NCL 時 \(\Delta v = (\Gamma - N) - \lambda\ln[3/(3-M)]\)，與 \(p'_0\) 無關。這解釋了講義 Fig. 10-4(b)：不同圍壓的 NC 排水試驗，\(\varepsilon_v\)–\(\varepsilon_a\) 曲線重合。</p>
+  </div>
+
+  <div id="w-cssm" data-title="CSSM 計算器：等向壓密、回脹、CIUC 或 CIDC"></div>
+
+  <p>上面的計算器預設是 F-10 的題目（壓密到 200、回脹到 10 的 CIUC），那是<a href="u12.html">單元 12</a> 的 OC 情形。按「F-9：NC 200 CIDC」可以看本節的例題；把 \(p'_0\) 拉回 \(p'_m\) 並切成 CIUC，可以重現 11.3 的例題。</p>
+
+  <div class="quiz" data-answer="2">
+    <div class="qh">小測驗</div>
+    <div class="qq">M = 1.2 的 NC 黏土做 CIDC，\(p'_0 = 100\) kPa。破壞時 \(p'_f\) 是多少？</div>
+    <div class="opts">
+      <button class="opt">100 kPa</button>
+      <button class="opt">150 kPa</button>
+      <button class="opt">166.7 kPa</button>
+    </div>
+    <div class="fb">\(p'_f = 3(100)/(3 - 1.2) = 166.7\) kPa，\(q_f = 200\) kPa。150 是把 M 當成 1 的答案。</div>
+  </div>
+</section>
+
+<section class="sec" id="s11-5" data-num="11.5" data-short="Roscoe 面與 p′e" data-title="Roscoe 面與等效壓力 p′e">
+  <div class="sec-head"><span class="sec-num">11.5</span><h2>Roscoe 面與等效壓力 p′e</h2></div>
+  <p class="src">出處：L7 講義 p.12–15（Fig. 10-13 到 10-21）</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>排水路徑和不排水路徑在 q′–p′ 圖上會交叉。它們在三維空間裡也真的相交嗎？</p>
+  </div>
+
+  <p>把很多個排水平面與不排水平面上的路徑都放進 q′–p′–v 空間，所有 NC 試體的路徑都從 NCL 出發、停在 CSL，而且全部躺在<b>同一個曲面</b>上，這就是 <b>Roscoe 面</b>。Henkel（1960）的 Weald 黏土資料說明：排水試驗的「等含水量線」和同一含水量的不排水路徑重合。所以 Roscoe 面上每一條等 v 的截線，就是那個 v 的不排水有效應力路徑。</p>
+
+  <h3>等效壓力 p′e</h3>
+  <p>不同 v 的截面形狀一樣、大小不同。要把它們疊在一起，就需要一個「把 v 換成壓力」的量：</p>
+  <div class="eqbox">\[ p'_e = \exp\!\left[\frac{N - v}{\lambda}\right] \]</div>
+  <p>\(p'_e\) 是與目前狀態 v 相同、位在 NCL 上那一點的 p′：從目前狀態沿水平線（等 v）往右碰到 NCL，讀橫座標。所以永遠 \(p'_e \ge p'\)，NC 試體剪前 \(p'_e = p'_0\)。</p>
+  <div class="tablewrap"><table class="data">
+    <tr><th>試驗</th><th>v</th><th>\(p'_e\)</th></tr>
+    <tr><td>不排水</td><td>不變</td><td>不變（= 剪前的值）</td></tr>
+    <tr><td>排水（NC，壓縮）</td><td>變小</td><td>變大：F-9 從 200 增加到 635</td></tr>
+  </table></div>
+
+  <div class="callout pitfall"><div class="ct">易錯</div>
+    <p>排水試驗正規化時，每一點都要用<b>當下的 v</b> 算 \(p'_e\)，不能沿用剪前的 \(p'_0\)。F-9 的破壞點若用 200 正規化會得到 (1.5, 1.5)，跑到 NCL 外面，那是不可能的狀態。</p>
+  </div>
+
+  <div class="quiz" data-num="635.1" data-tol="0.01">
+    <div class="qh">小測驗</div>
+    <div class="qq">F-9 的排水試驗破壞時 \(v_f = 1.9592\)，\(p'_{e,f}\) 是多少 kPa？（N = 3.25、λ = 0.2）</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="p′e,f (kPa)"><button class="btn">檢查</button></div>
+    <div class="fb">\(p'_e = \exp[(3.25 - 1.9592)/0.2] = \exp(6.454) = 635.1\) kPa。所以 \(p'_f/p'_e = 300/635.1 = 0.472\)，和不排水試驗的正規化破壞點相同。</div>
+  </div>
+</section>
+
+<section class="sec" id="s11-6" data-num="11.6" data-short="正規化平面" data-title="正規化平面上的 NCL 與 CSL">
+  <div class="sec-head"><span class="sec-num">11.6</span><h2>正規化平面上的 NCL 與 CSL</h2></div>
+  <p class="src">出處：L7 講義 p.15–19（Fig. 10-20 到 10-28）；考古 F-9(b)、F-10(c)</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>考卷要你「Sketch the stress path in the p′/p′e – q/p′e plane. Specify the coordinates of NCL and CSL.」要標哪幾個點？</p>
+  </div>
+
+  <p>把 q′ 和 p′ 都除以 \(p'_e\) 後，所有 NC 試驗（排水、不排水、定 p′）都落在<b>同一條曲線</b>上，這就是 Roscoe 面的截面。Balasubramaniam（1969）的高嶺土資料證實了這一點。曲線的兩端是：</p>
+  <div class="fcards">
+    <div class="fcard"><div class="ft">NCL 點</div>\[ \left(\frac{p'}{p'_e}, \frac{q}{p'_e}\right) = (1,\ 0) \]</div>
+    <div class="fcard"><div class="ft">CSL 點</div>\[ \left(e^{(\Gamma-N)/\lambda},\ M e^{(\Gamma-N)/\lambda}\right) \]</div>
+  </div>
+  <p>考古參數：CSL 點 = \((0.472,\ 0.472)\)。若 M = 0.9，則是 \((0.472,\ 0.425)\)。HW6 用 Γ = 3.16、M = 0.94，是 \((0.638,\ 0.600)\)。</p>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 520 260" width="520" role="img" aria-label="正規化平面上的 Roscoe 面、NCL 與 CSL 點">
+      <g class="s-ink" fill="none" stroke-width="1.3">
+        <line x1="60" y1="20" x2="60" y2="220"/><line x1="60" y1="220" x2="500" y2="220"/>
+      </g>
+      <text x="14" y="40" class="txt">q/p′e</text>
+      <text x="440" y="250" class="txt">p′/p′e</text>
+      <line x1="60" y1="220" x2="300" y2="40" class="s-red" stroke-width="1" stroke-dasharray="5 4"/>
+      <path d="M440 220 C 437 150, 360 112, 239 86" class="s-ink" fill="none" stroke-width="2.2"/>
+      <circle cx="440" cy="220" r="5" class="s-ink f-ink"/>
+      <text x="440" y="240" class="txt" text-anchor="middle">NCL (1, 0)</text>
+      <circle cx="239" cy="86" r="5" class="s-red f-red"/>
+      <text x="230" y="72" class="txt-red" text-anchor="middle">CSL (0.472, 0.472)</text>
+      <text x="370" y="118" class="txt">Roscoe 面</text>
+      <line x1="440" y1="225" x2="440" y2="214" class="s-ink"/>
+      <text x="270" y="200" class="txt-muted">q = Mp′（同一條直線）</text>
+    </svg>
+    <figcaption>正規化平面（考古參數 N = 3.25、Γ = 3.1、λ = 0.2、M = 1）。NC 試體不論排水或不排水，都從 (1, 0) 沿 Roscoe 面彎到 (0.472, 0.472)。</figcaption>
+  </figure>
+
+  <h3>Roscoe 面是狀態邊界</h3>
+  <p>回脹過的（輕度 OC）試體 v 較大、\(p'_e\) 卻沒變，所以正規化起點在 (1, 0) 的左邊。這些試體先幾乎垂直上升（在面內，接近彈性），碰到 Roscoe 面後沿著它走，最後到達<b>同一個</b>臨界狀態點。土壤的狀態只能在 Roscoe 面上或面內，不能跑到外面，所以 Roscoe 面是<b>狀態邊界面</b>。面內是彈性、碰到面才降伏，這是<a href="u14.html">單元 14</a> 彈性牆與降伏的伏筆。</p>
+
+  <div class="quiz" data-answer="0">
+    <div class="qh">小測驗</div>
+    <div class="qq">2020 年有一份參考答案把 F-10 的正規化 CSL 點寫成 (0.223, 0.223)。問題最可能出在哪裡？</div>
+    <div class="opts">
+      <button class="opt">用錯了 p′e：CSL 點在正規化平面上的座標只由 N、Γ、λ、M 決定，必定是 (0.472, 0.472)</button>
+      <button class="opt">沒問題，OC 試體的 CSL 點本來就比較靠左</button>
+      <button class="opt">應該用 MIT 記號，q 要除以 2</button>
+    </div>
+    <div class="fb">CSL 點 \(p'/p'_e = e^{(\Gamma-N)/\lambda}\) 與應力歷史無關；OC 試體只有<b>起點</b>（0.106, 0）比較靠左。0.223 ≈ 0.472 × 0.472，像是多除了一次。</div>
+  </div>
+</section>
+
+<section class="sec" id="s11-7" data-num="11.7" data-short="綜合練習" data-title="綜合練習">
+  <div class="sec-head"><span class="sec-num">11.7</span><h2>綜合練習</h2></div>
+  <p class="src">出處：期末考古 F-9、F-10、F-11</p>
+
+  <div class="quiz" data-num="47.24" data-tol="0.01">
+    <div class="qh">綜合題 1</div>
+    <div class="qq">N = 3.25、Γ = 3.1、λ = 0.2、M = 1 的黏土，等向壓密到 \(p'_0 = 200\) kPa 後做 CIUC。\(s_u\) 是多少 kPa？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="su (kPa)"><button class="btn">檢查</button></div>
+    <div class="fb">\(s_u = 0.236 \times 200 = 47.24\) kPa（11.3 的例題）。</div>
+  </div>
+  <div class="quiz" data-num="1.959" data-tol="0.005">
+    <div class="qh">綜合題 2（2021 Q13c）</div>
+    <div class="qq">同一黏土 NC 到 200 kPa 後做 CIDC，破壞時比體積 \(v_f\) 是多少？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="vf"><button class="btn">檢查</button></div>
+    <div class="fb">\(p'_f = 600/2 = 300\)，\(v_f = 3.1 - 0.2\ln 300 = 1.959\)。</div>
+  </div>
+  <div class="quiz" data-answer="1">
+    <div class="qh">綜合題 3</div>
+    <div class="qq">同一個 NC 試體，排水強度為什麼比不排水強度大很多？</div>
+    <div class="opts">
+      <button class="opt">排水試驗剪得比較慢，應變速率效應讓強度變高</button>
+      <button class="opt">排水時試體被壓密、v 變小，CSL 上對應的 p′ 變大，所以 q = Mp′ 變大</button>
+      <button class="opt">排水試驗的 M 比較大</button>
+    </div>
+    <div class="fb">兩種試驗共用同一條 CSL 和同一個 M，差別只在破壞時的 v。不排水 v 固定，NC 試體 p′ 下降；排水時 p′ 一路增加、v 變小。</div>
+  </div>
+  <div class="callout link"><div class="ct">考前複習</div>
+    <p>考古題與詳解：<a href="../final.html#f9">F-9 NC 黏土 CIDC</a>、<a href="../final.html#f10">F-10 OC 黏土 CIUC</a>。公式整理在 <a href="../final-formulas.html#g-cssm">期末考觀念公式整理：CSSM 基本線</a>。</p>
+  </div>
+  <div class="callout link"><div class="ct">下一步</div>
+    <p>回脹過的試體在 CSL 左邊（乾側），剪動時會出現尖峰、負孔隙水壓。下一單元加入 κ 與 Hvorslev 面。</p>
+  </div>
+</section>
+
+</main>
+<div class="pager-wrap"><nav class="pager">
+  <a href="../units/u10.html"><span class="dir">← 單元 10</span>估計設計 su 與 SHANSEP</a>
+  <a class="next" href="../units/u12.html"><span class="dir">單元 12 →</span>臨界狀態：OC 黏土與 Hvorslev 面</a>
+</nav></div>
+<footer class="site">Intermediate Soil Mechanics · Personal Study Notes · From Prof. Jianye Ching 2026 Slides、Homework and Past Exams</footer>
+
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/katex/auto-render.min.js"></script>
+<script src="../assets/plot.js"></script>
+<script src="../assets/common.js"></script>
+<script src="../assets/widgets/cssm.js"></script>
+</body>
+</html>

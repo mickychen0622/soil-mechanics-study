@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. 土壤組成與指數性質 · Intermediate Soil Mechanics</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="u01" data-root="../" data-title="1. 指數性質">
+
+<main>
+
+<header class="hero" id="top">
+  <div class="eyebrow">Part 1 土壤性質與現地試驗 · 單元 1 · Soil Composition and Index Properties</div>
+  <h1>土壤組成與指數性質</h1>
+  <p class="lede"><b>砂看「有多密」，黏土看「有多濕」。</b>指數性質（index properties）是不必做三軸試驗、用簡單試驗就量得到的數字：級配、相對密度、Atterberg 限度、液性指數、活性。它們決定土壤怎麼分類，也讓你在做力學試驗之前，就能猜出強度高低、壓縮性大小，甚至應力歷史。</p>
+  <div class="callout question"><div class="ct">這個單元要回答</div><p>期中考七年來每年第一題都問：砂最重要的指數性質是什麼？黏土呢？為什麼兩者不是同一個？</p></div>
+
+  <h3>讀完這個單元，你應該能夠</h3>
+  <ol class="goals">
+    <li>畫出三相圖，用 \(Se = wG_s\) 和 \(v = 1+e\) 在 e、w、S、γ 之間換算</li>
+    <li>由 \(D_{10}\)、\(D_{30}\)、\(D_{60}\) 算 \(C_u\)、\(C_c\)，並依細料含量與塑性圖寫出 USCS 符號</li>
+    <li>計算 \(D_r\)，說明它為什麼是砂最重要的指數性質</li>
+    <li>計算 PI、LI，用 LI 判斷黏土的 OCR、強度、壓縮性與 \(K_0\) 的高低</li>
+    <li>比較 kaolinite、illite、montmorillonite 的結構、比表面積與活性</li>
+    <li>說明 OCR 和敏感黏土的意義，判讀「兩個黏土場址」的考題</li>
+  </ol>
+
+  <h3>和前後單元的關係</h3>
+  <div class="grid2">
+    <a class="card" href="../units/u02.html"><h4>下一單元 · 現地試驗：SPT 與 CPT</h4><p>砂取不到不擾動試體，\(D_r\) 和 \(\phi'\) 實務上靠 SPT、CPT 推估。下一單元把 N 值和錐尖阻抗換成本單元的 \(D_r\)、OCR。</p></a>
+    <a class="card" href="../units/u04.html"><h4>後面會用到 · 砂土強度（單元 4）</h4><p>本單元的 \(D_r\) 是 Bolton 剪脹公式的輸入；LI 與 OCR 的直覺則在單元 6 的壓密、應力歷史正式量化。</p></a>
+  </div>
+</header>
+
+<section class="sec" id="s1-1" data-num="1.1" data-short="三相關係" data-title="三相關係：e、w、S 與單位重">
+  <div class="sec-head"><span class="sec-num">1.1</span><h2>三相關係：e、w、S 與單位重</h2></div>
+  <p class="src">出處：L1 講義 p.1（指定閱讀 Holtz Ch.2 相關係）；115 期中 Q13、Q15、Q16 的 γ 與 σ′ 計算</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>一塊飽和黏土的含水量是 30 %。它的孔隙比是多少？還缺哪一個數字才算得出來？</p>
+  </div>
+
+  <p>土由三相組成：土粒（solids）、水、空氣。所有指數性質都是這三相之間的比值。最方便的做法是<b>令土粒體積 \(V_s = 1\)</b>，其他量全部用孔隙比（void ratio）e、飽和度（degree of saturation）S 和土粒比重（specific gravity）\(G_s\) 表示：</p>
+  <div class="eqbox">\[ Se = wG_s \]</div>
+  <figure class="diagram">
+    <svg viewBox="0 0 640 290" width="640" role="img" aria-label="三相圖：土粒體積設為 1 時各相的體積與重量">
+      <text x="160" y="18" class="txt" text-anchor="middle">體積</text>
+      <text x="470" y="18" class="txt" text-anchor="middle">重量</text>
+      <rect x="260" y="30" width="120" height="39" class="s-ink f-surface" stroke-width="1.3"/>
+      <rect x="260" y="69" width="120" height="59" class="s-ink f-band" stroke-width="1.3"/>
+      <rect x="260" y="128" width="120" height="122" class="s-ink f-gray" fill-opacity="0.35" stroke-width="1.3"/>
+      <text x="320" y="54" class="txt" text-anchor="middle">空氣</text>
+      <text x="320" y="103" class="txt" text-anchor="middle">水</text>
+      <text x="320" y="194" class="txt" text-anchor="middle">土粒</text>
+      <g class="s-ink" stroke-width="1.1">
+        <line x1="240" y1="30" x2="240" y2="250"/>
+        <line x1="235" y1="30" x2="245" y2="30"/><line x1="235" y1="69" x2="245" y2="69"/>
+        <line x1="235" y1="128" x2="245" y2="128"/><line x1="235" y1="250" x2="245" y2="250"/>
+        <line x1="160" y1="30" x2="160" y2="128"/>
+        <line x1="155" y1="30" x2="165" y2="30"/><line x1="155" y1="128" x2="165" y2="128"/>
+        <line x1="85" y1="30" x2="85" y2="250"/>
+        <line x1="80" y1="30" x2="90" y2="30"/><line x1="80" y1="250" x2="90" y2="250"/>
+        <line x1="400" y1="69" x2="400" y2="250"/>
+        <line x1="395" y1="69" x2="405" y2="69"/><line x1="395" y1="128" x2="405" y2="128"/><line x1="395" y1="250" x2="405" y2="250"/>
+      </g>
+      <text x="232" y="54" class="txt" text-anchor="end">Vₐ</text>
+      <text x="232" y="103" class="txt" text-anchor="end">V<tspan baseline-shift="sub" font-size="72%">w</tspan> = Se</text>
+      <text x="232" y="194" class="txt" text-anchor="end">V<tspan baseline-shift="sub" font-size="72%">s</tspan> = 1</text>
+      <text x="152" y="84" class="txt-blue" text-anchor="end">V<tspan baseline-shift="sub" font-size="72%">v</tspan> = e</text>
+      <text x="77" y="145" class="txt-blue" text-anchor="end">V = 1 + e</text>
+      <text x="410" y="54" class="txt-muted">Wₐ ≈ 0</text>
+      <text x="410" y="103" class="txt">W<tspan baseline-shift="sub" font-size="72%">w</tspan> = Seγ<tspan baseline-shift="sub" font-size="72%">w</tspan></text>
+      <text x="410" y="194" class="txt">W<tspan baseline-shift="sub" font-size="72%">s</tspan> = G<tspan baseline-shift="sub" font-size="72%">s</tspan>γ<tspan baseline-shift="sub" font-size="72%">w</tspan></text>
+      <text x="320" y="278" class="txt-red" text-anchor="middle">γ = W/V = (G<tspan baseline-shift="sub" font-size="72%">s</tspan> + Se)γ<tspan baseline-shift="sub" font-size="72%">w</tspan> / (1 + e)</text>
+    </svg>
+    <figcaption>令 \(V_s = 1\)：孔隙體積就是 e，水的體積是 Se。含水量是重量比 \(w = W_w/W_s = Se/G_s\)，移項就是 \(Se = wG_s\)。</figcaption>
+  </figure>
+
+  <h3>定義一次整理</h3>
+  <div class="tablewrap"><table class="data">
+    <tr><th>量</th><th>定義</th><th>用 e 表示</th><th>備註</th></tr>
+    <tr><td>孔隙比 e</td><td>\(V_v/V_s\)</td><td>e</td><td>可以大於 1</td></tr>
+    <tr><td>孔隙率（porosity）n</td><td>\(V_v/V\)</td><td>\(e/(1+e)\)</td><td>一定小於 1</td></tr>
+    <tr><td>比體積（specific volume）v</td><td>\(V/V_s\)</td><td>\(1+e\)</td><td>臨界狀態（單元 11 起）用它</td></tr>
+    <tr><td>含水量 w</td><td>\(W_w/W_s\)（重量比）</td><td>\(Se/G_s\)</td><td>可以大於 100 %</td></tr>
+    <tr><td>飽和度 S</td><td>\(V_w/V_v\)</td><td>—</td><td>地下水位以下取 1</td></tr>
+    <tr><td>比重 \(G_s\)</td><td>\(\gamma_s/\gamma_w\)</td><td>—</td><td>石英砂約 2.65，黏土約 2.7–2.8</td></tr>
+  </table></div>
+
+  <p>三個單位重最常用。重量除以體積，直接從三相圖讀：</p>
+  <div class="fcards">
+    <div class="fcard"><div class="ft">總單位重</div>\[ \gamma = \frac{(G_s + Se)\gamma_w}{1+e} \]</div>
+    <div class="fcard"><div class="ft">乾單位重（S = 0）</div>\[ \gamma_d = \frac{G_s\gamma_w}{1+e} \]</div>
+    <div class="fcard"><div class="ft">飽和與浮單位重（S = 1）</div>\[ \gamma' = \gamma_{sat} - \gamma_w = \frac{(G_s - 1)\gamma_w}{1+e} \]</div>
+  </div>
+  <p>浮單位重（buoyant unit weight）\(\gamma'\) 的用途：地下水位在地表時，深度 z 的有效覆土應力 \(\sigma'_{v0} = \gamma' z = (\gamma_{sat} - \gamma_w)z\)。下一單元的 SPT、CPT 修正每一題都從這一步開始。</p>
+
+  <h3>例題與互動計算器</h3>
+  <div class="callout example"><div class="ct">例：飽和黏土，w = 29.6 %、Gs = 2.70（γw = 9.81 kN/m³）</div>
+    <p>\(e = wG_s = 0.296 \times 2.70 = 0.80\)；\(n = 0.8/1.8 = 0.444\)；\(v = 1.80\)。</p>
+    <p>\(\gamma_{sat} = (2.70 + 0.80)(9.81)/1.80 = 19.08\) kN/m³，\(\gamma_d = 2.70(9.81)/1.80 = 14.72\) kN/m³，\(\gamma' = 19.08 - 9.81 = 9.27\) kN/m³。</p>
+  </div>
+
+  <div class="callout intuition"><div class="ct">為什麼飽和黏土的含水量這麼重要</div>
+    <p>S = 1 時 \(e = wG_s\)、\(v = 1 + wG_s\)：同一種黏土的含水量和孔隙比一一對應。所以 Lambe 的教材用 w 描述黏土的體積狀態（<a href="u08.html">單元 8</a> 的原則 III），臨界狀態理論改用 v（<a href="u11.html">單元 11</a>），兩者說的是同一件事。本單元的 LL、PL、LI 也全部以含水量表示。</p>
+  </div>
+
+  <div class="callout pitfall"><div class="ct">易錯</div>
+    <p>① w 是<b>重量比</b>，不是體積比。② 開場問題的答案是「還缺 \(G_s\)」：\(G_s = 2.70\) 時 \(e = 0.30 \times 2.70 = 0.81\)。③ 115 期中考卷指定 \(\gamma_w = 10\) kN/m³，歷屆詳解多用 9.81。題目給哪個就用哪個。</p>
+  </div>
+
+  <p>拉 e 和 S 看三相圖怎麼變。輸入 \(e_{max}\)、\(e_{min}\) 時同時算出 1.3 節的相對密度 \(D_r\)。預設值是 115 期中 Q13 的石英砂（題目沒給 \(G_s\)，這裡假設 2.65）。</p>
+  <div id="w-u01-phase" data-title="三相關係計算器：e、S、Gs → w、γ、γd、γ′、Dr"></div>
+
+  <div class="quiz" data-num="1.08" data-tol="0.01">
+    <div class="qh">小測驗</div>
+    <div class="qq">飽和黏土 w = 40 %、\(G_s = 2.70\)。孔隙比 e 是多少？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="e"><button class="btn">檢查</button></div>
+    <div class="fb">S = 1，\(e = wG_s = 0.40 \times 2.70 = 1.08\)。孔隙比大於 1 很常見，代表孔隙體積比土粒體積還大。</div>
+  </div>
+</section>
+
+<section class="sec" id="s1-2" data-num="1.2" data-short="級配與 USCS" data-title="粒徑分布、級配與 USCS 分類">
+  <div class="sec-head"><span class="sec-num">1.2</span><h2>粒徑分布、級配與 USCS 分類</h2></div>
+  <p class="src">出處：L1 講義 p.4–11（Holtz Table 2-2、Table 3-1、Fig. 3.4、Casagrande 塑性圖、Ex. 3.1）；期中 A-3、A-5、C-1</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>兩種砂的粒徑都落在 0.1–2 mm 之間。為什麼其中一種容易壓實、強度較高、壓縮性較低？</p>
+  </div>
+
+  <h3>粒狀土與非粒狀土</h3>
+  <p>課程把土分成兩大類，各用不同的指數性質描述（Holtz Table 2-2）：</p>
+  <div class="tablewrap"><table class="data">
+    <tr><th>土</th><th>粒徑</th><th>凝聚性</th><th>塑性</th><th>組織</th><th>水的影響</th><th>級配的影響</th></tr>
+    <tr><td>礫、砂</td><td>coarse</td><td>cohesionless</td><td>nonplastic</td><td>granular</td><td>相對不重要（例外：鬆砂受動態載重會液化）</td><td>重要</td></tr>
+    <tr class="hl"><td>粉土 silt</td><td>fine</td><td>cohesionless</td><td>nonplastic</td><td>granular</td><td>重要</td><td>相對不重要</td></tr>
+    <tr><td>黏土 clay</td><td>fine</td><td>cohesive</td><td>plastic</td><td>non-granular</td><td>非常重要</td><td>相對不重要</td></tr>
+  </table></div>
+  <p>粉土是灰色地帶<span class="xtag">期中 A-5</span>：粒徑屬細粒（fine-grained），但礦物以石英為主、沒有黏土的雙電層，行為像很細的砂，所以是 <b>non-plastic、cohesionless、granular、fine-grained</b>。2021 年有人把 granular 寫成 non-granular 被扣分：「細粒」不等於「非粒狀」。</p>
+
+  <h3>級配曲線與 Cu、Cc</h3>
+  <p>粒徑大於 0.075 mm（No. 200 篩）用篩分析，更細的用比重計分析，兩者都只要擾動試體。由級配曲線讀出通過率 10 %、30 %、60 % 對應的粒徑 \(D_{10}\)、\(D_{30}\)、\(D_{60}\)：</p>
+  <div class="eqbox">\[ C_u = \frac{D_{60}}{D_{10}},\qquad C_c = \frac{D_{30}^2}{D_{10}D_{60}} \]</div>
+  <figure class="diagram">
+    <svg viewBox="0 0 600 270" width="600" role="img" aria-label="均勻、良級配、間斷級配三條級配曲線">
+      <g class="s-ink" fill="none" stroke-width="1.2">
+        <rect x="70" y="30" width="500" height="190"/>
+      </g>
+      <g class="s-ink" stroke-width="1">
+        <line x1="70" y1="220" x2="70" y2="214"/><line x1="236.7" y1="220" x2="236.7" y2="214"/>
+        <line x1="403.3" y1="220" x2="403.3" y2="214"/><line x1="570" y1="220" x2="570" y2="214"/>
+        <line x1="70" y1="182" x2="76" y2="182"/><line x1="70" y1="144" x2="76" y2="144"/>
+        <line x1="70" y1="106" x2="76" y2="106"/><line x1="70" y1="68" x2="76" y2="68"/>
+      </g>
+      <text x="70" y="237" class="txt" text-anchor="middle">0.01</text>
+      <text x="236.7" y="237" class="txt" text-anchor="middle">0.1</text>
+      <text x="403.3" y="237" class="txt" text-anchor="middle">1</text>
+      <text x="570" y="237" class="txt" text-anchor="middle">10</text>
+      <text x="62" y="224" class="txt" text-anchor="end">0</text>
+      <text x="62" y="148" class="txt" text-anchor="end">40</text>
+      <text x="62" y="72" class="txt" text-anchor="end">80</text>
+      <text x="62" y="34" class="txt" text-anchor="end">100</text>
+      <text x="320" y="260" class="txt" text-anchor="middle">粒徑 D（mm，對數軸）</text>
+      <text x="22" y="125" class="txt" text-anchor="middle" transform="rotate(-90 22 125)">通過百分比（%）</text>
+      <path d="M255.7 220.0 C258.9 218.1, 269.3 217.5, 275.1 208.6 C280.9 199.7, 285.2 184.5, 290.4 166.8 C295.5 149.1, 300.7 121.8, 305.8 102.2 C310.9 82.6, 315.1 61.0, 320.9 49.0 C326.6 37.0, 337.3 33.2, 340.5 30.0" class="s-gray" fill="none" stroke-width="2"/>
+      <path d="M149.5 220.0 C161.4 216.8, 192.7 210.5, 220.5 201.0 C248.3 191.5, 285.7 178.8, 316.2 163.0 C346.7 147.2, 375.6 123.4, 403.3 106.0 C431.1 88.6, 457.8 71.2, 482.9 58.5 C507.9 45.8, 542.0 34.8, 553.8 30.0" class="s-blue" fill="none" stroke-width="2.2"/>
+      <path d="M199.7 220 C215 205, 245 160, 270 150 L300 145 C340 143, 400 143, 425 138 C450 130, 470 80, 494 62 C510 48, 525 35, 533 30" class="s-red" fill="none" stroke-width="2" stroke-dasharray="7 4"/>
+      <g class="s-blue" stroke-width="1" stroke-dasharray="3 3">
+        <line x1="220.5" y1="201" x2="220.5" y2="220"/><line x1="316.2" y1="163" x2="316.2" y2="220"/><line x1="403.3" y1="106" x2="403.3" y2="220"/>
+      </g>
+      <circle cx="220.5" cy="201" r="4" class="s-blue f-blue"/>
+      <circle cx="316.2" cy="163" r="4" class="s-blue f-blue"/>
+      <circle cx="403.3" cy="106" r="4" class="s-blue f-blue"/>
+      <text x="225" y="214" class="txt-blue">D₁₀</text>
+      <text x="321" y="214" class="txt-blue">D₃₀</text>
+      <text x="408" y="214" class="txt-blue">D₆₀</text>
+      <text x="298" y="92" class="txt-muted" text-anchor="end">均勻 uniform</text>
+      <text x="476" y="46" class="txt-blue" text-anchor="end">良級配 well graded</text>
+      <text x="428" y="174" class="txt-red">間斷級配 gap graded</text>
+    </svg>
+    <figcaption>橫軸左小右大（Holtz 有些圖左大右小，讀圖先看軸）。良級配曲線：\(D_{10} = 0.08\)、\(D_{30} = 0.3\)、\(D_{60} = 1.0\) mm，\(C_u = 12.5\)、\(C_c = 1.13\)。均勻曲線很陡、\(C_u\) 接近 1；間斷級配中段有平台，缺一段粒徑。</figcaption>
+  </figure>
+
+  <div class="tablewrap"><table class="data">
+    <tr><th>型態</th><th>曲線外觀</th><th>\(C_u\)、\(C_c\)</th><th>工程意義</th></tr>
+    <tr><td>均勻 uniform</td><td>很陡（如海灘砂）</td><td>\(C_u\) 接近 1</td><td>不易壓密，\(e_{max}\)、\(e_{min}\) 大</td></tr>
+    <tr><td>良級配 well graded</td><td>平順跨過很寬的粒徑</td><td>\(C_u\) 大、\(1 \le C_c \le 3\)</td><td>小顆粒填大顆粒的孔隙：易壓實、強度高、壓縮性低</td></tr>
+    <tr><td>間斷級配 gap graded</td><td>中段有平台</td><td>\(C_c\) 常超出 1–3</td><td>屬不良級配</td></tr>
+  </table></div>
+  <p>開場問題的答案：良級配。USCS 的良級配判準是<b>礫 \(C_u \ge 4\)、砂 \(C_u \ge 6\)，而且 \(1 \le C_c \le 3\)</b>，兩個條件都要成立。</p>
+
+  <h3>USCS 分類流程</h3>
+  <p>USCS 用兩個字母：第一個是主成分 G、S、M、C、O、Pt；第二個是級配（W、P）或塑性（L、H）。粒徑界線：礫 4.75–75 mm（No. 4）、砂 0.075–4.75 mm、細料 &lt; 0.075 mm（No. 200）。<b>USCS 不用粒徑區分粉土和黏土</b>，要用塑性圖。</p>
+  <ol class="steps">
+    <li>通過 No. 200 ≤ 50 %：粗粒土。粗粒部分多數留在 No. 4 上是 G，否則是 S。</li>
+    <li>細料 &lt; 5 %：看 \(C_u\)、\(C_c\) 決定 W 或 P。細料 5–12 %：雙符號（如 SW-SM）。細料 &gt; 12 %：看細料的塑性，A-line 下為 GM、SM，上為 GC、SC。</li>
+    <li>通過 No. 200 &gt; 50 %：細粒土。LL &lt; 50 為 L、&gt; 50 為 H；在塑性圖上比較 PI 和該 LL 下的 A-line：\(PI_A = 0.73(LL - 20)\)，上方為 C、下方為 M（或 O）；PI 4–7 的斜線區為 CL-ML。</li>
+    <li>U-line \(PI = 0.9(LL - 8)\) 是天然土的上限，點落在它上方通常是試驗或計算錯誤。</li>
+  </ol>
+
+  <div class="callout example"><div class="ct">例：HW1 Q1 的鑽孔樣本（期中 C-1）</div>
+    <p>S-4：細料 44 %、NP → 粗粒、砂、細料 &gt; 12 % 且無塑性 → <b>SM</b>。S-11：細料 99 %、LL = 35.7、PI = 11.8；A-line \(0.73(35.7 - 20) = 11.5\)，PI 略高於 A-line → <b>CL</b>（貼線，寫 CL-ML 也說得通）。S-15：細料 89 %、LL = 24.4、PI = 2.8 &lt; A-line 的 3.2 → <b>ML</b>，粉土兩組參數都要算。</p>
+  </div>
+
+  <div class="callout example"><div class="ct">考古：五種土的級配曲線<span class="xtag">期中 A-3</span></div>
+    <p>考卷附 Holtz Ex. 3.1 的五條曲線（Soil 3：LL 124、PI 77；Soil 4：LL 49、PI 25；Soil 1：PI 5；Soil 2、5：NP），問法在「best engineering property／largest shear strength／best behaviors」和「largest deformability／swell」之間輪替，答案固定：</p>
+    <p>工程性質最好、強度最高：<b>Soil 5</b>，含礫、跨度很寬的良級配粗粒土。變形最大、加水會膨脹：<b>Soil 3</b>，細料最多、高塑性黏土 CH（A-line 在 LL = 124 時為 75.9，PI = 77 略高）。</p>
+  </div>
+
+  <div class="callout pitfall"><div class="ct">易錯</div>
+    <p>① 這裡的 \(C_c\) 是曲率係數，和單元 6 壓密的壓縮指數 \(C_c\) 同符號、不同義。② \(C_u\) 大不一定是良級配，還要 \(1 \le C_c \le 3\)。③ 判斷 A-line 上下要代該土的 LL 算出 \(PI_A\)，不能目測。</p>
+  </div>
+
+  <div class="quiz" data-answer="0">
+    <div class="qh">小測驗</div>
+    <div class="qq">一砂土細料 3 %，\(D_{10} = 0.12\)、\(D_{30} = 0.35\)、\(D_{60} = 0.80\) mm。USCS 符號是？</div>
+    <div class="opts">
+      <button class="opt">SW</button>
+      <button class="opt">SP</button>
+      <button class="opt">SW-SM</button>
+    </div>
+    <div class="fb">\(C_u = 0.80/0.12 = 6.67 \ge 6\)，\(C_c = 0.35^2/(0.12 \times 0.80) = 1.28\) 在 1–3 之間 → 良級配。細料 &lt; 5 % 不用雙符號，所以是 SW。</div>
+  </div>
+  <div class="quiz" data-answer="2">
+    <div class="qh">小測驗（期中 A-5）</div>
+    <div class="qq">Silt is ____ (plastic / non-plastic), ____ (cohesive / cohesionless), ____ (granular / non-granular), and ____ (fine-grained / coarse-grained).</div>
+    <div class="opts">
+      <button class="opt">plastic、cohesive、non-granular、fine-grained</button>
+      <button class="opt">non-plastic、cohesionless、non-granular、fine-grained</button>
+      <button class="opt">non-plastic、cohesionless、granular、fine-grained</button>
+    </div>
+    <div class="fb">Holtz Table 2-2 的 Silts 一列：fine、cohesionless、nonplastic、granular。粒徑屬細粒，行為卻像細砂。</div>
+  </div>
+</section>
+
+<section class="sec" id="s1-3" data-num="1.3" data-short="相對密度 Dr" data-title="相對密度 Dr：砂最重要的指數性質">
+  <div class="sec-head"><span class="sec-num">1.3</span><h2>相對密度 Dr：砂最重要的指數性質</h2></div>
+  <p class="src">出處：L1 講義 p.10、12–13（Youd 圓度、Sowers Table 2-5、Youd Fig. 2-3）；期中 A-1；115 期中 Q1、Q13</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>砂 A 的 e = 0.60，砂 B 的 e = 0.70。哪一個比較密？</p>
+  </div>
+
+  <p>單看 e 無法回答。每種砂能達到的最鬆、最密狀態不同，所以要把 e 正規化到自己的 \(e_{max}\)（最鬆）與 \(e_{min}\)（最密）之間，這就是相對密度（relative density）：</p>
+  <div class="eqbox">\[ D_r = \frac{e_{max} - e}{e_{max} - e_{min}} \]</div>
+  <figure class="diagram">
+    <svg viewBox="0 0 600 190" width="600" role="img" aria-label="兩種砂的 emin–emax 範圍與現地孔隙比">
+      <rect x="122.5" y="42" width="250" height="16" class="s-ink f-band" stroke-width="1.1"/>
+      <rect x="216" y="102" width="281.5" height="16" class="s-ink f-band" stroke-width="1.1"/>
+      <text x="110" y="55" class="txt" text-anchor="end">砂 A</text>
+      <text x="204" y="115" class="txt" text-anchor="end">砂 B</text>
+      <text x="122.5" y="31" class="txt-muted" text-anchor="middle">e<tspan baseline-shift="sub" font-size="72%">min</tspan> 0.40</text>
+      <text x="372.5" y="31" class="txt-muted" text-anchor="middle">e<tspan baseline-shift="sub" font-size="72%">max</tspan> 0.80</text>
+      <text x="216" y="91" class="txt-muted" text-anchor="middle">e<tspan baseline-shift="sub" font-size="72%">min</tspan> 0.55</text>
+      <text x="497.5" y="91" class="txt-muted" text-anchor="middle">e<tspan baseline-shift="sub" font-size="72%">max</tspan> 1.00</text>
+      <circle cx="247.5" cy="50" r="5.5" class="s-red f-red"/>
+      <circle cx="310" cy="110" r="5.5" class="s-red f-red"/>
+      <text x="247.5" y="78" class="txt-red" text-anchor="middle">e = 0.60 → D<tspan baseline-shift="sub" font-size="72%">r</tspan> = 0.50</text>
+      <text x="310" y="138" class="txt-red" text-anchor="middle">e = 0.70 → D<tspan baseline-shift="sub" font-size="72%">r</tspan> = 0.67</text>
+      <line x1="60" y1="160" x2="560" y2="160" class="s-ink" stroke-width="1.2"/>
+      <g class="s-ink" stroke-width="1">
+        <line x1="60" y1="160" x2="60" y2="165"/><line x1="122.5" y1="160" x2="122.5" y2="165"/><line x1="185" y1="160" x2="185" y2="165"/>
+        <line x1="247.5" y1="160" x2="247.5" y2="165"/><line x1="310" y1="160" x2="310" y2="165"/><line x1="372.5" y1="160" x2="372.5" y2="165"/>
+        <line x1="435" y1="160" x2="435" y2="165"/><line x1="497.5" y1="160" x2="497.5" y2="165"/><line x1="560" y1="160" x2="560" y2="165"/>
+      </g>
+      <text x="60" y="180" class="txt" text-anchor="middle">0.3</text>
+      <text x="185" y="180" class="txt" text-anchor="middle">0.5</text>
+      <text x="310" y="180" class="txt" text-anchor="middle">0.7</text>
+      <text x="435" y="180" class="txt" text-anchor="middle">0.9</text>
+      <text x="560" y="180" class="txt" text-anchor="middle">1.1</text>
+      <text x="575" y="164" class="txt" font-style="italic">e</text>
+    </svg>
+    <figcaption>e 較大的砂 B 反而比較密：它的 e 落在自己範圍中靠 \(e_{min}\) 的那一側。條帶左端是最密、右端是最鬆。</figcaption>
+  </figure>
+
+  <p>以乾單位重表示的等價式：\(D_r = \dfrac{\gamma_{d,max}(\gamma_d - \gamma_{d,min})}{\gamma_d(\gamma_{d,max} - \gamma_{d,min})}\)。現地快速判別用 Sowers 的 12 mm 鋼筋貫入表：</p>
+  <div class="tablewrap"><table class="data">
+    <tr><th>\(D_r\)</th><th>狀態</th><th>12 mm 鋼筋</th></tr>
+    <tr><td>0–50 %</td><td>疏鬆 loose</td><td>用手就推得進去</td></tr>
+    <tr><td>50–70 %</td><td>中密 firm</td><td>2.3 kg 錘輕易打入</td></tr>
+    <tr><td>70–90 %</td><td>緊密 dense</td><td>錘打約一呎</td></tr>
+    <tr><td>90–100 %</td><td>極密 very dense</td><td>只打得進幾吋</td></tr>
+  </table></div>
+
+  <h3>\(e_{max}\)、\(e_{min}\) 由什麼決定</h3>
+  <p>Youd 圖的兩個趨勢：<b>\(C_u\) 越大（級配越好），\(e_{max}\)、\(e_{min}\) 都越小</b>，因為小顆粒填進大顆粒的孔隙；<b>顆粒越有稜角，兩者都越大</b>，因為角狀顆粒互相架橋、不易排緊。圓度 R 從極角狀 &lt; 0.17 到極圓約 0.70；Ottawa sand 圓，研磨的石英、長石有稜角。角狀顆粒互鎖較好、\(\phi'\) 較高，但堆得較鬆。</p>
+
+  <h3>為什麼 Dr 是砂最重要的指數性質</h3>
+  <p><span class="xtag">期中 A-1</span><span class="xtag">115 期中 Q1</span>砂的強度、壓縮性、液化潛能主要由「有多密」決定；\(D_r\) 把不同砂的密度放到同一把尺上比較。實務上砂幾乎取不到不擾動試體，\(D_r\) 多由 SPT、CPT 反推（<a href="u02.html">單元 2</a>），再當成 Bolton 剪脹公式的輸入（<a href="u04.html">單元 4</a>）。2025 年要求「再寫一個」：砂可寫 e、\(D_{50}\)、\(C_u\) 或顆粒形狀。</p>
+
+  <div class="callout example"><div class="ct">例：115 期中 Q13(a)</div>
+    <p>石英砂 \(e_{min} = 0.40\)、\(e_{max} = 0.90\)、\(e_0 = 0.58\)：\(D_r = (0.90 - 0.58)/(0.90 - 0.40) = 0.64\)。這個值接著代入 Bolton 的 \(I_{RD} = D_r[10 - \ln(100p'_f/P_a)] - 1\) 迭代 \(\phi'\)，是單元 4 的內容。</p>
+  </div>
+
+  <div class="callout pitfall"><div class="ct">易錯</div>
+    <p>分子是 \(e_{max} - e\)，不是 \(e - e_{min}\)（同學筆記曾寫反）。檢查方法：\(e = e_{max}\) 時 \(D_r\) 必須是 0。</p>
+  </div>
+
+  <div class="quiz" data-num="0.6" data-tol="0.01">
+    <div class="qh">小測驗（HW2 Q3）</div>
+    <div class="qq">\(e_{min} = 0.30\)、\(e_{max} = 0.80\)、e = 0.50。\(D_r\) 是多少？（填小數）</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="Dr"><button class="btn">檢查</button></div>
+    <div class="fb">\(D_r = (0.80 - 0.50)/(0.80 - 0.30) = 0.30/0.50 = 0.60\)，屬中密。</div>
+  </div>
+</section>
+
+<section class="sec" id="s1-4" data-num="1.4" data-short="稠度與 LI" data-title="Atterberg 限度、PI 與液性指數 LI">
+  <div class="sec-head"><span class="sec-num">1.4</span><h2>Atterberg 限度、PI 與液性指數 LI</h2></div>
+  <p class="src">出處：L1 講義 p.15–18（Holtz Fig. 2.8、SPM Fig. 2-1、Sowers Table 2-3）；期中 A-1、A-6、C-1；115 期中 Q1、Q2</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>同一種黏土，甲處現地含水量 30 %，乙處 55 %。不做三軸試驗，你能說出哪一處較硬、OCR 較高嗎？</p>
+  </div>
+
+  <p>黏土的行為由水控制，所以描述它的尺是含水量。Atterberg 限度（Atterberg limits）把含水量切成四種稠度狀態：縮限（shrinkage limit）SL、塑限（plastic limit）PL、液限（liquid limit）LL。它們在<b>重模土</b>上量，反映的是組成（礦物、比表面積），不是原狀結構。</p>
+  <ul>
+    <li>LL：Casagrande 杯敲 25 下時溝槽底部閉合 13 mm 的含水量（或用落錐試驗）。重模土在 LL 的不排水強度約 2 kPa。</li>
+    <li>PL：把土搓成約 3 mm 細條、剛好開始碎裂時的含水量。強度約為 LL 時的百倍。</li>
+  </ul>
+  <div class="eqbox">\[ PI = LL - PL,\qquad LI = \frac{w_n - PL}{PI} \]</div>
+  <figure class="diagram">
+    <svg viewBox="0 0 640 250" width="640" role="img" aria-label="Atterberg 狀態軸與液性指數">
+      <rect x="40" y="40" width="110" height="34" class="s-ink f-surface" stroke-width="1"/>
+      <rect x="150" y="40" width="130" height="34" class="s-ink f-surface" stroke-width="1"/>
+      <rect x="280" y="40" width="190" height="34" class="s-ink f-band" stroke-width="1"/>
+      <rect x="470" y="40" width="140" height="34" class="s-ink f-surface" stroke-width="1"/>
+      <text x="95" y="62" class="txt" text-anchor="middle">脆性固體</text>
+      <text x="215" y="62" class="txt" text-anchor="middle">半固體</text>
+      <text x="375" y="62" class="txt" text-anchor="middle">塑性固體</text>
+      <text x="540" y="62" class="txt" text-anchor="middle">液體</text>
+      <line x1="40" y1="80" x2="616" y2="80" class="s-ink" stroke-width="1.4"/>
+      <path d="M616 80 L606 75 L606 85 Z" class="f-ink"/>
+      <text x="622" y="98" class="txt" text-anchor="end">w</text>
+      <g class="s-ink" stroke-width="1.4">
+        <line x1="150" y1="74" x2="150" y2="86"/><line x1="280" y1="74" x2="280" y2="86"/><line x1="470" y1="74" x2="470" y2="86"/>
+      </g>
+      <text x="150" y="100" class="txt" text-anchor="middle">SL</text>
+      <text x="280" y="100" class="txt" text-anchor="middle">PL</text>
+      <text x="470" y="100" class="txt" text-anchor="middle">LL</text>
+      <g class="s-blue" stroke-width="1.2">
+        <line x1="280" y1="112" x2="470" y2="112"/><line x1="280" y1="107" x2="280" y2="117"/><line x1="470" y1="107" x2="470" y2="117"/>
+      </g>
+      <text x="375" y="130" class="txt-blue" text-anchor="middle">PI = LL − PL</text>
+      <text x="200" y="160" class="txt" text-anchor="middle">LI &lt; 0</text>
+      <text x="280" y="160" class="txt" text-anchor="middle">LI = 0</text>
+      <text x="375" y="160" class="txt" text-anchor="middle">0 &lt; LI &lt; 1</text>
+      <text x="470" y="160" class="txt" text-anchor="middle">LI = 1</text>
+      <text x="545" y="160" class="txt" text-anchor="middle">LI &gt; 1</text>
+      <text x="255" y="190" class="txt-red" text-anchor="middle">HOC</text>
+      <text x="375" y="190" class="txt-red" text-anchor="middle">LOC</text>
+      <text x="470" y="190" class="txt-red" text-anchor="middle">NC</text>
+      <text x="555" y="190" class="txt-red" text-anchor="middle">sensitive</text>
+      <line x1="590" y1="210" x2="70" y2="210" class="s-red" stroke-width="1.4"/>
+      <path d="M62 210 L72 205 L72 215 Z" class="f-red"/>
+      <text x="330" y="236" class="txt-red" text-anchor="middle">LI 降低：OCR、K₀、強度、模數 ↑，壓縮性 ↓</text>
+    </svg>
+    <figcaption>含水量向右增加。LI 把現地含水量 \(w_n\) 放到 PL（0）與 LL（1）之間；下排是 SPM Fig. 2-1 的應力歷史對應。</figcaption>
+  </figure>
+
+  <h3>PI：能吸多少水仍保持塑性</h3>
+  <p>PI 是塑性範圍的寬度，與黏土礦物的種類和含量直接相關（1.5 節）。現地可用風乾土塊的乾強度粗估（Sowers）：</p>
+  <div class="tablewrap"><table class="data">
+    <tr><th>PI (%)</th><th>塑性</th><th>風乾土塊</th></tr>
+    <tr><td>0–3</td><td>非塑性</td><td>一碰就散</td></tr>
+    <tr><td>3–15</td><td>微塑性</td><td>手指易捏碎</td></tr>
+    <tr><td>15–30</td><td>中塑性</td><td>難以捏碎</td></tr>
+    <tr><td>&gt; 30</td><td>高塑性</td><td>手指捏不碎</td></tr>
+  </table></div>
+
+  <h3>LI：應力歷史的指紋</h3>
+  <p>黏土若曾受過較大的有效應力，孔隙被壓掉、含水量下降；卸載後含水量只回升一點，所以 \(w_n\) 偏向 PL。反過來，正常壓密（NC）黏土的 \(w_n\) 接近 LL。LI 同時包含含水量和塑性，所以老師把它圈成<b>黏土最重要的指數性質</b><span class="xtag">期中 A-1</span><span class="xtag">115 期中 Q1</span>。</p>
+  <div class="tablewrap"><table class="data">
+    <tr><th>條件</th><th>OCR</th><th>strength</th><th>compressibility</th><th>\(K_0\)</th></tr>
+    <tr class="hl"><td>LI 較高（2019、2022–2025；115 Q2 問 \(K_0\) 與 strength）</td><td>lower</td><td>lower</td><td>higher</td><td>lower</td></tr>
+    <tr><td>LI 較小（2020）</td><td>higher</td><td>higher</td><td>lower</td><td>higher</td></tr>
+  </table></div>
+  <p><span class="xtag">期中 A-6</span><span class="xtag">115 期中 Q2</span>\(K_0\) 跟著 OCR 走：\(K_0 = (1 - \sin\phi')\,OCR^{\sin\phi'}\)（<a href="u03.html">單元 3</a>）。另一個常一起考的：LL 較高的黏土壓縮性較高，\(C_c \approx 0.009(LL - 10)\)（<a href="u06.html">單元 6</a>）。開場問題：甲處（w = 30 %）較接近 PL，OCR 較高、較硬。</p>
+
+  <div class="callout example"><div class="ct">例：HW1 S-11（期中 C-1）</div>
+    <p>LL = 35.7、PI = 11.8 → PL = 23.9；\(w_n = 34.2\) → \(LI = (34.2 - 23.9)/11.8 = 0.87\)，接近 1，應是 NC 或輕度過壓密。但同一樣本由 SPT 估得 OCR ≈ 3.2（<a href="u02.html">單元 2</a>）。兩個經驗估計不一致很常見，作答時要寫出來，不要只挑一個。</p>
+  </div>
+
+  <div class="callout pitfall"><div class="ct">易錯</div>
+    <p>① 分母是 PI，不是 LL。② 2020 年把 higher LI 改成 smaller LI，答案整排反過來，先看清楚題目。③ LI &gt; 1 不代表現地是液體：結構完整時仍有強度，重模後才崩解（1.6 節）。</p>
+  </div>
+
+  <div class="quiz" data-answer="1">
+    <div class="qh">小測驗（期中 A-6，2020 版）</div>
+    <div class="qq">Clays with <b>smaller</b> LI typically have ____ OCR, ____ strength, ____ compressibility, and ____ \(K_0\).</div>
+    <div class="opts">
+      <button class="opt">lower、lower、higher、lower</button>
+      <button class="opt">higher、higher、lower、higher</button>
+      <button class="opt">higher、higher、higher、lower</button>
+    </div>
+    <div class="fb">LI 小 → \(w_n\) 接近 PL → 過壓密。OCR、強度、\(K_0\) 都較高，壓縮性較低。第一個選項是「higher LI」的答案。</div>
+  </div>
+  <div class="quiz" data-num="2.48" data-tol="0.01">
+    <div class="qh">小測驗</div>
+    <div class="qq">挪威 Manglerud 快黏土：\(w_n = 40.0\) %、LL = 27.7 %、PL = 19.4 %。LI 是多少？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="LI"><button class="btn">檢查</button></div>
+    <div class="fb">\(LI = (40.0 - 19.4)/(27.7 - 19.4) = 20.6/8.3 = 2.48\)。LI 遠大於 1，對應 SPM 圖的 sensitive 端；這層黏土的靈敏度 \(S_t\) 高達 75–500。</div>
+  </div>
+</section>
+
+<section class="sec" id="s1-5" data-num="1.5" data-short="黏土礦物與活性" data-title="黏土礦物、比表面積與活性">
+  <div class="sec-head"><span class="sec-num">1.5</span><h2>黏土礦物、比表面積與活性</h2></div>
+  <p class="src">出處：L1 講義 p.19–25（Holtz Fig. 4.1–4.10、Yong &amp; Warkentin 比表面積表、Skempton Table 4-1）；期中 A-2；115 期中 Q3</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>黏粒含量相同，為什麼含 montmorillonite 的土比含 kaolinite 的土塑性高很多、遇水會膨脹？（115 期中 Q3，第一次考）</p>
+  </div>
+
+  <p>黏土礦物（clay minerals）是岩石化學風化的產物，和物理風化產生的石英、長石碎屑不同。它們由兩種片狀單元堆成：</p>
+  <ul>
+    <li><b>矽四面體片</b>（silica tetrahedral sheet）：一個 Si 被四個 O 包圍，底部的 O 共用成六角網格，中間留有六角孔洞。示意符號是梯形。</li>
+    <li><b>鋁八面體片</b>（alumina octahedral sheet）：Al（或 Mg）被六個 OH 或 O 包圍。示意符號是矩形。</li>
+  </ul>
+  <p>晶格中的同形取代（isomorphous substitution，如 Al³⁺ 取代 Si⁴⁺）讓顆粒表面帶淨負電，會吸附陽離子和水，形成吸附水層與雙電層（diffuse double layer）。這是黏土「怕水」的根源。</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 660 285" width="660" role="img" aria-label="kaolinite、illite、montmorillonite 的層狀結構">
+      <text x="110" y="28" class="txt" text-anchor="middle">Kaolinite（1:1）</text>
+      <text x="330" y="28" class="txt" text-anchor="middle">Illite（2:1）</text>
+      <text x="550" y="28" class="txt" text-anchor="middle">Montmorillonite（2:1）</text>
+      <!-- kaolinite: Al rect over Si trapezoid, x 45..175 -->
+      <g stroke-width="1.1">
+        <rect x="45" y="44" width="130" height="16" class="s-ink f-gray" fill-opacity="0.3"/>
+        <path d="M55 60 L165 60 L175 76 L45 76 Z" class="s-ink f-surface"/>
+        <rect x="45" y="86" width="130" height="16" class="s-ink f-gray" fill-opacity="0.3"/>
+        <path d="M55 102 L165 102 L175 118 L45 118 Z" class="s-ink f-surface"/>
+        <rect x="45" y="128" width="130" height="16" class="s-ink f-gray" fill-opacity="0.3"/>
+        <path d="M55 144 L165 144 L175 160 L45 160 Z" class="s-ink f-surface"/>
+      </g>
+      <g class="s-blue" stroke-width="1.2" stroke-dasharray="2 2">
+        <line x1="70" y1="77" x2="70" y2="85"/><line x1="100" y1="77" x2="100" y2="85"/><line x1="130" y1="77" x2="130" y2="85"/><line x1="160" y1="77" x2="160" y2="85"/>
+        <line x1="70" y1="119" x2="70" y2="127"/><line x1="100" y1="119" x2="100" y2="127"/><line x1="130" y1="119" x2="130" y2="127"/><line x1="160" y1="119" x2="160" y2="127"/>
+      </g>
+      <g font-size="11"><text x="110" y="56" class="txt" text-anchor="middle" font-size="11">Al</text><text x="110" y="72" class="txt" text-anchor="middle" font-size="11">Si</text></g>
+      <g class="s-ink" stroke-width="1"><line x1="186" y1="44" x2="186" y2="86"/><line x1="182" y1="44" x2="190" y2="44"/><line x1="182" y1="86" x2="190" y2="86"/></g>
+      <text x="194" y="69" class="txt-muted">0.72 nm</text>
+      <!-- illite x 265..395 -->
+      <g stroke-width="1.1">
+        <path d="M265 44 L395 44 L385 60 L275 60 Z" class="s-ink f-surface"/>
+        <rect x="265" y="60" width="130" height="16" class="s-ink f-gray" fill-opacity="0.3"/>
+        <path d="M275 76 L385 76 L395 92 L265 92 Z" class="s-ink f-surface"/>
+        <path d="M265 106 L395 106 L385 122 L275 122 Z" class="s-ink f-surface"/>
+        <rect x="265" y="122" width="130" height="16" class="s-ink f-gray" fill-opacity="0.3"/>
+        <path d="M275 138 L385 138 L395 154 L265 154 Z" class="s-ink f-surface"/>
+      </g>
+      <g class="s-ink f-ink"><circle cx="285" cy="99" r="3.5"/><circle cx="315" cy="99" r="3.5"/><circle cx="345" cy="99" r="3.5"/><circle cx="375" cy="99" r="3.5"/></g>
+      <text x="330" y="56" class="txt" text-anchor="middle" font-size="11">Si</text>
+      <text x="330" y="72" class="txt" text-anchor="middle" font-size="11">Al</text>
+      <text x="330" y="88" class="txt" text-anchor="middle" font-size="11">Si</text>
+      <text x="402" y="103" class="txt">K⁺</text>
+      <!-- montmorillonite x 485..615 -->
+      <g stroke-width="1.1">
+        <path d="M485 44 L615 44 L605 60 L495 60 Z" class="s-ink f-surface"/>
+        <rect x="485" y="60" width="130" height="16" class="s-ink f-gray" fill-opacity="0.3"/>
+        <path d="M495 76 L605 76 L615 92 L485 92 Z" class="s-ink f-surface"/>
+        <rect x="485" y="94" width="130" height="34" class="f-band"/>
+        <path d="M485 130 L615 130 L605 146 L495 146 Z" class="s-ink f-surface"/>
+        <rect x="485" y="146" width="130" height="16" class="s-ink f-gray" fill-opacity="0.3"/>
+        <path d="M495 162 L605 162 L615 178 L485 178 Z" class="s-ink f-surface"/>
+      </g>
+      <text x="550" y="116" class="txt-blue" text-anchor="middle" font-size="12">nH₂O＋可交換陽離子</text>
+      <text x="550" y="56" class="txt" text-anchor="middle" font-size="11">Si</text>
+      <text x="550" y="72" class="txt" text-anchor="middle" font-size="11">Al</text>
+      <text x="550" y="88" class="txt" text-anchor="middle" font-size="11">Si</text>
+      <text x="110" y="206" class="txt" text-anchor="middle">層間：氫鍵（強）</text>
+      <text x="330" y="206" class="txt" text-anchor="middle">層間：K⁺ 嵌入六角孔（中）</text>
+      <text x="550" y="206" class="txt" text-anchor="middle">層間：凡得瓦力（弱）</text>
+      <text x="110" y="228" class="txt-muted" text-anchor="middle">比表面積 0.015 km²/kg</text>
+      <text x="330" y="228" class="txt-muted" text-anchor="middle">比表面積 0.08 km²/kg</text>
+      <text x="550" y="228" class="txt-muted" text-anchor="middle">比表面積 0.8 km²/kg</text>
+      <text x="110" y="250" class="txt-muted" text-anchor="middle">活性 A ≈ 0.3–0.5</text>
+      <text x="330" y="250" class="txt-muted" text-anchor="middle">活性 A ≈ 0.5–1.3</text>
+      <text x="550" y="250" class="txt-muted" text-anchor="middle">Na 型 A ≈ 4–7</text>
+      <text x="110" y="274" class="txt-blue" text-anchor="middle">最穩定、不膨脹</text>
+      <text x="330" y="274" class="txt-blue" text-anchor="middle">膨脹性低</text>
+      <text x="550" y="274" class="txt-red" text-anchor="middle">水進入層間 → 膨脹</text>
+    </svg>
+    <figcaption>梯形是矽片、矩形是鋁片。Kaolinite 一層矽配一層鋁，層間氫鍵把水擋在外面；illite 和 montmorillonite 都是兩層矽夾一層鋁，差別在層間靠什麼黏住。</figcaption>
+  </figure>
+
+  <div class="tablewrap"><table class="data">
+    <tr><th>礦物</th><th>結構與層間鍵</th><th>厚度</th><th>比表面積</th><th>活性 A</th><th>工程行為</th></tr>
+    <tr><td>Kaolinite 高嶺石</td><td>1:1，氫鍵</td><td>50–2000 nm（單層 0.72 nm）</td><td>0.015 km²/kg</td><td>0.3–0.5</td><td>塑性、膨脹性低，最穩定</td></tr>
+    <tr><td>Illite 伊萊石</td><td>2:1，K⁺ 剛好嵌入矽片的六角孔</td><td>30 nm</td><td>0.08 km²/kg</td><td>0.5–1.3</td><td>介於兩者之間</td></tr>
+    <tr class="hl"><td>Montmorillonite 蒙脫石</td><td>2:1，只有凡得瓦力與可交換陽離子</td><td>約 3 nm（單層 0.96 nm）</td><td>0.8 km²/kg</td><td>Na 型 4–7、Ca 型 1.5</td><td>LL、PI 高，遇水膨脹、乾縮，壓縮性高；皂土（bentonite）的主成分</td></tr>
+  </table></div>
+
+  <h3>比表面積：水為什麼對黏土這麼重要</h3>
+  <p>比表面積（specific surface）是單位質量（或體積）的表面積。吸附水層厚度大致固定（數 nm）：對很厚的 kaolinite 晶體只是一層薄殼，對約 1 nm 厚的 Na-montmorillonite 薄片，水層比顆粒本身還厚，整塊土的行為幾乎由水層控制。比表面積越大，同樣黏粒含量能吸住的水越多，LL、PI 就越高。</p>
+
+  <h3>活性：把「黏土多少」和「哪一種黏土」分開</h3>
+  <div class="eqbox">\[ A = \frac{PI}{\text{clay fraction}\ (&lt; 2\,\mu\text{m},\ \%)} \]</div>
+  <p>PI 同時受黏土含量和礦物種類影響；除以黏粒含量後，A 主要反映礦物種類（Skempton 1953）。分級：\(A &lt; 0.75\) 非活性（inactive），0.75–1.25 正常（normal），\(&gt; 1.25\) 活性（active），活性高代表膨脹、收縮潛能高。</p>
+
+  <div class="callout example"><div class="ct">115 期中 Q3(b) 的一句話答案</div>
+    <p><i>Montmorillonite consists of very thin 2:1 sheets held together only by weak van der Waals forces, so water can enter between the layers; its specific surface is much larger and it adsorbs far more double-layer water, giving a higher LL and PI.</i></p>
+    <p>卷面只寫「鍵結為凡得瓦力」也拿到分，但「水進入層間 → 比表面積大、吸附水多 → 塑性高」這條因果鏈寫完整最安全。</p>
+  </div>
+
+  <div class="callout pitfall"><div class="ct">易錯</div>
+    <p>① 活性的分母是 &lt; 2 μm 的黏粒含量，不是 USCS 的細料（&lt; 0.075 mm）。② PI 高不等於活性高：PI 高可能只是黏土多。③ 單位：0.8 km²/kg = 800 m²/g。</p>
+  </div>
+
+  <div class="quiz" data-answer="1">
+    <div class="qh">小測驗（115 期中 Q3a）</div>
+    <div class="qq">Which clay mineral generally has both a higher liquid limit and a greater swelling potential?</div>
+    <div class="opts">
+      <button class="opt">kaolinite</button>
+      <button class="opt">montmorillonite</button>
+    </div>
+    <div class="fb">Montmorillonite：2:1、層間只有凡得瓦力，水能進入層間，比表面積約為 kaolinite 的 50 倍。</div>
+  </div>
+  <div class="quiz" data-num="1.5" data-tol="0.01">
+    <div class="qh">小測驗</div>
+    <div class="qq">某黏土 PI = 60 %，&lt; 2 μm 含量 40 %。活性 A 是多少？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="A"><button class="btn">檢查</button></div>
+    <div class="fb">\(A = 60/40 = 1.5 &gt; 1.25\)，屬活性黏土，數值接近 Ca-montmorillonite，膨脹潛能高。</div>
+  </div>
+</section>
+
+<section class="sec" id="s1-6" data-num="1.6" data-short="OCR 與敏感土" data-title="OCR 的直覺與敏感黏土">
+  <div class="sec-head"><span class="sec-num">1.6</span><h2>OCR 的直覺與敏感黏土</h2></div>
+  <p class="src">出處：L1 講義 p.17、26–29（SPM Fig. 2-1、Bjerrum 1954 挪威黏土、London clay、加拿大敏感黏土）；期中 A-7、A-8、A-9、A-14</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>考卷給兩張黏土剖面：左圖 \(w_n\) 介於 PL 與 LL 之間，右圖 \(w_n\) 等於甚至超過 LL。哪一個 OCR 較高？哪一個是敏感黏土？</p>
+  </div>
+
+  <h3>過壓密比</h3>
+  <div class="eqbox">\[ OCR = \frac{\sigma'_p}{\sigma'_{v0}} \]</div>
+  <p>\(\sigma'_p\) 是預壓密應力（preconsolidation stress），土層歷史上承受過的最大垂直有效應力；\(\sigma'_{v0}\) 是現在的垂直有效應力。OCR = 1 是正常壓密（NC），略大於 1（約 1–3）是輕度過壓密（LOC），很大是重度過壓密（HOC）。成因<span class="xtag">期中 A-14</span>：覆土侵蝕或開挖、冰河消退、地下水位變動、乾縮、老化（aging）與膠結。單元 6 會從 e–log σ′ 曲線正式求 \(\sigma'_p\)。</p>
+
+  <div class="callout intuition"><div class="ct">為什麼 OCR 通常隨深度遞減</div>
+    <p>侵蝕移除一層覆土，等於所有深度都卸掉同一個 \(\Delta\sigma'\)，所以 \(\sigma'_p - \sigma'_{v0}\) 是定值。淺處 \(\sigma'_{v0}\) 小，比值大；深處比值趨近 1。例：卸掉 100 kPa、\(\gamma' = 10.19\) kN/m³，z = 5 m 處 OCR = (51 + 100)/51 = 2.96，z = 20 m 處只剩 1.49。這就是期中 A-9 判斷題「OCR typically decreases with depth」是對的原因。老化造成的 OCR 則大致固定，乾縮造成的分布不規則。</p>
+  </div>
+
+  <h3>四個現地剖面</h3>
+  <div class="tablewrap"><table class="data">
+    <tr><th>場址</th><th>\(w_n\) 與 Atterberg 限度</th><th>LI</th><th>特徵</th></tr>
+    <tr><td>Drammen（挪威）</td><td>\(w_n \approx\) LL</td><td>≈ 1</td><td>NC；十字片剪強度隨深度線性增加</td></tr>
+    <tr><td>Manglerud（Oslo）</td><td>\(w_n\) 40 % &gt; LL 27.7 %</td><td>≈ 2.5</td><td>extra quick clay，\(S_t\) = 75–500</td></tr>
+    <tr><td>London clay</td><td>\(w_n\) 貼著 PL（25–30 %），LL 70–85 %</td><td>≈ 0</td><td>HOC；\(s_u\) 約 100 → 400+ kPa，\(m_v\) 很小</td></tr>
+    <tr><td>加拿大海相黏土</td><td>\(w_n\) 70–80 % &gt; LL 60–70 %</td><td>&gt; 1</td><td>\(S_t\) = 12–150，鹽分 0.2–3.4 g/L（海水約 35），\(\sigma'_p\) 仍高於 \(\sigma'_{v0}\)</td></tr>
+  </table></div>
+
+  <h3>敏感黏土</h3>
+  <p>靈敏度（sensitivity）是<b>同一含水量</b>下不擾動與完全重模的不排水強度比：</p>
+  <div class="eqbox">\[ S_t = \frac{s_u(\text{undisturbed})}{s_u(\text{remolded})} \]</div>
+  <p>海相黏土沉積時形成開放的絮凝結構（flocculated structure）；之後孔隙水的鹽分被淡水淋濾（leaching），顆粒間斥力增加，結構卻仍撐著高含水量。一經擾動，結構崩解、像液體一樣流動，這就是快黏土（quick clay），北歐與加拿大大規模流動性滑坍的元兇。<b>低鹽分＋高 LI＋高 \(S_t\)</b> 是典型組合<span class="xtag">期中 A-8</span>。</p>
+
+  <div class="callout example"><div class="ct">考古：兩個黏土場址比較<span class="xtag">期中 A-7</span></div>
+    <p>左圖 \(0 &lt; LI &lt; 1\)，右圖 \(LI \ge 1\)（Holtz Fig. 7.11 加拿大黏土）。問法在 OCR、sensitive、\(s_u\)、engineering behaviors 之間輪替，規則固定：<b>OCR 高、\(s_u\) 高、工程性質好 → 左；sensitive → 右</b>。</p>
+  </div>
+
+  <div class="callout pitfall"><div class="ct">易錯</div>
+    <p>① \(S_t\) 是不擾動／重模（同含水量、不同結構），不是同一試體的 peak／residual。② 加拿大敏感黏土 LI &gt; 1，\(\sigma'_p\) 卻高於 \(\sigma'_{v0}\)：這種「過壓密」來自老化與膠結（quasi-preconsolidation），不是真的卸過載。所以 SPM 圖的 sensitive 段畫成虛線，LI 與 OCR 只是經驗趨勢。</p>
+  </div>
+
+  <div class="quiz" data-answer="1">
+    <div class="qh">小測驗（期中 A-7）</div>
+    <div class="qq">左場址 \(w_n\) 介於 PL 與 LL 之間；右場址 \(w_n\) 大多高於 LL。Which site has sensitive clays? Which site has higher undrained shear strength?</div>
+    <div class="opts">
+      <button class="opt">sensitive：左；higher \(s_u\)：右</button>
+      <button class="opt">sensitive：右；higher \(s_u\)：左</button>
+      <button class="opt">兩題都是右</button>
+    </div>
+    <div class="fb">右邊 \(LI \ge 1\)，擾動後變成液態 → sensitive。左邊 LI 較低、OCR 較高 → \(s_u\) 較高、工程性質較好。</div>
+  </div>
+  <div class="quiz" data-num="3" data-tol="0.01">
+    <div class="qh">小測驗</div>
+    <div class="qq">一黏土層因侵蝕卸掉 100 kPa 的有效覆土應力。現在 \(\sigma'_{v0} = 50\) kPa 的深度，OCR 是多少？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="OCR"><button class="btn">檢查</button></div>
+    <div class="fb">\(\sigma'_p = 50 + 100 = 150\) kPa，\(OCR = 150/50 = 3\)。同一層在 \(\sigma'_{v0} = 200\) kPa 處只有 1.5。</div>
+  </div>
+</section>
+
+<section class="sec" id="s1-7" data-num="1.7" data-short="綜合練習" data-title="綜合練習">
+  <div class="sec-head"><span class="sec-num">1.7</span><h2>綜合練習</h2></div>
+  <p class="src">出處：期中 A-1、A-3、A-6、A-7、C-1；115 期中 Q1–Q3</p>
+
+  <div class="quiz" data-answer="0">
+    <div class="qh">綜合題 1（期中 A-1、115 期中 Q1）</div>
+    <div class="qq">(a) The most important index property for clay is ____. (b) The most important index property for sand is ____.</div>
+    <div class="opts">
+      <button class="opt">(a) liquidity index LI　(b) relative density \(D_r\)</button>
+      <button class="opt">(a) plasticity index PI　(b) coefficient of uniformity \(C_u\)</button>
+      <button class="opt">(a) liquid limit LL　(b) void ratio e</button>
+    </div>
+    <div class="fb">黏土看「含水量在 PL 與 LL 之間的位置」，LI 同時反映含水量與塑性；砂看「在最鬆與最密之間的位置」，\(D_r\) 把 e 正規化。115 年順序是先 clay 後 sand，和歷屆相反。</div>
+  </div>
+  <div class="quiz" data-num="0.286" data-tol="0.03">
+    <div class="qh">綜合題 2（期中 C-1，S-15）</div>
+    <div class="qq">粉土樣本 S-15：LL = 24.4、PI = 2.8、\(w_n\) = 22.4 %。LI 是多少？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="LI"><button class="btn">檢查</button></div>
+    <div class="fb">PL = 24.4 − 2.8 = 21.6，\(LI = (22.4 - 21.6)/2.8 = 0.29\)。PI 只有 2.8，LL、PL 讀錯 1 % 就會讓 LI 大幅改變，所以粉土的黏土參數只能當參考。</div>
+  </div>
+  <div class="quiz" data-answer="2">
+    <div class="qh">綜合題 3（期中 A-3）</div>
+    <div class="qq">五種土中，Soil 3 的 LL = 124、PI = 77，幾乎全是細料；Soil 5 是含礫、粒徑跨度很寬的 NP 粗粒土。Which soil tends to swell if we add a lot of water, and which has the best engineering behaviors?</div>
+    <div class="opts">
+      <button class="opt">swell：Soil 5；best：Soil 3</button>
+      <button class="opt">兩者都是 Soil 3</button>
+      <button class="opt">swell：Soil 3；best：Soil 5</button>
+    </div>
+    <div class="fb">Soil 3 是 CH，PI 極高，可能含 montmorillonite，吸水膨脹、變形最大。Soil 5 是良級配粗粒土，互鎖好、強度高、壓縮性低。</div>
+  </div>
+  <div class="callout link"><div class="ct">考前複習</div>
+    <p>考古題與詳解：<a href="../midterm.html#a1">A-1 Dr 與 LI</a>、<a href="../midterm.html#a3">A-3 粒徑分布曲線</a>、<a href="../midterm.html#a5">A-5 Silt</a>、<a href="../midterm.html#a6">A-6 LI 與黏土性質</a>、<a href="../midterm.html#a7">A-7 兩個黏土場址</a>、<a href="../midterm.html#a8">A-8 Sensitive clay</a>、<a href="../midterm.html#c1">C-1 HW1 SPT 鑽孔資料</a>。今年的考法見 <a href="../midterm.html#m2026">115 期中考</a>，公式在 <a href="../midterm.html#formulas">期中考公式</a>。</p>
+  </div>
+  <div class="callout link"><div class="ct">下一步</div>
+    <p>砂取不到不擾動試體，\(D_r\)、\(\phi'\) 要從現地試驗反推；黏土的 OCR、\(s_u\) 也能用 CPTu 估。下一單元處理 SPT 的 \(N_{60}\)、\((N_1)_{60}\) 修正，以及 CPTu 的 \(q_t\)、\(Q_{tn}\)、\(I_c\)。</p>
+  </div>
+</section>
+
+</main>
+<div class="pager-wrap"><nav class="pager">
+  <a class="next" href="../units/u02.html"><span class="dir">單元 2 →</span>現地試驗：SPT 與 CPT</a>
+</nav></div>
+<footer class="site">Intermediate Soil Mechanics · Personal Study Notes · From Prof. Jianye Ching 2026 Slides、Homework and Past Exams</footer>
+
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/katex/auto-render.min.js"></script>
+<script src="../assets/plot.js"></script>
+<script src="../assets/common.js"></script>
+<script src="../assets/widgets/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. 應力狀態、K0 與應力路徑 · Intermediate Soil Mechanics</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="u03" data-root="../" data-title="3. 應力路徑">
+
+<main>
+
+<header class="hero" id="top">
+  <div class="eyebrow">Part 2 應力與砂土強度 · 單元 3 · Stress States, K0 and Stress Paths</div>
+  <h1>應力狀態、K0 與應力路徑</h1>
+  <p class="lede"><b>同一個砂、同一條破壞線，加載方式不同，破壞時的 σ′₁ 可以差好幾倍。</b>這個單元建立描述應力的三件工具：Mohr 圓與極點看一點上各方向的應力；p–q 圖把每個 Mohr 圓縮成一個點，連起來就是應力路徑；K0 告訴你路徑從哪裡出發。有了這三件，就能預測一個現地元素會怎麼走到破壞。</p>
+  <div class="callout question"><div class="ct">這個單元要回答</div><p>已知現地 \(\sigma'_{v0}\)、K0 與 \(\phi'\)，分別「加垂直應力」「減水平應力」「加水平應力」時，破壞時的 \(\sigma'_1\)、\(\sigma'_3\) 各是多少？</p></div>
+
+  <h3>讀完這個單元，你應該能夠</h3>
+  <ol class="goals">
+    <li>用 Jaky 式與 \(K_0 = (1-\sin\phi')\,OCR^{\sin\phi'}\) 估 K0，算現地水平有效應力</li>
+    <li>由 Mohr 圓與極點找出任一平面上的應力，以及破壞面的方向</li>
+    <li>由三軸破壞資料求 \(\phi'\)，換算 Kf 線的 α（\(\tan\alpha = \sin\phi'\)）與 K0 線的 β</li>
+    <li>畫 TC、TE 的加載與卸載、K0 壓縮的應力路徑，寫出 loading type 名稱，求破壞應力</li>
+    <li>判斷堤防、開挖、樁側的元素屬於 compression、extension 或 DSS，並說明 b 值為什麼讓 TE 的 \(\phi'\) 較大</li>
+  </ol>
+
+  <h3>和前後單元的關係</h3>
+  <div class="grid2">
+    <a class="card" href="../units/u02.html"><h4>上一單元 · 現地試驗：SPT 與 CPT</h4><p>SPT、CPT 都用 \(\sigma'_{v0}\) 正規化。這個單元補上水平應力 \(K_0\sigma'_{v0}\)，以及 \(\phi'\) 怎麼從破壞應力算出來。</p></a>
+    <a class="card" href="../units/u04.html"><h4>下一單元 · 砂土強度：摩擦、鎖合與剪脹</h4><p>這裡把 \(\phi'\) 當成已知，只看路徑怎麼走到 Kf 線。下一單元問 \(\phi'\) 本身從哪裡來，為什麼隨密度與圍壓改變。</p></a>
+  </div>
+  <div class="callout pitfall"><div class="ct">符號提醒</div>
+    <p>單元 3–10 用 MIT（Lambe）記號：\(p = (\sigma_1+\sigma_3)/2\)、\(q = (\sigma_1-\sigma_3)/2\)，正好是 Mohr 圓的圓心與半徑。三軸問題常寫成 \(p = (\sigma_v+\sigma_h)/2\)、\(q = (\sigma_v-\sigma_h)/2\)，所以 \(q &lt; 0\) 代表 \(\sigma_h &gt; \sigma_v\)（伸張側）。單元 4 的 Bolton 式與單元 11 起的 CSSM 用三維平均應力 \(p' = (\sigma'_1+\sigma'_2+\sigma'_3)/3\)，數值不同，不能混用。</p>
+  </div>
+</header>
+
+<section class="sec" id="s3-1" data-num="3.1" data-short="地層應力與 K0" data-title="地層應力與靜止土壓力係數 K0">
+  <div class="sec-head"><span class="sec-num">3.1</span><h2>地層應力與靜止土壓力係數 K0</h2></div>
+  <p class="src">出處：L3 講義 p.2–5（Lambe Fig. 8.2、8.3、Table 8.1；Kulhawy &amp; Mayne Fig. 3-2、3-3、3-25）、p.13；期中 B-3、A-14、115 Q8</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>地表水平、沒有外加荷重時，\(\sigma'_{v0}\) 用上覆土重就能算。\(\sigma'_{h0}\) 呢？</p>
+  </div>
+
+  <p>土是顆粒系統。土力學說的「應力」是<b>平均應力</b>：取一個遠大於粒徑的面 \(a\times a\)，把穿過它的接觸力加總，再除以包含孔隙在內的整個面積。顆粒接觸點的面積極小，真正的接觸應力可以非常大，例如 60 mm 礫石在 70 kPa 下每個接觸點約受 130 N（Lambe Table 8.1）。這是單元 4 顆粒破碎的根源。乾土的平均應力就是有效應力。</p>
+  <p>垂直應力由平衡求得：\(\sigma_v = \int_0^z \gamma\,dz\)，水位以下用有效單位重 \(\gamma' = \gamma_{sat}-\gamma_w\)。水平應力是靜不定量，<b>不能直接算</b>，只能用側向應變為零時的比值來描述：</p>
+  <div class="eqbox">\[ K_0 = \frac{\sigma'_{h0}}{\sigma'_{v0}},\qquad K_{0,nc} \approx 1-\sin\phi',\qquad K_0 = (1-\sin\phi')\,OCR^{\sin\phi'} \]</div>
+
+  <h3>為什麼 OC 土的 K0 比較大</h3>
+  <p>初次加載（virgin loading）沿斜率 \(K_{0,nc}\) 的直線 O→A→B。從 B 卸載時，垂直應力降得快，水平應力被「鎖住」降得慢，所以在同一個 \(\sigma'_v\) 下，C 的水平應力比 A 大。卸載愈多，K0 愈大，可以超過 1，上限是被動破壞線 \(\sigma'_h = K_p\sigma'_v\)。再加載時走另一條較平的路，加卸載形成遲滯迴圈（3.5）。</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 560 300" width="560" role="img" aria-label="σ′v–σ′h 平面上的初次加載與卸載">
+<g class="s-ink" fill="none" stroke-width="1.3"><line x1="60" y1="18" x2="60" y2="260"/><line x1="60" y1="260" x2="540" y2="260"/></g>
+<text x="20" y="30" class="txt">σ′h</text><text x="505" y="284" class="txt">σ′v</text><text x="48" y="278" class="txt">O</text>
+<line x1="60" y1="260" x2="140" y2="20" class="s-red" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="144" y="28" class="txt-red">被動破壞 σ′h = Kp σ′v</text>
+<line x1="60" y1="260" x2="295" y2="25" class="s-gray" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="234" y="76" class="txt-muted" text-anchor="end">K₀ = 1</text>
+<line x1="60" y1="260" x2="460" y2="60" class="s-ink" stroke-width="2"/>
+<path d="M210.0 185.0 L203.8 192.6 L200.1 185.4 Z" class="f-ink"/>
+<path d="M400.0 90.0 L393.8 97.6 L390.1 90.4 Z" class="f-ink"/>
+<text x="310" y="200" class="txt">初次加載：斜率 K₀,nc ≈ 1 − sin φ′</text>
+<path d="M460.0 60.0 C443.3 63.7, 393.3 73.7, 360.0 82.0 C326.7 90.3, 290.0 101.2, 260.0 110.0 C230.0 118.8, 203.3 128.3, 180.0 135.0 C156.7 141.7, 130.0 147.5, 120.0 150.0" class="s-blue" fill="none" stroke-width="2.2"/>
+<path d="M340.0 87.5 L347.7 81.3 L349.7 89.1 Z" class="f-blue"/>
+<path d="M170.0 138.0 L177.4 131.4 L179.8 139.1 Z" class="f-blue"/>
+<circle cx="260" cy="160" r="4" class="s-ink f-surface" stroke-width="1.3"/>
+<text x="264" y="180" class="txt">A</text>
+<circle cx="460" cy="60" r="4" class="s-ink f-surface" stroke-width="1.3"/>
+<text x="468" y="56" class="txt">B</text>
+<circle cx="260" cy="110" r="4" class="s-ink f-surface" stroke-width="1.3"/>
+<text x="254" y="100" class="txt">C</text>
+<circle cx="120" cy="150" r="4" class="s-ink f-surface" stroke-width="1.3"/>
+<text x="134" y="172" class="txt">D</text>
+<line x1="260" y1="155" x2="260" y2="115" class="s-gray" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="452" y="48" class="txt-blue" text-anchor="end">卸載：σ′v 降得快，σ′h 被鎖住</text>
+</svg>
+    <figcaption>Kulhawy &amp; Mayne Fig. 3-2 的概念圖。卸載路徑 B→C→D 在初次加載線上方，所以 OC 土的 \(K_0\) 大於 \(K_{0,nc}\)。</figcaption>
+  </figure>
+
+  <p>K0 也和 \(\phi'\) 有關：\(\phi'\) 愈大，顆粒愈能自己撐住，側推力愈小。</p>
+  <div class="tablewrap"><table class="data">
+    <tr><th>土壤</th><th class="num">\(\phi'\)</th><th class="num">\(K_{0,nc} \approx 1-\sin\phi'\)</th></tr>
+    <tr><td>礫石、砂</td><td class="num">35°–40°</td><td class="num">0.36–0.43</td></tr>
+    <tr><td>黏土、粉土</td><td class="num">20°–25°</td><td class="num">0.58–0.66</td></tr>
+  </table></div>
+  <p>Kulhawy &amp; Mayne 的 124 筆資料迴歸得 \(K_{0,nc} = 0.97(1-\sin\phi'_{tc})\)，誤差約 ±0.1。若把土當彈性體，\(K_0 = \mu'/(1-\mu')\)，\(\mu' = 1/3\) 時為 0.5，但土不是彈性材料，這只能粗估。</p>
+
+  <div class="callout example"><div class="ct">例：B-3（七年都考）與 115 Q8 <span class="xtag">期中 B-3</span> <span class="xtag">115 Q8</span></div>
+    <p>B-3：\(\phi' = 30°\)、OCR = 4，水位在地表、\(\gamma_{sat} = 20\) kN/m³，深 5 m。</p>
+    <p>\(K_0 = (1-0.5)\times 4^{0.5} = 1.0\)；\(\sigma'_{v0} = 5\times(20-9.81) = 50.95\) kPa；\(\sigma'_{h0} = K_0\sigma'_{v0} = 50.95\) kPa。深 2 m 的版本是 20.38 kPa。</p>
+    <p>115 Q8 把 OCR 改成 9：\(K_0 = 0.5\times 9^{0.5} = 1.5\)，水平應力大於垂直應力，這就是 A-14 說的重度 OC 土 \(K_0 &gt; 1\)。</p>
+  </div>
+
+  <div class="callout pitfall"><div class="ct">易錯</div>
+    <p>① K0 只能乘在<b>有效應力</b>上：\(\sigma_h = K_0\sigma'_v + u\)，不能寫 \(\sigma_h = K_0\sigma_v\)。水壓各方向相等，沒有側向係數可言。② 高 \(\phi'\) → K0 低，不要記反。③ K0 不是材料常數，同一種砂 NC 與 OC 差很多。</p>
+  </div>
+
+  <div class="quiz" data-num="20.38" data-tol="0.01">
+    <div class="qh">小測驗</div>
+    <div class="qq">\(\phi' = 30°\)、OCR = 4 的土，水位在地表，\(\gamma_{sat} = 20\) kN/m³，\(\gamma_w = 9.81\)。深 2 m 處的 \(\sigma'_{h0}\) 是多少 kPa？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="σ′h0 (kPa)"><button class="btn">檢查</button></div>
+    <div class="fb">\(K_0 = 0.5\times 4^{0.5} = 1\)，\(\sigma'_{v0} = 2\times 10.19 = 20.38\)，所以 \(\sigma'_{h0} = 20.38\) kPa（B-3 2019–2023 的版本）。若用 \(\sigma_v\) 乘 K0 會得到 40，錯。</div>
+  </div>
+</section>
+
+<section class="sec" id="s3-2" data-num="3.2" data-short="Mohr 圓與極點" data-title="Mohr 圓與極點">
+  <div class="sec-head"><span class="sec-num">3.2</span><h2>Mohr 圓與極點</h2></div>
+  <p class="src">出處：L3 講義 p.6（Lambe Fig. 8.9）、p.16–17（Fig. Ex. 10.6、Ex. 10.9）；同學補充頁（K0 狀態的極點）</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>三軸試體破壞時，哪一個方向的面上剪應力最「危險」？那個面和水平面夾幾度？</p>
+  </div>
+
+  <p>取一個三角形微元素做力平衡，與 \(\sigma_1\) 作用面夾 θ 的平面上（Lambe 式 8.6、8.7，θ 由 \(\sigma_1\) 方向逆時針量，壓為正）：</p>
+  <div class="eqbox">\[ \sigma_\theta = \frac{\sigma_1+\sigma_3}{2} + \frac{\sigma_1-\sigma_3}{2}\cos 2\theta,\qquad \tau_\theta = \frac{\sigma_1-\sigma_3}{2}\sin 2\theta \]</div>
+  <p>這就是圓心 \((\sigma_1+\sigma_3)/2\)、半徑 \((\sigma_1-\sigma_3)/2\) 的圓。實際平面轉 θ，圓上要轉 2θ。</p>
+
+  <h3>極點：在圖上直接讀方向</h3>
+  <ol class="steps">
+    <li>找一個已知方向與應力的平面，例如三軸試體的水平面，上面是 \((\sigma'_1, 0)\)。</li>
+    <li>從這一點畫一條平行於該平面的線（水平線），與圓的另一個交點就是<b>極點</b>（pole）。三軸壓縮時極點在 \((\sigma'_3, 0)\)。</li>
+    <li>從極點畫平行於任一平面的線，交圓處就是那個面上的 \((\sigma, \tau)\)。不必再把角度加倍。</li>
+  </ol>
+  <figure class="diagram">
+    <svg viewBox="0 0 560 290" width="560" role="img" aria-label="破壞時的 Mohr 圓、極點與破壞面方向">
+<g class="s-ink" fill="none" stroke-width="1.3"><line x1="50" y1="18" x2="50" y2="250"/><line x1="50" y1="250" x2="545" y2="250"/></g>
+<text x="22" y="30" class="txt">τ</text><text x="522" y="274" class="txt">σ′</text>
+<line x1="50" y1="250" x2="446.0" y2="21.4" class="s-red" stroke-width="1.8"/>
+<text x="385" y="80" class="txt-red">τ = σ′ tan φ′（φ′ = 30°）</text>
+<path d="M170.0 250 A120 120 0 0 1 410.0 250" class="s-blue" fill="none" stroke-width="2"/>
+<line x1="290.0" y1="250" x2="230.0" y2="146.1" class="s-gray" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="170.0" y1="250" x2="230.0" y2="146.1" class="s-ink" stroke-width="1.8"/>
+<path d="M204.0 250 A34 34 0 0 0 187.0 220.6" class="s-ink" fill="none" stroke-width="1.1"/>
+<text x="208.0" y="238" class="txt">60°</text>
+<path d="M312.0 250 A22 22 0 0 0 279.0 230.9" class="s-gray" fill="none" stroke-width="1.1"/>
+<text x="310.0" y="226" class="txt-muted">2θ = 120°</text>
+<rect x="166.0" y="246" width="8" height="8" class="s-ink f-ink"/>
+<text x="162.0" y="240" class="txt" text-anchor="end">極點 P</text>
+<circle cx="230.0" cy="146.1" r="4.5" class="s-red f-red"/>
+<text x="222.0" y="138.1" class="txt-red" text-anchor="end">破壞面上 (150, 86.6)</text>
+<circle cx="410.0" cy="250" r="4" class="s-ink f-surface" stroke-width="1.3"/>
+<text x="170.0" y="270" class="txt" text-anchor="middle">σ′₃ = 100</text><text x="290.0" y="270" class="txt-muted" text-anchor="middle">200</text><text x="410.0" y="270" class="txt" text-anchor="middle">σ′₁ = 300</text>
+</svg>
+    <figcaption>\(\sigma'_3 = 100\)、\(\sigma'_1 = 300\) kPa 剛好碰到 \(\phi' = 30°\) 的包絡線。從極點 P 連到切點的線與水平夾 60°，所以破壞面與大主應力作用面夾 \(\theta_{cr} = 45° + \phi'/2\)；圓心角是 2θ = 120°。</figcaption>
+  </figure>
+
+  <p>極點在後面幾種情況特別有用：</p>
+  <div class="tablewrap"><table class="data">
+    <tr><th>情況</th><th>極點告訴你的事</th></tr>
+    <tr><td>現地 K0 狀態</td><td>\(\sigma'_{v0}\) 作用在水平面上，極點在 \((\sigma'_{h0}, 0)\)</td></tr>
+    <tr><td>直剪（Fig. Ex. 10.6）</td><td>初始極點在 \(\sigma_{3o}\)；破壞時假設水平面就是破壞面，用極點找出主應力面已經<b>旋轉</b>，說明直剪的應力狀態難控制</td></tr>
+    <tr><td>DSS（Fig. Ex. 10.9）</td><td>破壞時的最大傾角面不是水平面，所以水平面上的 \(\tau_{hv}/\sigma'_v &lt; \tan\phi'\)</td></tr>
+  </table></div>
+
+  <div class="quiz" data-num="250" data-tol="0.005">
+    <div class="qh">小測驗</div>
+    <div class="qq">\(\sigma'_1 = 300\)、\(\sigma'_3 = 100\) kPa。與 \(\sigma'_1\) 作用面夾 θ = 30° 的平面上，正應力 \(\sigma'_\theta\) 是多少 kPa？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="σ′θ (kPa)"><button class="btn">檢查</button></div>
+    <div class="fb">\(\sigma'_\theta = 200 + 100\cos 60° = 250\) kPa，\(\tau_\theta = 100\sin 60° = 86.6\) kPa。注意是 \(\cos 2\theta\)，直接代 \(\cos 30°\) 會得 286.6。</div>
+  </div>
+</section>
+
+<section class="sec" id="s3-3" data-num="3.3" data-short="Mohr-Coulomb" data-title="Mohr-Coulomb 破壞準則">
+  <div class="sec-head"><span class="sec-num">3.3</span><h2>Mohr-Coulomb 破壞準則</h2></div>
+  <p class="src">出處：L3 講義 p.7–8（Lambe Fig. 11.2、11.3、Example 11.1）；期中 B-5、115 Q14</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>四組三軸試驗的破壞圓畫在一起，要怎麼濃縮成一個 \(\phi'\)？乾砂的擬合直線有截距，代表乾砂有凝聚力嗎？</p>
+  </div>
+
+  <p>Mohr 認為破壞發生在某個面上的剪應力達到該面正應力的函數 \(\tau_{ff} = f(\sigma_{ff})\)，也就是破壞圓的包絡線。Coulomb 把它線性化成 \(\tau_{ff} = c + \sigma_{ff}\tan\phi\)。對 \(c = 0\) 的砂，破壞圓與過原點的直線相切，幾何上 \(\sin\phi'\) 等於半徑除以圓心座標：</p>
+  <div class="eqbox">\[ \frac{\sigma'_{1f}}{\sigma'_{3f}} = \tan^2\!\left(45°+\frac{\phi'}{2}\right) = \frac{1+\sin\phi'}{1-\sin\phi'},\qquad \sin\phi' = \frac{R-1}{R+1},\qquad \theta_{cr} = 45°+\frac{\phi'}{2} \]</div>
+
+  <details class="derive"><summary>推導：主應力比與 φ′ 的關係</summary><div class="body">
+    <ol class="steps">
+      <li>破壞圓圓心 \(p = (\sigma'_1+\sigma'_3)/2\)、半徑 \(q = (\sigma'_1-\sigma'_3)/2\)。</li>
+      <li>過原點的包絡線與圓相切，切點、圓心、原點構成直角三角形：\(\sin\phi' = q/p = (\sigma'_1-\sigma'_3)/(\sigma'_1+\sigma'_3)\)。</li>
+      <li>令 \(R = \sigma'_1/\sigma'_3\)，分子分母同除 \(\sigma'_3\)：\(\sin\phi' = (R-1)/(R+1)\)，反解 \(R = (1+\sin\phi')/(1-\sin\phi') = \tan^2(45°+\phi'/2)\)。</li>
+    </ol>
+  </div></details>
+
+  <div class="callout example"><div class="ct">例：Lambe Example 11.1（緊密良級配粗石英砂）</div>
+    <div class="tablewrap"><table class="data">
+      <tr><th class="num">\(\sigma'_{3f}\) (kPa)</th><th class="num">\(\sigma'_{1f}\) (kPa)</th><th class="num">R</th></tr>
+      <tr><td class="num">103</td><td class="num">524</td><td class="num">5.09</td></tr>
+      <tr><td class="num">207</td><td class="num">1020</td><td class="num">4.93</td></tr>
+      <tr><td class="num">414</td><td class="num">2151</td><td class="num">5.20</td></tr>
+      <tr><td class="num">827</td><td class="num">4171</td><td class="num">5.04</td></tr>
+    </table></div>
+    <p>四組 \(\phi'\) 介於 41.5° 到 42.6°，平均 42.1°；畫圓作切線也得約 42°。破壞面與水平面夾 \(45° + 42.1°/2 \approx 66°\)。</p>
+  </div>
+
+  <h3>包絡線其實是彎的</h3>
+  <p>Lambe Fig. 11.3 的乾砂資料畫到 1600 kPa，實際包絡線向下彎。強迫過原點的直線 A 得 \(\phi = 46°\)；最佳擬合直線 B 得 \(c = 38.8\) kPa、\(\phi = 37°\)。B 的 c 只是把曲線拉直產生的<b>表觀截距</b>，乾淨乾砂沒有凝聚力。在低應力處（淺基礎、邊坡表層）使用這個 c 會高估強度。粒狀土通常取 \(c' = 0\)，用隨應力變化的割線摩擦角描述（單元 4.5）。</p>
+
+  <div class="quiz" data-num="36.87" data-tol="0.005">
+    <div class="qh">小測驗</div>
+    <div class="qq">乾砂排水三軸壓縮，\(\sigma'_3 = 200\) kPa，破壞時 \(\sigma'_1 = 800\) kPa。\(c' = 0\)，\(\phi'\) 是幾度？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="φ′ (°)"><button class="btn">檢查</button></div>
+    <div class="fb">\(R = 4\)，\(\sin\phi' = 3/5 = 0.6\)，\(\phi' = 36.87°\)。</div>
+  </div>
+</section>
+
+<section class="sec" id="s3-4" data-num="3.4" data-short="Kf 線與 K0 線" data-title="p–q 圖：Kf 線與 K0 線">
+  <div class="sec-head"><span class="sec-num">3.4</span><h2>p–q 圖：Kf 線與 K0 線</h2></div>
+  <p class="src">出處：L3 講義 p.8–9（Lambe Fig. 11.6、8.10）、p.12、25（Fig. 9.2）；期中 B-4</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>B-4 問「Kf 線 \(q_f = p'_f\tan\alpha\)、K0 線 \(q = p'\tan\beta\)，求 α 和 β」。α 等於 \(\phi'\) 嗎？\(\tan\beta\) 等於 K0 嗎？</p>
+  </div>
+
+  <p>試驗中應力不斷改變，畫一串 Mohr 圓會疊成一團。改為每個圓只取頂點 \((p, q)\)（圓心、半徑），應力的變化就成為一條線，即<b>應力路徑</b>。各破壞圓的頂點連起來是 <b>Kf 線</b>：</p>
+  <div class="fcards">
+    <div class="fcard"><div class="ft">Kf 線（破壞點）</div>\[ q_f = a + p_f\tan\alpha,\quad \sin\phi' = \tan\alpha,\quad c' = \frac{a}{\cos\phi'} \]</div>
+    <div class="fcard"><div class="ft">K0 線（NC 一維壓縮，代入 Jaky 式）</div>\[ \tan\beta = \frac{1-K_0}{1+K_0} = \frac{\sin\phi'}{2-\sin\phi'} \]</div>
+  </div>
+  <p>Kf 線的關係由圓與包絡線相切而來：半徑 \(q = c'\cos\phi' + p\sin\phi'\)，所以截距 \(a = c'\cos\phi'\)、斜率 \(\tan\alpha = \sin\phi'\)。K0 線則是 \(\sigma'_h = K_0\sigma'_v\) 代進 \(q/p = (\sigma'_v-\sigma'_h)/(\sigma'_v+\sigma'_h)\)。</p>
+
+  <div class="callout example"><div class="ct">例：B-4 <span class="xtag">期中 B-4</span></div>
+    <div class="tablewrap"><table class="data">
+      <tr><th class="num">\(\phi'\)</th><th class="num">\(\alpha = \tan^{-1}(\sin\phi')\)</th><th class="num">\(K_0 = 1-\sin\phi'\)</th><th class="num">\(\beta = \tan^{-1}[(1-K_0)/(1+K_0)]\)</th></tr>
+      <tr><td class="num">30°（2021、2022）</td><td class="num">26.57°</td><td class="num">0.5</td><td class="num">18.43°</td></tr>
+      <tr><td class="num">36°（2025）</td><td class="num">30.45°</td><td class="num">0.412</td><td class="num">22.60°</td></tr>
+    </table></div>
+    <p>反過來用：Holtz &amp; Gibbs 砂礫的 Kf 線 \(a = 31\) kPa、\(\alpha = 31°\)，得 \(\phi' = \sin^{-1}(\tan 31°) = 36.9°\)、\(c = 31/\cos 36.9° = 38.8\) kPa，同樣是彎曲包絡線造成的表觀截距。</p>
+  </div>
+
+  <div class="callout pitfall"><div class="ct">易錯（批改卷扣過分）</div>
+    <p>① \(\tan\alpha = \sin\phi'\)，所以 \(\alpha &lt; \phi'\)；2021 有人把 β 寫成 30°、2022 有人寫成和 α 一樣，都錯。② \(\tan\beta \ne K_0\)。③ \(\tan\beta = \sin\phi'/(2-\sin\phi')\) 只適用 NC 的初次加載，卸載後路徑會離開 K0 線（3.5）。④ 這裡的 p 是 \((\sigma'_1+\sigma'_3)/2\)，不是 Bolton 式的 \(p'_f\)。</p>
+  </div>
+
+  <div class="quiz" data-num="22.60" data-tol="0.005">
+    <div class="qh">小測驗</div>
+    <div class="qq">NC 砂 \(\phi' = 36°\)，用 Jaky 式估 K0，K0 線的傾角 β 是幾度？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="β (°)"><button class="btn">檢查</button></div>
+    <div class="fb">\(K_0 = 1-0.5878 = 0.412\)，\(\tan\beta = 0.588/1.412 = 0.416\)，\(\beta = 22.60°\)（2025 Q19）。</div>
+  </div>
+</section>
+
+<section class="sec" id="s3-5" data-num="3.5" data-short="試驗的應力路徑" data-title="各種試驗的應力路徑">
+  <div class="sec-head"><span class="sec-num">3.5</span><h2>各種試驗的應力路徑</h2></div>
+  <p class="src">出處：L3 講義 p.9–12、18、25（Lambe Fig. 8.11、9.1、9.8）；HW2 Lambe 8.8、9.1、11.4；期中 A-16、C-4</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>三軸試體從 K0 狀態出發，可以加 \(\sigma_v\)、減 \(\sigma_h\)、加 \(\sigma_h\) 或減 \(\sigma_v\)。四條路徑各往哪裡走？命名時看什麼？</p>
+  </div>
+
+  <p>令應力增量比 \(K = \Delta\sigma_h/\Delta\sigma_v\)，則 \(\Delta q = \Delta\sigma_v(1-K)/2\)、\(\Delta p = \Delta\sigma_v(1+K)/2\)，路徑斜率為 \((1-K)/(1+K)\)。K 決定方向，但 <b>K 本身不是斜率</b>。</p>
+  <div class="tablewrap"><table class="data">
+    <tr><th>加載方式</th><th class="num">K</th><th>p–q 上的方向</th></tr>
+    <tr><td>標準三軸壓縮：\(\Delta\sigma_v &gt; 0\)、\(\Delta\sigma_h = 0\)</td><td class="num">0</td><td>45° 往右上</td></tr>
+    <tr><td>等向加壓：\(\Delta\sigma_v = \Delta\sigma_h\)</td><td class="num">1</td><td>水平向右</td></tr>
+    <tr><td>純剪：\(\Delta\sigma_h = -\Delta\sigma_v\)</td><td class="num">−1</td><td>垂直向上（\(\Delta p = 0\)）</td></tr>
+    <tr><td>\(\Delta\sigma_h = \Delta\sigma_v/4\)（C-4 的 \(\Delta\sigma'_1 = 4\Delta\sigma'_3\)）</td><td class="num">1/4</td><td>斜率 3/5</td></tr>
+    <tr><td>\(\Delta\sigma_h = \Delta\sigma_v/3\)（HW2 8.8d）</td><td class="num">1/3</td><td>斜率 1/2</td></tr>
+    <tr><td>NC 一維壓縮（壓密儀）</td><td class="num">\(K_0\)</td><td>沿 K0 線</td></tr>
+  </table></div>
+
+  <h3>四種三軸路徑與命名（Lambe Fig. 9.8）</h3>
+  <p>三軸試體的兩個水平應力相等，所以只有兩種情形：\(\sigma_v\) 是大主應力（compression，\(\sigma_2 = \sigma_3 = \sigma_h\)，q &gt; 0），或 \(\sigma_h\) 是大主應力（extension，\(\sigma_2 = \sigma_1 = \sigma_h\)，q &lt; 0）。被改變的應力增加、p 跟著增加叫 loading，減少叫 unloading。</p>
+  <div class="wide"><figure class="diagram">
+    <svg viewBox="0 0 700 480" width="700" role="img" aria-label="p–q 圖上的 Kf 線、K0 線與 TC、TE 的加載和卸載路徑">
+<g class="s-ink" fill="none" stroke-width="1.3"><line x1="50" y1="6" x2="50" y2="476"/><line x1="50" y1="170" x2="690" y2="170"/></g>
+<text x="58" y="20" class="txt">q</text><text x="684" y="188" class="txt">p</text>
+<line x1="50" y1="170" x2="374.8" y2="7.6" class="s-red" stroke-width="1.8"/>
+<line x1="50" y1="170" x2="660.4" y2="475.2" class="s-red" stroke-width="1.8"/>
+<text x="382.8" y="17.6" class="txt-red">Kf（壓縮）</text>
+<text x="520.4" y="435.2" class="txt-red" text-anchor="end">Kf（伸張）</text>
+<line x1="50" y1="170" x2="470.0" y2="30.0" class="s-gray" stroke-width="1.3" stroke-dasharray="6 4"/>
+<text x="476.0" y="36.0" class="txt-muted">K₀ 線</text>
+<line x1="260.0" y1="100.0" x2="325.8" y2="34.2" class="s-blue" stroke-width="2.2"/><path d="M330.0 30.0 L326.5 39.2 L320.8 33.5 Z" class="f-blue"/>
+<circle cx="330.0" cy="30.0" r="4.5" class="s-red f-red"/>
+<line x1="260.0" y1="100.0" x2="240.9" y2="80.9" class="s-blue" stroke-width="2.2"/><path d="M236.7 76.7 L245.9 80.2 L240.2 85.9 Z" class="f-blue"/>
+<circle cx="236.7" cy="76.7" r="4.5" class="s-red f-red"/>
+<line x1="260.0" y1="100.0" x2="605.8" y2="445.8" class="s-blue" stroke-width="2.2"/><path d="M610.0 450.0 L600.8 446.5 L606.5 440.8 Z" class="f-blue"/>
+<circle cx="610.0" cy="450.0" r="4.5" class="s-red f-red"/>
+<line x1="260.0" y1="100.0" x2="147.6" y2="212.4" class="s-blue" stroke-width="2.2"/><path d="M143.3 216.7 L146.8 207.4 L152.6 213.2 Z" class="f-blue"/>
+<circle cx="143.3" cy="216.7" r="4.5" class="s-red f-red"/>
+<circle cx="260.0" cy="100.0" r="5" class="s-ink f-surface" stroke-width="1.5"/>
+<text x="248.0" y="105.0" class="txt" text-anchor="end">A</text>
+<text x="322.0" y="24.0" class="txt-blue" text-anchor="end">TC 加載 VCL</text>
+<text x="226.7" y="74.7" class="txt-blue" text-anchor="end">TC 卸載 VCU</text>
+<text x="466.0" y="292.0" class="txt-blue">TE 加載 VEL</text>
+<text x="135.3" y="232.7" class="txt-blue" text-anchor="end">TE 卸載 VEU</text>
+<text x="680" y="158" class="txt-muted" text-anchor="end">compression：σ′v &gt; σ′h（q &gt; 0）</text>
+<text x="680" y="210" class="txt-muted" text-anchor="end">extension：σ′h &gt; σ′v（q &lt; 0）</text>
+</svg>
+    <figcaption>\(\phi' = 30°\)、\(\sigma'_{v0} = 100\)、\(K_0 = 0.5\) 的起點 A = (75, 25)。四條路徑都是 ±45°，各自停在 Kf 線上：VCL 到 \(\sigma'_1 = 150\)；VCU 到 \(\sigma'_3 = 33.3\)；VEL 到 \(\sigma'_h = 300\)；VEU 到 \(\sigma'_v = 16.7\)。兩條 Kf 線的斜率是 \(\pm\tan\alpha = \pm\sin\phi'\)，K0 線斜率 \(\tan\beta = (1-K_0)/(1+K_0) = 1/3\)。</figcaption>
+  </figure></div>
+
+  <div class="tablewrap"><table class="data">
+    <tr><th>名稱</th><th>做法</th><th class="num">Δp</th><th class="num">Δq</th><th>方向</th></tr>
+    <tr><td>VCL vertical compression loading</td><td>\(\sigma_v\) 增加，\(\sigma_h\) 不變（標準 TC）</td><td class="num">+</td><td class="num">+</td><td>45° 右上</td></tr>
+    <tr><td>VCU vertical compression unloading</td><td>\(\sigma_h\) 減少，\(\sigma_v\) 不變（側向卸載）</td><td class="num">−</td><td class="num">+</td><td>135° 左上</td></tr>
+    <tr><td>VEL vertical extension loading</td><td>\(\sigma_h\) 增加，\(\sigma_v\) 不變</td><td class="num">+</td><td class="num">−</td><td>−45° 右下</td></tr>
+    <tr><td>VEU vertical extension unloading</td><td>\(\sigma_v\) 減少，\(\sigma_h\) 不變</td><td class="num">−</td><td class="num">−</td><td>−135° 左下</td></tr>
+  </table></div>
+  <p><span class="xtag">期中 A-16</span> 出現 6/7 年：從 \(\sigma_v = \sigma_h = 100\) 出發，① \(\sigma_v \to 200\) 是 VCL；② \(\sigma_v \to 50\) 是 VEU；③ \(\sigma_h \to 50\) 是 VCU。HW2 8.8(e) 的 \(\sigma_h\) 由 100 減到 70，q 變大，但仍是 VCU，不是 VCL。</p>
+
+  <h3>K0 壓縮與卸載</h3>
+  <p>壓密儀初次加載沿 K0 線。卸載時 q 很快變小，甚至變成負值（\(\sigma'_h &gt; \sigma'_v\)），路徑往 p 軸下方走；再加載又回到 K0 線，應力路徑形成迴圈。這和 3.1 的「OC 土 K0 較大」是同一件事。注意 q = 0 代表 \(\sigma'_v = \sigma'_h\)，不是垂直應力為零。</p>
+
+  <div class="callout example"><div class="ct">例：C-4（HW2 Lambe 11.4）<span class="xtag">期中 C-4</span></div>
+    <p>\(\phi' = 30°\)、\(c' = 0\)，起始 \(\sigma'_1 = \sigma'_3 = 138\) kPa，剪切時 \(\Delta\sigma'_1 = 4\Delta\sigma'_3\)。破壞時的應力？</p>
+    <p>解法一：令 \(\sigma'_3 = 138 + x\)、\(\sigma'_1 = 138 + 4x\)，代入 \(\sigma'_1 = 3\sigma'_3\)（\(\tan^2 60° = 3\)）：\(138 + 4x = 3(138 + x)\)，\(x = 276\)。所以 \(\sigma'_{3f} = 414\)、\(\sigma'_{1f} = 1242\) kPa。</p>
+    <p>解法二：路徑斜率 \((4-1)/(4+1) = 3/5\)，與 \(q = 0.5p\) 交於 \(0.6(p-138) = 0.5p\)，\(p_f = 828\)、\(q_f = 414\)，同樣得 1242 與 414。標準 TC 只到 \(\sigma'_{1f} = 414\)；斜率愈平，走得愈遠。一般式：\(\Delta\sigma'_1 = k\Delta\sigma'_3\) 的斜率是 \((k-1)/(k+1)\)。</p>
+  </div>
+
+  <div class="wide"><div id="w-u03-path" data-title="p–q 應力路徑：TC、TE 的加載與卸載、自訂 Δσ′v = kΔσ′h"></div></div>
+
+  <p>預設是 B-4 的 \(\phi' = 30°\) NC 砂。按「C-4」重現上面的例題（\(p_f = 828\)、\(q_f = 414\)）；按「115 Q8」可以看到 OCR = 9 時起點在 p 軸下方（\(K_0 = 1.5\)）。把自訂 k 拉到 3，路徑與 Kf 線平行，永遠不會破壞。</p>
+
+  <div class="quiz" data-answer="1">
+    <div class="qh">小測驗</div>
+    <div class="qq">三軸試體從 \(\sigma_v = \sigma_{h1} = \sigma_{h2} = 100\) 改為 \(\sigma_v = 50\)、\(\sigma_{h1} = \sigma_{h2} = 100\)。loading type 是？</div>
+    <div class="opts">
+      <button class="opt">vertical compression unloading</button>
+      <button class="opt">vertical extension unloading</button>
+      <button class="opt">vertical extension loading</button>
+    </div>
+    <div class="fb">\(\sigma_v\) 變成最小主應力，所以是 extension；p 從 100 降到 75，是 unloading（A-16 ②）。</div>
+  </div>
+</section>
+
+<section class="sec" id="s3-6" data-num="3.6" data-short="現地應力狀態" data-title="現地應力狀態與試驗的選擇">
+  <div class="sec-head"><span class="sec-num">3.6</span><h2>現地應力狀態與試驗的選擇</h2></div>
+  <p class="src">出處：L3 講義 p.11–20（Lambe Fig. 9.1、9.4、9.7、10.15；Kulhawy &amp; Mayne Fig. 4-6）；期中 A-15、115 Q9</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>堤防下的圓弧滑動面上取左、中、右三個元素，各該用哪一種試驗模擬？</p>
+  </div>
+
+  <p>先比較四種基本試驗（Lambe Fig. 9.1），由左到右，體積變化的成分遞減、剪變形的成分遞增：</p>
+  <div class="tablewrap"><table class="data">
+    <tr><th>試驗</th><th>邊界條件</th><th>p–q 路徑</th><th>重點</th></tr>
+    <tr><td>等向壓縮</td><td>\(\sigma_1 = \sigma_3\)</td><td>沿 p 軸</td><td>只看體積變化</td></tr>
+    <tr><td>側限壓縮（壓密儀）</td><td>側向應變 = 0</td><td>K0 線</td><td>簡單；側壁摩擦</td></tr>
+    <tr><td>三軸壓縮</td><td>\(\sigma_c\) 固定，加 \(\Delta\sigma_a\)</td><td>45°</td><td>破壞面不受強迫、可不排水並量孔隙水壓、應力均勻；但昂貴</td></tr>
+    <tr><td>直剪 DS</td><td>N 固定，加 T</td><td>只知水平面上的 \((\sigma_n, \tau)\)</td><td>便宜快速；破壞面被強迫在中間、剪應力不均、主應力旋轉、不能做不排水，量得強度略偏高</td></tr>
+  </table></div>
+  <p>直接單剪（DSS）保持試體直徑不變、讓整個試體均勻扭成平行四邊形，剪切前先以 \(\sigma_h = K_0\sigma_v\) 壓密。它比直剪更能代表「主應力旋轉的剪切」，實務上常以直剪代替。</p>
+
+  <h3>沿滑動面的三種狀態</h3>
+  <p>沿潛在破壞面，主應力方向一路改變（Kulhawy &amp; Mayne Fig. 4-6）：</p>
+  <div class="wide"><figure class="diagram">
+    <svg viewBox="0 0 660 290" width="660" role="img" aria-label="堤防滑動面上的三個元素，以及垂直開挖與開挖底部的元素">
+<path d="M10 170 L40 170 L110 95 L230 95 L300 170 L380 170" class="s-ink" fill="none" stroke-width="1.6"/>
+<path d="M40 170 L110 95 L230 95 L300 170 Z" class="f-band"/>
+<path d="M125 95 A124.7 124.7 0 0 0 352 170" class="s-red" fill="none" stroke-width="1.8" stroke-dasharray="7 4"/>
+<rect x="130.14158909383795" y="147.6717058310005" width="18" height="18" transform="rotate(-297.6153334877474 139.14158909383795 156.6717058310005)" class="s-blue f-surface" stroke-width="2"/>
+<text x="155.1" y="144.7" class="txt-blue" text-anchor="start">compression</text>
+<rect x="207.6193712864673" y="210.10800764200297" width="18" height="18" transform="rotate(-344.65671319121293 216.6193712864673 219.10800764200297)" class="s-blue f-surface" stroke-width="2"/>
+<text x="216.6" y="251.1" class="txt-blue" text-anchor="middle">DSS</text>
+<rect x="311.46621245518816" y="192.45516197984298" width="18" height="18" transform="rotate(-394.638179126145 320.46621245518816 201.45516197984298)" class="s-blue f-surface" stroke-width="2"/>
+<text x="336.5" y="223.5" class="txt-blue" text-anchor="start">extension</text>
+<text x="170" y="86" class="txt" text-anchor="middle">(a) 堤防</text>
+<path d="M420 110 L520 110 L520 210 L650 210" class="s-ink" fill="none" stroke-width="1.6"/>
+<path d="M520 110 L650 110" class="s-gray" fill="none" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="585" y="104" class="txt-muted" text-anchor="middle">原地表</text>
+<text x="585" y="160" class="txt-muted" text-anchor="middle">挖除</text>
+<rect x="479" y="161" width="18" height="18" transform="rotate(0 488 170)" class="s-blue f-surface" stroke-width="2"/>
+<line x1="508" y1="170" x2="498" y2="170" class="s-blue" stroke-width="1.6"/>
+<text x="512" y="200" class="txt-blue" text-anchor="end">compression</text>
+<text x="470" y="228" class="txt-muted" text-anchor="middle">σ′v 不變、σ′h 減少</text>
+<rect x="561" y="229" width="18" height="18" transform="rotate(0 570 238)" class="s-blue f-surface" stroke-width="2"/>
+<text x="588" y="244" class="txt-blue">extension</text>
+<text x="570" y="276" class="txt-muted" text-anchor="middle">σ′v 減少</text>
+<text x="535" y="86" class="txt" text-anchor="middle">(b) 垂直開挖與開挖底部</text>
+</svg>
+    <figcaption>(a) 堤防：頂部下方大主應力接近垂直，是 compression；滑動面底部接近水平剪切，是 DSS；坡趾外水平應力大於垂直應力，是 extension。(b) 垂直開挖後方的元素 \(\sigma'_v\) 不變、\(\sigma'_h\) 減少（VCU），是 compression；開挖底部 \(\sigma'_v\) 減少（VEU），是 extension。</figcaption>
+  </figure></div>
+
+  <div class="tablewrap"><table class="data">
+    <tr><th>位置</th><th>Stress state</th><th>對應試驗</th></tr>
+    <tr><td>堤防頂部下方</td><td>compression</td><td>TC 或 PSC</td></tr>
+    <tr><td>堤防滑動面底部</td><td>direct simple shear</td><td>DSS（或 DS）</td></tr>
+    <tr><td>堤防坡趾外</td><td>extension</td><td>TE 或 PSE</td></tr>
+    <tr><td>垂直開挖（vertical cut）後方</td><td>compression</td><td>PSC 或 TC</td></tr>
+    <tr><td>開挖（excavation）底部</td><td>extension</td><td>TE</td></tr>
+    <tr><td>鑽掘樁（drilled shaft）樁側</td><td>direct simple shear</td><td>DSS 或 DS</td></tr>
+    <tr><td>擋土牆底部／牆前</td><td>DSS／extension</td><td>DSS／PSE 或 TE</td></tr>
+  </table></div>
+  <p>長條形結構（堤防、擋土牆、條形基礎）是平面應變，用 PSC／PSE；近軸對稱（圓形基礎、樁）用 TC／TE。</p>
+
+  <div class="callout pitfall"><div class="ct">易錯 <span class="xtag">期中 A-15</span> <span class="xtag">115 Q9</span></div>
+    <p>A-15 七年都考，115 Q9 用的是 embankment、vertical cut、drilled shaft 同一組圖。2025 有人把 vertical cut 寫成 DSS（−1），2022 有人把 excavation 底部寫成 DSS（−2）。記法：看那個元素的垂直應力是相對變大（compression）、相對變小（extension），還是被水平剪（DSS）。</p>
+  </div>
+
+  <div class="quiz" data-answer="2">
+    <div class="qh">小測驗</div>
+    <div class="qq">基坑開挖後，坑底正下方的土壤元素屬於哪一種 stress state？</div>
+    <div class="opts">
+      <button class="opt">compression</button>
+      <button class="opt">direct simple shear</button>
+      <button class="opt">extension</button>
+    </div>
+    <div class="fb">上方土被挖除，\(\sigma'_v\) 減少、\(\sigma'_h\) 相對較大，\(\sigma'_h\) 變成大主應力，是 extension（VEU）。</div>
+  </div>
+</section>
+
+<section class="sec" id="s3-7" data-num="3.7" data-short="中間主應力" data-title="中間主應力與平面應變">
+  <div class="sec-head"><span class="sec-num">3.7</span><h2>中間主應力與平面應變</h2></div>
+  <p class="src">出處：L3 講義 p.18（Lambe Fig. 9.8）、p.38–39（Kulhawy &amp; Mayne Fig. 4-11、Table 4-2）；同學補充頁（TC 與 TE）；期中 A-13</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>同一個砂，三軸伸張（TE）算出的 \(\phi'\) 比三軸壓縮（TC）大。兩者都只用 \(\sigma'_1\)、\(\sigma'_3\) 計算，差別從哪裡來？</p>
+  </div>
+
+  <p>Mohr-Coulomb 只用 \(\sigma'_1\) 和 \(\sigma'_3\)，完全不管中間主應力。用 b 值描述 \(\sigma'_2\) 的位置：</p>
+  <div class="eqbox">\[ b = \frac{\sigma'_2-\sigma'_3}{\sigma'_1-\sigma'_3},\qquad \phi'_{te} \approx \phi'_{psc} \approx 1.12\,\phi'_{tc},\qquad \phi'_{pse} \approx 1.25\,\phi'_{tc} \]</div>
+  <div class="tablewrap"><table class="data">
+    <tr><th>試驗</th><th>主應力</th><th class="num">b</th><th>現地例子</th></tr>
+    <tr><td>TC</td><td>\(\sigma_1 &gt; \sigma_2 = \sigma_3\)</td><td class="num">0</td><td>圓形基礎中心線下</td></tr>
+    <tr><td>PS（平面應變，\(\varepsilon_2 = 0\)）</td><td>\(\sigma_1 &gt; \sigma_2 &gt; \sigma_3\)</td><td class="num">0.25–0.4</td><td>條形基礎、擋土牆、長堤</td></tr>
+    <tr><td>TE</td><td>\(\sigma_1 = \sigma_2 &gt; \sigma_3\)</td><td class="num">1</td><td>圓形開挖底部</td></tr>
+  </table></div>
+  <p>Ladd 等人的 Fig. 4-11：\(\phi'(b)/\phi'_{tc}\) 從 b = 0 的 1.0 上升，在 b ≈ 0.3–0.6 達到 1.1–1.15，到 b = 1 略降但仍大於 1，所以 <b>TC 最低</b>。原因是 \(\sigma'_2\) 增加後，顆粒在第三個方向也被束制，較難側向擠出、滑動，必須剪脹得更多才能破壞。Lambe Fig. 9.8 的數字也一樣：壓縮側 \(\alpha = 33.5°\) → \(\phi'_{tc} = 41.4°\)；伸張側 \(\alpha = 35°\) → \(\phi'_{te} = 44.4°\)。</p>
+
+  <div class="callout example"><div class="ct">例：Kulhawy &amp; Mayne Table 4-2 換算</div>
+    <p>\(\phi'_{tc} = 35°\)、\(\phi'_{cv} = 33°\)：\(\phi'_{psc} = 1.12\times 35° = 39.2°\)。直剪量的是水平面上的 \(\tau/\sigma'_n\)，換算 \(\phi'_{ds} = \tan^{-1}(\tan\phi'_{psc}\cos\phi'_{cv}) = \tan^{-1}(0.816\times 0.839) = 34.4°\)，與 TC 接近。</p>
+  </div>
+
+  <div class="callout pitfall"><div class="ct">易錯 <span class="xtag">期中 A-13</span></div>
+    <p>A-13 七年都考，2019–2024 填「TE 比 TC greater」，2025 改問原因。2025 有人答「TE 時孔隙水不排水」被扣 2 分：這題與排水無關，是 \(\sigma'_2 = \sigma'_1\)（b = 1）的效應。TE 各應力仍是壓應力，只是 \(\sigma'_h &gt; \sigma'_v\)，不是受拉。</p>
+  </div>
+
+  <div class="quiz" data-answer="0">
+    <div class="qh">小測驗</div>
+    <div class="qq">為什麼砂土的三軸伸張摩擦角大於三軸壓縮摩擦角？</div>
+    <div class="opts">
+      <button class="opt">TE 的中間主應力等於大主應力（b = 1），顆粒受到更多束制，需要更多剪脹才能破壞</button>
+      <button class="opt">TE 試驗中試體受拉，拉力讓顆粒互鎖更強</button>
+      <button class="opt">TE 試驗通常是不排水，負孔隙水壓讓強度提高</button>
+    </div>
+    <div class="fb">TC 的 \(\sigma'_2 = \sigma'_3\)，TE 的 \(\sigma'_2 = \sigma'_1\)。Mohr-Coulomb 忽略 \(\sigma'_2\)，所以用同一個式子算出的 \(\phi'\) 不同。TE 並不受拉；排水與否也不是原因。</div>
+  </div>
+</section>
+
+<section class="sec" id="s3-8" data-num="3.8" data-short="綜合練習" data-title="綜合練習">
+  <div class="sec-head"><span class="sec-num">3.8</span><h2>綜合練習</h2></div>
+  <p class="src">出處：期中考古 A-15、A-16、B-3、B-4、C-4；HW2 Lambe 8.8、11.4</p>
+
+  <div class="quiz" data-num="33.33" data-tol="0.01">
+    <div class="qh">綜合題 1</div>
+    <div class="qq">NC 砂 \(\phi' = 30°\)，現地 \(\sigma'_{v0} = 100\) kPa，用 Jaky 式估 K0。保持 \(\sigma'_v\) 不變、減少 \(\sigma'_h\) 到破壞（VCU）。破壞時 \(\sigma'_h\) 是多少 kPa？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="σ′hf (kPa)"><button class="btn">檢查</button></div>
+    <div class="fb">起點 \(\sigma'_h = 50\)。\(\sigma'_v = 100\) 仍是 \(\sigma'_1\)，破壞時 \(\sigma'_3 = 100/\tan^2 60° = 33.33\) kPa。路徑從 (75, 25) 以 135° 走到 (66.7, 33.3)。</div>
+  </div>
+  <div class="quiz" data-num="26.57" data-tol="0.005">
+    <div class="qh">綜合題 2（B-4）</div>
+    <div class="qq">NC 土 \(\phi' = 30°\)，MIT p–q 空間中 Kf 線 \(q_f = p'_f\tan\alpha\)。α 是幾度？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="α (°)"><button class="btn">檢查</button></div>
+    <div class="fb">\(\tan\alpha = \sin 30° = 0.5\)，\(\alpha = 26.57°\)。同一題的 \(\beta = \tan^{-1}(1/3) = 18.43°\)。</div>
+  </div>
+  <div class="quiz" data-answer="2">
+    <div class="qh">綜合題 3</div>
+    <div class="qq">把 C-4 改成 \(\Delta\sigma'_1 = 3\Delta\sigma'_3\)（\(\phi' = 30°\)、從 \(\sigma'_1 = \sigma'_3 = 138\) kPa 出發）。破壞時 \(\sigma'_1\) 是多少？</div>
+    <div class="opts">
+      <button class="opt">414 kPa</button>
+      <button class="opt">828 kPa</button>
+      <button class="opt">永遠不會破壞</button>
+    </div>
+    <div class="fb">路徑斜率 \((3-1)/(3+1) = 1/2\)，剛好等於 \(\tan\alpha = \sin 30°\)，與 Kf 線平行。代數上 \(138 + 3x = 3(138 + x)\) 化成 \(138 = 414\)，無解。\(\sigma'_1/\sigma'_3\) 永遠小於 3。</div>
+  </div>
+
+  <div class="callout link"><div class="ct">考前複習</div>
+    <p>期中考古詳解：<a href="../midterm.html#b3">B-3 K0</a>、<a href="../midterm.html#b4">B-4 α 與 β</a>、<a href="../midterm.html#a15">A-15 Stress states</a>、<a href="../midterm.html#a16">A-16 Loading type</a>、<a href="../midterm.html#a13">A-13 TE 與 TC</a>、<a href="../midterm.html#c4">C-4 Δσ′1 = 4Δσ′3</a>；今年的題目見 <a href="../midterm.html#m2026">115 期中考</a>，公式整理在 <a href="../midterm.html#formulas">期中公式</a>。</p>
+  </div>
+  <div class="callout link"><div class="ct">下一步</div>
+    <p>這個單元把 \(\phi'\) 當成已知。<a href="u04.html">單元 4</a> 拆開 \(\phi'\)：顆粒摩擦、互鎖與剪脹，以及為什麼密度高、圍壓低時 \(\phi'\) 較大。</p>
+  </div>
+</section>
+
+</main>
+<div class="pager-wrap"><nav class="pager">
+  <a href="../units/u02.html"><span class="dir">← 單元 2</span>現地試驗：SPT 與 CPT</a>
+  <a class="next" href="../units/u04.html"><span class="dir">單元 4 →</span>砂土強度：摩擦、鎖合與剪脹</a>
+</nav></div>
+<footer class="site">Intermediate Soil Mechanics · Personal Study Notes · From Prof. Jianye Ching 2026 Slides、Homework and Past Exams</footer>
+
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/katex/auto-render.min.js"></script>
+<script src="../assets/plot.js"></script>
+<script src="../assets/common.js"></script>
+<script src="../assets/widgets/stress.js"></script>
+</body>
+</html>

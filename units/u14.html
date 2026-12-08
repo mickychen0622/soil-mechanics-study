@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14. 降伏、硬化與 Cam-clay · Intermediate Soil Mechanics</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="u14" data-root="../" data-title="14. Cam-clay">
+
+<main>
+
+<header class="hero" id="top">
+  <div class="eyebrow">Part 5 臨界狀態土壤力學 · 單元 14 · Yielding, Hardening and Cam-clay</div>
+  <h1>降伏、硬化與 Cam-clay</h1>
+  <p class="lede"><b>前三個單元只回答「土在哪裡破壞」，這個單元回答「破壞之前會變形多少」。</b>Cam-clay 用一面彈性牆、一條子彈頭形的降伏曲線，加上流動法則與硬化律，把 N、Γ、λ、κ、M 五個參數變成完整的應力–應變關係。期末考每年 20–30 分的計算題（F-8、F-13、F-14、F-15）都出在這裡。</p>
+  <div class="callout question"><div class="ct">這個單元要回答</div><p>給一個 Δσv，試體會先彈性變形還是立刻降伏？降伏後的 δεv、δεs 和孔隙水壓各是多少？</p></div>
+
+  <h3>讀完這個單元，你應該能夠</h3>
+  <ol class="goals">
+    <li>說明彈性牆是什麼，寫出彈性牆方程式 \(v = v_\kappa - \kappa\ln p'\)，解釋不排水彈性段為什麼垂直</li>
+    <li>用 \(K' = vp'/\kappa\) 和 \(\nu'\) 算彈性的 \(\delta\varepsilon_v\)、\(\delta\varepsilon_s\)（EX13-1、F-13 卸載）</li>
+    <li>說明降伏、硬化、流動三要素，寫出 Cam-clay 的流動法則與硬化律</li>
+    <li>推導降伏曲線 \(q'/(Mp') + \ln(p'/p'_X) = 1\) 與狀態邊界面，並由它得到 \(N - \Gamma = \lambda - \kappa\)</li>
+    <li>算 NC 試體排水、不排水加載的應變增量與 \(\Delta u\)（F-13），以及 OC 試體降伏所需的 \(\Delta\sigma_v\) 與 \(u\)（F-14）</li>
+    <li>推出 K0-NCL 的 \(N_{K0}\)，算 K0 壓密試體的 \(s_u\)、\(u_f\)、\(v_f\)（F-15）；從 TC 試驗圖讀出 N、Γ、λ、M、κ（F-8）</li>
+  </ol>
+
+  <h3>和前後單元的關係</h3>
+  <div class="grid2">
+    <a class="card" href="../units/u13.html"><h4>上一單元 · 臨界狀態：砂土</h4><p>Taylor 的能量式 \(p'\delta\varepsilon_v + q'\delta\varepsilon_s = Mp'\delta\varepsilon_s\) 在這裡套到塑性應變上，就是 Cam-clay 的流動法則。</p></a>
+    <a class="card" href="../units/u11.html"><h4>回顧 · 單元 11–12 的 Roscoe 面與 Hvorslev 面</h4><p>當時只知道狀態邊界面「存在」、形狀用示意。Cam-clay 把它寫成方程式，NC 試體不排水的終點和單元 11 完全一樣。</p></a>
+  </div>
+  <div class="callout pitfall"><div class="ct">符號提醒</div>
+    <p>本單元沿用 Cambridge 記號：\(p' = (\sigma'_1+2\sigma'_3)/3\)、\(q' = q = \sigma'_1-\sigma'_3\)、\(v = 1+e\)。應變以<b>壓縮為正</b>：\(\delta\varepsilon_v = -\delta v/v\)；\(\delta\varepsilon_s\) 是與 q′ 功共軛的剪應變（三軸 \(\delta\varepsilon_s = \tfrac{2}{3}(\delta\varepsilon_1-\delta\varepsilon_3)\)）。三軸壓縮只加 \(\sigma_v\) 時 \(\Delta q = \Delta\sigma_v\)、\(\Delta p = \Delta\sigma_v/3\)。上標 e、p 分別代表彈性、塑性。</p>
+  </div>
+</header>
+
+<section class="sec" id="s14-1" data-num="14.1" data-short="彈性與塑性" data-title="彈性與塑性：降伏、硬化、流動">
+  <div class="sec-head"><span class="sec-num">14.1</span><h2>彈性與塑性：降伏、硬化、流動</h2></div>
+  <p class="src">出處：L9 講義 p.2（Fig. 13-1、13-2）、p.6（Fig. 13-7、13-8）</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>黏土的 e–log σ′ 曲線在 σ′p 之前很硬、之後突然變軟。這和鋼材的「降伏」是同一件事嗎？</p>
+  </div>
+
+  <p>是同一件事。左圖是金屬的單軸試驗：O → Y 是彈性，Y 降伏後進入硬化段；在 G 卸載會沿平行 OY 的直線回到 B，OB 是回不來的<b>塑性應變</b>。再加載時，G 之前都是彈性，新的降伏應力變成 \(\sigma_G &gt; \sigma_Y\)，這就是<b>硬化（hardening）</b>。</p>
+  <p>右圖是黏土等向壓縮。D → B 沿膨脹線（斜率 κ）是彈性；B 碰到 NCL 就降伏，B 的 p′ 就是預壓密應力；沿 NCL 壓到 C 同時有彈性和塑性應變；卸載到 E 再加載，C 成為新的降伏點。D、E 的 p′ 相同，彈性部分抵消，\(v_D - v_E\) 全是塑性體積變化。</p>
+  <figure class="diagram">
+<svg viewBox="0 0 640 260" width="640" role="img" aria-label="金屬單軸試驗與黏土等向壓縮的彈塑性行為">
+<g class="s-ink" fill="none" stroke-width="1.3"><line x1="50" y1="20" x2="50" y2="220"/><line x1="50" y1="220" x2="300" y2="220"/></g>
+<text x="30" y="30" class="txt">σ</text><text x="270" y="246" class="txt">ε</text>
+<path d="M50 220 L100 140 C 130 108, 160 98, 180 95 C 210 90, 240 80, 270 72" class="s-ink" fill="none" stroke-width="2"/>
+<line x1="180" y1="95" x2="130" y2="220" class="s-blue" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="50" cy="220" r="4" class="s-ink f-surface" stroke-width="1.3"/><text x="36" y="234" class="txt">O</text>
+<circle cx="100" cy="140" r="4" class="s-ink f-surface" stroke-width="1.3"/><text x="84" y="136" class="txt">Y</text>
+<circle cx="180" cy="95" r="4" class="s-ink f-surface" stroke-width="1.3"/><text x="174" y="85" class="txt">G</text>
+<circle cx="130" cy="220" r="4" class="s-ink f-surface" stroke-width="1.3"/><text x="126" y="236" class="txt">B</text>
+<circle cx="270" cy="72" r="4" class="s-ink f-surface" stroke-width="1.3"/><text x="276" y="68" class="txt">F</text>
+<text x="108" y="182" class="txt-muted">彈性</text>
+<text x="148" y="200" class="txt-blue">卸載／再加載</text>
+<text x="196" y="118" class="txt-muted">硬化</text>
+<line x1="50" y1="232" x2="130" y2="232" class="s-red" stroke-width="1.5"/><text x="90" y="250" class="txt-red" text-anchor="middle">塑性應變 OB</text>
+<g class="s-ink" fill="none" stroke-width="1.3"><line x1="360" y1="20" x2="360" y2="220"/><line x1="360" y1="220" x2="630" y2="220"/></g>
+<text x="340" y="30" class="txt" font-style="italic">v</text><text x="590" y="246" class="txt">ln p′</text>
+<line x1="380" y1="40" x2="612" y2="201.4" class="s-ink" stroke-width="2"/>
+<text x="432" y="60.2" class="txt">NCL（λ）</text>
+<line x1="400" y1="90.0" x2="470" y2="102.6" class="s-blue" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="400" y1="131.3" x2="550" y2="158.3" class="s-blue" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="400" cy="90.0" r="4" class="s-ink f-surface" stroke-width="1.3"/><text x="370" y="94.0" class="txt">D</text>
+<circle cx="470" cy="102.6" r="4" class="s-ink f-surface" stroke-width="1.3"/><text x="476" y="94.6" class="txt">B</text>
+<circle cx="550" cy="158.3" r="4" class="s-ink f-surface" stroke-width="1.3"/><text x="558" y="152.3" class="txt">C</text>
+<circle cx="400" cy="131.3" r="4" class="s-ink f-surface" stroke-width="1.3"/><text x="370" y="137.3" class="txt">E</text>
+<line x1="386" y1="90.0" x2="386" y2="131.3" class="s-red" stroke-width="1.5"/>
+<text x="408" y="115.6" class="txt-red">v<tspan baseline-shift="sub" font-size="72%">D</tspan> − v<tspan baseline-shift="sub" font-size="72%">E</tspan></text>
+<text x="408" y="160.6" class="txt-blue">膨脹線（κ）</text>
+</svg>
+<figcaption>左：金屬。O → Y 彈性，Y 降伏後硬化；在 G 卸載回到 B，OB 是塑性應變，再加載的降伏點變成 G。右：黏土等向壓縮。D → B 沿膨脹線（彈性），B 碰到 NCL 降伏，B → C 彈性＋塑性；卸載到 E 後，C 是新的降伏點。D、E 同 p′，v<sub>D</sub> − v<sub>E</sub> 全是塑性。</figcaption>
+</figure>
+
+  <h3>塑性理論的三個要素</h3>
+  <div class="fcards">
+    <div class="fcard"><div class="ft">降伏（yielding）</div><p>應力在降伏曲線<b>內</b>只有彈性應變；碰到曲線才開始產生塑性應變。</p></div>
+    <div class="fcard"><div class="ft">硬化（hardening）</div><p>降伏曲線隨塑性應變擴大。<b>硬化律</b>描述「擴大多少」。</p></div>
+    <div class="fcard"><div class="ft">流動（flow）</div><p>塑性應變增量各分量的比例。<b>流動法則</b>描述「往哪個方向」。</p></div>
+  </div>
+  <p>Fig. 13-8 把不同圍壓試驗的第一次降伏點連起來，得到第一條降伏曲線；硬化後再加載的降伏點連成更大的一條；最外圈才是破壞包絡。每個塑性應變量對應一條降伏曲線，疊起來就是<b>降伏面</b>。所以降伏 ≠ 破壞：NC 黏土一受力就降伏，但要到 CSL 才破壞。</p>
+
+  <div class="quiz" data-answer="1">
+    <div class="qh">小測驗</div>
+    <div class="qq">黏土從 D 沿膨脹線加載到 NCL 上的 B，沿 NCL 壓到 C，再卸載到 E（與 D 同 p′）。從 E 再加載，會在哪一點開始降伏？</div>
+    <div class="opts">
+      <button class="opt">B：原來的預壓密應力</button>
+      <button class="opt">C：卸載前的最大 p′</button>
+      <button class="opt">E：一加載就降伏</button>
+    </div>
+    <div class="fb">E → C 沿新的膨脹線，是彈性；到 C 才碰到 NCL。降伏應力從 \(p'_B\) 提高到 \(p'_C\)，這就是硬化。</div>
+  </div>
+</section>
+
+<section class="sec" id="s14-2" data-num="14.2" data-short="彈性牆" data-title="彈性牆：膨脹線正上方的垂直牆">
+  <div class="sec-head"><span class="sec-num">14.2</span><h2>彈性牆：膨脹線正上方的垂直牆</h2></div>
+  <p class="src">出處：L9 講義 p.3–4（Fig. 13-3 到 13-6）；考古 F-14(a)</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>回脹過的 OC 試體做不排水剪，有效應力路徑一開始為什麼是垂直往上？</p>
+  </div>
+
+  <p>彈性變形時，v 只隨 p′ 沿膨脹線變化，和 q′ 無關。所以只要還是彈性，狀態點在 v–p′ 平面上的投影就被鎖在同一條膨脹線上。把這條膨脹線沿 q′ 方向垂直立起來，得到一面曲面「牆」，這就是<b>彈性牆（elastic wall）</b>。</p>
+  <p>牆頂被狀態邊界面（Roscoe 面 + Hvorslev 面）切住，切線就是這面牆的<b>降伏曲線</b>。狀態一旦離開這面牆、跑到另一條膨脹線上，代表 v 有不可回復的變化，也就是塑性體積應變。</p>
+  <div class="eqbox">\[ v = v_\kappa - \kappa\ln p',\qquad v_\kappa = v_m + \kappa\ln p'_m \]</div>
+  <figure class="diagram">
+<svg viewBox="0 0 640 330" width="640" role="img" aria-label="q′–p′–v 空間中的彈性牆、膨脹線與牆頂的降伏曲線">
+<g class="s-ink" fill="none" stroke-width="1.3"><line x1="250" y1="205" x2="653.2" y2="205.0"/><line x1="250" y1="205" x2="250.0" y2="73.0"/><line x1="250" y1="205" x2="138.8" y2="279.2"/></g>
+<text x="659.2" y="210.0" class="txt">p′</text><text x="242.0" y="67.0" class="txt">q′</text><text x="124.8" y="293.2" class="txt" font-style="italic">v</text>
+<path d="M189.0 279.3 L193.3 278.5 L197.5 277.8 L201.7 277.2 L205.8 276.6 L209.9 276.0 L213.9 275.4 L217.9 274.9 L221.9 274.4 L225.8 273.9 L229.8 273.4 L233.6 272.9 L237.5 272.5 L241.3 272.1 L245.1 271.7 L248.9 271.3 L252.7 270.9 L256.4 270.5 L260.2 270.2 L263.9 269.8 L267.6 269.5 L271.3 269.1 L275.0 268.8 L278.6 268.5 L282.3 268.2 L285.9 267.9 L289.5 267.6 L293.2 267.3 L296.8 267.1 L300.4 266.8 L304.0 266.5 L307.5 266.3 L311.1 266.0 L314.7 265.8 L318.2 265.5 L321.8 265.3 L325.3 265.1 L328.9 264.8 L332.4 264.6 L335.9 264.4 L339.5 264.2 L343.0 264.0 L346.5 263.7 L350.0 263.5 L353.5 263.3 L357.0 263.1 L360.5 262.9 L363.9 262.8 L367.4 262.6 L370.9 262.4 L374.4 262.2 L377.8 262.0 L381.3 261.8 L384.7 261.7 L388.2 261.5 L391.6 261.3 L395.1 261.1 L398.5 261.0 L402.0 260.8 L405.4 260.7 L408.8 260.5 L412.3 260.3 L415.7 260.2 L419.1 260.0 L422.6 259.9 L426.0 259.7 L429.4 259.6 L432.8 259.4 L436.2 259.3 L439.6 259.2 L443.0 259.0 L446.4 258.9 L449.8 258.7 L453.2 258.6 L456.6 258.5 L460.0 258.3 L463.4 258.2 L466.8 258.1 L470.2 258.0 L473.6 257.8 L477.0 257.7 L477.0 257.7 L473.6 254.9 L470.2 252.2 L466.8 249.4 L463.4 246.7 L460.0 244.1 L456.6 241.5 L453.2 238.9 L449.8 236.3 L446.4 233.8 L443.0 231.3 L439.6 228.9 L436.2 226.5 L432.8 224.1 L429.4 221.7 L426.0 219.4 L422.6 217.2 L419.1 215.0 L415.7 212.8 L412.3 210.6 L408.8 208.5 L405.4 206.5 L402.0 204.4 L398.5 202.4 L395.1 200.5 L391.6 198.6 L388.2 196.8 L384.7 195.0 L381.3 193.2 L377.8 191.5 L374.4 189.8 L370.9 188.2 L367.4 186.6 L363.9 185.1 L360.5 183.6 L357.0 182.2 L353.5 180.8 L350.0 179.5 L346.5 178.2 L343.0 177.0 L339.5 175.8 L335.9 174.7 L332.4 173.7 L328.9 172.7 L325.3 171.8 L321.8 170.9 L318.2 170.1 L314.7 169.4 L311.1 168.7 L307.5 168.1 L304.0 167.6 L300.4 167.1 L296.8 166.7 L293.2 166.4 L289.5 166.1 L285.9 165.9 L282.3 165.8 L278.6 165.8 L275.0 165.9 L271.3 166.1 L267.6 166.3 L263.9 166.6 L260.2 167.1 L256.4 167.6 L252.7 168.2 L248.9 169.0 L245.1 169.8 L241.3 170.7 L237.5 171.8 L233.6 173.0 L229.8 174.3 L225.8 175.8 L221.9 177.3 L217.9 179.1 L213.9 181.0 L209.9 183.0 L205.8 185.2 L201.7 187.6 L197.5 190.2 L193.3 192.9 L189.0 195.9 Z" class="f-band s-gray" stroke-width="0.8"/>
+<path d="M140.5 311.6 L150.0 308.7 L159.1 306.1 L168.0 303.6 L176.5 301.4 L184.8 299.3 L192.9 297.3 L200.8 295.5 L208.6 293.7 L216.2 292.1 L223.7 290.5 L231.1 289.1 L238.3 287.7 L245.5 286.3 L252.6 285.0 L259.6 283.8 L266.5 282.6 L273.4 281.5 L280.2 280.4 L286.9 279.3 L293.6 278.3 L300.3 277.3 L306.9 276.4 L313.4 275.4 L319.9 274.5 L326.4 273.7 L332.8 272.8 L339.2 272.0 L345.6 271.2 L351.9 270.4 L358.2 269.6 L364.5 268.9 L370.7 268.2 L377.0 267.5 L383.2 266.8 L389.3 266.1 L395.5 265.4 L401.6 264.8 L407.7 264.2 L413.8 263.5 L419.9 262.9 L425.9 262.3 L432.0 261.8 L438.0 261.2 L444.0 260.6 L450.0 260.1 L456.0 259.5 L461.9 259.0 L467.9 258.5 L473.8 258.0 L479.7 257.5 L485.6 257.0 L491.5 256.5 L497.4 256.0 L503.2 255.5 L509.1 255.1 L515.0 254.6 L520.8 254.2 L526.6 253.7 L532.4 253.3 L538.2 252.8" class="s-ink" fill="none" stroke-width="2"/>
+<path d="M167.4 293.7 L176.9 290.8 L186.0 288.1 L194.9 285.7 L203.4 283.4 L211.7 281.3 L219.8 279.4 L227.7 277.5 L235.5 275.8 L243.1 274.2 L250.6 272.6 L258.0 271.1 L265.2 269.7 L272.4 268.4 L279.5 267.1 L286.5 265.9 L293.4 264.7 L300.3 263.5 L307.1 262.4 L313.9 261.4 L320.5 260.4 L327.2 259.4 L333.8 258.4 L340.3 257.5 L346.8 256.6 L353.3 255.7 L359.7 254.9 L366.1 254.1 L372.5 253.3 L378.8 252.5 L385.1 251.7 L391.4 251.0 L397.7 250.2 L403.9 249.5 L410.1 248.8 L416.3 248.2 L422.4 247.5 L428.5 246.9 L434.6 246.2 L440.7 245.6 L446.8 245.0 L452.9 244.4 L458.9 243.8 L464.9 243.3 L470.9 242.7 L476.9 242.1 L482.9 241.6 L488.8 241.1 L494.8 240.5 L500.7 240.0 L506.6 239.5 L512.5 239.0 L518.4 238.5 L524.3 238.1 L530.2 237.6 L536.0 237.1 L541.9 236.7 L547.7 236.2 L553.5 235.8 L559.3 235.3 L565.1 234.9" class="s-gray" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<path d="M167.4 247.5 L175.4 241.1 L183.1 234.8 L190.6 228.8 L197.9 222.8 L205.0 217.0 L211.9 211.3 L218.7 205.7 L225.4 200.2 L231.9 194.8 L238.3 189.4 L244.7 184.1 L250.9 178.8 L257.1 173.6 L263.2 168.5 L269.2 163.4 L275.2 158.3 L281.1 153.3 L287.0 148.3 L292.8 143.4 L298.6 138.4 L304.3 133.5 L309.9 128.7 L315.6 123.8 L321.2 119.0 L326.7 114.2 L332.3 109.5 L337.8 104.7 L343.2 100.0 L348.7 95.3 L354.1 90.6 L359.4 86.0 L364.8 81.3 L370.1 76.7 L375.5 72.0 L380.7 67.4 L386.0 62.8 L391.3 58.3 L396.5 53.7 L401.7 49.1 L406.9 44.6" class="s-red" fill="none" stroke-width="2"/>
+<path d="M189.0 279.3 L193.3 278.5 L197.5 277.8 L201.7 277.2 L205.8 276.6 L209.9 276.0 L213.9 275.4 L217.9 274.9 L221.9 274.4 L225.8 273.9 L229.8 273.4 L233.6 272.9 L237.5 272.5 L241.3 272.1 L245.1 271.7 L248.9 271.3 L252.7 270.9 L256.4 270.5 L260.2 270.2 L263.9 269.8 L267.6 269.5 L271.3 269.1 L275.0 268.8 L278.6 268.5 L282.3 268.2 L285.9 267.9 L289.5 267.6 L293.2 267.3 L296.8 267.1 L300.4 266.8 L304.0 266.5 L307.5 266.3 L311.1 266.0 L314.7 265.8 L318.2 265.5 L321.8 265.3 L325.3 265.1 L328.9 264.8 L332.4 264.6 L335.9 264.4 L339.5 264.2 L343.0 264.0 L346.5 263.7 L350.0 263.5 L353.5 263.3 L357.0 263.1 L360.5 262.9 L363.9 262.8 L367.4 262.6 L370.9 262.4 L374.4 262.2 L377.8 262.0 L381.3 261.8 L384.7 261.7 L388.2 261.5 L391.6 261.3 L395.1 261.1 L398.5 261.0 L402.0 260.8 L405.4 260.7 L408.8 260.5 L412.3 260.3 L415.7 260.2 L419.1 260.0 L422.6 259.9 L426.0 259.7 L429.4 259.6 L432.8 259.4 L436.2 259.3 L439.6 259.2 L443.0 259.0 L446.4 258.9 L449.8 258.7 L453.2 258.6 L456.6 258.5 L460.0 258.3 L463.4 258.2 L466.8 258.1 L470.2 258.0 L473.6 257.8 L477.0 257.7" class="s-blue" fill="none" stroke-width="2"/>
+<path d="M189.0 195.9 L193.3 192.9 L197.5 190.2 L201.7 187.6 L205.8 185.2 L209.9 183.0 L213.9 181.0 L217.9 179.1 L221.9 177.3 L225.8 175.8 L229.8 174.3 L233.6 173.0 L237.5 171.8 L241.3 170.7 L245.1 169.8 L248.9 169.0 L252.7 168.2 L256.4 167.6 L260.2 167.1 L263.9 166.6 L267.6 166.3 L271.3 166.1 L275.0 165.9 L278.6 165.8 L282.3 165.8 L285.9 165.9 L289.5 166.1 L293.2 166.4 L296.8 166.7 L300.4 167.1 L304.0 167.6 L307.5 168.1 L311.1 168.7 L314.7 169.4 L318.2 170.1 L321.8 170.9 L325.3 171.8 L328.9 172.7 L332.4 173.7 L335.9 174.7 L339.5 175.8 L343.0 177.0 L346.5 178.2 L350.0 179.5 L353.5 180.8 L357.0 182.2 L360.5 183.6 L363.9 185.1 L367.4 186.6 L370.9 188.2 L374.4 189.8 L377.8 191.5 L381.3 193.2 L384.7 195.0 L388.2 196.8 L391.6 198.6 L395.1 200.5 L398.5 202.4 L402.0 204.4 L405.4 206.5 L408.8 208.5 L412.3 210.6 L415.7 212.8 L419.1 215.0 L422.6 217.2 L426.0 219.4 L429.4 221.7 L432.8 224.1 L436.2 226.5 L439.6 228.9 L443.0 231.3 L446.4 233.8 L449.8 236.3 L453.2 238.9 L456.6 241.5 L460.0 244.1 L463.4 246.7 L466.8 249.4 L470.2 252.2 L473.6 254.9 L477.0 257.7" class="s-ink" fill="none" stroke-width="2.4"/>
+<circle cx="265.6" cy="166.5" r="4.5" class="s-red f-red"/>
+<line x1="333.5" y1="264.5" x2="333.5" y2="174.0" class="s-blue" stroke-width="2.2"/>
+<circle cx="333.5" cy="264.5" r="4" class="s-ink f-surface" stroke-width="1.3"/><circle cx="333.5" cy="174.0" r="4" class="s-blue f-blue"/>
+<circle cx="477.0" cy="257.7" r="4" class="s-ink f-ink"/>
+<text x="544.2" y="257.8" class="txt">NCL</text>
+<text x="571.1" y="239.9" class="txt-muted">CSL 投影</text>
+<text x="414.9" y="48.6" class="txt-red">CSL</text>
+<text x="244" y="162.5" class="txt-red" text-anchor="end">X</text>
+<text x="341.5" y="258.5" class="txt">D</text>
+<text x="341.5" y="168.0" class="txt-blue">G</text>
+<text x="481.0" y="275.7" class="txt">B（p′<tspan baseline-shift="sub" font-size="72%">m</tspan>）</text>
+<text x="341.5" y="148.0" class="txt-blue">不排水彈性段（p′、v 不變）</text>
+<text x="400" y="238" class="txt">彈性牆</text>
+<text x="420" y="184" class="txt">降伏曲線（牆頂）</text>
+<text x="196" y="270" class="txt-blue">膨脹線</text>
+</svg>
+<figcaption>q′–p′–v 空間中的彈性牆（示意）。從 NCL 上的 B（p′<sub>m</sub>）卸載得到膨脹線，沿 q′ 方向立起的灰色曲面就是彈性牆；牆頂與狀態邊界面的交線是降伏曲線，頂點 X 在 CSL 上。不排水試體從 D 出發，v 與 p′ 都不變，沿牆面垂直升到 G 才降伏。</figcaption>
+</figure>
+
+  <h3>牆和兩種試驗平面的交線</h3>
+  <div class="tablewrap"><table class="data">
+    <tr><th>試驗</th><th>交線</th><th>q′–p′ 上的有效應力路徑</th></tr>
+    <tr><td>不排水（v 固定的水平面）</td><td>v 固定又在膨脹線上 → p′ 也固定 → <b>垂直線</b></td><td>p′ 不變，垂直上升到降伏曲線（D → G）</td></tr>
+    <tr><td>排水（含 \(q' = 3(p'-p'_0)\) 的垂直面）</td><td>三維空間的曲線：p′ 增加，v 沿膨脹線略減</td><td>斜率 3 的直線，碰到降伏曲線為止</td></tr>
+  </table></div>
+  <p>不排水彈性段 \(\delta\varepsilon_v = \kappa\,\delta p'/(vp') = 0\)，所以 \(\delta p' = 0\)，總應力增加的 \(\Delta p = \Delta q/3\) 全部變成孔隙水壓：\(\Delta u = \Delta q/3\)，相當於 Skempton \(A = 1/3\)（<a href="u07.html">單元 7</a> 的彈性材料結果）。</p>
+
+  <div class="callout example"><div class="ct">例 <span class="xtag">考古 F-14</span>(a)：寫出回脹後的彈性牆</div>
+    <p>N = 3.25、Γ = 3.1、λ = 0.2，等向 NC 到 200 kPa 後回脹到 10 kPa。題目沒給 κ，Cam-clay 要求 \(N - \Gamma = \lambda - \kappa\)，所以 \(\kappa = 0.2 - 0.15 = 0.05\)。</p>
+    <div class="tablewrap"><table class="data">
+      <tr><th>量</th><th>計算</th><th class="num">結果</th></tr>
+      <tr><td>\(v_m\)（NCL 上，p′ = 200）</td><td>\(3.25 - 0.2\ln 200\)</td><td class="num">2.1903</td></tr>
+      <tr><td>\(v_\kappa\)</td><td>\(2.1903 + 0.05\ln 200\)</td><td class="num">2.4553</td></tr>
+      <tr><td>彈性牆</td><td colspan="2">\(v = 2.455 - 0.05\ln p'\)</td></tr>
+      <tr><td>\(v_0\)（p′ = 10）</td><td>\(2.4553 - 0.05\ln 10\)</td><td class="num">2.3401</td></tr>
+    </table></div>
+    <p>這一小題和 M 無關，M = 1（2021）和 M = 0.9（2020）答案相同。</p>
+  </div>
+  <div class="callout pitfall"><div class="ct">易錯</div>
+    <p>① 牆的位置由 \(v_\kappa\) 決定，不是由目前的 p′ 決定；同一面牆上 p′ 可以從 10 到 200。② 回脹後 v 變<b>大</b>：\(v_0 = v_m + \kappa\ln(p'_m/p'_0)\)，加號別寫錯。③ κ 沒給時一律用 \(\kappa = \lambda - (N-\Gamma)\)。</p>
+  </div>
+
+  <div class="quiz" data-num="2.3513" data-tol="0.0005">
+    <div class="qh">小測驗</div>
+    <div class="qq">同一種土（N = 3.25、λ = 0.2、κ = 0.05），等向 NC 到 400 kPa 後回脹。彈性牆 \(v = v_\kappa - 0.05\ln p'\) 的 \(v_\kappa\) 是多少？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="vκ"><button class="btn">檢查</button></div>
+    <div class="fb">\(v_\kappa = N - (\lambda-\kappa)\ln p'_m = 3.25 - 0.15\ln 400 = 3.25 - 0.8987 = 2.3513\)。回脹到多少都不影響 \(v_\kappa\)。</div>
+  </div>
+</section>
+
+<section class="sec" id="s14-3" data-num="14.3" data-short="彈性應變 K′ G′" data-title="彈性應變：K′、G′ 與 EX13-1">
+  <div class="sec-head"><span class="sec-num">14.3</span><h2>彈性應變：K′、G′ 與 EX13-1</h2></div>
+  <p class="src">出處：L9 講義 p.5（EX13-1）；考古 F-13(b)、F-14</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>試體還在彈性牆上，給它 δp′ 和 δq′，會產生多少 δεv 和 δεs？需要哪些參數？</p>
+  </div>
+
+  <p>只要 κ、ν′ 和當下的 (v, p′)。等向線彈性材料的體積只受 p′ 影響、剪應變只受 q′ 影響（不耦合）：</p>
+  <details class="derive"><summary>推導：由膨脹線得到 K′，再由 ν′ 換成 G′</summary><div class="body">
+    <ol class="steps">
+      <li>不耦合：\(\delta\varepsilon_v = \delta p'/K'\)，\(\delta\varepsilon_s = \delta q'/(3G')\)。</li>
+      <li>彈性時狀態在膨脹線上：\(v = v_\kappa - \kappa\ln p'\)，所以 \(\delta v = -\kappa\,\delta p'/p'\)。</li>
+      <li>\(\delta\varepsilon_v = -\delta v/v = \kappa\,\delta p'/(vp')\)，比較第 1 步得 \(K' = vp'/\kappa\)。</li>
+      <li>彈性力學 \(E' = 3K'(1-2\nu') = 2G'(1+\nu')\)，所以 \(G'/K' = 3(1-2\nu')/[2(1+\nu')]\)。</li>
+      <li>代回：\(\delta\varepsilon_s = \delta q'/(3G') = 2\kappa(1+\nu')\,\delta q'/[9vp'(1-2\nu')]\)。</li>
+    </ol>
+  </div></details>
+  <div class="fcards">
+    <div class="fcard"><div class="ft">體積（只看 δp′）</div>\[ \delta\varepsilon_v^e = \frac{\kappa\,\delta p'}{vp'},\qquad K' = \frac{vp'}{\kappa} \]</div>
+    <div class="fcard"><div class="ft">剪力（只看 δq′）</div>\[ \delta\varepsilon_s^e = \frac{2\kappa(1+\nu')}{9vp'(1-2\nu')}\,\delta q' \]</div>
+  </div>
+  <p>K′ 與 p′ 成正比，所以越深的土越硬。增量大時 K′ 變化不能忽略，要積分：\(\varepsilon_v^e = (\kappa/v)\ln(p'_2/p'_1)\)，不能用 \(\Delta p'/K'_0\)。</p>
+
+  <div class="callout example"><div class="ct">例（EX13-1 的作法，用考古參數）：κ = 0.05、ν′ = 0.3</div>
+    <p>投影片只標了 EX13-1，沒有題目數據；以下用期末考的參數走一次同樣的步驟。</p>
+    <div class="tablewrap"><table class="data">
+      <tr><th>情形</th><th>計算</th><th class="num">結果</th></tr>
+      <tr><td>NC 200 kPa 時的 K′、G′（v = 2.1903）</td><td>\(K' = 2.1903 \times 200/0.05\)；\(G' = K' \times 1.2/2.6\)</td><td class="num">8761；4044 kPa</td></tr>
+      <tr><td>F-13(b) 排水卸載 \(\Delta\sigma_v = -10\)，從 v = 2.1795、p′ = 203.33 出發</td><td>\(\delta\varepsilon_v = 0.05(-3.333)/(2.1795 \times 203.33)\)</td><td class="num">−0.000376</td></tr>
+      <tr><td></td><td>\(\delta\varepsilon_s = \dfrac{2(0.05)(1.3)}{9(2.1795)(203.33)(0.4)}(-10)\)</td><td class="num">−0.000815</td></tr>
+      <tr><td>F-14 降伏前的不排水彈性段（p′ = 10、v = 2.3401）</td><td>\(\delta\varepsilon_v^e = 0\)（p′ 不變）；\(\varepsilon_s^e = \dfrac{2(0.05)(1.3)\,q'_y}{9(2.3401)(10)(0.4)}\)</td><td class="num">0.0416（M = 0.9）<br>0.0462（M = 1）</td></tr>
+    </table></div>
+    <p>F-13(b) 卸載是在新的彈性牆內，只有彈性應變，M = 1 和 M = 0.9 的答案相同（起點 v 差 0.0008，影響在第四位以後）。卸載後 v 只回彈 \(0.05\ln(203.33/200)\)，回到 2.1803（M = 1）或 2.1796（M = 0.9），<b>回不到 2.1903</b>。</p>
+  </div>
+  <div class="callout pitfall"><div class="ct">易錯 <span class="xtag">考古 F-13</span></div>
+    <p>① 2021 年有兩份學長姐答案把 \(\delta\varepsilon_v^e\) 算成 \(3.805\times10^{-3}\)：\(0.05 \times 3.333/(2.19 \times 200) = 3.80\times10^{-4}\)，差了 10 倍，後面的塑性應變全部跟著錯。② 卸載的 \(\delta\varepsilon_s\) 是<b>負值</b>（\(\delta q' = -10\)）。③ 題目給了 Poisson ratio，卸載就要算彈性剪應變，寫 0 是錯的。④ 公式裡的 ν′ 是 Poisson 比，v 是比體積，別混用。</p>
+  </div>
+
+  <div class="quiz" data-num="216.0" data-tol="0.01">
+    <div class="qh">小測驗</div>
+    <div class="qq">F-14 的試體回脹到 p′ = 10 kPa、v = 2.3401，κ = 0.05、ν′ = 0.3。此時的剪力模數 G′ 是多少 kPa？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="G′ (kPa)"><button class="btn">檢查</button></div>
+    <div class="fb">\(K' = 2.3401 \times 10/0.05 = 468.0\) kPa，\(G' = 468.0 \times 3(0.4)/[2(1.3)] = 216.0\) kPa。和 NC 200 kPa 時的 4044 kPa 比，低圍壓的土軟了將近 20 倍，所以 F-14 降伏前的彈性剪應變高達 4 %。</div>
+  </div>
+</section>
+
+<section class="sec" id="s14-4" data-num="14.4" data-short="流動與硬化" data-title="流動法則與硬化律">
+  <div class="sec-head"><span class="sec-num">14.4</span><h2>流動法則與硬化律</h2></div>
+  <p class="src">出處：L9 講義 p.7–9（Fig. 13-9 到 13-13）；L8 Taylor 能量式</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>降伏之後，塑性應變往哪個方向？是跟著應力增量走，還是只由目前的應力狀態決定？</p>
+  </div>
+
+  <h3>流動法則：方向</h3>
+  <p>彈性應變跟著應力增量走；<b>塑性應變增量的方向只由目前的應力狀態決定</b>，和應力增量往哪裡無關。把塑性應變軸 \((\delta\varepsilon_v^p, \delta\varepsilon_s^p)\) 疊在 \((p', q')\) 軸上，塑性應變向量垂直於通過目前應力點的「塑性勢能曲線」。若塑性勢能曲線就是降伏曲線本身（關聯流動），就叫<b>正交條件（normality condition）</b>。</p>
+  <p>Cam-clay 的流動法則來自 <a href="u13.html">單元 13</a> 的 Taylor 能量式，只是把應變換成塑性應變：</p>
+  <div class="eqbox">\[ p'\delta\varepsilon_v^p + q'\delta\varepsilon_s^p = Mp'\delta\varepsilon_s^p \;\Rightarrow\; \frac{\delta\varepsilon_s^p}{\delta\varepsilon_v^p} = \frac{1}{M - q'/p'} \]</div>
+  <figure class="diagram">
+<svg viewBox="0 0 560 300" width="560" role="img" aria-label="塑性應變增量向量垂直於降伏曲線">
+<defs><marker id="u14ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" class="f-blue"/></marker></defs>
+<g class="s-ink" fill="none" stroke-width="1.3"><line x1="60" y1="20" x2="60" y2="262"/><line x1="60" y1="262" x2="540" y2="262"/></g>
+<text x="68" y="30" class="txt">q′，δε<tspan baseline-shift="super" font-size="72%">p</tspan><tspan baseline-shift="sub" font-size="72%">s</tspan></text><text x="440" y="286" class="txt">p′，δε<tspan baseline-shift="super" font-size="72%">p</tspan><tspan baseline-shift="sub" font-size="72%">v</tspan></text>
+<line x1="60" y1="262" x2="268.0" y2="54.0" class="s-red" stroke-width="1.4"/>
+<text x="274.0" y="64.0" class="txt-red">CSL</text>
+<path d="M62.6 249.2 L65.5 239.0 L68.4 230.5 L71.4 222.9 L74.3 216.2 L77.2 210.0 L80.1 204.3 L83.1 199.1 L86.0 194.2 L88.9 189.6 L91.8 185.4 L94.8 181.4 L97.7 177.7 L100.6 174.2 L103.5 170.9 L106.4 167.7 L109.4 164.8 L112.3 162.1 L115.2 159.5 L118.1 157.1 L121.1 154.8 L124.0 152.7 L126.9 150.6 L129.8 148.8 L132.8 147.0 L135.7 145.4 L138.6 143.9 L141.5 142.4 L144.4 141.1 L147.4 139.9 L150.3 138.8 L153.2 137.8 L156.1 136.9 L159.1 136.0 L162.0 135.3 L164.9 134.6 L167.8 134.0 L170.8 133.5 L173.7 133.1 L176.6 132.7 L179.5 132.4 L182.4 132.2 L185.4 132.1 L188.3 132.0 L191.2 132.0 L194.1 132.1 L197.1 132.2 L200.0 132.4 L202.9 132.6 L205.8 132.9 L208.8 133.3 L211.7 133.7 L214.6 134.2 L217.5 134.7 L220.4 135.3 L223.4 136.0 L226.3 136.7 L229.2 137.4 L232.1 138.2 L235.1 139.0 L238.0 139.9 L240.9 140.9 L243.8 141.9 L246.8 142.9 L249.7 144.0 L252.6 145.1 L255.5 146.3 L258.5 147.5 L261.4 148.8 L264.3 150.1 L267.2 151.4 L270.1 152.8 L273.1 154.2 L276.0 155.7 L278.9 157.2 L281.8 158.7 L284.8 160.3 L287.7 161.9 L290.6 163.6 L293.5 165.3 L296.5 167.0 L299.4 168.8 L302.3 170.6 L305.2 172.4 L308.1 174.3 L311.1 176.2 L314.0 178.1 L316.9 180.1 L319.8 182.1 L322.8 184.1 L325.7 186.2 L328.6 188.3 L331.5 190.5 L334.5 192.6 L337.4 194.8 L340.3 197.1 L343.2 199.3 L346.1 201.6 L349.1 203.9 L352.0 206.3 L354.9 208.7 L357.8 211.1 L360.8 213.5 L363.7 216.0 L366.6 218.5 L369.5 221.0 L372.5 223.5 L375.4 226.1 L378.3 228.7 L381.2 231.4 L384.1 234.0 L387.1 236.7 L390.0 239.4 L392.9 242.1 L395.8 244.9 L398.8 247.7 L401.7 250.5 L404.6 253.3 L407.5 256.2 L410.5 259.1 L413.4 262.0" class="s-ink" fill="none" stroke-width="2.2"/>
+<circle cx="346.0" cy="201.5" r="4" class="s-ink f-surface" stroke-width="1.3"/>
+<line x1="346.0" y1="201.5" x2="384.4" y2="152.8" class="s-blue" stroke-width="2" marker-end="url(#u14ah3)"/>
+<text x="394.4" y="148.8" class="txt-blue" text-anchor="start">η &lt; M：塑性壓縮</text>
+<circle cx="190.0" cy="132.0" r="4" class="s-ink f-surface" stroke-width="1.3"/>
+<line x1="190.0" y1="132.0" x2="190.0" y2="70.0" class="s-blue" stroke-width="2" marker-end="url(#u14ah3)"/>
+<text x="190.0" y="60.0" class="txt-blue" text-anchor="middle">η = M：只有剪應變</text>
+<circle cx="114.6" cy="160.0" r="4" class="s-ink f-surface" stroke-width="1.3"/>
+<line x1="114.6" y1="160.0" x2="74.0" y2="113.2" class="s-blue" stroke-width="2" marker-end="url(#u14ah3)"/>
+<text x="68.0" y="101.2" class="txt-blue" text-anchor="start">η &gt; M：塑性膨脹</text>
+</svg>
+<figcaption>正交條件：把塑性應變軸疊在應力軸上，塑性應變增量向量垂直於降伏曲線，方向 (δε<sub>v</sub><sup>p</sup>, δε<sub>s</sub><sup>p</sup>) ∝ (M − η, 1)。頂點右側向右（壓縮），頂點處垂直（只有剪），左側向左（膨脹）。</figcaption>
+</figure>
+
+  <div class="tablewrap"><table class="data">
+    <tr><th>\(\eta = q'/p'\)</th><th>\(\delta\varepsilon_v^p\)</th><th>意義</th></tr>
+    <tr><td>\(\eta &lt; M\)（濕側）</td><td>&gt; 0</td><td>塑性壓縮，同時有剪應變</td></tr>
+    <tr><td>\(\eta = M\)</td><td>0</td><td>只有剪應變：臨界狀態，\(\delta\varepsilon_s^p \to \infty\)</td></tr>
+    <tr><td>\(\eta &gt; M\)（乾側）</td><td>&lt; 0</td><td>塑性膨脹（剪脹）</td></tr>
+  </table></div>
+  <div class="callout intuition"><div class="ct">η = 0 時比值是 1/M，不是 0</div>
+    <p>代 η = 0 得 \(\delta\varepsilon_s^p/\delta\varepsilon_v^p = 1/M\)。所以 F-13 的 NC 試體一受 \(\Delta\sigma_v\) 就有 \(\delta\varepsilon_s^p = \delta\varepsilon_v^p/M\)。只有純等向加載（\(\delta q' = 0\)）時，依對稱性才只有體積應變：原始 Cam-clay 的降伏曲線在 p′ 軸上有尖角（斜率 −M，不垂直）。Modified Cam-clay 改用橢圓消除這個尖角，本課不考。</p>
+  </div>
+  <p>正交條件寫成式子：塑性應變向量和降伏曲線的切線 \((dp', dq')\) 垂直，\(\delta\varepsilon_v^p\,dp' + \delta\varepsilon_s^p\,dq' = 0\)，所以降伏曲線的斜率是 \(dq'/dp' = -(M - q'/p')\)。14.5 會把它積分出降伏曲線。</p>
+
+  <h3>硬化律：大小</h3>
+  <p>流動法則只給方向，還需要知道降伏曲線擴大多少。用 14.1 右圖的 D → B → C → E：D、E 同 p′，彈性部分抵消，</p>
+  <details class="derive"><summary>推導：塑性體積應變與降伏應力的關係</summary><div class="body">
+    <ol class="steps">
+      <li>B、C 在 NCL 上：\(v_B - v_C = \lambda\ln(p'_C/p'_B)\)。</li>
+      <li>D、B 同一條膨脹線，E、C 同一條：\(v_D = v_B + \kappa\ln(p'_B/p'_D)\)，\(v_E = v_C + \kappa\ln(p'_C/p'_D)\)。</li>
+      <li>相減：\(v_D - v_E = (\lambda-\kappa)\ln(p'_C/p'_B)\)。</li>
+      <li>\(\delta\varepsilon_v^p = (v_D - v_E)/v_D\)。</li>
+    </ol>
+  </div></details>
+  <div class="eqbox">\[ \delta\varepsilon_v^p = \frac{\lambda-\kappa}{v}\ln\frac{p'_C}{p'_B} \]</div>
+  <p>降伏應力從 \(p'_B\) 提高到 \(p'_C\)，需要 \((\lambda-\kappa)\ln(p'_C/p'_B)\) 的塑性比體積變化。<b>塑性體積應變就是硬化參數</b>，這也是 λ − κ 出現在後面每一條式子裡的原因。</p>
+  <div class="callout example"><div class="ct">例：NC 試體 200 → 250 kPa 等向壓縮（λ = 0.2、κ = 0.05、v = 2.1903）</div>
+    <p>塑性 \(\delta\varepsilon_v^p = (0.15/2.1903)\ln 1.25 = 0.01528\)；彈性 \(\delta\varepsilon_v^e = (0.05/2.1903)\ln 1.25 = 0.00509\)；合計 0.02038，正好是沿 NCL 的 \((\lambda/v)\ln 1.25\)。</p>
+  </div>
+
+  <div class="quiz" data-answer="1">
+    <div class="qh">小測驗</div>
+    <div class="qq">M = 0.9 的土，應力點在 \(\eta = q'/p' = 1.2\) 處降伏。塑性體積應變增量是？</div>
+    <div class="opts">
+      <button class="opt">正（塑性壓縮）</button>
+      <button class="opt">負（塑性膨脹）</button>
+      <button class="opt">零</button>
+    </div>
+    <div class="fb">\(\delta\varepsilon_s^p/\delta\varepsilon_v^p = 1/(0.9 - 1.2) = -3.33\)。塑性剪應變為正，所以 \(\delta\varepsilon_v^p &lt; 0\)：乾側降伏伴隨剪脹。</div>
+  </div>
+  <div class="quiz" data-num="0.02777" data-tol="0.01">
+    <div class="qh">小測驗</div>
+    <div class="qq">同一試體（v = 2.1903）從 200 等向壓到 300 kPa。塑性體積應變 \(\delta\varepsilon_v^p\) 是多少？（λ = 0.2、κ = 0.05）</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="δεvp"><button class="btn">檢查</button></div>
+    <div class="fb">\(\delta\varepsilon_v^p = (0.15/2.1903)\ln 1.5 = 0.06848 \times 0.4055 = 0.02777\)。</div>
+  </div>
+</section>
+
+<section class="sec" id="s14-5" data-num="14.5" data-short="降伏曲線與 SBS" data-title="Cam-clay 降伏曲線與狀態邊界面">
+  <div class="sec-head"><span class="sec-num">14.5</span><h2>Cam-clay 降伏曲線與狀態邊界面</h2></div>
+  <p class="src">出處：L9 講義 p.10–11（Fig. 13-14、13-15）；考古 F-8</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>把流動法則和硬化律合起來，能不能直接算出降伏曲線的形狀，而不必再做試驗？</p>
+  </div>
+
+  <details class="derive"><summary>推導：把正交條件積分成降伏曲線</summary><div class="body">
+    <ol class="steps">
+      <li>正交條件：\(dq'/dp' = -(M - q'/p')\)。</li>
+      <li>令 \(\eta = q'/p'\)，\(dq' = \eta\,dp' + p'\,d\eta\)，代入得 \(p'\,d\eta = -M\,dp'\)。</li>
+      <li>積分：\(\eta = -M\ln p' + C\)。</li>
+      <li>頂點 X 在 CSL 上：\(\eta = M\) 時 \(p' = p'_X\)，所以 \(C = M + M\ln p'_X\)。</li>
+      <li>代回並除以 M：\(q'/(Mp') + \ln(p'/p'_X) = 1\)。</li>
+    </ol>
+  </div></details>
+  <div class="eqbox">\[ \frac{q'}{Mp'} + \ln\frac{p'}{p'_X} = 1 \]</div>
+  <figure class="diagram">
+<svg viewBox="0 0 560 290" width="560" role="img" aria-label="Cam-clay 降伏曲線：頂點 X 在 CSL 上，與 p′ 軸交於 e·p′X">
+<g class="s-ink" fill="none" stroke-width="1.3"><line x1="60" y1="20" x2="60" y2="250"/><line x1="60" y1="250" x2="540" y2="250"/></g>
+<text x="34" y="30" class="txt">q′</text><text x="525" y="272" class="txt">p′</text>
+<line x1="60" y1="250" x2="270.0" y2="40.0" class="s-red" stroke-width="1.6"/>
+<text x="276.0" y="52.0" class="txt-red">CSL  q′ = Mp′</text>
+<path d="M62.4 237.6 L65.9 224.7 L69.4 214.1 L72.9 204.8 L76.5 196.5 L80.0 189.0 L83.5 182.1 L87.0 175.6 L90.5 169.7 L94.0 164.2 L97.5 159.0 L101.1 154.1 L104.6 149.6 L108.1 145.3 L111.6 141.3 L115.1 137.6 L118.6 134.0 L122.1 130.7 L125.6 127.5 L129.2 124.6 L132.7 121.8 L136.2 119.2 L139.7 116.8 L143.2 114.5 L146.7 112.4 L150.2 110.4 L153.8 108.5 L157.3 106.8 L160.8 105.2 L164.3 103.7 L167.8 102.4 L171.3 101.1 L174.8 100.0 L178.4 99.0 L181.9 98.0 L185.4 97.2 L188.9 96.5 L192.4 95.9 L195.9 95.4 L199.4 94.9 L203.0 94.6 L206.5 94.3 L210.0 94.1 L213.5 94.0 L217.0 94.0 L220.5 94.1 L224.0 94.2 L227.5 94.4 L231.1 94.7 L234.6 95.1 L238.1 95.5 L241.6 96.0 L245.1 96.6 L248.6 97.2 L252.1 97.9 L255.7 98.7 L259.2 99.5 L262.7 100.4 L266.2 101.3 L269.7 102.3 L273.2 103.4 L276.7 104.5 L280.3 105.7 L283.8 107.0 L287.3 108.3 L290.8 109.6 L294.3 111.0 L297.8 112.5 L301.3 114.0 L304.8 115.5 L308.4 117.1 L311.9 118.8 L315.4 120.5 L318.9 122.3 L322.4 124.1 L325.9 125.9 L329.4 127.8 L333.0 129.8 L336.5 131.7 L340.0 133.8 L343.5 135.9 L347.0 138.0 L350.5 140.1 L354.0 142.3 L357.6 144.6 L361.1 146.9 L364.6 149.2 L368.1 151.6 L371.6 154.0 L375.1 156.4 L378.6 158.9 L382.2 161.5 L385.7 164.0 L389.2 166.6 L392.7 169.3 L396.2 172.0 L399.7 174.7 L403.2 177.4 L406.7 180.2 L410.3 183.0 L413.8 185.9 L417.3 188.8 L420.8 191.7 L424.3 194.7 L427.8 197.7 L431.3 200.7 L434.9 203.8 L438.4 206.9 L441.9 210.0 L445.4 213.2 L448.9 216.4 L452.4 219.6 L455.9 222.8 L459.5 226.1 L463.0 229.5 L466.5 232.8 L470.0 236.2 L473.5 239.6 L477.0 243.0 L480.5 246.5 L484.1 250.0" class="s-ink" fill="none" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M62.4 238.2 L65.1 228.8 L67.8 220.9 L70.5 213.9 L73.2 207.7 L75.9 202.0 L78.6 196.7 L81.3 191.9 L84.0 187.4 L86.7 183.2 L89.4 179.3 L92.1 175.6 L94.8 172.1 L97.5 168.9 L100.2 165.9 L102.9 163.0 L105.6 160.3 L108.3 157.8 L111.0 155.4 L113.7 153.1 L116.4 151.0 L119.1 149.1 L121.8 147.2 L124.5 145.5 L127.2 143.9 L129.9 142.3 L132.6 140.9 L135.3 139.6 L138.0 138.4 L140.7 137.3 L143.3 136.3 L146.0 135.3 L148.7 134.5 L151.4 133.7 L154.1 133.0 L156.8 132.4 L159.5 131.9 L162.2 131.4 L164.9 131.0 L167.6 130.7 L170.3 130.4 L173.0 130.2 L175.7 130.1 L178.4 130.0 L181.1 130.0 L183.8 130.1 L186.5 130.2 L189.2 130.3 L191.9 130.6 L194.6 130.9 L197.3 131.2 L200.0 131.6 L202.7 132.0 L205.4 132.5 L208.1 133.1 L210.8 133.7 L213.5 134.3 L216.2 135.0 L218.9 135.7 L221.6 136.5 L224.3 137.3 L227.0 138.2 L229.7 139.1 L232.4 140.1 L235.1 141.1 L237.8 142.1 L240.5 143.2 L243.2 144.3 L245.9 145.5 L248.6 146.7 L251.3 147.9 L254.0 149.2 L256.7 150.5 L259.4 151.8 L262.1 153.2 L264.8 154.7 L267.5 156.1 L270.2 157.6 L272.9 159.1 L275.6 160.7 L278.3 162.3 L281.0 163.9 L283.7 165.6 L286.4 167.3 L289.1 169.0 L291.8 170.8 L294.5 172.6 L297.2 174.4 L299.8 176.3 L302.5 178.1 L305.2 180.0 L307.9 182.0 L310.6 184.0 L313.3 186.0 L316.0 188.0 L318.7 190.1 L321.4 192.1 L324.1 194.3 L326.8 196.4 L329.5 198.6 L332.2 200.8 L334.9 203.0 L337.6 205.2 L340.3 207.5 L343.0 209.8 L345.7 212.1 L348.4 214.5 L351.1 216.9 L353.8 219.3 L356.5 221.7 L359.2 224.2 L361.9 226.6 L364.6 229.1 L367.3 231.7 L370.0 234.2 L372.7 236.8 L375.4 239.4 L378.1 242.0 L380.8 244.6 L383.5 247.3 L386.2 250.0" class="s-ink" fill="none" stroke-width="2.4"/>
+<line x1="180" y1="130" x2="180" y2="250" class="s-gray" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="180" cy="130" r="5" class="s-red f-red"/>
+<text x="189" y="150" class="txt">X</text>
+<text x="180" y="270" class="txt" text-anchor="middle">p′<tspan baseline-shift="sub" font-size="72%">X</tspan></text>
+<circle cx="386.2" cy="250" r="4.5" class="s-ink f-ink"/>
+<text x="386.2" y="270" class="txt" text-anchor="middle">e·p′<tspan baseline-shift="sub" font-size="72%">X</tspan>（NCL）</text>
+<text x="394.2" y="216" class="txt-muted">斜率 −M</text>
+<text x="125" y="220" class="txt-blue">乾側</text>
+<text x="246.0" y="220" class="txt-blue">濕側</text>
+<text x="256.0" y="88.0" class="txt-muted">硬化後（p′<tspan baseline-shift="sub" font-size="72%">X</tspan> 變大）</text>
+</svg>
+<figcaption>Cam-clay 降伏曲線（M = 1 示意）。頂點 X（p′<sub>X</sub>, Mp′<sub>X</sub>）在 CSL 上，左側為乾側（η &gt; M）、右側為濕側（η &lt; M）；與 p′ 軸交於 e·p′<sub>X</sub>，也就是等向壓密的預壓密應力；在 p′ 軸上的斜率是 −M。塑性體積壓縮使 p′<sub>X</sub> 變大，降伏曲線擴大成虛線（硬化）。</figcaption>
+</figure>
+
+  <p>讀法：</p>
+  <ul>
+    <li>頂點 X 在 CSL 上（\(dq'/dp' = 0\) 正好對應 \(\eta = M\)）。右邊是濕側（Roscoe 面，塑性壓縮），左邊是乾側（塑性膨脹）。</li>
+    <li>q′ = 0 時 \(\ln(p'/p'_X) = 1\)，曲線交 p′ 軸於 \(e\cdot p'_X \approx 2.718\,p'_X\)，就是 NCL 上的等向降伏應力。NC 200 kPa 的試體：\(p'_X = 200/e = 73.58\) kPa。</li>
+    <li>p′ 軸上的斜率是 −M，不是垂直，這是原始 Cam-clay 的特徵。</li>
+  </ul>
+
+  <h3>把降伏曲線貼回 v：狀態邊界面</h3>
+  <details class="derive"><summary>推導：由「同一面彈性牆」和「X 在 CSL 上」得到狀態邊界面</summary><div class="body">
+    <ol class="steps">
+      <li>降伏曲線上每一點都在同一面彈性牆上，包括頂點 X：\(v + \kappa\ln p' = v_X + \kappa\ln p'_X\)。</li>
+      <li>X 在 CSL 上：\(v_X = \Gamma - \lambda\ln p'_X\)。合併得 \(v + \kappa\ln p' = \Gamma - (\lambda-\kappa)\ln p'_X\)。</li>
+      <li>由降伏曲線：\(\ln p'_X = \ln p' - 1 + q'/(Mp')\)。</li>
+      <li>代入整理即得下式。</li>
+    </ol>
+  </div></details>
+  <div class="eqbox">\[ v = \Gamma + \lambda - \kappa - \lambda\ln p' - \frac{(\lambda-\kappa)\,q'}{Mp'} \quad\Longleftrightarrow\quad q' = \frac{Mp'}{\lambda-\kappa}\left(\Gamma + \lambda - \kappa - v - \lambda\ln p'\right) \]</div>
+  <p>這就是 Cam-clay 的<b>狀態邊界面</b>（Fig. 13-15）：一族沿 NCL 排列的降伏曲線疊成的曲面。代 q′ = 0 必須回到 NCL \(v = N - \lambda\ln p'\)，所以</p>
+  <div class="eqbox">\[ N - \Gamma = \lambda - \kappa \]</div>
+  <p>N、Γ、λ、κ 不是四個獨立參數。考題常常只給三個（N、Γ、λ），κ 要自己推；考古參數 3.25、3.1、0.2 推得 κ = 0.05。</p>
+  <div class="callout pitfall"><div class="ct">易錯：HW6 的參數不滿足 Cam-clay</div>
+    <p>HW6 用 N = 3.25、Γ = 3.16、λ = 0.2、κ = 0.04：\(N - \Gamma = 0.09 \ne \lambda - \kappa = 0.16\)。直接用 CSL 算的 NC 400 kPa CIUC 是 \(p'_f = 255.1\)，用 Cam-clay 的不排水路徑公式卻得 179.7。期末考的參數都滿足這個關係；作答時寫明 κ 由 \(N - \Gamma = \lambda - \kappa\) 求得。</p>
+  </div>
+
+  <h3>從 TC 試驗圖讀 Cam-clay 參數 <span class="xtag">考古 F-8</span></h3>
+  <p>考卷給兩張圖：左圖 q′–p′ 上的臨界狀態點（○ 不排水、△ 排水）與 CSL；右圖 v–p′（對數刻度 40–1000）上的 NCL 與 CSL。步驟：</p>
+  <ol class="steps">
+    <li><b>M</b>：左圖 CSL 過原點，取一個好讀的點算 q′/p′，例如 p′ = 100 時 q′ = 90 → M = 0.9。</li>
+    <li><b>λ</b>：右圖 NCL 上讀兩點，NCL 在 p′ = 100 時 v ≈ 1.70、p′ = 400 時 v ≈ 1.58 → \(\lambda = 0.12/\ln 4 = 0.086\)。</li>
+    <li><b>N</b>：\(N = 1.70 + 0.086\ln 100 = 2.096\)。</li>
+    <li><b>Γ</b>：CSL 在 p′ = 100 時 v ≈ 1.66 → \(\Gamma = 1.66 + 0.086\ln 100 = 2.056\)。</li>
+    <li><b>κ</b>：不是從圖上讀，用 \(\kappa = \lambda - (N - \Gamma) = 0.086 - 0.040 = 0.046\)。</li>
+  </ol>
+  <div class="tablewrap"><table class="data">
+    <tr><th>參數</th><th>N</th><th>Γ</th><th>λ</th><th>M</th><th>κ</th></tr>
+    <tr><td>手算讀法（2019 彙編卷預填）</td><td class="num">2.096</td><td class="num">2.056</td><td class="num">0.086</td><td class="num">0.9</td><td class="num">0.046</td></tr>
+    <tr><td>建議值（數位化擬合）</td><td class="num">2.11</td><td class="num">2.07</td><td class="num">0.09</td><td class="num">0.9</td><td class="num">0.05</td></tr>
+    <tr><td>可接受範圍</td><td class="num">2.09–2.14</td><td class="num">2.05–2.10</td><td class="num">0.085–0.094</td><td class="num">0.88–0.92</td><td class="num">0.045–0.055</td></tr>
+  </table></div>
+  <div class="callout pitfall"><div class="ct">易錯</div>
+    <p>① 右圖橫軸是對數刻度的 p′，λ 要用 ln p′ 的差，不能用 p′ 的差。② v 軸每格 0.05，讀錯一格（例如把 1.58 讀成 1.538）λ 就掉到 0.082。讀圖題沒有唯一答案，<b>寫出讀了哪兩點和算式</b>。③ M 是 Cambridge 的 q′/p′，不是 MIT 圖的 tan α；把 M 讀成 300/325 = 0.923 偏高。④ 修正 Cam-clay 是 \(N - \Gamma = (\lambda-\kappa)\ln 2\)，本課用原始 Cam-clay。</p>
+  </div>
+
+  <div class="quiz" data-num="3.17" data-tol="0.001">
+    <div class="qh">小測驗</div>
+    <div class="qq">Cam-clay 土 N = 3.32、λ = 0.2、κ = 0.05（F-15 2020 年的參數）。Γ 是多少？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="Γ"><button class="btn">檢查</button></div>
+    <div class="fb">\(\Gamma = N - (\lambda-\kappa) = 3.32 - 0.15 = 3.17\)。F-15 若沿用前幾題的 3.1 就錯了。</div>
+  </div>
+</section>
+
+<section class="sec" id="s14-6" data-num="14.6" data-short="邊界上的應變" data-title="狀態邊界上的應變：EX13-2 與 F-13">
+  <div class="sec-head"><span class="sec-num">14.6</span><h2>狀態邊界上的應變：EX13-2 與 F-13</h2></div>
+  <p class="src">出處：L9 講義 p.12–13（Fig. 13-16、13-17，EX13-2）；考古 F-13</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>NC 試體一開始就在狀態邊界面上。加 Δσv = 10 kPa，排水和不排水各產生多少應變？</p>
+  </div>
+
+  <details class="derive"><summary>推導：對狀態邊界面全微分，扣掉彈性，得到塑性</summary><div class="body">
+    <ol class="steps">
+      <li>全微分：\(\delta v = -\lambda\dfrac{\delta p'}{p'} - \dfrac{(\lambda-\kappa)\,\delta q'}{Mp'} + \dfrac{(\lambda-\kappa)\,q'\,\delta p'}{Mp'^2}\)。</li>
+      <li>彈性部分沿膨脹線：\(\delta v^e = -\kappa\,\delta p'/p'\)。</li>
+      <li>塑性 \(\delta v^p = \delta v - \delta v^e = -\dfrac{\lambda-\kappa}{Mp'}\left[\left(M - \dfrac{q'}{p'}\right)\delta p' + \delta q'\right]\)。</li>
+      <li>換成應變 \(\delta\varepsilon_v^p = -\delta v^p/v\)，剪應變由流動法則 \(\delta\varepsilon_s^p = \delta\varepsilon_v^p/(M - \eta)\)。</li>
+    </ol>
+  </div></details>
+  <div class="fcards">
+    <div class="fcard"><div class="ft">體積</div>\[ \delta\varepsilon_v = \frac{\kappa\,\delta p'}{vp'} + \frac{\lambda-\kappa}{Mvp'}\left[(M-\eta)\,\delta p' + \delta q'\right] \]</div>
+    <div class="fcard"><div class="ft">剪力（Cam-clay：降伏時 \(\delta\varepsilon_s^e = 0\)）</div>\[ \delta\varepsilon_s = \delta\varepsilon_s^p = \frac{\delta\varepsilon_v^p}{M-\eta} \]</div>
+  </div>
+  <p>方括號 \([(M-\eta)\delta p' + \delta q']\) 是應力增量在降伏曲線法向上的分量：正 → 加載（降伏、硬化），用上面的式子；零 → 沿降伏曲線走；負 → 卸載，只有彈性應變，用 14.3 的式子。</p>
+
+  <h3>不排水：路徑有封閉解</h3>
+  <p>v 固定為 \(v_0 = N - \lambda\ln p'_0\)，代進狀態邊界面（用 \(N = \Gamma + \lambda - \kappa\)）：</p>
+  <div class="eqbox">\[ \frac{q'}{Mp'} + \frac{\lambda}{\lambda-\kappa}\ln\frac{p'}{p'_0} = 0,\qquad \frac{p'_f}{p'_0} = \exp\!\left(-\frac{\lambda-\kappa}{\lambda}\right) \]</div>
+  <p>總體積不變，所以 \(\delta\varepsilon_v^p = -\delta\varepsilon_v^e = -\kappa\,\delta p'/(vp')\)：塑性壓縮被等量的彈性膨脹抵消，狀態換到另一面彈性牆、降伏曲線一路擴大（Fig. 13-17）。剪應變 \(\delta\varepsilon_s^p = -\kappa\,\delta p'/[vp'(M-\eta)]\)。</p>
+
+  <div class="callout example"><div class="ct">例（EX13-2 的作法，用考古參數）：NC 200 kPa 做 CIUC，M = 1、κ = 0.05</div>
+    <p>\(\lambda/(\lambda-\kappa) = 4/3\)，路徑 \(q' = \tfrac{4}{3}Mp'\ln(200/p')\)，總應力 \(p = 200 + q'/3\)。剪應變令 \(x = \ln(p'_0/p')\) 積分：</p>
+    \[ \varepsilon_s^p = \frac{\kappa}{v_0 M}\cdot\frac{3}{4}\ln\frac{1}{1 - 4x/3} \]
+    <div class="tablewrap"><table class="data">
+      <tr><th class="num">p′ (kPa)</th><th class="num">q′ (kPa)</th><th class="num">η</th><th class="num">Δu (kPa)</th><th class="num">\(\varepsilon_s^p\)</th></tr>
+      <tr><td class="num">200</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td class="num">175</td><td class="num">31.16</td><td class="num">0.178</td><td class="num">35.4</td><td class="num">0.34 %</td></tr>
+      <tr><td class="num">150</td><td class="num">57.54</td><td class="num">0.384</td><td class="num">69.2</td><td class="num">0.83 %</td></tr>
+      <tr><td class="num">125</td><td class="num">78.33</td><td class="num">0.627</td><td class="num">101.1</td><td class="num">1.69 %</td></tr>
+      <tr><td class="num">100</td><td class="num">92.42</td><td class="num">0.924</td><td class="num">130.8</td><td class="num">4.42 %</td></tr>
+      <tr><td class="num">94.47</td><td class="num">94.47</td><td class="num">1 = M</td><td class="num">137.0</td><td class="num">→ ∞</td></tr>
+    </table></div>
+    <p>終點 \(p'_f = 200e^{-0.75} = 94.47\)、\(s_u = 47.24\)、\(\Delta u_f = 137.0\)，和<a href="u11.html">單元 11</a> 用 CSL 直接算的結果一樣：參數滿足 \(N - \Gamma = \lambda - \kappa\) 時，\(e^{-(\lambda-\kappa)/\lambda} = e^{(\Gamma-N)/\lambda}\)。Cam-clay 多給了中間路徑的形狀與應變；接近 CSL 時剪應變趨近無限大。</p>
+  </div>
+
+  <h3>F-13：NC 試體排水加卸載與不排水 <span class="xtag">考古 F-13</span></h3>
+  <p>N = 3.25、Γ = 3.1、λ = 0.2、ν′ = 0.3，M = 1（2021）或 0.9（2020）；κ = 0.05、\(v_0 = 2.1903\)。等向 NC 到 200 kPa。(a) CIDC 加 \(\Delta\sigma_v = 10\)；(b) 排水卸載 −10 回到壓密後的應力；(c) 另一試體 CIUC 加 \(\Delta\sigma_v = 10\)。</p>
+  <div class="callout example"><div class="ct">詳解</div>
+    <p><b>(a)</b> 排水：\(\delta q' = 10\)、\(\delta p' = 3.333\)，起點 η = 0。NC 試體在邊界面上，加載立刻降伏。</p>
+    <p>\(\delta v = -0.2\dfrac{3.333}{200} - \dfrac{0.15 \times 10}{M \times 200} = -0.003333 - \dfrac{0.0075}{M}\)，\(\delta\varepsilon_v^e = \dfrac{0.05 \times 3.333}{2.1903 \times 200} = 0.000380\)。</p>
+    <p><b>(b)</b> 卸載在彈性牆內，見 14.3：\(\delta\varepsilon_v = -0.000376\)、\(\delta\varepsilon_s = -0.000815\)。</p>
+    <p><b>(c)</b> 不排水 v = 2.1903 不變，q′ = 10 時解 \(2.1903 = 3.25 - 0.2\ln p' - 0.15 \times 10/(Mp')\)，\(\Delta u = (200 + 10/3) - p'\)。</p>
+    <div class="tablewrap"><table class="data">
+      <tr><th>小題</th><th>量</th><th class="num">M = 1（2021）</th><th class="num">M = 0.9（2020）</th></tr>
+      <tr><td rowspan="5">a</td><td>\(\delta v\)</td><td class="num">−0.01083</td><td class="num">−0.01167</td></tr>
+      <tr><td>\(\Delta\varepsilon_v\)（\(= -\delta v/v_0\)）</td><td class="num"><b>0.00495</b></td><td class="num"><b>0.00533</b></td></tr>
+      <tr><td>\(\delta\varepsilon_v^e\)／\(\delta\varepsilon_v^p\)</td><td class="num">0.00038／0.00457</td><td class="num">0.00038／0.00495</td></tr>
+      <tr><td>\(\Delta\varepsilon_s = \delta\varepsilon_v^p/(M-0)\)</td><td class="num"><b>0.00457</b></td><td class="num"><b>0.00550</b></td></tr>
+      <tr><td>v</td><td class="num">2.1795</td><td class="num">2.1787</td></tr>
+      <tr><td rowspan="2">b</td><td>\(\Delta\varepsilon_v\)、\(\Delta\varepsilon_s\)</td><td class="num">−0.000376、−0.000815</td><td class="num">−0.000376、−0.000815</td></tr>
+      <tr><td>v</td><td class="num">2.1803</td><td class="num">2.1796</td></tr>
+      <tr><td rowspan="3">c</td><td>p′</td><td class="num">192.35</td><td class="num">191.48</td></tr>
+      <tr><td>\(\Delta u\)</td><td class="num"><b>10.98 kPa</b></td><td class="num"><b>11.85 kPa</b></td></tr>
+      <tr><td>\(\Delta\varepsilon_s\)（一階～積分）</td><td class="num">8.7～9.1 × 10⁻⁴</td><td class="num">1.08～1.14 × 10⁻³</td></tr>
+    </table></div>
+    <p>(c) 的一階近似用起點 p′ = 200、η = 0：\(0.05 \times 7.65/(2.1903 \times 200 \times 1) = 8.7\times10^{-4}\)。v₀ 若取 2.19，會得 p′ = 192.69、Δu = 10.64，屬四捨五入誤差。(a) 的 v 直接代邊界面 (203.33, 10) 得 2.1797，和增量法一致。</p>
+  </div>
+  <ul class="pitfalls">
+    <li><b>λ − κ = 0.15</b>2020 年一份答案代成 0.05，算出 v = 3.026，v 不可能從 2.19 變大到 3。</li>
+    <li><b>\(\delta\varepsilon_v^e\) 差 10 倍</b>是 0.000380，不是 0.003805；錯了之後 \(\delta\varepsilon_v^p\) 和 \(\delta\varepsilon_s\) 全錯。</li>
+    <li><b>降伏時 \(\delta\varepsilon_s^e = 0\)</b>這是 Cam-clay 的假設。若把 G′ 算出的 0.000824 也加進 (a)，\(\Delta\varepsilon_s = 0.00539\)（M = 1），作答可註明。</li>
+    <li><b>(b) 回不到 2.1903</b>應力回到 (200, 0)，但 (a) 的塑性體積應變不可回復，v 只回彈到 2.1803。</li>
+  </ul>
+
+  <div class="quiz" data-num="0.005496" data-tol="0.01">
+    <div class="qh">小測驗</div>
+    <div class="qq">F-13(a) 的 2020 版本（M = 0.9）：NC 200 kPa 的試體 CIDC 加 \(\Delta\sigma_v = 10\)，\(\Delta\varepsilon_s\) 是多少？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="Δεs"><button class="btn">檢查</button></div>
+    <div class="fb">\(\delta v = -0.003333 - 0.0075/0.9 = -0.011667\)，\(\delta\varepsilon_v = 0.005326\)，扣彈性 0.000380 得 \(\delta\varepsilon_v^p = 0.004946\)，\(\Delta\varepsilon_s = 0.004946/0.9 = 0.005496\)。</div>
+  </div>
+</section>
+
+<section class="sec" id="s14-7" data-num="14.7" data-short="F-14 降伏計算" data-title="從彈性牆走到降伏：F-14">
+  <div class="sec-head"><span class="sec-num">14.7</span><h2>從彈性牆走到降伏：F-14</h2></div>
+  <p class="src">出處：L9 講義 p.4–5、p.11–13；考古 F-14</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>NC 到 200、回脹到 10 kPa 的重壓密試體做 CIUC，要加多少 Δσv 才會降伏？降伏時孔隙水壓多少？</p>
+  </div>
+
+  <p>四個步驟：</p>
+  <ol class="steps">
+    <li>彈性牆與 \(v_0\)（14.2）：\(v = 2.4553 - 0.05\ln p'\)，\(v_0 = 2.3401\)。</li>
+    <li>不排水 + 彈性 → \(\delta p' = 0\)，有效應力路徑在 p′ = 10 垂直上升。</li>
+    <li>碰到降伏面：把 \(v = v_0\)、p′ = 10 代入狀態邊界面求 \(q'_y\)。</li>
+    <li>三軸只加 \(\sigma_v\)：\(\Delta\sigma_v = q'_y\)；\(u_y = p_y - p'_y = q'_y/3\)（起始 u = 0）。</li>
+  </ol>
+  <p>步驟 3 也可以寫成牆頂降伏曲線 \(q'_y = Mp'_0[1 - \ln(p'_0/p'_X)]\)，\(p'_X = 200/e = 73.58\)，結果相同。</p>
+
+  <div class="callout example"><div class="ct">詳解 <span class="xtag">考古 F-14</span></div>
+    <p>\(q'_y = \dfrac{M \times 10}{0.15}\left(3.25 - 2.3401 - 0.2\ln 10\right) = \dfrac{10M}{0.15} \times 0.4494\)</p>
+    <div class="tablewrap"><table class="data">
+      <tr><th>量</th><th class="num">M = 1（2021 Q19）</th><th class="num">M = 0.9（2020 Q18）</th></tr>
+      <tr><td>降伏所需 \(\Delta\sigma_v = q'_y\)</td><td class="num"><b>29.96 kPa</b></td><td class="num"><b>26.96 kPa</b></td></tr>
+      <tr><td>降伏時 \(u_y = q'_y/3\)</td><td class="num">9.99 kPa</td><td class="num"><b>8.99 kPa</b></td></tr>
+      <tr><td>\(\eta_y = q'_y/p'_y\)</td><td class="num">3.00 &gt; M</td><td class="num">2.70 &gt; M</td></tr>
+      <tr><td colspan="3">2020 (b)：降伏後再加 \(\Delta\sigma_v = 5\)</td></tr>
+      <tr><td>\(q'_1\)</td><td class="num">34.96</td><td class="num">31.96</td></tr>
+      <tr><td>\(p'_1\)（取靠近的根）</td><td class="num">13.43</td><td class="num"><b>13.88</b></td></tr>
+      <tr><td>\(u_1 = 10 + q'_1/3 - p'_1\)</td><td class="num">8.22 kPa</td><td class="num"><b>6.78 kPa</b></td></tr>
+      <tr><td>\(\Delta\varepsilon_v\)</td><td class="num">0</td><td class="num"><b>0</b>（不排水）</td></tr>
+      <tr><td>\(\delta\varepsilon_v^e = (\kappa/v)\ln(p'_1/10)\)（一階）</td><td class="num">0.0063（0.0073）</td><td class="num">0.0070（0.0083）</td></tr>
+      <tr><td>\(\Delta\varepsilon_s = \delta\varepsilon_s^p\)（積分～一階）</td><td class="num">0.0035～0.0037</td><td class="num"><b>0.0044～0.0046</b></td></tr>
+    </table></div>
+    <p>η > M：重壓密試體在<b>乾側</b>降伏。2020 (b) 解 \(31.96 = \tfrac{0.9p'}{0.15}(3.25 - 2.3401 - 0.2\ln p')\) 有兩個根 13.88 與 61.2，應力點從 (10, 26.96) 連續移動，只會走到近的 13.88。之後 p′ 增加、u 由 8.99 降到 6.78（乾側的膨脹趨勢；不捨入中間值是 6.774，計算器顯示 6.77）。\(\delta\varepsilon_v^p = -\delta\varepsilon_v^e &lt; 0\) 且 \(M - \eta &lt; 0\)，所以 \(\delta\varepsilon_s^p\) 為<b>正</b>。M = 1 那一欄的 (b) 是本站用同樣方法算的（2021 年沒考這小題）。</p>
+    <p>降伏<b>前</b>的彈性剪應變 \(\varepsilon_s^e = 0.0416\)（M = 0.9）是 14.3 算的，題目問「總應變」才要加。</p>
+  </div>
+  <div class="callout example"><div class="ct">變化題：彙編卷 Q24 寫成 CIDC</div>
+    <p>排水時彈性段沿 \(q' = 3(p'-10)\)，和牆頂降伏曲線 \(q' = Mp'[1 - \ln(p'/73.58)]\) 聯立：M = 1 得 \(p'_y = 28.51\)、\(q'_y = 55.54\)；M = 0.9 得 25.87、47.62。排水 u 恆為 0，原題問「u at yielding」就沒有意義，應是彙編卷把 CIUC 誤植成 CIDC。</p>
+  </div>
+  <ul class="pitfalls">
+    <li><b>取到遠的根</b>2020 一份答案取 p′ = 60.7，那在 CSL 右邊的濕側，路徑不可能一步跳過去。</li>
+    <li><b>η 要用實際 p′</b>一份整理用 31.97/10 = 3.197 當 η，p′ 又取整數 14，得 0.00372，偏低。</li>
+    <li><b>Δεs 的符號</b>數值對、寫成 −0.0046 是錯的；乾側的塑性剪應變仍為正。</li>
+    <li><b>降伏不是破壞</b>題目問降伏，不要把 v₀ 代進 CSL 求破壞；u<sub>y</sub> 也不能把 p′ 當成 q′<sub>y</sub> 算出負值。</li>
+  </ul>
+
+  <div id="w-u14-cam" data-title="Cam-clay 計算器：彈性牆 → 降伏 → 再加載"></div>
+
+  <p>預設是 F-14 的 2020 版本。考古按鈕可以切到 F-13：把 \(p'_0\) 設成 \(p'_m\) 就是 NC 試體，降伏所需 \(\Delta\sigma_v = 0\)，「再加 δσv」就是 F-13 的 10 kPa。把 N − Γ 改成不等於 λ − κ，會看到 NCL 上的點不在降伏曲線上。</p>
+
+  <div class="quiz" data-num="46.05" data-tol="0.01">
+    <div class="qh">小測驗</div>
+    <div class="qq">同 F-14（N = 3.25、Γ = 3.1、λ = 0.2、M = 1），但只回脹到 p′ = 20 kPa。CIUC 降伏所需的 \(\Delta\sigma_v\) 是多少 kPa？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="Δσv (kPa)"><button class="btn">檢查</button></div>
+    <div class="fb">\(v_0 = 2.4553 - 0.05\ln 20 = 2.3055\)，\(q'_y = \tfrac{20}{0.15}(3.25 - 2.3055 - 0.2\ln 20) = 133.3 \times 0.3454 = 46.05\)。或用 \(q'_y = 20[1 - \ln(20/73.58)] = 46.05\)。</div>
+  </div>
+</section>
+
+<section class="sec" id="s14-8" data-num="14.8" data-short="K0-NCL F-15" data-title="K0 壓密的 NCL 與不排水強度：F-15">
+  <div class="sec-head"><span class="sec-num">14.8</span><h2>K0 壓密的 NCL 與不排水強度：F-15</h2></div>
+  <p class="src">出處：L9 講義 p.11（狀態邊界面）；<a href="u03.html">單元 3</a> 的 K0；考古 F-15</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>現地黏土是 K0 壓密，不是等向壓密。K0 壓密的 NCL 在等向 NCL 的上面還是下面？</p>
+  </div>
+
+  <p>K0 正常壓密時應力比固定，而且試體一路都在降伏（每一點都在當時的降伏曲線上）。這正是 2020 年題目的提示：<b>「the K0-consolidation NCL line is also on the yield surface」</b>。所以把 \(q' = \eta_0 p'\) 代進狀態邊界面即可：</p>
+  <div class="fcards">
+    <div class="fcard"><div class="ft">K0 正常壓密的應力比</div>\[ \eta_0 = \frac{q'}{p'} = \frac{3(1-K_0)}{1+2K_0} \]</div>
+    <div class="fcard"><div class="ft">K0-NCL：\(v = N_{K0} - \lambda\ln p'\)</div>\[ N_{K0} = N - \frac{(\lambda-\kappa)\,\eta_0}{M} \]</div>
+  </div>
+  <figure class="diagram">
+<svg viewBox="0 0 660 270" width="660" role="img" aria-label="K0 壓密狀態落在降伏曲線上；v–ln p′ 上 K0-NCL 平行於等向 NCL、位於其下方">
+<g class="s-ink" fill="none" stroke-width="1.3"><line x1="50" y1="20" x2="50" y2="225"/><line x1="50" y1="225" x2="330" y2="225"/></g>
+<text x="26" y="30" class="txt">q′</text><text x="312" y="247" class="txt">p′</text>
+<line x1="50" y1="225" x2="189.2" y2="85.8" class="s-red" stroke-width="1.5"/>
+<text x="183.2" y="87.8" class="txt-red" text-anchor="end">CSL（M）</text>
+<line x1="50" y1="225" x2="237.2" y2="84.6" class="s-blue" stroke-width="2"/>
+<text x="237.2" y="76.6" class="txt-blue" text-anchor="middle">K0 線 η₀</text>
+<path d="M51.0 220.1 L52.3 215.2 L53.7 211.1 L55.0 207.6 L56.3 204.4 L57.7 201.5 L59.0 198.9 L60.4 196.4 L61.7 194.2 L63.1 192.0 L64.4 190.1 L65.8 188.2 L67.1 186.5 L68.5 184.8 L69.8 183.3 L71.2 181.8 L72.5 180.5 L73.9 179.2 L75.2 178.0 L76.6 176.9 L77.9 175.8 L79.2 174.8 L80.6 173.9 L81.9 173.0 L83.3 172.2 L84.6 171.4 L86.0 170.7 L87.3 170.1 L88.7 169.5 L90.0 168.9 L91.4 168.4 L92.7 167.9 L94.1 167.5 L95.4 167.1 L96.8 166.7 L98.1 166.4 L99.4 166.1 L100.8 165.9 L102.1 165.7 L103.5 165.5 L104.8 165.4 L106.2 165.3 L107.5 165.2 L108.9 165.2 L110.2 165.2 L111.6 165.2 L112.9 165.3 L114.3 165.3 L115.6 165.5 L117.0 165.6 L118.3 165.8 L119.7 166.0 L121.0 166.2 L122.3 166.4 L123.7 166.7 L125.0 167.0 L126.4 167.3 L127.7 167.6 L129.1 168.0 L130.4 168.4 L131.8 168.8 L133.1 169.2 L134.5 169.7 L135.8 170.2 L137.2 170.7 L138.5 171.2 L139.9 171.7 L141.2 172.3 L142.5 172.9 L143.9 173.4 L145.2 174.1 L146.6 174.7 L147.9 175.4 L149.3 176.0 L150.6 176.7 L152.0 177.4 L153.3 178.2 L154.7 178.9 L156.0 179.7 L157.4 180.4 L158.7 181.2 L160.1 182.1 L161.4 182.9 L162.8 183.7 L164.1 184.6 L165.4 185.5 L166.8 186.4 L168.1 187.3 L169.5 188.2 L170.8 189.1 L172.2 190.1 L173.5 191.1 L174.9 192.0 L176.2 193.0 L177.6 194.1 L178.9 195.1 L180.3 196.1 L181.6 197.2 L183.0 198.2 L184.3 199.3 L185.6 200.4 L187.0 201.5 L188.3 202.7 L189.7 203.8 L191.0 204.9 L192.4 206.1 L193.7 207.3 L195.1 208.5 L196.4 209.7 L197.8 210.9 L199.1 212.1 L200.5 213.3 L201.8 214.6 L203.2 215.9 L204.5 217.1 L205.9 218.4 L207.2 219.7 L208.5 221.0 L209.9 222.3 L211.2 223.7 L212.6 225.0" class="s-ink" fill="none" stroke-width="1.6" stroke-dasharray="6 4"/>
+<circle cx="126.8" cy="167.4" r="4.2" class="s-blue f-blue"/>
+<path d="M51.0 219.6 L53.2 211.0 L55.3 204.1 L57.5 198.2 L59.7 192.9 L61.9 188.0 L64.1 183.6 L66.3 179.6 L68.5 175.8 L70.7 172.3 L72.9 169.0 L75.1 165.9 L77.3 163.1 L79.5 160.4 L81.7 157.8 L83.9 155.4 L86.1 153.2 L88.3 151.1 L90.4 149.1 L92.6 147.2 L94.8 145.5 L97.0 143.8 L99.2 142.3 L101.4 140.8 L103.6 139.5 L105.8 138.2 L108.0 137.1 L110.2 136.0 L112.4 135.0 L114.6 134.0 L116.8 133.2 L119.0 132.4 L121.2 131.7 L123.4 131.0 L125.5 130.4 L127.7 129.9 L129.9 129.4 L132.1 129.0 L134.3 128.7 L136.5 128.4 L138.7 128.2 L140.9 128.0 L143.1 127.9 L145.3 127.8 L147.5 127.8 L149.7 127.8 L151.9 127.9 L154.1 128.0 L156.3 128.2 L158.5 128.4 L160.6 128.7 L162.8 129.0 L165.0 129.4 L167.2 129.7 L169.4 130.2 L171.6 130.6 L173.8 131.2 L176.0 131.7 L178.2 132.3 L180.4 132.9 L182.6 133.6 L184.8 134.3 L187.0 135.0 L189.2 135.8 L191.4 136.6 L193.5 137.4 L195.7 138.3 L197.9 139.2 L200.1 140.1 L202.3 141.1 L204.5 142.1 L206.7 143.1 L208.9 144.2 L211.1 145.3 L213.3 146.4 L215.5 147.6 L217.7 148.8 L219.9 150.0 L222.1 151.2 L224.3 152.5 L226.5 153.8 L228.6 155.1 L230.8 156.4 L233.0 157.8 L235.2 159.2 L237.4 160.6 L239.6 162.1 L241.8 163.6 L244.0 165.1 L246.2 166.6 L248.4 168.2 L250.6 169.7 L252.8 171.3 L255.0 173.0 L257.2 174.6 L259.4 176.3 L261.6 178.0 L263.7 179.7 L265.9 181.4 L268.1 183.2 L270.3 185.0 L272.5 186.8 L274.7 188.6 L276.9 190.5 L279.1 192.3 L281.3 194.2 L283.5 196.1 L285.7 198.1 L287.9 200.0 L290.1 202.0 L292.3 204.0 L294.5 206.0 L296.7 208.0 L298.8 210.1 L301.0 212.2 L303.2 214.3 L305.4 216.4 L307.6 218.5 L309.8 220.6 L312.0 222.8 L314.2 225.0" class="s-ink" fill="none" stroke-width="1.6"/>
+<circle cx="174.8" cy="131.4" r="4.2" class="s-blue f-blue"/>
+<text x="250" y="160" class="txt-muted">降伏曲線</text>
+<g class="s-ink" fill="none" stroke-width="1.3"><line x1="380" y1="20" x2="380" y2="225"/><line x1="380" y1="225" x2="650" y2="225"/></g>
+<text x="360" y="30" class="txt" font-style="italic">v</text><text x="612" y="247" class="txt">ln p′</text>
+<line x1="395" y1="40.0" x2="545" y2="103.0" class="s-ink" stroke-width="2"/><text x="551" y="108.0" class="txt">等向 NCL（N）</text>
+<line x1="395" y1="80.0" x2="545" y2="143.0" class="s-blue" stroke-width="2"/><text x="551" y="148.0" class="txt-blue">K0-NCL（N<tspan baseline-shift="sub" font-size="72%">K0</tspan>）</text>
+<line x1="395" y1="104.0" x2="545" y2="167.0" class="s-red" stroke-width="2"/><text x="551" y="172.0" class="txt-red">CSL（Γ）</text>
+<text x="395" y="213" class="txt-muted">K0-NCL 比 NCL 低 (λ − κ)η₀/M</text>
+</svg>
+<figcaption>左：K0 正常壓密的應力點都在 q′ = η₀p′ 上，而且每一點都在當時的降伏曲線上（實線、虛線為兩個壓密階段）。右：v–ln p′ 上 K0-NCL 與等向 NCL 平行，位在下方 (λ − κ)η₀/M，CSL 再更下方（間距誇大示意）。</figcaption>
+</figure>
+
+  <p>K0-NCL 與等向 NCL 平行，位在它<b>下方</b> \((\lambda-\kappa)\eta_0/M\)；CSL（η = M）是同一條式子代 η = M 的特例，所以又在更下方。三條線的順序 \(N &gt; N_{K0} &gt; \Gamma\)，等價寫法是 \(N_{K0} = \Gamma + (N-\Gamma)(M-\eta_0)/M\)。</p>
+
+  <div class="callout example"><div class="ct">詳解 <span class="xtag">考古 F-15</span></div>
+    <p>K0 = 0.5：\(p' = \sigma'_v(1+2K_0)/3\)、\(q' = \sigma'_v(1-K_0)\)，\(\eta_0 = 1.5/2 = 0.75\)。</p>
+    <div class="tablewrap"><table class="data">
+      <tr><th>量</th><th class="num">2021 Q20</th><th class="num">2020 Q19</th></tr>
+      <tr><td>給定</td><td class="num">N = 3.25、M = 1</td><td class="num">N = 3.32、φ′ = 30°</td></tr>
+      <tr><td>M</td><td class="num">1</td><td class="num">\(6\sin 30°/(3-\sin 30°) = 1.2\)</td></tr>
+      <tr><td>\(\Gamma = N - \lambda + \kappa\)</td><td class="num">3.10</td><td class="num">3.17</td></tr>
+      <tr><td>\(N_{K0} = N - 0.15 \times 0.75/M\)</td><td class="num"><b>3.1375</b></td><td class="num"><b>3.2263</b></td></tr>
+    </table></div>
+    <p><b>2020 (b)</b>：K0 壓密到 \(\sigma'_{v0} = 200\)、\(\sigma'_{h0} = 100\)，再不排水剪到破壞。</p>
+    <div class="tablewrap"><table class="data">
+      <tr><th>量</th><th>計算</th><th class="num">結果</th></tr>
+      <tr><td>\(p'_0\)、\(q'_0\)</td><td>\((200 + 2 \times 100)/3\)；\(200 - 100\)</td><td class="num">133.33；100</td></tr>
+      <tr><td>\(v_0 = v_f\)</td><td>\(3.2263 - 0.2\ln 133.33\)</td><td class="num"><b>2.2477</b></td></tr>
+      <tr><td>\(p'_f\)</td><td>\(\exp[(3.17 - 2.2477)/0.2]\)</td><td class="num">100.6 kPa</td></tr>
+      <tr><td>\(q'_f\)、\(s_u\)</td><td>\(1.2 \times 100.6\)；\(q'_f/2\)</td><td class="num">120.8；<b>60.4 kPa</b></td></tr>
+      <tr><td>\(p_f\)</td><td>\(133.33 + (120.8 - 100)/3\)（σh 不變的三軸壓縮）</td><td class="num">140.3 kPa</td></tr>
+      <tr><td>\(u_f\)</td><td>\(140.3 - 100.6\)（以壓密結束時 u = 0 起算）</td><td class="num"><b>39.6 kPa</b></td></tr>
+    </table></div>
+    <p>\(s_u/\sigma'_{v0} = 60.4/200 = 0.30\)，可和 <a href="../final.html#f11">F-11</a> 的 SHANSEP S 對照。</p>
+  </div>
+  <ul class="pitfalls">
+    <li><b>3.189 是錯的推導</b>多份學長姐答案先等向 NC 再把 σ′3 彈性卸到 K0σ′1，得 \(N + (\lambda-\kappa)\ln[(1+2K_0)/3] = 3.189\)。這假設 K0 狀態在彈性牆內，但 K0 正常壓密的土一直在降伏。2021 題目特地給 M = 1，只有狀態邊界面的作法會用到 M。</li>
+    <li><b>M 的公式</b>三軸壓縮 \(M = 6\sin\phi'/(3-\sin\phi') = 1.2\)；\(6\sin\phi'/(3+\sin\phi') = 0.857\) 是三軸伸張（TE）的 M。也不能沿用前一題的 M = 0.9。</li>
+    <li><b>Γ 要重算</b>2020 年 N = 3.32，Γ = 3.17，不是前幾題的 3.1。</li>
+    <li><b>u<sub>f</sub> 要寫假設</b>總應力路徑用 σh 不變的三軸壓縮，從 K0 壓密結束時的 \(q'_0 = 100\) 起算：\(\Delta p = (q'_f - q'_0)/3\)。</li>
+  </ul>
+
+  <div class="quiz" data-num="3.1682" data-tol="0.0005">
+    <div class="qh">小測驗</div>
+    <div class="qq">N = 3.25、λ = 0.2、κ = 0.05、M = 1，但 K0 = 0.6。\(N_{K0}\) 是多少？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="NK0"><button class="btn">檢查</button></div>
+    <div class="fb">\(\eta_0 = 3(0.4)/2.2 = 0.5455\)，\(N_{K0} = 3.25 - 0.15 \times 0.5455/1 = 3.1682\)。K0 越接近 1，η₀ 越小，K0-NCL 越靠近等向 NCL。</div>
+  </div>
+  <div class="quiz" data-answer="2">
+    <div class="qh">小測驗</div>
+    <div class="qq">為什麼 \(N_{K0} = N + (\lambda-\kappa)\ln[(1+2K_0)/3] = 3.189\) 這個答案是錯的？</div>
+    <div class="opts">
+      <button class="opt">λ − κ 應該換成 λ</button>
+      <button class="opt">K0 應該用 1 − sin φ′ 重算</button>
+      <button class="opt">它假設 K0 狀態在彈性牆內；K0 正常壓密的土一直在降伏，狀態應在狀態邊界面上</button>
+    </div>
+    <div class="fb">「先等向壓密、再彈性卸載到 K0 應力」得到的是一個 OC 試體的狀態，在邊界面內。K0 正常壓密時每一步都在降伏，所以要把 \(q' = \eta_0 p'\) 代進邊界面。</div>
+  </div>
+</section>
+
+<section class="sec" id="s14-9" data-num="14.9" data-short="綜合練習" data-title="綜合練習">
+  <div class="sec-head"><span class="sec-num">14.9</span><h2>綜合練習</h2></div>
+  <p class="src">出處：期末考古 F-13、F-14；ISM final cheat sheet 2024 的 Cam-clay 例題（κ = 0.05、N = 3.32、λ = 0.2、M = 1.02、ν′ = 0.25）</p>
+
+  <div class="quiz" data-num="46.49" data-tol="0.015">
+    <div class="qh">綜合題 1</div>
+    <div class="qq">Cam-clay 土 κ = 0.05、N = 3.32、λ = 0.2、M = 1.02、ν′ = 0.25。等向 NC 到 300 kPa 後回脹到 250 kPa，再做 CIUC。降伏所需的 \(\Delta\sigma_v\) 是多少 kPa？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="Δσv (kPa)"><button class="btn">檢查</button></div>
+    <div class="fb">\(\Gamma = 3.17\)；\(v_0 = 3.32 - 0.2\ln 300 + 0.05\ln 1.2 = 2.1884\)；\(q'_y = \tfrac{1.02 \times 250}{0.15}(3.32 - 2.1884 - 0.2\ln 250) = 46.49\) kPa。Cheat sheet 把 v₀ 捨入成 2.188，得 47.10：λ 小時 v 差 0.0004 就讓 q′y 差 1 %，<b>v 要留四位小數</b>。降伏前 \(\varepsilon_s^e = 0.00236\)。</div>
+  </div>
+  <div class="quiz" data-num="27.53" data-tol="0.01">
+    <div class="qh">綜合題 2</div>
+    <div class="qq">接上題，降伏後再加 \(\Delta\sigma_v = 10\) kPa（不排水）。此時孔隙水壓 u 是多少 kPa？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="u (kPa)"><button class="btn">檢查</button></div>
+    <div class="fb">\(q'_1 = 56.49\)；v 不變，解 \(56.49 = \tfrac{1.02p'}{0.15}(3.32 - 2.1884 - 0.2\ln p')\) 取靠近 250 的根 \(p'_1 = 241.31\)（濕側，p′ 減小）。\(u = 250 + 56.49/3 - 241.31 = 27.53\) kPa（v₀ 用 2.188 得 27.75）。\(\delta\varepsilon_v^p = -\delta\varepsilon_v^e \approx 0.0008\)，\(\delta\varepsilon_s^p \approx 0.0010\)。可以用上面的計算器驗算：p′m = 300、p′0 = 250、N = 3.32、Γ = 3.17、M = 1.02、ν′ = 0.25。</div>
+  </div>
+  <div class="quiz" data-answer="1">
+    <div class="qh">綜合題 3</div>
+    <div class="qq">F-13：NC 200 kPa 的試體排水加 \(\Delta\sigma_v = 10\)，再排水卸載 −10 回到 (p′, q′) = (200, 0)。v 最後是多少？</div>
+    <div class="opts">
+      <button class="opt">2.1903：應力回到原點，狀態也回到原點</button>
+      <button class="opt">約 2.180：加載的塑性體積應變回不來，卸載只回彈彈性部分</button>
+      <button class="opt">約 2.170：卸載時繼續壓縮</button>
+    </div>
+    <div class="fb">加載時降伏、換到新的彈性牆（v 從 2.1903 降到 2.1795，M = 1）；卸載沿新的牆回彈 \(0.05\ln(203.33/200) = 0.0008\)，停在 2.1803。差值 0.0100 就是塑性體積變化。</div>
+  </div>
+
+  <div class="callout link"><div class="ct">考前複習</div>
+    <p>考古題與詳解：<a href="../final.html#f8">F-8 參數讀圖</a>、<a href="../final.html#f13">F-13 應變增量</a>、<a href="../final.html#f14">F-14 彈性牆與降伏</a>、<a href="../final.html#f15">F-15 K0-NCL</a>。公式整理在期末考觀念公式整理的<a href="../final-formulas.html#g-elastic">彈性牆與彈性應變</a>、<a href="../final-formulas.html#g-camclay">Cam-clay</a>、<a href="../final-formulas.html#g-k0">K0 NCL</a>。</p>
+  </div>
+  <div class="callout link"><div class="ct">下一步</div>
+    <p>這是最後一個單元。考前把 Part 5 串起來：<a href="u11.html">單元 11</a> 的 NCL、CSL 與不排水平面 → <a href="u12.html">單元 12</a> 的 κ、Hvorslev 面與 SHANSEP → <a href="u13.html">單元 13</a> 的砂土與 Taylor 能量式 → 本單元的彈性牆、降伏與應變。計算題的第一步永遠是：寫出 N、Γ、λ、κ（用 \(N - \Gamma = \lambda - \kappa\) 補齊），算出剪前的 v。</p>
+  </div>
+</section>
+
+</main>
+<div class="pager-wrap"><nav class="pager">
+  <a href="../units/u13.html"><span class="dir">← 單元 13</span>臨界狀態：砂土</a>
+</nav></div>
+<footer class="site">Intermediate Soil Mechanics · Personal Study Notes · From Prof. Jianye Ching 2026 Slides、Homework and Past Exams</footer>
+
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/katex/auto-render.min.js"></script>
+<script src="../assets/plot.js"></script>
+<script src="../assets/common.js"></script>
+<script src="../assets/widgets/camclay.js"></script>
+</body>
+</html>

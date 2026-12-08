@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5. 有效應力、毛細與滲流 · Intermediate Soil Mechanics</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="u05" data-root="../" data-title="5. 有效應力與毛細">
+
+<main>
+
+<header class="hero" id="top">
+  <div class="eyebrow">Part 3 黏土與有效應力 · 單元 5 · Effective Stress, Capillarity and Seepage</div>
+  <h1>有效應力、毛細與滲流</h1>
+  <p class="lede"><b>土沒有變，只要孔隙裡的水變了，強度就跟著變。</b>強度與壓縮性只看有效應力 \(\sigma' = \sigma - u\)。這個單元把 \(u\) 的三種來源分開處理：水位以下的靜水壓、水位以上毛細區的負水壓、滲流把水壓重新分配。期中考幾乎每年都有一題毛細土柱（B-7），今年改成直接給數字（115 期中 Q15）。</p>
+  <div class="callout question"><div class="ct">這個單元要回答</div><p>地下水位以上 1.2 m、飽和度 60 % 的一點，有效應力是多少？為什麼它比總應力還大？水往下流時，同一點的有效應力又會怎麼變？</p></div>
+
+  <h3>讀完這個單元，你應該能夠</h3>
+  <ol class="goals">
+    <li>寫出有效應力的概念定義與數學定義，說明它為什麼不是「顆粒接觸點上的應力」</li>
+    <li>用 Lambe 的波浪面推導，區分飽和砂、飽和黏土、非飽和土三種情況</li>
+    <li>用 \(u^* = u_a a_a + u_w a_w \approx S\,u_w\) 計算毛細區的有效應力（B-7、115 Q15）</li>
+    <li>由總水頭求穩態滲流的孔隙水壓、滲流速度與滲流力，判斷滲流方向對 \(\sigma'\) 的影響</li>
+    <li>解層狀土壤串聯滲流：依 \(H/k\) 分配水頭損失（Lambe 17.6、C-3）</li>
+  </ol>
+
+  <h3>和前後單元的關係</h3>
+  <div class="grid2">
+    <a class="card" href="../units/u04.html"><h4>上一單元 · 砂土強度：摩擦、鎖合與剪脹</h4><p>乾砂沒有孔隙水，\(\sigma' = \sigma\)。這個單元把水放回來，說明 \(\sigma'\) 從哪裡來、為什麼摩擦強度只跟 \(\sigma'\) 有關。</p></a>
+    <a class="card" href="../units/u06.html"><h4>下一單元 · 壓密、應力歷史與排水剪力</h4><p>有了 \(\sigma'\)，就能談黏土的壓縮曲線、預壓密應力 \(\sigma'_p\)、OCR，以及 NC 與 OC 黏土的排水剪。</p></a>
+  </div>
+  <div class="callout pitfall"><div class="ct">單位重與 γw</div>
+    <p>115 期中考卷指定 \(\gamma_w = 10\) kN/m³，歷屆詳解多用 9.81。考試照考卷寫的用。本單元的今年考題用 10，歷屆考題照原詳解用 9.81。</p>
+  </div>
+</header>
+
+<section class="sec" id="s5-1" data-num="5.1" data-short="有效應力定義" data-title="有效應力的定義">
+  <div class="sec-head"><span class="sec-num">5.1</span><h2>有效應力的定義</h2></div>
+  <p class="src">出處：L4 講義 p.2–3（Lambe Eq. 16.5–16.6、Example E16.1）；Skempton (1960)；期中 A-8、B-3</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>考卷寫「Define effective stress. Conceptual definition: ___ Mathematical definition: ___」。只寫「顆粒間應力」夠不夠？</p>
+  </div>
+
+  <p>講義列出有效應力的三種說法，可靠程度不一樣：</p>
+  <div class="tablewrap"><table class="data">
+    <tr><th>說法</th><th>性質</th><th>考試怎麼用</th></tr>
+    <tr><td>控制土壤強度與壓縮性（體積變化）的應力</td><td>功能性定義，Skempton 的正式定義，最可靠</td><td>概念定義寫這句</td></tr>
+    <tr><td>（有時）顆粒間應力（inter-granular stress）</td><td>對砂近似成立；黏土沒有礦物接觸，只能算電性淨力</td><td>可補充，不能當數學定義</td></tr>
+    <tr><td>總應力減孔隙壓力</td><td>計算用的式子</td><td>數學定義寫 \(\sigma' = \sigma - u\)</td></tr>
+  </table></div>
+  <p><span class="xtag">期中 A-8</span> 2022 年有人把數學定義寫成「inter-granular stress」被扣 2 分；2019 年寫「土壤所受到的平均應力」被打叉。安全的答法是：<b>概念：控制強度與壓縮性的應力，約等於顆粒接觸力總和除以總面積；數學：\(\sigma' = \sigma - u\)（非飽和土 \(\sigma' = \sigma - u^*\)）。</b></p>
+
+  <div class="eqbox">\[ \sigma' = \sigma - u,\qquad \sigma'_v = \sigma_v - u,\quad \sigma'_h = \sigma_h - u,\qquad K = \frac{\sigma'_h}{\sigma'_v} \]</div>
+
+  <div class="callout example"><div class="ct">例（Lambe E16.1）：水位在地表，深 10 m 的元素 A，γt = 20.6、γw = 9.8 kN/m³、K0 = 0.4</div>
+    <div class="tablewrap"><table class="data">
+      <tr><th>量</th><th>計算</th><th class="num">結果 (kPa)</th></tr>
+      <tr><td>\(\sigma_v\)</td><td>\(10 \times 20.6\)</td><td class="num">206</td></tr>
+      <tr><td>\(u\)</td><td>\(10 \times 9.8\)</td><td class="num">98</td></tr>
+      <tr><td>\(\sigma'_v\)</td><td>\(206 - 98\)</td><td class="num">108</td></tr>
+      <tr><td>\(\sigma'_h\)</td><td>\(0.4 \times 108\)</td><td class="num">43.2</td></tr>
+      <tr><td>\(\sigma_h\)</td><td>\(43.2 + 98\)</td><td class="num">141.2</td></tr>
+    </table></div>
+    <p>總應力 Mohr 圓（141–206）和有效應力 Mohr 圓（43–108）大小相同，只是沿 σ 軸平移 \(u = 98\)：\(p = p' + u\)，\(q\) 不變。水不能承受剪應力，剪力全部由土骨架承擔。</p>
+  </div>
+
+  <div class="callout pitfall"><div class="ct">易錯</div>
+    <p>\(K_0\) 只能乘在有效應力上。寫成 \(\sigma_h = K_0\sigma_v = 0.4 \times 206 = 82\) 是錯的（正解 141）：水壓各方向相等，沒有「側向係數」可言。B-3 每年考的就是這三步：\(\sigma'_v\) → \(\sigma'_h = K_0\sigma'_v\) → \(\sigma_h = \sigma'_h + u\)。</p>
+  </div>
+
+  <div class="quiz" data-answer="2">
+    <div class="qh">小測驗</div>
+    <div class="qq">A-8 題要求寫出有效應力的數學定義。哪一個答案最安全？</div>
+    <div class="opts">
+      <button class="opt">The inter-granular stress between soil particles</button>
+      <button class="opt">The average stress acting on the soil</button>
+      <button class="opt">\(\sigma' = \sigma - u\)（partially saturated：\(\sigma' = \sigma - u^*\)）</button>
+    </div>
+    <div class="fb">數學定義要寫式子。第一個是概念上的近似說法（批改卷扣分），第二個沒有說到孔隙水壓，2019 年被打叉。</div>
+  </div>
+</section>
+
+<section class="sec" id="s5-2" data-num="5.2" data-short="波浪面推導" data-title="顆粒之間傳的是什麼力：波浪面推導與 Skempton">
+  <div class="sec-head"><span class="sec-num">5.2</span><h2>顆粒之間傳的是什麼力</h2></div>
+  <p class="src">出處：L4 講義 p.4–8（Lambe Fig. 16.2、Eq. 16.7–16.12）；Skempton (1960) Part I–II；HW3 Q1（Lambe 16.5）</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>HW3 的土柱 a 點有效應力只有 17.8 kPa。顆粒接觸點上真正承受的應力是多少？</p>
+  </div>
+
+  <p>Lambe 取一個面積 \(d \times d\) 的<b>波浪面</b>（wavy surface），刻意穿過顆粒接觸點而不切過顆粒。外加的總力 \(\sigma d^2\) 由五種力平衡：礦物接觸力 \(F_m = \bar{\bar\sigma}A_m\)、空氣壓力 \(u_aA_a\)、水壓 \(u_wA_w\)、電性排斥力 \(R'\)、電性吸引力 \(A'\)。除以 \(d^2\)：</p>
+  <div class="eqbox">\[ \sigma = \bar{\bar\sigma}\,a_m + u_a a_a + u_w a_w + R - A,\qquad a_m + a_a + a_w = 1 \]</div>
+  <p>\(\bar{\bar\sigma}\)（雙上劃線）是接觸點上的<b>接觸應力</b>（contact stress），\(a_m, a_a, a_w\) 是各相佔波浪面的面積比。接觸面積非常小（\(a_m \to 0\)），但 \(\bar{\bar\sigma}\) 非常大，兩者乘積才是我們看到的有效應力量級。</p>
+
+  <h3>四種情況</h3>
+  <div class="tablewrap"><table class="data">
+    <tr><th>土壤</th><th>保留的項</th><th>結果</th><th>有效應力的微觀意義</th></tr>
+    <tr><td>飽和砂</td><td>\(R, A\) 忽略；\(a_a = 0\)</td><td>\(\sigma' = (\bar{\bar\sigma} - u_w)a_m \approx \bar{\bar\sigma}a_m\)</td><td>接觸力總和 ÷ 總面積</td></tr>
+    <tr><td>非飽和砂</td><td>\(R, A\) 忽略</td><td>\(\sigma' = \sigma - u^*\)</td><td>水與氣各佔一部分面積（5.3）</td></tr>
+    <tr><td>飽和黏土</td><td>沒有礦物接觸：\(\bar{\bar\sigma}a_m\) 拿掉；\(a_w = 1\)</td><td>\(\sigma' = \sigma - u_w = R - A\)</td><td>雙電層的淨排斥力</td></tr>
+    <tr><td>非飽和黏土</td><td>沒有礦物接觸</td><td>\(\sigma' = \sigma - u^* = R - A\)</td><td>同上</td></tr>
+  </table></div>
+  <p>計算式四種情況都一樣，差在微觀傳力方式。黏土的 \(\sigma'\) 靠雙電層（double layer）傳遞，所以要提高 \(\sigma'\) 必須把顆粒擠得更近、孔隙比變化大，這就是黏土壓縮性高的原因<span class="xtag">期中 A-2</span>。</p>
+
+  <h3>Skempton：有效應力不等於顆粒間應力</h3>
+  <p>Skempton (1960) 證明「顆粒間應力」\(\sigma_g = \sigma - (1-a)u\)（\(a\) 為接觸面積比）<b>不是</b>控制強度和體積的應力。考慮固體本身的內稟摩擦角 \(\psi\) 與壓縮性 \(C_s\)，正確的形式是：</p>
+  <div class="fcards">
+    <div class="fcard"><div class="ft">控制剪力強度</div>\[ \sigma' = \sigma - \left(1 - \frac{a\tan\psi}{\tan\phi'}\right)u \]</div>
+    <div class="fcard"><div class="ft">控制體積變化</div>\[ \Delta p' = \Delta p - \left(1 - \frac{C_s}{C}\right)\Delta u \]</div>
+  </div>
+  <p>土壤的接觸面積比 \(a\) 極小，骨架壓縮性 \(C\) 又遠大於顆粒壓縮性 \(C_s\)，兩個修正項都趨近 0，所以 Terzaghi 的 \(\sigma' = \sigma - u\) 對土非常準確。岩石與混凝土則不然：</p>
+  <div class="tablewrap"><table class="data">
+    <tr><th>材料</th><th class="num">\(C_s/C\)</th><th>Terzaghi 式</th></tr>
+    <tr><td>Gosport clay（NC）</td><td class="num">0.00003</td><td>極準</td></tr>
+    <tr><td>London clay（OC）</td><td class="num">0.00025</td><td>極準</td></tr>
+    <tr><td>緊密砂</td><td class="num">0.0015</td><td>極準</td></tr>
+    <tr><td>Vermont 大理石</td><td class="num">0.08</td><td>有誤差</td></tr>
+    <tr><td>Quincy 花崗岩</td><td class="num">0.25</td><td>誤差明顯</td></tr>
+  </table></div>
+
+  <div class="callout example"><div class="ct">例（HW3 Q1，Lambe 16.5）：a 點 σ′v = 17.76 kPa，am = 0.05 %</div>
+    <p>平均接觸應力 \(\bar{\bar\sigma}_v = \sigma'_v/a_m = 17.76/0.0005 = 35\,522\) kPa ≈ 35.5 MPa。接觸點上的應力是有效應力的兩千倍，這就是為什麼有效應力只是「平均」顆粒間應力，不是接觸點上的真實應力。</p>
+  </div>
+
+  <div class="quiz" data-num="60" data-tol="0.01">
+    <div class="qh">小測驗</div>
+    <div class="qq">某點 \(\sigma'_v = 30\) kPa，礦物接觸面積比 \(a_m = 0.05\,\%\)。接觸應力 \(\bar{\bar\sigma}_v\) 約是多少 MPa？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="MPa"><button class="btn">檢查</button></div>
+    <div class="fb">\(\bar{\bar\sigma}_v = 30/0.0005 = 60\,000\) kPa = 60 MPa。注意 0.05 % 是 0.0005，不是 0.05。</div>
+  </div>
+  <div class="quiz" data-answer="1">
+    <div class="qh">小測驗</div>
+    <div class="qq">依 Skempton，為什麼 \(\sigma' = \sigma - u\) 用在土壤很準，用在混凝土卻可能有誤差？</div>
+    <div class="opts">
+      <button class="opt">混凝土不透水，孔隙水壓量不到</button>
+      <button class="opt">土壤的接觸面積比與 \(C_s/C\) 都極小，混凝土的 \(C_s/C\) 約 0.1</button>
+      <button class="opt">土壤的顆粒間應力恰好等於 \(\sigma - (1-a)u\)</button>
+    </div>
+    <div class="fb">兩個修正項 \(a\tan\psi/\tan\phi'\) 與 \(C_s/C\) 對土都可忽略。第三個選項正是 Skempton 要否定的 Theory I。</div>
+  </div>
+</section>
+
+<section class="sec" id="s5-3" data-num="5.3" data-short="非飽和 u*" data-title="非飽和土：等效孔隙壓力 u*">
+  <div class="sec-head"><span class="sec-num">5.3</span><h2>非飽和土：等效孔隙壓力 u*</h2></div>
+  <p class="src">出處：L4 講義 p.6–8（Eq. 16.13–16.16）與同學筆記 aw–S 圖；Skempton (1960) Part III（Bishop 式）；期中 B-7</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>孔隙裡同時有水和空氣，\(\sigma - u\) 的 \(u\) 要填水壓還是氣壓？</p>
+  </div>
+
+  <p>兩個都要，依面積比加權，得到<b>等效孔隙壓力</b> \(u^*\)：</p>
+  <div class="eqbox">\[ \sigma' = \sigma - u^*,\qquad u^* = u_a a_a + u_w a_w \approx u_a + a_w(u_w - u_a) \]</div>
+  <p>整理成 \(\sigma' = (\sigma - u_a) + a_w(u_a - u_w)\)：第一項是淨應力（net stress），第二項是基質吸力（matric suction）乘上水佔的面積比。這和 Bishop (1959) 的 \(\sigma' = (\sigma - u_a) + \chi(u_a - u_w)\) 形式相同，\(a_w\) 就是 \(\chi\)。</p>
+  <p>孔隙氣和大氣連通時 \(u_a = 0\)（錶壓），式子簡化成</p>
+  <div class="eqbox">\[ \sigma' = \sigma - a_w u_w \approx \sigma - S\,u_w \]</div>
+
+  <h3>aw 和 S 不一樣</h3>
+  <p>水會先聚在顆粒接觸點附近，形成彎液面（meniscus）。波浪面刻意穿過接觸點，所以少量的水就佔掉很大比例的面積：\(a_w &gt; S\)。兩端點相同：\(S = 0\) 時 \(a_w = 0\)，\(S = 1\) 時 \(a_w = 1\)。</p>
+  <p>考題和 Lambe 都用 \(a_w \approx S\)（Lambe 16.5 的提示寫 \(a_w = S/100\%\)），這會稍微低估吸力的貢獻，但結果仍介於「忽略吸力」與「當作全飽和」之間。Bishop 在飽和度約 45 % 的粉土上反算出 \(\chi = 0.68\)，正好比 S 大。</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 340 260" width="340" role="img" aria-label="水佔面積比 aw 與飽和度 S 的關係">
+      <g class="s-ink" fill="none" stroke-width="1.3">
+        <line x1="50" y1="20" x2="50" y2="220"/><line x1="50" y1="220" x2="300" y2="220"/>
+      </g>
+      <line x1="50" y1="220" x2="290" y2="20" class="s-gray" stroke-width="1.3" stroke-dasharray="6 4"/>
+      <path d="M50 220 C 70 110, 150 40, 290 20" class="s-blue" fill="none" stroke-width="2.2"/>
+      <line x1="218" y1="220" x2="218" y2="36" class="s-gray" stroke-width="1" stroke-dasharray="3 3"/>
+      <circle cx="218" cy="80" r="4" class="s-gray f-surface" stroke-width="1.3"/>
+      <circle cx="218" cy="36.3" r="4" class="s-blue f-blue"/>
+      <text x="212" y="30" class="txt-blue" text-anchor="end">aw ≈ 0.92</text>
+      <text x="226" y="98" class="txt-muted">0.70</text>
+      <text x="250" y="70" class="txt-muted">aw = S</text>
+      <text x="58" y="40" class="txt-blue">實際 aw 曲線</text>
+      <text x="58" y="58" class="txt-muted">水先聚在接觸點</text>
+      <text x="50" y="238" class="txt" text-anchor="middle">0</text>
+      <text x="290" y="238" class="txt" text-anchor="middle">100</text>
+      <text x="218" y="238" class="txt-red" text-anchor="middle">S = 70 %</text>
+      <text x="42" y="224" class="txt" text-anchor="end">0</text>
+      <text x="42" y="26" class="txt" text-anchor="end">1</text>
+      <text x="170" y="254" class="txt" text-anchor="middle">飽和度 S (%)</text>
+      <text x="20" y="124" class="txt" text-anchor="middle">aw</text>
+    </svg>
+    <figcaption>同學筆記的 aw–S 示意。曲線在對角線上方：S = 70 % 時 aw 已經超過 0.7。考題取 aw ≈ S（虛線），是偏保守的近似。</figcaption>
+  </figure>
+
+  <div class="tablewrap"><table class="data">
+    <tr><th>飽和度</th><th>\(u^*\)</th><th>\(\sigma'\)</th></tr>
+    <tr><td>\(S = 100\%\)</td><td>\(u_w\)</td><td>\(\sigma - u_w\)（回到 Terzaghi）</td></tr>
+    <tr><td>\(0 &lt; S &lt; 100\%\)</td><td>\(u_a a_a + u_w a_w\)</td><td>\(\sigma - u_a + a_w(u_a - u_w)\)</td></tr>
+    <tr><td>\(S = 0\)（乾土）</td><td>\(u_a\)</td><td>\(\sigma - u_a\)；\(u_a\) 取錶壓 0 時 \(= \sigma\)</td></tr>
+  </table></div>
+
+  <div class="callout pitfall"><div class="ct">易錯</div>
+    <p>① 水位以上 \(u_w &lt; 0\)，所以 \(u^* &lt; 0\)，\(\sigma' = \sigma - u^*\) 是<b>加上</b> \(|u^*|\)，有效應力大於總應力。② 不要把 \(u_w\) 直接當 \(u^*\)，那等於假設全飽和、高估有效應力。</p>
+  </div>
+
+  <div class="quiz" data-answer="0">
+    <div class="qh">小測驗</div>
+    <div class="qq">非飽和砂的飽和度 S = 70 %。依講義，水佔波浪面的面積比 \(a_w\) 最可能是：</div>
+    <div class="opts">
+      <button class="opt">大於 0.7，因為水先聚在接觸點</button>
+      <button class="opt">剛好 0.7</button>
+      <button class="opt">小於 0.7，因為空氣佔了較大的孔隙</button>
+    </div>
+    <div class="fb">aw–S 曲線在對角線上方。考題用 aw ≈ S 是近似，會稍微低估吸力的貢獻。</div>
+  </div>
+</section>
+
+<section class="sec" id="s5-4" data-num="5.4" data-short="毛細區土柱" data-title="毛細上升與毛細區的孔隙水壓">
+  <div class="sec-head"><span class="sec-num">5.4</span><h2>毛細上升與毛細區的孔隙水壓</h2></div>
+  <p class="src">出處：L4 講義 p.9–10（Lambe Table 16.1、Fig. 16.4、Example E16.3）；HW3 Q1；期中 B-7；115 期中 Q15</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>水位以上的孔隙水為什麼是負壓？負到什麼程度？</p>
+  </div>
+
+  <p>表面張力 \(T_s\) 沿管壁周長的垂直分量撐住水柱重量：\(2\pi R\,T_s\cos\alpha = \pi R^2 h_c\gamma_w\)，所以</p>
+  <div class="eqbox">\[ h_c = \frac{2T_s\cos\alpha}{R\,\gamma_w},\qquad u_w = -\gamma_w h\quad(\text{above the phreatic line}) \]</div>
+  <p>孔隙越細，毛細上升越高：Lambe Table 16.1 由粗礫約 5–6 cm 到粉土 180–360 cm，黏土可達數公尺以上。第二式來自靜水條件下<b>總水頭處處相同</b>：phreatic line 處壓力水頭 0、位置水頭 0；高度 \(h\) 處位置水頭 \(+h\)，壓力水頭就是 \(-h\)。</p>
+
+  <h3>Fig. 16.4 的讀法</h3>
+  <p>Lambe Fig. 16.4 是 2 m 高、底部泡在水盤裡的無凝聚性土柱，右圖畫飽和度 S 對距 phreatic line 的高度：</p>
+  <ul>
+    <li>Line A：乾燥（排水）路徑；Line B：濕潤（吸水）路徑。同一高度兩者的 S 不同，這是毛細滯後（hysteresis）。</li>
+    <li>\(h_{cs}\) 毛細飽和高度（以下接近 100 %）、\(h_{cr}\) 毛細上升高度、\(h_{cn}\)、\(h_{cx}\) 最小、最大毛細高度。</li>
+    <li>Point a 在 Line A 由斜轉直處：\(h_{cx} \approx 1.35\) m、S ≈ 40 %，以上 S 不變。Point d 在 Line B 的轉折：h ≈ 0.2 m、S ≈ 75 %。</li>
+  </ul>
+
+  <h3>四步驟</h3>
+  <ol>
+    <li>孔隙水壓：\(u_w = -h\gamma_w\)</li>
+    <li>等效孔隙壓：\(u^* = S\,u_w\)（\(u_a = 0\)、\(a_w \approx S\)）</li>
+    <li>總應力只算該點<b>以上</b>的土：\(\sigma_v = \gamma(H - h)\)，用濕單位重</li>
+    <li>有效應力：\(\sigma'_v = \sigma_v - u^*\)</li>
+  </ol>
+  <figure class="diagram">
+    <svg viewBox="0 0 640 290" width="640" role="img" aria-label="毛細區土柱與 σv、uw、u*、σ′v 隨高度的分布">
+      <rect x="30" y="220" width="110" height="30" class="f-band s-blue" stroke-width="1"/>
+      <rect x="50" y="40" width="70" height="180" class="f-surface s-ink" stroke-width="1.3"/>
+      <rect x="50" y="182.5" width="70" height="37.5" class="f-band"/>
+      <line x1="30" y1="220" x2="140" y2="220" class="s-blue" stroke-width="1.6"/>
+      <text x="56" y="214" class="txt-muted">S = 100 %</text>
+      <text x="56" y="152" class="txt-muted">S = 60 %</text>
+      <circle cx="85" cy="130" r="5" class="s-red f-red"/>
+      <text x="94" y="126" class="txt-red">P</text>
+      <g class="s-gray" stroke-width="1">
+        <line x1="150" y1="40" x2="150" y2="220"/><line x1="144" y1="40" x2="156" y2="40"/>
+        <line x1="144" y1="130" x2="156" y2="130"/><line x1="144" y1="220" x2="156" y2="220"/>
+      </g>
+      <text x="160" y="89" class="txt">上覆 1.2 m</text>
+      <text x="160" y="179" class="txt">h = 1.2 m</text>
+      <text x="85" y="268" class="txt-blue" text-anchor="middle">水位（u = 0）</text>
+      <!-- 右：應力分布 -->
+      <rect x="300" y="40" width="320" height="180" class="s-ink" fill="none" stroke-width="1.2"/>
+      <line x1="390" y1="40" x2="390" y2="220" class="s-gray" stroke-width="0.8"/>
+      <line x1="300" y1="130" x2="620" y2="130" class="s-gray" stroke-width="0.8" stroke-dasharray="4 3"/>
+      <line x1="300" y1="182.5" x2="620" y2="182.5" class="s-gray" stroke-width="0.8" stroke-dasharray="2 4"/>
+      <line x1="390" y1="220" x2="303.6" y2="40" class="s-blue" stroke-width="1.4" stroke-dasharray="6 4"/>
+      <polyline points="390,220 372,182.5 368.6,171.2 366.1,160 364.6,148.8 364,137.5 364.1,130 338.2,40" class="s-blue" fill="none" stroke-width="2"/>
+      <line x1="390" y1="40" x2="554.2" y2="220" class="s-ink" stroke-width="1.6"/>
+      <polyline points="441.8,40 498,130 504.9,137.5 514.6,148.8 523.3,160 531.1,171.2 538,182.5 554.2,220" class="s-red" fill="none" stroke-width="2.4"/>
+      <circle cx="346.8" cy="130" r="3.6" class="s-blue f-blue"/>
+      <circle cx="364.1" cy="130" r="3.6" class="s-blue f-blue"/>
+      <circle cx="472.1" cy="130" r="3.6" class="s-ink f-ink"/>
+      <circle cx="498" cy="130" r="4.2" class="s-red f-red"/>
+      <text x="341" y="146" class="txt-blue" text-anchor="end">−12</text>
+      <text x="367" y="121" class="txt-blue">−7.2</text>
+      <text x="466" y="148" class="txt" text-anchor="end">22.8</text>
+      <text x="505" y="125" class="txt-red">30.0</text>
+      <text x="303" y="32" class="txt-blue" text-anchor="middle">uw</text>
+      <text x="338" y="32" class="txt-blue" text-anchor="middle">u*</text>
+      <text x="390" y="32" class="txt" text-anchor="middle">σv</text>
+      <text x="442" y="32" class="txt-red" text-anchor="middle">σ′v</text>
+      <text x="294" y="44" class="txt" text-anchor="end">2.4</text>
+      <text x="294" y="134" class="txt" text-anchor="end">1.2</text>
+      <text x="294" y="224" class="txt" text-anchor="end">0</text>
+      <text x="270" y="16" class="txt-muted">h (m)</text>
+      <text x="318" y="238" class="txt" text-anchor="middle">−20</text>
+      <text x="390" y="238" class="txt" text-anchor="middle">0</text>
+      <text x="462" y="238" class="txt" text-anchor="middle">20</text>
+      <text x="534" y="238" class="txt" text-anchor="middle">40</text>
+      <text x="460" y="262" class="txt" text-anchor="middle">應力 (kPa)</text>
+      <text x="616" y="178" class="txt-muted" text-anchor="end">hcs</text>
+    </svg>
+    <figcaption>115 期中 Q15 的土柱（H = 2.4 m、γ = 19、γw = 10）。左：P 點在水位上 1.2 m、S = 60 %；底部 hcs = 0.5 m 為示意的毛細飽和帶。右：uw 線性變負，u* = S·uw 只有它的一部分；σ′v = σv − u* 在整根土柱都大於 σv，連頂面都有 14.4 kPa。</figcaption>
+  </figure>
+
+  <div class="callout example"><div class="ct">今年考題（115 期中 Q15，8 分）</div>
+    <p>A soil column is 2.4 m high, with its base at the water table. Uniform moist unit weight γ = 19 kN/m³. Point P is 1.2 m above the water table in the capillary zone under hydrostatic conditions, S = 60 %, \(a_w \approx S\), \(\gamma_w = 10\). (a) \(u_w\)　(b) \(u^*\)　(c) \(\sigma'_v\) at P.</p>
+    <div class="tablewrap"><table class="data">
+      <tr><th>小題</th><th>計算</th><th class="num">答案</th></tr>
+      <tr><td>(a) \(u_w\)</td><td>\(-h\gamma_w = -1.2 \times 10\)</td><td class="num">−12 kPa</td></tr>
+      <tr><td>(b) \(u^*\)</td><td>\(u_a a_a + u_w a_w \approx S\,u_w = 0.60 \times (-12)\)</td><td class="num">−7.2 kPa</td></tr>
+      <tr><td>(c) \(\sigma_v\)</td><td>\(\gamma(H - h) = 19 \times (2.4 - 1.2)\)</td><td class="num">22.8 kPa</td></tr>
+      <tr><td>(c) \(\sigma'_v\)</td><td>\(\sigma_v - u^* = 22.8 - (-7.2)\)</td><td class="num">30.0 kPa</td></tr>
+    </table></div>
+    <p>批改卷 (c) 寫 \(\sigma_v = 1.2 \times (19 - 10) = 10.8\)、\(\sigma'_v = 18\)，扣 2 分。P 點上方的土在毛細區，<b>不是泡在水裡</b>，沒有浮力，要用 γ = 19；負水壓已經算在 \(u^*\) 裡，再扣 γw 等於重複計算。</p>
+  </div>
+
+  <h3>歷屆 B-7 <span class="xtag">期中 B-7</span></h3>
+  <p>七年考五次，同一張 Fig. 16.4，改的是點位與 h、S 給不給。都用 γ = 20、H = 2 m、γw = 9.81：</p>
+  <div class="tablewrap"><table class="data">
+    <tr><th>年份／點</th><th class="num">h (m)</th><th class="num">S</th><th class="num">\(u_w\)</th><th class="num">\(\sigma_v\)</th><th class="num">\(u^*\)</th><th class="num">\(\sigma'_v\)</th></tr>
+    <tr><td>2020 Point d</td><td class="num">0.20</td><td class="num">75 %</td><td class="num">−1.96</td><td class="num">36.0</td><td class="num">−1.47</td><td class="num">37.47</td></tr>
+    <tr><td>2021、2023 Point a（自己量）</td><td class="num">1.35</td><td class="num">40 %</td><td class="num">−13.24</td><td class="num">13.0</td><td class="num">−5.30</td><td class="num">18.30</td></tr>
+    <tr><td>2024 Point a</td><td class="num">1.30</td><td class="num">40 %</td><td class="num">−12.75</td><td class="num">14.0</td><td class="num">−5.10</td><td class="num">19.10</td></tr>
+    <tr><td>2025 Point a</td><td class="num">1.40</td><td class="num">40 %</td><td class="num">−13.73</td><td class="num">12.0</td><td class="num">−5.49</td><td class="num">17.49</td></tr>
+  </table></div>
+  <p>2025 批改卷改了 h 卻沿用 2024 的 \(\sigma_v = 14\)，被扣分。h 一變，上覆厚度 \(H - h\) 也要跟著變。</p>
+
+
+  <h3>互動：自己改 h、S、γ</h3>
+  <p>預設是今年 Q15。拉動 S 可以看到：S 越小，\(u^*\) 越接近 0，\(\sigma'_v\) 越接近 \(\sigma_v\)；灰色點線是「當作全飽和」的 \(\sigma_v - u_w\)，三條線的大小關係就是 Lambe E16.3 的結論。按「延伸到水位下 2 m」可以看到水位以下的飽和段，\(\sigma'\) 的斜率變成 \(\gamma_{sat} - \gamma_w\)。</p>
+  <div id="w-u05-col" data-title="毛細土柱：總應力、孔隙水壓、有效應力隨高度的分布"></div>
+
+  <div class="callout intuition"><div class="ct">為什麼毛細吸力對邊坡重要</div>
+    <p>負水壓把顆粒拉緊，濕砂能堆城堡、開挖面能暫時直立，這是假凝聚力（apparent cohesion）。下雨入滲使 S → 100 %、\(u_w \to 0\)，吸力消失、\(\sigma'\) 下降，是淺層崩塌的主要機制之一。忽略吸力（用 \(\sigma\)）是保守的；全額計入（\(\sigma - u_w\)）會高估。</p>
+  </div>
+
+  <div class="quiz" data-num="17.49" data-tol="0.01">
+    <div class="qh">小測驗（2025 Q20）</div>
+    <div class="qq">Fig. 16.4 土柱高 2 m、γ = 20 kN/m³、γw = 9.81。Point a 高 \(h_{cx} = 1.4\) m、S = 40 %。\(\sigma'_v\) 是多少 kPa？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="σ′v (kPa)"><button class="btn">檢查</button></div>
+    <div class="fb">\(u_w = -1.4(9.81) = -13.73\)；\(u^* = 0.4(-13.73) = -5.49\)；\(\sigma_v = 20(2 - 1.4) = 12\)；\(\sigma'_v = 12 + 5.49 = 17.49\) kPa。</div>
+  </div>
+  <div class="quiz" data-answer="2">
+    <div class="qh">小測驗</div>
+    <div class="qq">115 Q15 若有人寫 \(\sigma_v = 1.2 \times (19 - 10) = 10.8\) kPa，錯在哪裡？</div>
+    <div class="opts">
+      <button class="opt">高度應該用 2.4 m，不是 1.2 m</button>
+      <button class="opt">γw 應該用 9.81</button>
+      <button class="opt">P 點以上的土在水位以上，沒有浮力，要用濕單位重 19；負水壓已在 u* 處理</button>
+    </div>
+    <div class="fb">正解 \(\sigma_v = 19 \times 1.2 = 22.8\)、\(\sigma'_v = 30.0\) kPa。浮力單位重 \(\gamma - \gamma_w\) 只用在水位以下、而且是算有效應力的捷徑。</div>
+  </div>
+</section>
+
+<section class="sec" id="s5-5" data-num="5.5" data-short="滲流與滲流力" data-title="穩態滲流與滲流力">
+  <div class="sec-head"><span class="sec-num">5.5</span><h2>穩態滲流與滲流力</h2></div>
+  <p class="src">出處：HW3 Q2（Lambe 17.6）；考古 C-3</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>同一層土，水往下流和往上流，同一深度的有效應力哪個大？</p>
+  </div>
+
+  <p>水只會從總水頭高的地方流向低的地方。以某一高程為基準（datum）：</p>
+  <div class="eqbox">\[ h = z + \frac{u}{\gamma_w},\qquad v = k\,i = k\frac{\Delta h}{L},\qquad v_s = \frac{v}{n} \]</div>
+  <p>\(h\) 是總水頭，\(z\) 是位置水頭（高程），\(u/\gamma_w\) 是壓力水頭。Darcy 式的 \(v\) 是流量除以<b>總斷面積</b>的流速（discharge velocity）；水實際只能走孔隙，所以滲流速度（seepage velocity）\(v_s = v/n\) 比較大。</p>
+
+  <h3>滲流力</h3>
+  <p>水流過土體時損失總水頭，損失的能量以摩擦力的形式推在土骨架上，方向和水流相同。單位體積的滲流力與一塊體積 V 受到的滲流力：</p>
+  <div class="fcards">
+    <div class="fcard"><div class="ft">單位體積</div>\[ j = i\,\gamma_w \]</div>
+    <div class="fcard"><div class="ft">體積 V</div>\[ J = i\,\gamma_w V \]</div>
+  </div>
+
+  <h3>滲流方向對 σ′ 的影響</h3>
+  <p>從靜水狀態出發，一層土頂部到某深度累積了水頭損失 \(\Delta h\)，該處的孔隙水壓就比靜水壓少 \(\gamma_w\Delta h\)（向下流）或多 \(\gamma_w\Delta h\)（向上流）。總應力不變，所以：</p>
+  <div class="tablewrap"><table class="data">
+    <tr><th>情況</th><th>u 與靜水壓比較</th><th>\(\sigma'_v\)</th></tr>
+    <tr><td>向下滲流</td><td>少 \(\gamma_w\Delta h\)</td><td>\(\gamma' z + \gamma_w\Delta h\)：<b>變大</b>，滲流力把土往下壓</td></tr>
+    <tr><td>靜水</td><td>\(\gamma_w \times\) 水位下深度</td><td>\(\gamma' z\)</td></tr>
+    <tr><td>向上滲流</td><td>多 \(\gamma_w\Delta h\)</td><td>\(\gamma' z - \gamma_w\Delta h\)：<b>變小</b></td></tr>
+  </table></div>
+  <p>向上滲流到 \(\sigma'_v = 0\) 時，砂失去所有強度，稱為 quick condition（流砂）。均質土層內 \(\Delta h = iz\)，令 \(\gamma' z = i\gamma_w z\) 得臨界梯度：</p>
+  <div class="eqbox">\[ i_{cr} = \frac{\gamma'}{\gamma_w} = \frac{\gamma_{sat} - \gamma_w}{\gamma_w} \]</div>
+
+  <div class="callout pitfall"><div class="ct">易錯</div>
+    <p>① 壓力水頭 = 總水頭 − 高程，不是總水頭本身。② 滲流力是<b>內力</b>：它不改變總應力，只把 u 和 σ′ 互換。③ 算 \(v_s\) 要用孔隙率 \(n = e/(1+e)\)，不是孔隙比 e。</p>
+  </div>
+
+  <div class="quiz" data-num="1" data-tol="0.01">
+    <div class="qh">小測驗</div>
+    <div class="qq">砂層 \(\gamma_{sat} = 20\) kN/m³，取 \(\gamma_w = 10\)。向上滲流的臨界水力梯度 \(i_{cr}\) 是多少？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="i_cr"><button class="btn">檢查</button></div>
+    <div class="fb">\(i_{cr} = (20 - 10)/10 = 1.0\)。用 γw = 9.81 則為 1.04。常見的「臨界梯度約等於 1」就是這麼來的。</div>
+  </div>
+  <div class="quiz" data-answer="0">
+    <div class="qh">小測驗</div>
+    <div class="qq">地表積水、地層內有穩定的向下滲流。和靜水狀態相比，砂層底部的有效應力會：</div>
+    <div class="opts">
+      <button class="opt">變大，因為 u 比靜水壓小、總應力不變</button>
+      <button class="opt">變小，因為水流把顆粒帶走</button>
+      <button class="opt">不變，因為總應力沒有改變</button>
+    </div>
+    <div class="fb">向下滲流使 u 少了 \(\gamma_w\Delta h\)，\(\sigma'\) 就多 \(\gamma_w\Delta h\)。C-3 的 −7.5 m 處，σ′v 從靜水的 82.0 變成 129.1 kPa，差值正好是 9.81 × 4.8 = 47.1。</div>
+  </div>
+</section>
+
+<section class="sec" id="s5-6" data-num="5.6" data-short="層狀土滲流" data-title="層狀土壤的穩態滲流：Lambe 17.6">
+  <div class="sec-head"><span class="sec-num">5.6</span><h2>層狀土壤的穩態滲流：Lambe 17.6</h2></div>
+  <p class="src">出處：HW3 Q2（Lambe 17.6，Fig. P17.6）；考古 C-3</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>兩層透水性不同的土上下疊在一起，總共損失 4.8 m 水頭。每一層各損失多少？</p>
+  </div>
+
+  <p>垂直串聯時，每一層的<b>流量相同</b>（連續性），所以 \(k_A i_A = k_B i_B\)。每層的「阻抗」是 \(H/k\)，水頭損失依阻抗比例分配：</p>
+  <div class="eqbox">\[ \frac{\Delta h_A}{\Delta h_B} = \frac{H_A/k_A}{H_B/k_B},\qquad \Delta h_A + \Delta h_B = \Delta h_{total} \]</div>
+
+  <h3>題目</h3>
+  <p>水面與地表同高（+1.2 m），Soil A（k = 1 cm/s、γt = 19.64）到 −3.0 m，Soil B（k = 0.5 cm/s、γt = 18.85）到 −7.5 m，B 底的測壓管水位在 −3.6 m，G = 2.75。畫出壓力水頭、u、滲流速度、σ′v 對高程，並求中心在 −4.5 m、邊長 0.3 m 立方體受的滲流力。</p>
+  <p>頂部總水頭 +1.2，B 底 −3.6，\(\Delta h = 4.8\) m，向下流。A 的阻抗 4.2/1 = 4.2、B 的阻抗 4.5/0.5 = 9.0，B 層較不透水，承擔 9/13.2 = 68 % 的水頭損失。</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 660 300" width="660" role="img" aria-label="Lambe 17.6 層狀土壤剖面與 u、σ′v 分布">
+      <path d="M114 28 L126 28 L120 36 Z" class="f-blue"/>
+      <text x="132" y="33" class="txt-blue">水面 = 地表 +1.2</text>
+      <rect x="40" y="40" width="160" height="106.2" class="f-surface s-ink" stroke-width="1.2"/>
+      <rect x="40" y="146.2" width="160" height="113.8" class="f-band s-ink" stroke-width="1.2"/>
+      <text x="50" y="66" class="txt">Soil A</text>
+      <text x="50" y="84" class="txt-muted">k = 1 cm/s</text>
+      <text x="50" y="102" class="txt-muted">γt = 19.64</text>
+      <text x="50" y="176" class="txt">Soil B</text>
+      <text x="50" y="194" class="txt-muted">k = 0.5 cm/s</text>
+      <text x="50" y="212" class="txt-muted">γt = 18.85</text>
+      <line x1="180" y1="58" x2="180" y2="112" class="s-blue" stroke-width="1.6"/>
+      <path d="M175 112 L185 112 L180 122 Z" class="f-blue"/>
+      <rect x="166" y="180" width="8" height="8" class="s-red f-red"/>
+      <text x="170" y="204" class="txt-red" text-anchor="middle">立方體</text>
+      <line x1="215" y1="260" x2="215" y2="150" class="s-blue" stroke-width="1.4"/>
+      <path d="M209 153.4 L221 153.4 L215 161.4 Z" class="f-blue"/>
+      <text x="222" y="176" class="txt-blue">−3.6</text>
+      <text x="34" y="44" class="txt" text-anchor="end">+1.2</text>
+      <text x="34" y="150" class="txt" text-anchor="end">−3.0</text>
+      <text x="34" y="264" class="txt" text-anchor="end">−7.5</text>
+      <!-- u -->
+      <rect x="270" y="40" width="160" height="220" class="s-ink" fill="none" stroke-width="1.2"/>
+      <line x1="270" y1="146.2" x2="430" y2="146.2" class="s-gray" stroke-width="0.8" stroke-dasharray="4 3"/>
+      <polyline points="270,40 335.9,146.2 406.6,260" class="s-blue" fill="none" stroke-width="1.3" stroke-dasharray="6 4"/>
+      <polyline points="270,40 312,146.2 331.2,260" class="s-blue" fill="none" stroke-width="2.2"/>
+      <text x="340" y="141" class="txt-blue">26.2</text>
+      <text x="336" y="250" class="txt-blue">38.3</text>
+      <text x="270" y="276" class="txt" text-anchor="middle">0</text>
+      <text x="350" y="276" class="txt" text-anchor="middle">50</text>
+      <text x="430" y="276" class="txt" text-anchor="middle">100</text>
+      <text x="350" y="294" class="txt" text-anchor="middle">u (kPa)</text>
+      <!-- σ′ -->
+      <rect x="480" y="40" width="160" height="220" class="s-ink" fill="none" stroke-width="1.2"/>
+      <line x1="480" y1="146.2" x2="640" y2="146.2" class="s-gray" stroke-width="0.8" stroke-dasharray="4 3"/>
+      <polyline points="480,40 527.2,146.2 573.7,260" class="s-red" fill="none" stroke-width="1.3" stroke-dasharray="6 4"/>
+      <polyline points="480,40 544.3,146.2 627.5,260" class="s-red" fill="none" stroke-width="2.2"/>
+      <text x="550" y="141" class="txt-red">56.3</text>
+      <text x="480" y="276" class="txt" text-anchor="middle">0</text>
+      <text x="537" y="276" class="txt" text-anchor="middle">50</text>
+      <text x="594" y="276" class="txt" text-anchor="middle">100</text>
+      <text x="560" y="294" class="txt" text-anchor="middle">σ′v (kPa)</text>
+    </svg>
+    <figcaption>Lambe 17.6 剖面。實線是向下滲流的實際值，虛線是靜水（無滲流）時的值。u 在界面 −3.0 m 轉折、比靜水壓小；σ′v 比靜水時大，B 底由 82.0 增加到 129.1 kPa。</figcaption>
+  </figure>
+
+  <div class="callout example"><div class="ct">解（γw = 9.81，HW3 與 C-3 詳解）</div>
+    <p>水頭分配：\(\Delta h_A = 4.8 \times 4.2/13.2 = 1.527\) m，\(\Delta h_B = 3.273\) m；\(i_A = 0.364\)、\(i_B = 0.727\)；\(v = k_A i_A = k_B i_B = 0.364\) cm/s。</p>
+    <div class="tablewrap"><table class="data">
+      <tr><th>位置</th><th class="num">高程 (m)</th><th class="num">總水頭 (m)</th><th class="num">壓力水頭 (m)</th><th class="num">u</th><th class="num">\(\sigma_v\)</th><th class="num">\(\sigma'_v\)</th></tr>
+      <tr><td>頂部（地表）</td><td class="num">+1.2</td><td class="num">+1.200</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td>A／B 界面</td><td class="num">−3.0</td><td class="num">−0.327</td><td class="num">2.673</td><td class="num">26.22</td><td class="num">82.49</td><td class="num">56.27</td></tr>
+      <tr><td>B 底</td><td class="num">−7.5</td><td class="num">−3.600</td><td class="num">3.900</td><td class="num">38.26</td><td class="num">167.31</td><td class="num">129.05</td></tr>
+    </table></div>
+    <p>滲流速度：由 \(\gamma_t = (G + e)\gamma_w/(1+e)\) 反算 \(e = (G\gamma_w - \gamma_t)/(\gamma_t - \gamma_w)\)：A 層 e = 0.746、n = 0.427，\(v_s = 0.851\) cm/s；B 層 e = 0.899、n = 0.473，\(v_s = 0.768\) cm/s。各層內 \(v_s\) 是定值。</p>
+    <p>滲流力：立方體在 −4.35 到 −4.65 m，整個在 Soil B，用局部梯度 \(J = i_B\gamma_w V = 0.727 \times 9.81 \times 0.027 = 0.193\) kN，向下。檢核：上下表面水壓差產生的淨上推力 0.072 kN，比靜水浮力 \(\gamma_w V = 0.265\) kN 少了 0.193 kN。2023 年的解答用地表到 −4.5 m 的平均梯度 0.459，得 0.12 kN。</p>
+  </div>
+
+  <div class="callout pitfall"><div class="ct">易錯</div>
+    <p>① 水頭損失依 \(H/k\) 分配，k 小的層損失多，不是依厚度分配。② Soil C 在測壓管下方，用不到。③ 立方體整個在 B 層，物理上應用 \(i_B\)；考試若照 2023 年解答用平均梯度，要寫清楚自己用的是哪一個。</p>
+  </div>
+
+  <div class="quiz" data-num="2.317" data-tol="0.01">
+    <div class="qh">小測驗</div>
+    <div class="qq">同一題若 Soil B 的 k 也是 1 cm/s，總水頭損失仍是 4.8 m，A 層（厚 4.2 m）會損失多少水頭（m）？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="Δh_A (m)"><button class="btn">檢查</button></div>
+    <div class="fb">k 相同時阻抗只看厚度：\(\Delta h_A = 4.8 \times 4.2/(4.2 + 4.5) = 2.317\) m，梯度兩層都是 0.552。</div>
+  </div>
+</section>
+
+<section class="sec" id="s5-7" data-num="5.7" data-short="綜合練習" data-title="綜合練習">
+  <div class="sec-head"><span class="sec-num">5.7</span><h2>綜合練習</h2></div>
+  <p class="src">出處：期中 A-8、B-7、C-3；115 期中 Q15</p>
+
+  <div class="quiz" data-num="19.10" data-tol="0.01">
+    <div class="qh">綜合題 1（2024 Q20）</div>
+    <div class="qq">Fig. 16.4 土柱高 2 m，γ = 20 kN/m³，γw = 9.81。Point a：\(h_{cx} = 1.3\) m、S = 40 %。求 \(\sigma'_v\)（kPa）。</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="σ′v (kPa)"><button class="btn">檢查</button></div>
+    <div class="fb">\(u_w = -12.75\)、\(u^* = -5.10\)、\(\sigma_v = 20 \times 0.7 = 14\)、\(\sigma'_v = 19.10\) kPa。</div>
+  </div>
+  <div class="quiz" data-num="34.8" data-tol="0.01">
+    <div class="qh">綜合題 2（115 Q15 變形）</div>
+    <div class="qq">115 Q15 的 P 點（h = 1.2 m、上覆 1.2 m、γ = 19、γw = 10）若在毛細飽和帶內，S = 100 %，\(\sigma'_v\) 是多少 kPa？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="σ′v (kPa)"><button class="btn">檢查</button></div>
+    <div class="fb">\(u^* = u_w = -12\)，\(\sigma'_v = 22.8 + 12 = 34.8\) kPa。S 從 60 % 變成 100 %，有效應力多了 4.8 kPa。</div>
+  </div>
+  <div class="quiz" data-answer="1">
+    <div class="qh">綜合題 3</div>
+    <div class="qq">Lambe 17.6 中，為什麼 Soil B 的水力梯度（0.727）比 Soil A（0.364）大？</div>
+    <div class="opts">
+      <button class="opt">B 層比較厚</button>
+      <button class="opt">兩層流量相同，B 層 k 只有 A 層的一半，梯度就要加倍</button>
+      <button class="opt">B 層比較深，靜水壓比較大</button>
+    </div>
+    <div class="fb">\(k_A i_A = k_B i_B\)，\(i_B/i_A = k_A/k_B = 2\)。B 層較厚是讓它分到較多「水頭損失」的原因之一，但梯度比只由 k 比決定。</div>
+  </div>
+  <div class="callout link"><div class="ct">考前複習</div>
+    <p>考古題與詳解：<a href="../midterm.html#b7">B-7 毛細區非飽和土柱</a>、<a href="../midterm.html#a8">A-8 有效應力的定義</a>、<a href="../midterm.html#c3">C-3 層狀土壤滲流</a>、<a href="../midterm.html#m2026">115 期中考（Q15）</a>。公式整理在 <a href="../midterm.html#formulas">期中考公式</a>。</p>
+  </div>
+  <div class="callout link"><div class="ct">下一步</div>
+    <p>有了有效應力，下一單元看黏土怎麼被 \(\sigma'\) 壓縮、怎麼「記住」受過的最大 \(\sigma'\)，以及 NC 與 OC 黏土在排水剪下為什麼一個縮、一個脹。</p>
+  </div>
+</section>
+
+</main>
+<div class="pager-wrap"><nav class="pager">
+  <a href="../units/u04.html"><span class="dir">← 單元 4</span>砂土強度：摩擦、鎖合與剪脹</a>
+  <a class="next" href="../units/u06.html"><span class="dir">單元 6 →</span>壓密、應力歷史與排水剪力</a>
+</nav></div>
+<footer class="site">Intermediate Soil Mechanics · Personal Study Notes · From Prof. Jianye Ching 2026 Slides、Homework and Past Exams</footer>
+
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/katex/auto-render.min.js"></script>
+<script src="../assets/plot.js"></script>
+<script src="../assets/common.js"></script>
+<script src="../assets/widgets/effstress.js"></script>
+</body>
+</html>

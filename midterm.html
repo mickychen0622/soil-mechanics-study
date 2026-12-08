@@ -1,0 +1,1509 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>期中考整理 · Intermediate Soil Mechanics</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  /* 題型卡片 */
+  .prob { background: var(--tile); border-radius: 20px; padding: 22px 26px 20px; margin: 18px 0; }
+  .prob .ph { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-bottom: 8px; }
+  .prob .pno { font-family: var(--font-display); font-weight: 700; color: var(--accent); font-size: 19px; min-width: 2.6em; }
+  .prob h3 { margin: 0; font-size: 18px; }
+  .ptag { font-size: 12px; font-weight: 600; border-radius: 6px; padding: 1px 8px; background: var(--chip); color: var(--muted); white-space: nowrap; }
+  .ptag.must { background: var(--orange-soft); color: var(--orange); }
+  .ptag.y26 { background: var(--accent-soft); color: var(--accent); }
+  .ptag.hw { background: var(--green-soft); color: var(--green); }
+  .prob .yrs { font-size: 13.5px; color: var(--muted); margin: 0 0 10px; }
+  .prob .bh { font-size: 12.5px; font-weight: 700; letter-spacing: .04em; color: var(--muted); margin: 14px 0 4px; }
+  .prob .qen { border-left: 3px solid var(--line); padding: 2px 0 2px 14px; margin: 0; font-size: 15px; line-height: 1.7; }
+  .prob .qen p { margin: 0 0 6px; max-width: none; }
+  .prob .qen p:last-child { margin-bottom: 0; }
+  .prob .qen .zh-d { display: block; color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+  .prob .ansbox { background: var(--accent-soft); border-radius: 12px; padding: 10px 16px; margin: 0; line-height: 1.7; }
+  .prob .ansbox p { margin: 4px 0; max-width: none; }
+  .prob .ansbox .tablewrap { margin: .4em 0; }
+  .prob .ansbox table.data { font-size: 14.5px; }
+  .prob .ansbox table.data th, .prob .ansbox table.data td { padding: 6px 10px; }
+  .prob .ansbox table.data td, .prob .ansbox table.data th { border-bottom-color: rgba(127,127,127,.25); }
+  .prob .tip { margin: 10px 0 0; line-height: 1.7; }
+  .prob ul.pitfalls { margin: 8px 0 0; }
+  .prob .read { font-size: 13.5px; color: var(--muted); margin: 12px 0 0; }
+  .prob .read a { margin-right: 10px; }
+  .prob details.derive, .prob .quiz, .prob figure.diagram, .prob .callout:not(.pitfall):not(.link) { background: var(--inset); }
+  .prob details.derive { margin: 12px 0 0; }
+  .prob .quiz { margin: 14px 0 0; padding: 18px 22px; }
+  .prob .quiz input.ans { background: var(--tile); }
+  .prob figure.diagram { margin: 12px 0 0; padding: 18px 14px 12px; }
+  .prob .tablewrap { margin: .8em 0; }
+  .prob p { max-width: none; }
+  .sol .stp { margin: 12px 0 0; }
+  .sol .sh { font-weight: 600; line-height: 1.6; }
+  .sol .sh .zh { color: var(--muted); font-weight: 500; font-size: 13.5px; margin-left: 6px; }
+  .sol .katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+  .sol .ansl { font-weight: 600; margin: 10px 0 0; }
+  /* 年份矩陣 */
+  table.mat th.y, table.mat td.y { text-align: center; padding-left: 4px; padding-right: 4px; width: 3.4em; }
+  table.mat td.y { color: var(--accent); }
+  table.mat td.n26, table.mat th.n26 { background: var(--accent-soft); }
+  table.mat td.code { white-space: nowrap; font-weight: 600; }
+  table.yidx td.yr { font-weight: 700; white-space: nowrap; }
+  table.yidx td.pts { white-space: nowrap; color: var(--muted); font-size: 13.5px; }
+  .qc { display: inline-block; font-size: 13px; background: var(--chip); border-radius: 6px; padding: 1px 7px; margin: 2px 2px; white-space: nowrap; }
+  .qc.new { background: var(--orange-soft); color: var(--orange); font-weight: 600; }
+  .star { color: var(--orange); font-weight: 700; margin-left: 3px; }
+  /* 題型速查（table.ty）與公式表（table.gl） */
+  table.ty td { vertical-align: top; line-height: 1.65; }
+  table.ty td.tn { width: 11em; }
+  table.ty td.tn b { display: block; font-size: 15.5px; }
+  table.ty td.tn .zh { color: var(--muted); font-size: 13.5px; }
+  table.ty ol { margin: 0; padding-left: 1.3em; }
+  table.ty ol li + li { margin-top: 3px; }
+  table.ty td.go { width: 5em; text-align: right; white-space: nowrap; }
+  table.ty td.go a { display: block; font-size: 13.5px; }
+  .gl-ctrl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 22px 0 0; }
+  .gl-ctrl input[type=search] { font: inherit; font-size: 16px; padding: 10px 18px; border-radius: 980px; border: 1px solid var(--line); background: var(--inset); color: var(--ink); width: min(420px, 100%); }
+  .gl-ctrl input[type=search]:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .gl-count { font-size: 14px; color: var(--muted); }
+  table.gl { table-layout: fixed; width: 100%; }
+  table.gl th:nth-child(1) { width: 2.6em; }
+  table.gl th:nth-child(2) { width: 13em; }
+  table.gl th:nth-child(4) { width: 6em; }
+  table.gl td.no { color: var(--muted); font-variant-numeric: tabular-nums; }
+  table.gl td.term b { display: block; font-size: 15px; }
+  table.gl td.term .zh { color: var(--muted); font-size: 13.5px; }
+  table.gl td.desc { line-height: 1.65; }
+  table.gl td.desc p { max-width: none; margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+  table.gl td.desc .fx .katex-display { margin: 0 0 4px; text-align: left; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+  table.gl td.desc .fx .katex-display > .katex { text-align: left; }
+  table.gl td.go, table.gl th.go { text-align: right; white-space: nowrap; }
+  table.gl td.go a { display: block; font-size: 13.5px; }
+  h3.grp { margin-top: 34px; }
+  @media (max-width: 760px) {
+    table.gl, table.gl tbody, table.gl tr, table.gl td,
+    table.ty, table.ty tbody, table.ty tr, table.ty td { display: block; width: auto; }
+    table.gl tr:first-child, table.ty tr:first-child { display: none; }
+    table.gl tr, table.ty tr { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    table.gl td, table.ty td { border: 0; padding: 2px 0; text-align: left !important; width: auto !important; }
+    table.gl td.no { display: none; }
+    table.gl td.go a, table.ty td.go a { display: inline; margin-right: 14px; }
+    .prob { padding: 18px 16px; }
+  }
+</style>
+</head>
+<body data-page="midterm" data-root="" data-title="期中考整理">
+
+<main>
+
+<header class="hero" id="top">
+  <div class="eyebrow">Midterm Review · 期中考整理 · 2019–2026</div>
+  <h1>期中考整理</h1>
+  <p class="lede"><b>八年考卷，題型只有 32 種。</b>2019–2025 的 161 題全部歸到 A 觀念題 16 型、B 計算題 11 型，再加上 5 題作業延伸（C）。這一頁把每個題型的題目原文、可以直接寫上考卷的標準答案、易錯點和完整詳解收在一起，最後附上 2026 年（115-1）的期中考逐題詳解。</p>
+  <div class="callout question"><div class="ct">這一頁要回答</div><p>考前只有一個晚上，哪些題型一定會出、答案要寫成什麼樣子才拿滿分？</p></div>
+
+  <h3>怎麼用</h3>
+  <ol class="goals">
+    <li>先看<a href="#stats">出題統計</a>：標 <span class="star">★</span> 的題型七年都考，先背它們的標準答案。</li>
+    <li>A 觀念題的藍底方框就是考卷上要寫的字；英文題目照抄重點，作答可中英並用。</li>
+    <li>B 計算題先看「解題步驟」，再展開詳解，自己算一遍對答案；各年改過的數字都列在表裡。</li>
+    <li>考前最後翻<a href="#formulas">公式與讀圖值</a>，Weald clay 讀圖題要用的直線方程式都在那裡。</li>
+  </ol>
+
+  <div class="callout pitfall"><div class="ct">記號與單位提醒</div>
+    <p>期中範圍（單元 1–8）一律用 MIT 記號：\(p = (\sigma_1+\sigma_3)/2\)、\(q = (\sigma_1-\sigma_3)/2\)，\(c'=0\) 時 K<sub>f</sub>-line 斜率 \(\tan\alpha = \sin\phi'\)。唯一的例外是 Bolton 式的 \(p'_f = (\sigma'_1+2\sigma'_3)/3\)（三維平均）。考古詳解多用 \(\gamma_w = 9.81\)；<b>2026 年考卷指定 \(\gamma_w = 10\)</b>，作答前先看題目給的值。</p>
+  </div>
+  <div class="callout link"><div class="ct">2026 年的出題變化</div>
+    <p>今年 18 題裡有 4 題是第一次出現的觀念（黏土礦物、CPT 淨錐尖阻抗、CU 與 UU 的選擇、Skempton B、A、A<sub>f</sub> 的典型值），都來自<a href="#untested">上課有教但未考的重點</a>；簡答多改成選項或填數字，計算題改成直接給條件、要求寫出完整步驟。詳見 <a href="#m2026">115 期中考 2026</a>。</p>
+  </div>
+</header>
+
+<section class="sec" id="stats" data-num="1" data-short="出題統計" data-title="出題統計與年份矩陣">
+  <div class="sec-head"><span class="sec-num">1</span><h2>出題統計與年份矩陣</h2></div>
+  <p class="src">出處：期中考 使用說明與出題統計、期中考 年份索引；原始考卷 考古/期中考/1081–1141、2026 115Midterm</p>
+
+  <p>來源：2019–2025 七份考卷（含琮淯詳解、何政恩與多份批改卷），只採用詳解與被老師打勾或給滿分的作答；所有計算題以程式重算過。下表 ● 表示該年有考，2026 欄的 △ 表示同一觀念換了問法。<span class="star">★</span> 與底色列是七年都考的題型。</p>
+  <div class="tablewrap"><table class="data mat">
+<tr><th>題型</th><th>內容</th><th class="y">2019</th><th class="y">2020</th><th class="y">2021</th><th class="y">2022</th><th class="y">2023</th><th class="y">2024</th><th class="y">2025</th><th class="y n26">2026</th><th class="num">7 年中</th></tr>
+<tr class="hl"><td class="code"><a href="#a1">A-1</a><span class="star">★</span></td><td>Index property：D<sub>r</sub> 與 LI</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y n26" title="2026 Q1">●</td><td class="num">7</td></tr>
+<tr><td class="code"><a href="#a2">A-2</a></td><td>黏土結構、水與粒徑</td><td class="y"></td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y"></td><td class="y">●</td><td class="y"></td><td class="y n26" title="2026 Q3">△</td><td class="num">4</td></tr>
+<tr><td class="code"><a href="#a3">A-3</a></td><td>粒徑分佈曲線判讀</td><td class="y"></td><td class="y"></td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y n26" title="2026 "></td><td class="num">5</td></tr>
+<tr><td class="code"><a href="#a4">A-4</a></td><td>砂土強度與壓縮性的影響因子</td><td class="y">●</td><td class="y">●</td><td class="y"></td><td class="y"></td><td class="y">●</td><td class="y">●</td><td class="y"></td><td class="y n26" title="2026 "></td><td class="num">4</td></tr>
+<tr><td class="code"><a href="#a5">A-5</a></td><td>Silt 的性質</td><td class="y"></td><td class="y"></td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y"></td><td class="y">●</td><td class="y n26" title="2026 "></td><td class="num">4</td></tr>
+<tr class="hl"><td class="code"><a href="#a6">A-6</a><span class="star">★</span></td><td>LI、LL 與黏土性質</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y n26" title="2026 Q2">●</td><td class="num">7</td></tr>
+<tr class="hl"><td class="code"><a href="#a7">A-7</a><span class="star">★</span></td><td>兩個黏土場址比較</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y n26" title="2026 "></td><td class="num">7</td></tr>
+<tr><td class="code"><a href="#a8">A-8</a></td><td>Sensitive clay 與 effective stress 定義</td><td class="y">●</td><td class="y"></td><td class="y"></td><td class="y">●</td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y n26" title="2026 "></td><td class="num">2</td></tr>
+<tr class="hl"><td class="code"><a href="#a9">A-9</a><span class="star">★</span></td><td>N<sub>60</sub> 與 (N<sub>1</sub>)<sub>60</sub> 的相關性</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y n26" title="2026 Q4">●</td><td class="num">7</td></tr>
+<tr><td class="code"><a href="#a10">A-10</a></td><td>CPT 與 SPT</td><td class="y"></td><td class="y">●</td><td class="y"></td><td class="y">●</td><td class="y"></td><td class="y">●</td><td class="y">●</td><td class="y n26" title="2026 Q6">△</td><td class="num">4</td></tr>
+<tr><td class="code"><a href="#a11">A-11</a></td><td>高壓壓密曲線 locking／crushing</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y"></td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y n26" title="2026 "></td><td class="num">6</td></tr>
+<tr class="hl"><td class="code"><a href="#a12">A-12</a><span class="star">★</span></td><td>砂土摩擦角的組成</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y n26" title="2026 Q7">●</td><td class="num">7</td></tr>
+<tr class="hl"><td class="code"><a href="#a13">A-13</a><span class="star">★</span></td><td>TE 與 TC 的摩擦角</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y n26" title="2026 "></td><td class="num">7</td></tr>
+<tr><td class="code"><a href="#a14">A-14</a></td><td>過壓密黏土（OC）</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y"></td><td class="y"></td><td class="y">●</td><td class="y">●</td><td class="y n26" title="2026 Q11">●</td><td class="num">5</td></tr>
+<tr class="hl"><td class="code"><a href="#a15">A-15</a><span class="star">★</span></td><td>現地應力狀態 stress states</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y n26" title="2026 Q9">●</td><td class="num">7</td></tr>
+<tr><td class="code"><a href="#a16">A-16</a></td><td>Loading type 命名</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y"></td><td class="y">●</td><td class="y n26" title="2026 "></td><td class="num">6</td></tr>
+<tr class="hl"><td class="code"><a href="#b1">B-1</a><span class="star">★</span></td><td>SPT N → φ′</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y n26" title="2026 Q5">●</td><td class="num">7</td></tr>
+<tr><td class="code"><a href="#b2">B-2</a></td><td>CPT 修正錐尖阻抗 q<sub>t</sub></td><td class="y"></td><td class="y"></td><td class="y">●</td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y n26" title="2026 Q6">△</td><td class="num">1</td></tr>
+<tr class="hl"><td class="code"><a href="#b3">B-3</a><span class="star">★</span></td><td>K<sub>0</sub> 與水平有效應力</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y n26" title="2026 Q8">●</td><td class="num">7</td></tr>
+<tr><td class="code"><a href="#b4">B-4</a></td><td>K<sub>f</sub>-line 的 α 與 K<sub>0</sub>-line 的 β</td><td class="y"></td><td class="y"></td><td class="y">●</td><td class="y">●</td><td class="y"></td><td class="y"></td><td class="y">●</td><td class="y n26" title="2026 "></td><td class="num">3</td></tr>
+<tr><td class="code"><a href="#b5">B-5</a></td><td>兩種乾石英砂：φ<sub>cv</sub>、φ<sub>d</sub>、內插</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y"></td><td class="y"></td><td class="y n26" title="2026 Q14">●</td><td class="num">5</td></tr>
+<tr><td class="code"><a href="#b6">B-6</a></td><td>Bolton 經驗式迭代</td><td class="y"></td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y"></td><td class="y n26" title="2026 Q13">●</td><td class="num">5</td></tr>
+<tr><td class="code"><a href="#b7">B-7</a></td><td>毛細區非飽和土柱（Fig. 16.4）</td><td class="y"></td><td class="y">●</td><td class="y">●</td><td class="y"></td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y n26" title="2026 Q15">●</td><td class="num">5</td></tr>
+<tr><td class="code"><a href="#b8">B-8</a></td><td>CD 試驗表 → α′、φ′、CU、CIUE、DSS</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y"></td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y n26" title="2026 "></td><td class="num">6</td></tr>
+<tr><td class="code"><a href="#b9">B-9</a></td><td>NC 黏土完美取樣、UC／UU、cavitation</td><td class="y">●</td><td class="y"></td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y n26" title="2026 Q16">●</td><td class="num">6</td></tr>
+<tr><td class="code"><a href="#b10">B-10</a></td><td>NC Weald clay 的 CD／CU</td><td class="y">●</td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y">●</td><td class="y">●</td><td class="y n26" title="2026 Q18">●</td><td class="num">3</td></tr>
+<tr><td class="code"><a href="#b11">B-11</a></td><td>OC Weald clay（σ′<sub>p</sub> = 827）</td><td class="y"></td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y n26" title="2026 Q17、Q18">●</td><td class="num">6</td></tr>
+</table></div>
+
+  <div class="grid2">
+    <div class="callout intuition"><div class="ct">結論一：A 卷每年都長一樣</div>
+      <p>16 個觀念題型中，A-1、A-6、A-7、A-9、A-12、A-13、A-15 七年都考，A-11、A-16 只缺一年。2019–2023 幾乎是同一份卷子微調；2024、2025 開始改問法（CIUE、swell、SPT 優缺點），但沒有新增題型。</p>
+    </div>
+    <div class="callout intuition"><div class="ct">結論二：計算題靠三招</div>
+      <p>SPT（B-1）、K<sub>0</sub>（B-3）每年必考；黏土應力路徑三連發（B-8 CD 表、B-9 完美取樣、B-10/B-11 Weald clay 讀圖）合計占 30–40 分。只要會「畫 ESP 找與 K<sub>f</sub> 的交點」和「不排水 w 不變」，大半分數就到手。</p>
+    </div>
+  </div>
+
+  <h3>各年題號對照</h3>
+  <p>每一格可以直接點到該題型。2026 的「新」是第一次出現的觀念，見 <a href="#m2026">115 期中考 2026</a>。</p>
+  <div class="tablewrap"><table class="data yidx">
+<tr><th>年份</th><th>配分</th><th>題號 → 題型</th></tr>
+<tr><td class="yr">2019</td><td class="pts">Q&amp;A 50 + 計算 60</td><td><span class="qc">Q1 <a href="#a1">A-1</a></span> <span class="qc">Q2 <a href="#a4">A-4</a></span> <span class="qc">Q3 <a href="#a6">A-6</a></span> <span class="qc">Q4 <a href="#a8">A-8</a></span> <span class="qc">Q5 <a href="#a7">A-7</a></span> <span class="qc">Q6 <a href="#a9">A-9</a></span> <span class="qc">Q7 <a href="#a8">A-8</a></span> <span class="qc">Q8 <a href="#a11">A-11</a></span> <span class="qc">Q9 <a href="#a12">A-12</a></span> <span class="qc">Q10 <a href="#a14">A-14</a></span> <span class="qc">Q11 <a href="#a12">A-12</a></span> <span class="qc">Q12 <a href="#a13">A-13</a></span> <span class="qc">Q13 <a href="#a9">A-9</a></span> <span class="qc">Q14 <a href="#a15">A-15</a></span> <span class="qc">Q15 <a href="#a16">A-16</a></span> <span class="qc">Q16 <a href="#b1">B-1</a></span> <span class="qc">Q17 <a href="#b3">B-3</a></span> <span class="qc">Q18 <a href="#b5">B-5</a></span> <span class="qc">Q19 <a href="#b8">B-8</a></span> <span class="qc">Q20 <a href="#b9">B-9</a></span> <span class="qc">Q21 <a href="#b10">B-10</a></span></td></tr>
+<tr><td class="yr">2020</td><td class="pts">55 + 55</td><td><span class="qc">Q1 <a href="#a1">A-1</a></span> <span class="qc">Q2 <a href="#a2">A-2</a></span> <span class="qc">Q3 <a href="#a4">A-4</a></span> <span class="qc">Q4 <a href="#a6">A-6</a></span> <span class="qc">Q5 <a href="#a7">A-7</a></span> <span class="qc">Q6 <a href="#a9">A-9</a></span> <span class="qc">Q7 <a href="#a10">A-10</a></span> <span class="qc">Q8 <a href="#a14">A-14</a></span> <span class="qc">Q9 <a href="#a12">A-12</a></span> <span class="qc">Q10 <a href="#a12">A-12</a></span> <span class="qc">Q11 <a href="#a13">A-13</a></span> <span class="qc">Q12 <a href="#a14">A-14</a></span> <span class="qc">Q13 <a href="#a11">A-11</a></span> <span class="qc">Q14 <a href="#a15">A-15</a></span> <span class="qc">Q15 <a href="#a16">A-16</a></span> <span class="qc">Q16 <a href="#b1">B-1</a></span> <span class="qc">Q17 <a href="#b3">B-3</a></span> <span class="qc">Q18 <a href="#b5">B-5</a></span> <span class="qc">Q19 <a href="#b7">B-7</a></span> <span class="qc">Q20 <a href="#b8">B-8</a></span> <span class="qc">Q21 <a href="#b6">B-6</a></span> <span class="qc">Q22 <a href="#b11">B-11</a></span></td></tr>
+<tr><td class="yr">2021</td><td class="pts">70 + 40</td><td><span class="qc">Q1 <a href="#a1">A-1</a></span> <span class="qc">Q2 <a href="#a2">A-2</a></span> <span class="qc">Q3 <a href="#a3">A-3</a></span> <span class="qc">Q4 <a href="#a5">A-5</a></span> <span class="qc">Q5 <a href="#a6">A-6</a></span> <span class="qc">Q6 <a href="#a9">A-9</a></span> <span class="qc">Q7 <a href="#a9">A-9</a></span> <span class="qc">Q8 <a href="#a11">A-11</a></span> <span class="qc">Q9 <a href="#a7">A-7</a></span> <span class="qc">Q10 <a href="#a14">A-14</a></span> <span class="qc">Q11 <a href="#a12">A-12</a></span> <span class="qc">Q12 <a href="#a13">A-13</a></span> <span class="qc">Q13 <a href="#a14">A-14</a></span> <span class="qc">Q14 <a href="#a15">A-15</a></span> <span class="qc">Q15 <a href="#a16">A-16</a></span> <span class="qc">Q16 <a href="#b4">B-4</a></span> <span class="qc">Q17 <a href="#b5">B-5</a></span> <span class="qc">Q18 <a href="#b2">B-2</a></span> <span class="qc">Q19 <a href="#b6">B-6</a></span> <span class="qc">Q20 <a href="#b3">B-3</a></span> <span class="qc">Q21 <a href="#b1">B-1</a></span> <span class="qc">Q22 <a href="#b8">B-8</a></span> <span class="qc">Q23 <a href="#b7">B-7</a></span> <span class="qc">Q24 <a href="#b9">B-9</a></span> <span class="qc">Q25 <a href="#b11">B-11</a></span></td></tr>
+<tr><td class="yr">2022</td><td class="pts">55 + 55</td><td><span class="qc">Q1 <a href="#a1">A-1</a></span> <span class="qc">Q2 <a href="#a2">A-2</a></span> <span class="qc">Q3 <a href="#a3">A-3</a></span> <span class="qc">Q4 <a href="#a5">A-5</a></span> <span class="qc">Q5 <a href="#a6">A-6</a></span> <span class="qc">Q6 <a href="#a6">A-6</a></span> <span class="qc">Q7 <a href="#a9">A-9</a></span> <span class="qc">Q8 <a href="#a9">A-9</a></span> <span class="qc">Q9 <a href="#a10">A-10</a></span> <span class="qc">Q10 <a href="#a8">A-8</a></span> <span class="qc">Q11 <a href="#a7">A-7</a></span> <span class="qc">Q12 <a href="#a12">A-12</a></span> <span class="qc">Q13 <a href="#a13">A-13</a></span> <span class="qc">Q14 <a href="#a9">A-9</a></span> <span class="qc">Q15 <a href="#a15">A-15</a></span> <span class="qc">Q16 <a href="#a16">A-16</a></span> <span class="qc">Q17 <a href="#b1">B-1</a></span> <span class="qc">Q18 <a href="#b3">B-3</a></span> <span class="qc">Q19 <a href="#b4">B-4</a></span> <span class="qc">Q20 <a href="#b5">B-5</a></span> <span class="qc">Q21 <a href="#b9">B-9</a></span> <span class="qc">Q22 <a href="#b6">B-6</a></span> <span class="qc">Q23 <a href="#b11">B-11</a></span></td></tr>
+<tr><td class="yr">2023</td><td class="pts">55 + 55</td><td><span class="qc">Q1 <a href="#a1">A-1</a></span> <span class="qc">Q2 <a href="#a3">A-3</a></span> <span class="qc">Q3 <a href="#a4">A-4</a></span> <span class="qc">Q4 <a href="#a5">A-5</a></span> <span class="qc">Q5 <a href="#a6">A-6</a></span> <span class="qc">Q6 <a href="#a6">A-6</a></span> <span class="qc">Q7 <a href="#a7">A-7</a></span> <span class="qc">Q8 <a href="#a9">A-9</a></span> <span class="qc">Q9 <a href="#a11">A-11</a></span> <span class="qc">Q10 <a href="#a12">A-12</a></span> <span class="qc">Q11 <a href="#a13">A-13</a></span> <span class="qc">Q12 <a href="#a12">A-12</a></span> <span class="qc">Q13 <a href="#a15">A-15</a></span> <span class="qc">Q14 <a href="#a16">A-16</a></span> <span class="qc">Q15 <a href="#b1">B-1</a></span> <span class="qc">Q16 <a href="#b3">B-3</a></span> <span class="qc">Q17 <a href="#b5">B-5</a></span> <span class="qc">Q18 <a href="#b7">B-7</a></span> <span class="qc">Q19 <a href="#b8">B-8</a></span> <span class="qc">Q20 <a href="#b9">B-9</a></span> <span class="qc">Q21 <a href="#b6">B-6</a></span> <span class="qc">Q22 <a href="#b11">B-11</a></span></td></tr>
+<tr><td class="yr">2024</td><td class="pts">60 + 50</td><td><span class="qc">Q1 <a href="#a1">A-1</a></span> <span class="qc">Q2 <a href="#a2">A-2</a></span> <span class="qc">Q3 <a href="#a3">A-3</a></span> <span class="qc">Q4 <a href="#a4">A-4</a></span> <span class="qc">Q5 <a href="#a6">A-6</a></span> <span class="qc">Q6 <a href="#a7">A-7</a></span> <span class="qc">Q7 <a href="#a10">A-10</a></span> <span class="qc">Q8 <a href="#a10">A-10</a></span> <span class="qc">Q9 <a href="#a11">A-11</a></span> <span class="qc">Q10 <a href="#a12">A-12</a></span> <span class="qc">Q11 <a href="#a12">A-12</a></span> <span class="qc">Q12 <a href="#a13">A-13</a></span> <span class="qc">Q13 <a href="#a12">A-12</a></span> <span class="qc">Q14 <a href="#a9">A-9</a></span> <span class="qc">Q15 <a href="#b3">B-3</a></span> <span class="qc">Q16 <a href="#a14">A-14</a></span> <span class="qc">Q17 <a href="#a15">A-15</a></span> <span class="qc">Q18 <a href="#b1">B-1</a></span> <span class="qc">Q19 <a href="#b6">B-6</a></span> <span class="qc">Q20 <a href="#b7">B-7</a></span> <span class="qc">Q21 <a href="#b8">B-8</a></span> <span class="qc">Q22 <a href="#b9">B-9</a></span> <span class="qc">Q23 <a href="#b10">B-10</a></span> <span class="qc">Q24 <a href="#b11">B-11</a></span></td></tr>
+<tr><td class="yr">2025</td><td class="pts">58 + 52</td><td><span class="qc">Q1 <a href="#a1">A-1</a></span> <span class="qc">Q2 <a href="#a1">A-1</a></span> <span class="qc">Q3 <a href="#a3">A-3</a></span> <span class="qc">Q4 <a href="#a5">A-5</a></span> <span class="qc">Q5 <a href="#a6">A-6</a></span> <span class="qc">Q6 <a href="#a10">A-10</a></span> <span class="qc">Q7 <a href="#a9">A-9</a></span> <span class="qc">Q8 <a href="#a10">A-10</a></span> <span class="qc">Q9 <a href="#a12">A-12</a></span> <span class="qc">Q10 <a href="#a14">A-14</a></span> <span class="qc">Q11 <a href="#a13">A-13</a></span> <span class="qc">Q12 <a href="#a7">A-7</a></span> <span class="qc">Q13 <a href="#a11">A-11</a></span> <span class="qc">Q14 <a href="#a14">A-14</a></span> <span class="qc">Q15 <a href="#a15">A-15</a></span> <span class="qc">Q16 <a href="#a16">A-16</a></span> <span class="qc">Q17 <a href="#b1">B-1</a></span> <span class="qc">Q18 <a href="#b3">B-3</a></span> <span class="qc">Q19 <a href="#b4">B-4</a></span> <span class="qc">Q20 <a href="#b7">B-7</a></span> <span class="qc">Q21 <a href="#b8">B-8</a></span> <span class="qc">Q22 <a href="#b9">B-9</a></span> <span class="qc">Q23 <a href="#b10">B-10</a></span> <span class="qc">Q24 <a href="#b11">B-11</a></span></td></tr>
+<tr><td class="yr"><a href="#m2026">2026</a></td><td class="pts">50 + 60</td><td><span class="qc">Q1 <a href="#a1">A-1</a></span> <span class="qc">Q2 <a href="#a6">A-6</a></span> <span class="qc new">Q3 新</span> <span class="qc">Q4 <a href="#a9">A-9</a></span> <span class="qc">Q5 <a href="#b1">B-1</a></span> <span class="qc new">Q6 新</span> <span class="qc">Q7 <a href="#a12">A-12</a></span> <span class="qc">Q8 <a href="#b3">B-3</a></span> <span class="qc">Q9 <a href="#a15">A-15</a></span> <span class="qc new">Q10 新</span> <span class="qc">Q11 <a href="#a14">A-14</a></span> <span class="qc new">Q12 新</span> <span class="qc">Q13 <a href="#b6">B-6</a></span> <span class="qc">Q14 <a href="#b5">B-5</a></span> <span class="qc">Q15 <a href="#b7">B-7</a></span> <span class="qc">Q16 <a href="#b9">B-9</a></span> <span class="qc">Q17 <a href="#c4">C-4</a>/<a href="#b11">B-11</a></span> <span class="qc">Q18 <a href="#b10">B-10</a>/<a href="#b11">B-11</a></span></td></tr>
+</table></div>
+</section>
+
+<section class="sec" id="partA" data-num="2" data-short="A 觀念題" data-title="A 觀念題（Q&amp;A）">
+  <div class="sec-head"><span class="sec-num">2</span><h2>A 觀念題</h2></div>
+  <p class="src">出處：期中考古 A-1…A-16；Part A 每年 50–70 分，每題 2–6 分</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>填空題只有 higher／lower 兩種答案，為什麼還是每年有人被扣分？</p>
+  </div>
+  <p>因為老師每年換一個字：2020 年把 higher LI 改成 smaller LI，2022 年把 vertical cut 換成 excavation，2025 年把填空改成問 why。作答前先圈出題目裡的條件字（higher／smaller、drained／undrained、compression／extension），再對照下面的標準答案。</p>
+
+  <h3>速查表</h3>
+  <div class="tablewrap"><table class="data">
+    <tr><th>題型</th><th>一句話答案</th></tr>
+    <tr><td><a href="#a1">A-1</a><span class="star">★</span></td><td>sand → D<sub>r</sub>；clay → LI</td></tr>
+    <tr><td><a href="#a2">A-2</a></td><td>double layer water／platelet；water → clay；grain size → sand</td></tr>
+    <tr><td><a href="#a3">A-3</a></td><td>最好／最強 → Soil 5；最大變形／會膨脹 → Soil 3</td></tr>
+    <tr><td><a href="#a4">A-4</a></td><td>角狀、D<sub>r</sub> 大、C<sub>u</sub> 大、D<sub>50</sub> 大 → 強度 higher、壓縮性 lower</td></tr>
+    <tr><td><a href="#a5">A-5</a></td><td>non-plastic、cohesionless、granular、fine-grained</td></tr>
+    <tr><td><a href="#a6">A-6</a><span class="star">★</span></td><td>LI 高 → OCR、強度、K<sub>0</sub> lower，壓縮性 higher；LL 高 → 壓縮性 higher</td></tr>
+    <tr><td><a href="#a7">A-7</a><span class="star">★</span></td><td>OCR 高、s<sub>u</sub> 高、性質好 → left；sensitive → right</td></tr>
+    <tr><td><a href="#a8">A-8</a></td><td>S<sub>t</sub> = s<sub>u</sub>(undisturbed)/s<sub>u</sub>(remolded) 大；σ′ = σ − u</td></tr>
+    <tr><td><a href="#a9">A-9</a><span class="star">★</span></td><td>φ′、D<sub>r</sub>、OCR → (N<sub>1</sub>)<sub>60</sub>；s<sub>u</sub> → N<sub>60</sub></td></tr>
+    <tr><td><a href="#a10">A-10</a></td><td>CPT 中黏土：q<sub>c</sub> lower、R<sub>f</sub> higher</td></tr>
+    <tr><td><a href="#a11">A-11</a></td><td>initial locking → yielding &amp; crushing → further locking</td></tr>
+    <tr><td><a href="#a12">A-12</a><span class="star">★</span></td><td>peak = φ<sub>cv</sub> + φ<sub>d</sub>；D<sub>r</sub> 高 → φ<sub>d</sub> higher、φ<sub>μ</sub>、φ<sub>cv</sub> irrelevant</td></tr>
+    <tr><td><a href="#a13">A-13</a><span class="star">★</span></td><td>TE 的 φ′ greater（中間主應力 σ<sub>2</sub> = σ<sub>1</sub>）</td></tr>
+    <tr><td><a href="#a14">A-14</a></td><td>想剪脹 → 負孔隙水壓 → σ′ 增加 → strain hardening</td></tr>
+    <tr><td><a href="#a15">A-15</a><span class="star">★</span></td><td>坡頂下 compression、底部 DSS、坡趾 extension；vertical cut compression；樁側 DSS；開挖底 extension</td></tr>
+    <tr><td><a href="#a16">A-16</a></td><td>① VCL ② VEU ③ VCU</td></tr>
+  </table></div>
+
+  <!-- A-1 -->
+  <article class="prob" id="a1">
+    <div class="ph"><span class="pno">A-1</span><h3>Index property：D<sub>r</sub> 與 LI</h3><span class="ptag must">7/7 必考</span><span class="ptag y26">2026 Q1</span></div>
+    <p class="yrs">2019–2024 Q1、2025 Q1–Q2、2026 Q1</p>
+    <div class="bh">題目</div>
+    <div class="qen"><p>The most important index property for sand is ____, whereas the most important index property for clay is ____.</p>
+      <p>2025：Please write down the most important index property for sand + 1 more index property for sand.（clay 同樣問法）</p>
+      <p>2026：(a) The most important index property for <b>clay</b> is ____. (b) … for <b>sand</b> is ____.<span class="zh-d">今年先問 clay 再問 sand，順序和歷屆相反。</span></p></div>
+    <div class="bh">標準答案</div>
+    <div class="ansbox">
+      <p><b>Sand：relative density D<sub>r</sub></b>　再寫一個：void ratio e、D<sub>50</sub>、C<sub>u</sub> 或 particle shape</p>
+      <p><b>Clay：liquidity index LI</b>　再寫一個：Atterberg limits（LL、PI）或含水量 w<sub>n</sub></p>
+      <p>\(D_r = \dfrac{e_{max}-e}{e_{max}-e_{min}}\)，\(LI = \dfrac{w_n - PL}{LL - PL}\)</p>
+    </div>
+    <p class="tip"><b>要點：</b>砂的強度與壓縮性由「多緊密」決定，所以用 D<sub>r</sub>；黏土由「含水量落在塑性範圍的哪裡」決定，LI 同時反映含水量與塑性。Atterberg limits 在重模土上量，只反映組成；拿 w<sub>n</sub> 和它比（LI）才反映現地狀態。2025 批改卷「再寫一個」寫 e 與 OCR 都沒被扣分。</p>
+    <ul class="pitfalls"><li>D<sub>r</sub> 的分子是 \(e_{max}-e\)，D<sub>r</sub> = 1 最密。寫成 \(e-e_{min}\) 是錯的。</li><li>2026 題目順序對調，先看清楚 (a) 問的是 clay。</li></ul>
+    <p class="read">先讀：<a href="units/u01.html">單元 1 · 土壤組成與指數性質</a></p>
+    <div class="quiz" data-answer="2">
+      <div class="qh">自我測驗</div>
+      <div class="qq">The most important index property for clay is ____.</div>
+      <div class="opts"><button class="opt">relative density D<sub>r</sub></button><button class="opt">plasticity index PI</button><button class="opt">liquidity index LI</button><button class="opt">void ratio e</button></div>
+      <div class="fb">LI 把現地含水量放到 PL 與 LL 之間比較，同時反映含水量與塑性，可直接查圖估 σ′<sub>p</sub>。PI 只是塑性範圍的寬度，不含現地狀態。</div>
+    </div>
+  </article>
+
+  <!-- A-2 -->
+  <article class="prob" id="a2">
+    <div class="ph"><span class="pno">A-2</span><h3>黏土結構、水與粒徑的影響</h3><span class="ptag">4/7</span><span class="ptag y26">2026 Q3 相關</span></div>
+    <p class="yrs">2020 Q2、2021 Q2、2022 Q2、2024 Q2；2026 Q3 改考黏土礦物</p>
+    <div class="bh">題目</div>
+    <div class="qen"><p>The reason why clays have plasticity &amp; cohesion is because clays have the following structure ____.</p>
+      <p>2021：Water has a great effect on the mechanical behavior of ____ (sand/clay). Grain size distribution has a great effect on the mechanical behavior of ____ (sand/clay).</p></div>
+    <div class="bh">標準答案</div>
+    <div class="ansbox">
+      <p><b>double layer water（吸附水／電雙層）and platelet（片狀）structure</b></p>
+      <p>Water → <b>clay</b>；grain size distribution → <b>sand</b></p>
+    </div>
+    <p class="tip"><b>要點：</b>黏土礦物是帶負電的薄片，表面吸附陽離子與水分子形成 double layer；片與片之間靠吸附水連結，所以能塑形、有表觀凝聚力。砂的顆粒大、表面力可忽略，行為由粒徑與級配控制（Holtz Table 2-2）。</p>
+    <p class="tip"><b>2026 延伸（Q3）：</b>LL 高、膨脹性大的是 <b>montmorillonite</b>。理由：2:1 薄片之間只有 van der Waals 力，水能進入層間；比表面積約 0.8 km²/kg（kaolinite 約 0.015），吸附的 double-layer 水多得多，所以 LL、PI 高。Kaolinite 是 1:1 結構、層間氫鍵，最穩定。</p>
+    <p class="read">先讀：<a href="units/u01.html">單元 1 · 土壤組成與指數性質</a>（黏土礦物、活性）</p>
+  </article>
+
+  <!-- A-3 -->
+  <article class="prob" id="a3">
+    <div class="ph"><span class="pno">A-3</span><h3>粒徑分佈曲線判讀</h3><span class="ptag">5/7</span></div>
+    <p class="yrs">2021 Q3、2022 Q3、2023 Q2、2024 Q3、2025 Q3</p>
+    <div class="bh">題目</div>
+    <div class="qen"><p>（附圖：五種土壤的粒徑分佈曲線，Holtz Ex. 3.1）Which of the following soil tends to have the best engineering property? / the largest shear strength? / the best engineering behaviors?</p>
+      <p>Which soil tends to have the largest deformability? / 2025：Which soil tends to swell if we add a lot of water?</p></div>
+    <div class="bh">考卷附圖的讀值</div>
+    <p>考卷的粒徑軸是<b>左大右小</b>（和講義的級配圖相反）。Soil 5：大部分留在 No. 4 篩上的礫、粒徑跨度很廣、NP；Soil 2：曲線很陡（均勻）、NP，屬 SP；Soil 1：PI = 5，CL-ML；Soil 4：LL = 49、PI = 25，CL；Soil 3：曲線最靠細粒端，LL = 124、PL = 47、PI = 77，A-line PI = 0.73(124 − 20) = 75.9 &lt; 77 → CH。</p>
+    <div class="bh">標準答案</div>
+    <div class="ansbox"><p>Best engineering property／largest shear strength／best behaviors：<b>Soil 5</b></p><p>Largest deformability／swell：<b>Soil 3</b></p></div>
+    <p class="tip"><b>要點：</b>Soil 5 是含礫、級配良好的粗粒土，互鎖好、強度高、壓縮性低；Soil 3 細粒最多又是高塑性黏土（可能含 montmorillonite），C<sub>c</sub> ≈ PI/74 ≈ 1.0，吸水膨脹、變形最大。問法每年輪替，答案沒變過。</p>
+    <p class="read">先讀：<a href="units/u01.html">單元 1 · 土壤組成與指數性質</a>（USCS 與塑性圖）</p>
+  </article>
+
+  <!-- A-4 -->
+  <article class="prob" id="a4">
+    <div class="ph"><span class="pno">A-4</span><h3>砂土強度與壓縮性的影響因子</h3><span class="ptag">4/7</span></div>
+    <p class="yrs">2019 Q2、2020 Q3、2023 Q3、2024 Q4</p>
+    <div class="bh">題目</div>
+    <div class="qen"><p>2019：Sands with irregular-shaped particles tend to have ____ strengths and ____ compressibility.</p>
+      <p>2020／2023：Sands with larger D<sub>r</sub> tend to have ____ strengths and ____ compressibility. Sands with higher C<sub>u</sub>（2023：D<sub>50</sub>）tend to have ____ strengths.</p>
+      <p>2024：Granular soils with irregular particle shapes／higher D<sub>50</sub> tend to have ____ shear strength.</p></div>
+    <div class="bh">標準答案</div>
+    <div class="ansbox"><div class="tablewrap"><table class="data">
+      <tr><th>因子</th><th>強度</th><th>壓縮性</th></tr>
+      <tr><td>irregular（angular）shape</td><td><b>higher</b></td><td><b>lower</b></td></tr>
+      <tr><td>larger D<sub>r</sub></td><td><b>higher</b></td><td><b>lower</b></td></tr>
+      <tr><td>higher C<sub>u</sub>（well graded）</td><td><b>higher</b></td><td>—</td></tr>
+      <tr><td>higher D<sub>50</sub></td><td><b>higher</b></td><td>—</td></tr>
+    </table></div></div>
+    <p class="tip"><b>要點：</b>一般工程應力下只有 locking、沒有 crushing，強度來自互鎖與緊密堆積。Lambe Table 11.2：角狀比圓形高 5°–6°、級配良好比均勻高 3°–4°、dense 比 loose 高 6°–8°（影響最大）。</p>
+    <ul class="pitfalls"><li>2019 有批改卷把 irregular 的壓縮性填 higher 被扣分。</li><li>不要用「接觸點多」解釋：大顆粒、角狀顆粒的接觸點其實較少，每點受力大，高壓下反而先破碎。</li></ul>
+    <p class="read">先讀：<a href="units/u01.html">單元 1 · 土壤組成與指數性質</a>、<a href="units/u04.html">單元 4 · 砂土強度</a></p>
+  </article>
+
+  <!-- A-5 -->
+  <article class="prob" id="a5">
+    <div class="ph"><span class="pno">A-5</span><h3>Silt 的性質</h3><span class="ptag">4/7</span></div>
+    <p class="yrs">2021 Q4、2022 Q4、2023 Q4、2025 Q4</p>
+    <div class="bh">題目</div>
+    <div class="qen"><p>Silt is ____ (plastic or non-plastic), ____ (cohesive or cohesionless), ____ (granular or non-granular), and ____ (fine-grained or coarse-grained).</p></div>
+    <div class="bh">標準答案</div>
+    <div class="ansbox"><p><b>non-plastic、cohesionless、granular、fine-grained</b></p></div>
+    <p class="tip"><b>要點：</b>Silt 粒徑約 0.002–0.075 mm，依粒徑屬細粒土；但礦物仍以石英為主、形狀是粒狀，沒有 double layer 的塑性，行為像很細的砂。USCS 不以粒徑分 silt 與 clay，而是用 Atterberg limits。</p>
+    <ul class="pitfalls"><li>「細粒」不等於「非粒狀」：2021 批改卷把 granular 寫成 non-granular 被扣 1 分。</li></ul>
+    <p class="read">先讀：<a href="units/u01.html">單元 1 · 土壤組成與指數性質</a></p>
+  </article>
+
+  <!-- A-6 -->
+  <article class="prob" id="a6">
+    <div class="ph"><span class="pno">A-6</span><h3>LI、LL 與黏土性質</h3><span class="ptag must">7/7 必考</span><span class="ptag y26">2026 Q2</span></div>
+    <p class="yrs">2019 Q3、2020 Q4、2021 Q5、2022 Q5–Q6、2023 Q5–Q6、2024 Q5、2025 Q5、2026 Q2</p>
+    <div class="bh">題目</div>
+    <div class="qen"><p>Clays with higher LI typically have ____ OCR, ____ strength, ____ compressibility, and ____ K<sub>0</sub>.</p>
+      <p>2020：Clays with <b>smaller</b> LI typically have …（同四格）</p>
+      <p>2021–2023：Clays with higher LL tend to have ____ compressibility.</p>
+      <p>2026：Clays with a higher LI tend to have (a) a ____ K<sub>0</sub> (b) a ____ strength (higher / lower).</p></div>
+    <div class="bh">標準答案</div>
+    <div class="ansbox"><div class="tablewrap"><table class="data">
+      <tr><th>條件</th><th>OCR</th><th>strength</th><th>compressibility</th><th>K<sub>0</sub></th></tr>
+      <tr><td>LI 較高</td><td><b>lower</b></td><td><b>lower</b></td><td><b>higher</b></td><td><b>lower</b></td></tr>
+      <tr><td>LI 較小（2020）</td><td><b>higher</b></td><td><b>higher</b></td><td><b>lower</b></td><td><b>higher</b></td></tr>
+    </table></div>
+    <p>LL 較高 → compressibility <b>higher</b>（\(C_c \approx 0.009(LL-10)\)）</p></div>
+    <p class="tip"><b>要點：</b>LI 高表示 w<sub>n</sub> 接近或超過 LL，土沒被壓密過（接近 NC），所以 OCR 低、強度低、壓縮性高；\(K_0 = (1-\sin\phi')\,OCR^{\sin\phi'}\) 隨 OCR 增加，OCR 低則 K<sub>0</sub> 低。</p>
+    <ul class="pitfalls"><li>2020 把 higher 改成 smaller，四格答案全部反過來。</li></ul>
+    <p class="read">先讀：<a href="units/u01.html">單元 1 · 土壤組成與指數性質</a>、<a href="units/u06.html">單元 6 · 壓密、應力歷史與排水剪力</a></p>
+    <div class="quiz" data-answer="0">
+      <div class="qh">自我測驗（2020 版）</div>
+      <div class="qq">Clays with smaller LI typically have ____ K<sub>0</sub>.</div>
+      <div class="opts"><button class="opt">higher</button><button class="opt">lower</button><button class="opt">the same</button></div>
+      <div class="fb">LI 小 → 含水量接近 PL → 被壓密過、OCR 高 → K<sub>0</sub> = (1 − sin φ′)OCR<sup>sin φ′</sup> 較大。</div>
+    </div>
+  </article>
+
+  <!-- A-7 -->
+  <article class="prob" id="a7">
+    <div class="ph"><span class="pno">A-7</span><h3>兩個黏土場址比較</h3><span class="ptag must">7/7 必考</span></div>
+    <p class="yrs">2019 Q5、2020 Q5、2021 Q9、2022 Q11、2023 Q7、2024 Q6、2025 Q12</p>
+    <div class="bh">題目</div>
+    <div class="qen"><p>（附圖：兩個黏土場址的 w<sub>n</sub>、PL、LL 隨深度剖面）Which of the following sites tends to have higher OCR? Which site has sensitive clays?</p>
+      <p>2022／2023：Which site has higher undrained shear strength?　2025：Which site has better engineering behaviors?</p></div>
+    <div class="bh">考卷附圖的讀值</div>
+    <p>左邊（medium／soft blue clay）：w<sub>n</sub> 落在 PL 與 LL 之間，0 &lt; LI &lt; 1。右邊（Canadian clay）：w<sub>n</sub> 等於甚至大於 LL，LI ≥ 1。</p>
+    <div class="bh">標準答案</div>
+    <div class="ansbox"><p>higher OCR → <b>left</b>；higher s<sub>u</sub> → <b>left</b>；better engineering behaviors → <b>left</b>；sensitive clays → <b>right</b></p></div>
+    <p class="tip"><b>要點：</b>LI 越高 → OCR、強度越低；LI &gt; 1 的黏土靠 flocculated 結構撐住，擾動後結構破壞就變成液態，即 sensitive／quick clay。琮淯詳解直接在圖上標 0 &lt; LI &lt; 1 與 LI &gt; 1，作答時也這樣寫一句理由。</p>
+    <p class="read">先讀：<a href="units/u01.html">單元 1 · 土壤組成與指數性質</a>、<a href="units/u06.html">單元 6 · 壓密、應力歷史與排水剪力</a></p>
+  </article>
+
+  <!-- A-8 -->
+  <article class="prob" id="a8">
+    <div class="ph"><span class="pno">A-8</span><h3>Sensitive clay 與 effective stress 的定義</h3><span class="ptag">2/7</span></div>
+    <p class="yrs">2019 Q4、2019 Q7、2022 Q10</p>
+    <div class="bh">題目</div>
+    <div class="qen"><p>2019 Q4：What is the definition for sensitive clays?</p>
+      <p>2019 Q7：Define “effective stress”.　2022 Q10：Conceptual definition: ____ Mathematical definition: ____</p></div>
+    <div class="bh">標準答案</div>
+    <div class="ansbox">
+      <p><b>Sensitive clay：</b>a clay whose undrained shear strength drops greatly after remolding；sensitivity \(S_t = s_u(\text{undisturbed})/s_u(\text{remolded})\) is large（&gt; 4，&gt; 8 very sensitive）。通常是 flocculated 結構、LI &gt; 1，擾動後像液體一樣流動。</p>
+      <p><b>Effective stress — conceptual：</b>the stress that controls the strength and compressibility (volume change) of soil；約等於顆粒間接觸力總和除以總面積（average inter-granular stress）。</p>
+      <p><b>Mathematical：</b>\(\sigma' = \sigma - u\)（非飽和 \(\sigma' = \sigma - u^*\)）</p>
+    </div>
+    <ul class="pitfalls"><li>2022 何政恩數學定義寫 inter-granular stress 被扣 2 分：數學定義一定要寫 σ − u。</li><li>2019「土壤所受到的平均應力」被判錯。Effective stress 不是接觸點上的真實接觸應力：接觸應力 σ′/a<sub>m</sub> 遠大於 σ′（HW3 Lambe 16.5）。</li></ul>
+    <p class="read">先讀：<a href="units/u05.html">單元 5 · 有效應力、毛細與滲流</a>、<a href="units/u01.html">單元 1 · 土壤組成與指數性質</a></p>
+  </article>
+
+  <!-- A-9 -->
+  <article class="prob" id="a9">
+    <div class="ph"><span class="pno">A-9</span><h3>N<sub>60</sub> 與 (N<sub>1</sub>)<sub>60</sub> 的相關性與敘述判斷</h3><span class="ptag must">7/7 必考</span><span class="ptag y26">2026 Q4</span></div>
+    <p class="yrs">2019 Q6、Q13；2020 Q6；2021 Q6–Q7；2022 Q7–Q8、Q14；2023 Q8；2024 Q14；2025 Q7；2026 Q4</p>
+    <div class="bh">題目</div>
+    <div class="qen"><p>Between N<sub>60</sub> and (N<sub>1</sub>)<sub>60</sub>, which has the stronger correlation with φ′ of a sand? … with s<sub>u</sub> of a clay?（2023 再加 D<sub>r</sub> of a sand、OCR of a clay）</p>
+      <p>2019 Q13：Circle the correct statements: (a) OCR decreases with depth (b) Sand with higher SPT N has higher friction angle (c) Sand with higher (N<sub>1</sub>)<sub>60</sub> has higher friction angle (d) Clay with higher SPT N has higher undrained shear strength (e) Clay with higher (N<sub>1</sub>)<sub>60</sub> has higher undrained shear strength</p>
+      <p>2022 Q14 只有 (b)–(e)，編號改成 (a)–(d)；2024 Q14：(a) OCR typically decreases with depth (b) Sand with higher SPT N … (c) Clay with higher SPT N …</p>
+      <p>2026 Q4：For clay, does a larger N<sub>60</sub> necessarily imply a larger OCR? (Yes / No)</p></div>
+    <div class="bh">標準答案</div>
+    <div class="ansbox"><div class="tablewrap"><table class="data">
+      <tr><th>性質</th><th>相關性較強</th><th>理由</th></tr>
+      <tr><td>砂的 φ′、D<sub>r</sub></td><td><b>(N<sub>1</sub>)<sub>60</sub></b></td><td>要先扣掉覆土應力的影響</td></tr>
+      <tr><td>黏土的 s<sub>u</sub></td><td><b>N<sub>60</sub></b></td><td>s<sub>u</sub> 本身隨深度增加</td></tr>
+      <tr><td>黏土的 OCR</td><td><b>(N<sub>1</sub>)<sub>60</sub></b></td><td>OCR 是正規化的量</td></tr>
+    </table></div>
+    <p>判斷題：2019 <b>(a)(c)(d)</b>；2022 <b>(b)(c)</b>；2024 <b>(a)(c)</b>。2026 Q4：<b>No</b>。</p></div>
+    <p class="tip"><b>要點：</b>同一種砂越深 σ′<sub>v</sub> 越大，N 也越大，但 φ′ 不變甚至略降，所以要用 \(C_N = (P_a/\sigma'_{v0})^{0.5}\) 正規化。黏土的 s<sub>u</sub> 本來就隨 σ′<sub>v</sub> 增加，所以跟未正規化的 N<sub>60</sub> 同步；OCR = σ′<sub>p</sub>/σ′<sub>v0</sub> 是比值，深處的 NC 黏土 N<sub>60</sub> 也會變大，OCR 仍是 1。</p>
+    <ul class="pitfalls"><li>2023 批改卷 OCR 寫 N<sub>60</sub> 被扣 1 分。</li><li>2024 圈 (a)(b)(c) 被扣 2 分：砂要看 (N<sub>1</sub>)<sub>60</sub>，(b) 錯。</li><li>OCR 隨深度遞減：侵蝕或水位變化造成的 OC，σ′<sub>p</sub> − σ′<sub>v0</sub> 約為定值，深處 σ′<sub>v0</sub> 大，OCR 變小（aging 造成的 OCR 才近似定值）。</li></ul>
+    <p class="read">先讀：<a href="units/u02.html">單元 2 · 現地試驗：SPT 與 CPT</a></p>
+    <div class="quiz" data-answer="1">
+      <div class="qh">自我測驗（2023 版）</div>
+      <div class="qq">Between N<sub>60</sub> and (N<sub>1</sub>)<sub>60</sub>, which has the stronger correlation with OCR of a clay?</div>
+      <div class="opts"><button class="opt">N<sub>60</sub>，因為黏土的強度和 N<sub>60</sub> 相關</button><button class="opt">(N<sub>1</sub>)<sub>60</sub>，因為 OCR 是除以 σ′<sub>v0</sub> 的正規化量</button><button class="opt">兩者一樣</button></div>
+      <div class="fb">s<sub>u</sub> 對應 N<sub>60</sub>，但 OCR 對應正規化的 (N<sub>1</sub>)<sub>60</sub>（或 N·P<sub>a</sub>/σ′<sub>v0</sub>）。2023 批改卷在這格寫 N<sub>60</sub> 被扣分。</div>
+    </div>
+  </article>
+
+  <!-- A-10 -->
+  <article class="prob" id="a10">
+    <div class="ph"><span class="pno">A-10</span><h3>CPT 與 SPT</h3><span class="ptag">4/7</span><span class="ptag y26">2026 Q6 相關</span></div>
+    <p class="yrs">2020 Q7、2022 Q9、2024 Q7–Q8、2025 Q6、Q8；2026 Q6</p>
+    <div class="bh">題目</div>
+    <div class="qen"><p>In CPT, clays tend to have ____ cone tip resistance and ____ friction ratio than sands.</p>
+      <p>2024 Q7：Write down 2 advantages and 2 disadvantages for CPT tests.　2025 Q6：Write down 1 pro and 1 con for SPT tests. … for CPT tests.</p>
+      <p>2026 Q6：To estimate s<sub>u</sub>, what should be subtracted from q<sub>t</sub> to obtain the net cone resistance? (σ<sub>v0</sub> / σ′<sub>v0</sub>)</p></div>
+    <div class="bh">標準答案</div>
+    <div class="ansbox">
+      <p>Clays：cone tip resistance <b>lower</b>，friction ratio R<sub>f</sub> = f<sub>s</sub>/q<sub>c</sub> <b>higher</b></p>
+      <div class="tablewrap"><table class="data">
+        <tr><th></th><th>pro</th><th>con</th></tr>
+        <tr><td>CPT</td><td>continuous profile；fast and cheap；repeatable, little operator effect；CPTu measures pore pressure</td><td>no soil sample；cannot penetrate gravel, dense／cemented layers or rock；soil type from empirical charts</td></tr>
+        <tr><td>SPT</td><td>obtains (disturbed) soil samples；penetrates dense or gravelly layers；simple, large empirical database</td><td>discontinuous（about every 1.5 m）；large scatter from energy efficiency and operator；samples disturbed</td></tr>
+      </table></div>
+      <p>2026 Q6：<b>σ<sub>v0</sub></b>（總覆土應力），\(s_u = (q_t - \sigma_{v0})/N_{kt}\)，N<sub>kt</sub> ≈ 10–20</p>
+    </div>
+    <ul class="pitfalls"><li>2024 寫「CPT 比 SPT 貴」被扣分；2025 SPT 優點寫「可得堅硬岩層數據」扣 1 分，應寫「可取得土樣」。</li><li>2026 Q6 寫 σ′<sub>v0</sub> 被扣 2 分。容易混淆的是 Q<sub>tn</sub>：分子扣總應力，正規化才用有效應力。</li></ul>
+    <p class="read">先讀：<a href="units/u02.html">單元 2 · 現地試驗：SPT 與 CPT</a></p>
+  </article>
+
+  <!-- A-11 -->
+  <article class="prob" id="a11">
+    <div class="ph"><span class="pno">A-11</span><h3>高壓壓密曲線：locking 與 crushing</h3><span class="ptag must">6/7</span></div>
+    <p class="yrs">2019 Q8、2020 Q13、2021 Q8、2023 Q9、2024 Q9、2025 Q13</p>
+    <div class="bh">題目</div>
+    <div class="qen"><p>（附圖：砂的高壓一維壓密曲線，σ<sub>v</sub> 到約 100 MPa）Indicate which part(s) of the curve is (are) for locking and which part(s) is (are) for crushing.</p>
+      <p>2019：Circle on the figure to indicate the locations for initial locking, crushing, and further locking.</p></div>
+    <figure class="diagram">
+      <svg viewBox="0 0 560 270" width="560" role="img" aria-label="砂的高壓壓密曲線分成三段：初始鎖合、降伏與破碎、再次鎖合">
+        <rect x="166" y="52" width="105" height="168" class="f-band"/>
+        <g class="s-gray" stroke-width="1" stroke-dasharray="4 4"><line x1="166" y1="52" x2="166" y2="220"/><line x1="271" y1="52" x2="271" y2="220"/></g>
+        <g class="s-ink" fill="none" stroke-width="1.3"><line x1="60" y1="52" x2="60" y2="220"/><line x1="60" y1="220" x2="505" y2="220"/></g>
+        <path d="M60 62 C 110 66, 150 72, 168 84 C 190 102, 215 140, 245 158 C 290 180, 390 195, 495 200" class="s-blue" fill="none" stroke-width="2.4"/>
+        <text x="113" y="24" class="txt" text-anchor="middle">① 初始鎖合</text>
+        <text x="113" y="41" class="txt-muted" text-anchor="middle" font-size="11">initial locking</text>
+        <text x="218" y="24" class="txt-red" text-anchor="middle">② 降伏與破碎</text>
+        <text x="218" y="41" class="txt-muted" text-anchor="middle" font-size="11">yielding &amp; crushing</text>
+        <text x="388" y="24" class="txt" text-anchor="middle">③ 再次鎖合</text>
+        <text x="388" y="41" class="txt-muted" text-anchor="middle" font-size="11">further locking</text>
+        <g class="txt-muted" text-anchor="middle"><text x="60" y="238">0</text><text x="170" y="238">25</text><text x="280" y="238">50</text><text x="390" y="238">75</text><text x="500" y="238">100</text></g>
+        <text x="505" y="258" class="txt" text-anchor="end">σv（MPa）</text>
+        <text x="52" y="66" class="txt" text-anchor="end">εv</text>
+        <text x="52" y="212" class="txt-muted" text-anchor="end">↓</text>
+      </svg>
+      <figcaption>縱軸是壓縮應變（往下增加）。開始時曲線平緩（顆粒互鎖），約 25–40 MPa 急轉向下（顆粒破碎），50 MPa 以後再度變平（碎屑填入孔隙後重新鎖合）。</figcaption>
+    </figure>
+    <div class="bh">標準答案</div>
+    <div class="ansbox"><p><b>Initial locking</b>：起點附近（σ<sub>v</sub> ≲ 20 MPa），曲線平緩、應變很小。</p><p><b>Yielding &amp; crushing</b>：約 25–40 MPa 的急轉段，顆粒開始破碎、應變突增。</p><p><b>Further locking</b>：約 50–95 MPa，曲線又變平，破碎後的細顆粒重新排列填塞，再次變硬。</p></div>
+    <ul class="pitfalls"><li>2020 琮淯詳解把 crushing 圈在 40–90 MPa 段，和 2019 批改卷不同；以老師打勾的三段標法為準。</li></ul>
+    <p class="read">先讀：<a href="units/u04.html">單元 4 · 砂土強度：摩擦、鎖合與剪脹</a></p>
+  </article>
+
+  <!-- A-12 -->
+  <article class="prob" id="a12">
+    <div class="ph"><span class="pno">A-12</span><h3>砂土摩擦角的組成</h3><span class="ptag must">7/7 必考</span><span class="ptag y26">2026 Q7</span></div>
+    <p class="yrs">2019 Q9、Q11；2020 Q9–Q10；2021 Q11；2022 Q12；2023 Q10、Q12；2024 Q10、Q11、Q13；2025 Q9；2026 Q7</p>
+    <div class="bh">題目</div>
+    <div class="qen"><p>2019：Peak friction angle = ____ angle + ____ angle. Why does the friction angle of a sand decrease with increasing effective stress? The reduction is due to ____.</p>
+      <p>A sand with higher D<sub>r</sub> has ____ dilation angle, ____ intrinsic angle, ____ critical state angle, and ____ interference angle (higher/lower/irrelevant).（2023–2025 只問前三個）</p>
+      <p>2024 Q11：A sand with higher effective stress has ____ dilation angle, ____ intrinsic angle, and ____ critical state angle.</p>
+      <p>2020／2021：The friction angle of a sand ____ with its increasing D<sub>r</sub> and ____ with its increasing effective stress.</p>
+      <p>2023 Q12／2024 Q13：In what scenario will sand with low D<sub>r</sub> exhibit dense sand behavior (strain softening)?</p>
+      <p>2026 Q7：(a) dilation angle (b) critical-state friction angle at higher confining stress (higher / lower / the same); (c) Dense sand softens after its peak mainly because of decreasing ____ (interlocking / intrinsic friction / particle crushing).</p></div>
+    <div class="bh">標準答案</div>
+    <div class="ansbox"><div class="tablewrap"><table class="data">
+      <tr><th>條件</th><th>dilation φ<sub>d</sub></th><th>intrinsic φ<sub>μ</sub></th><th>critical state φ<sub>cv</sub></th><th>interference</th></tr>
+      <tr><td>D<sub>r</sub> 較高</td><td><b>higher</b></td><td><b>irrelevant</b></td><td><b>irrelevant</b></td><td><b>lower</b></td></tr>
+      <tr><td>有效應力較高</td><td><b>lower</b></td><td><b>irrelevant</b></td><td><b>irrelevant</b>（2026 寫 the same）</td><td>—</td></tr>
+    </table></div>
+    <p>Peak friction angle = <b>critical state（constant volume）angle φ<sub>cv</sub> + dilation angle φ<sub>d</sub></b></p>
+    <p>φ′ <b>increases</b> with D<sub>r</sub>，<b>decreases</b> with effective stress；原因：high confining stress <b>suppresses dilation</b>（加上顆粒破碎）</p>
+    <p>鬆砂出現密砂行為：<b>at very low confining (effective) stress</b></p>
+    <p>2026 Q7(c)：<b>interlocking</b></p></div>
+    <p class="tip"><b>要點：</b>φ<sub>μ</sub> 是礦物表面摩擦，φ<sub>cv</sub> 是大變形後體積不再變化時的摩擦角，兩者只跟礦物與顆粒形狀有關。剪脹取決於「相對於應力水準的密度」：Bolton \(I_{RD} = D_r[10-\ln p'] - 1\)，D<sub>r</sub> 越高、圍壓越低，剪脹越大。密砂過了峰值體積持續膨脹、互鎖減少，強度降到 critical state。</p>
+    <ul class="pitfalls"><li>2023 Q12 寫 “adding the confining stress” 被扣 3 分，方向相反。</li><li>2026 Q7(c) 寫 particle crushing 被扣 2 分：破碎是高圍壓下壓低 φ′ 的原因，不是峰後軟化的主因。</li></ul>
+    <p class="read">先讀：<a href="units/u04.html">單元 4 · 砂土強度：摩擦、鎖合與剪脹</a></p>
+    <div class="quiz" data-answer="2">
+      <div class="qh">自我測驗（2024 Q11）</div>
+      <div class="qq">A sand with higher effective stress has ____ critical state angle.</div>
+      <div class="opts"><button class="opt">higher</button><button class="opt">lower</button><button class="opt">irrelevant（the same）</button></div>
+      <div class="fb">φ<sub>cv</sub> 是大應變、體積不再變化時的摩擦角，只由礦物與顆粒形狀決定。圍壓改變的是 φ<sub>d</sub>（lower）。</div>
+    </div>
+  </article>
+
+  <!-- A-13 -->
+  <article class="prob" id="a13">
+    <div class="ph"><span class="pno">A-13</span><h3>三軸伸張（TE）與三軸壓縮（TC）的摩擦角</h3><span class="ptag must">7/7 必考</span></div>
+    <p class="yrs">2019 Q12、2020 Q11、2021 Q12、2022 Q13、2023 Q11、2024 Q12、2025 Q11</p>
+    <div class="bh">題目</div>
+    <div class="qen"><p>2019–2024：The friction angle of a sand in triaxial extension is ____ than that in triaxial compression (greater/smaller).</p>
+      <p>2025：<b>Why</b> is the friction angle of a sand in triaxial extension larger than that in triaxial compression?</p></div>
+    <div class="bh">標準答案</div>
+    <div class="ansbox"><p>TE 的 φ′ <b>greater／larger／higher</b>（約 1.1 倍，琮淯：φ′<sub>te</sub> ≈ 1.12φ′<sub>tc</sub>）</p>
+      <p><b>Why：</b>In TE the intermediate principal stress equals the major one（σ<sub>2</sub> = σ<sub>1</sub>, b = 1），while in TC σ<sub>2</sub> = σ<sub>3</sub>（b = 0）. The larger σ<sub>2</sub> confines the particles more, so interlocking is stronger and more work is needed to dilate, mobilizing a higher φ′. Mohr–Coulomb ignores σ<sub>2</sub>, so the two tests give different φ′.</p></div>
+    <ul class="pitfalls"><li>2025 回答「TE 時孔隙水不排水」被扣 2 分：這題和排水無關，是中間主應力（b 值）的效應。</li></ul>
+    <p class="read">先讀：<a href="units/u04.html">單元 4 · 砂土強度</a>、<a href="units/u03.html">單元 3 · 應力狀態、K0 與應力路徑</a></p>
+    <div class="quiz" data-answer="1">
+      <div class="qh">自我測驗（2025 Q11）</div>
+      <div class="qq">為什麼砂在三軸伸張的摩擦角比三軸壓縮大？</div>
+      <div class="opts"><button class="opt">伸張試驗是不排水的，負孔隙水壓讓強度變高</button><button class="opt">伸張時中間主應力 σ<sub>2</sub> = σ<sub>1</sub>，顆粒受到更多束制，互鎖更強</button><button class="opt">伸張試驗的試體比較密</button></div>
+      <div class="fb">差別來自 b 值：TE 的 b = 1、TC 的 b = 0。第一個選項正是 2025 被扣分的答案。</div>
+    </div>
+  </article>
+
+  <!-- A-14 -->
+  <article class="prob" id="a14">
+    <div class="ph"><span class="pno">A-14</span><h3>過壓密黏土（OC）</h3><span class="ptag">5/7</span><span class="ptag y26">2026 Q11</span></div>
+    <p class="yrs">2019 Q10；2020 Q8、Q12；2021 Q10、Q13；2024 Q16；2025 Q10、Q14；2026 Q11</p>
+    <div class="bh">題目</div>
+    <div class="qen"><p>Why does a highly OC clay exhibit strain hardening when sheared undrained?　2024：Explain why highly OC clay generates negative pore pressure during undrained shearing.</p>
+      <p>List 2（2021：3）mechanisms that can produce OC soils.</p>
+      <p>2020 Q8：Write down the empirical equation between (OCR, φ′) and K<sub>0</sub>.</p>
+      <p>2026 Q11：A saturated, heavily OC clay is sheared in undrained TC at constant cell pressure. (a) It develops ____ excess pore pressure (positive / negative). (b) Does its typical stress–strain curve show a pronounced peak? (Yes / No)</p></div>
+    <div class="bh">標準答案</div>
+    <div class="ansbox">
+      <p><b>Strain hardening／negative pore pressure：</b>A highly OC clay tends to dilate when sheared. Undrained, its volume cannot change, so the pore water is put in tension → <b>negative excess pore pressure</b> → effective stress increases → strength keeps rising with strain（strain hardening）.</p>
+      <p><b>OC 成因（任選）：</b>removal of overburden（erosion、excavation、glacier melting）；groundwater table fluctuation（水位上升使 σ′<sub>v</sub> 減小）；desiccation（evaporation、freezing 造成的吸力）；aging／secondary compression、cementation。</p>
+      <p><b>K<sub>0</sub>：</b>\(K_0 = (1-\sin\phi')\,OCR^{\sin\phi'}\)（Mayne &amp; Kulhawy）</p>
+      <p>2026 Q11：(a) <b>negative</b>　(b) <b>No</b></p>
+    </div>
+    <ul class="pitfalls"><li>2024 只寫 “wants to change the volume but can’t” 被扣 1 分：要寫出「想剪脹 → 負孔隙水壓」。</li><li>2026 Q11(b) 寫 Yes 被扣 2 分。明顯峰值是<strong>排水</strong>剪的重度 OC 黏土（像密砂）；不排水是 strain hardening。</li><li>「地下水位下降」本身是加載，要等水位回升才是 OC；寫「水位變動／上升」較嚴謹。</li></ul>
+    <p class="read">先讀：<a href="units/u06.html">單元 6 · 壓密、應力歷史與排水剪力</a>、<a href="units/u07.html">單元 7 · 孔隙水壓參數與 UU／CU／CD</a></p>
+    <div class="quiz" data-answer="1">
+      <div class="qh">自我測驗（2026 Q11）</div>
+      <div class="qq">飽和、重度 OC 黏土做不排水三軸壓縮，應力–應變曲線通常有明顯峰值嗎？</div>
+      <div class="opts"><button class="opt">有，像密砂一樣先到峰值再軟化</button><button class="opt">沒有，負孔隙水壓讓有效應力一路增加，呈 strain hardening</button></div>
+      <div class="fb">不排水時剪脹傾向轉成負孔隙水壓，有效應力與強度持續上升（Lambe Fig. 28.6b，OCR ≈ 12 一路升到 20 % 應變）。有明顯峰值的是排水剪。</div>
+    </div>
+  </article>
+
+  <!-- A-15 -->
+  <article class="prob" id="a15">
+    <div class="ph"><span class="pno">A-15</span><h3>現地應力狀態 stress states</h3><span class="ptag must">7/7 必考</span><span class="ptag y26">2026 Q9</span></div>
+    <p class="yrs">2019 Q14、2020 Q14、2021 Q14、2022 Q15、2023 Q13、2024 Q17、2025 Q15、2026 Q9</p>
+    <div class="bh">題目</div>
+    <div class="qen"><p>Write down the stress states (compression, extension, direct simple shear).</p>
+      <p>附圖每年組合不同：2019 embankment；2020、2023 + vertical cut；2021、2024、2025、2026 + vertical cut + drilled shaft；2022 embankment + <b>excavation</b>。</p></div>
+    <figure class="diagram">
+      <svg viewBox="0 0 520 215" width="520" role="img" aria-label="路堤下圓弧滑動面上三個元素的應力狀態">
+        <path d="M20 150 L100 150 L190 80 L330 80 L420 150 L500 150" class="s-ink" fill="none" stroke-width="1.5"/>
+        <path d="M100 150 L190 80 L330 80 L420 150 Z" class="f-band"/>
+        <path d="M240 80 Q 290 215, 460 150" class="s-red" fill="none" stroke-width="2" stroke-dasharray="7 4"/>
+        <rect x="277" y="139" width="8" height="8" class="s-blue f-blue"/>
+        <rect x="327" y="164" width="8" height="8" class="s-blue f-blue"/>
+        <rect x="408" y="161" width="8" height="8" class="s-blue f-blue"/>
+        <text x="268" y="148" class="txt-blue" text-anchor="end">① compression</text>
+        <text x="331" y="194" class="txt-blue" text-anchor="middle">② DSS</text>
+        <text x="420" y="192" class="txt-blue">③ extension</text>
+        <text x="260" y="70" class="txt-muted" text-anchor="middle">embankment</text>
+        <text x="470" y="140" class="txt-red">滑動面</text>
+      </svg>
+      <figcaption>路堤下的圓弧滑動面：填土正下方的元素受垂直壓縮，滑動面底部近乎水平受剪，坡趾外的元素被往上推（垂直方向變成最小主應力）。</figcaption>
+    </figure>
+    <div class="bh">標準答案</div>
+    <div class="ansbox"><div class="tablewrap"><table class="data">
+      <tr><th>位置</th><th>Stress state</th></tr>
+      <tr><td>Embankment：滑動面左側（填土下方）</td><td><b>compression</b></td></tr>
+      <tr><td>Embankment：滑動面底部</td><td><b>direct simple shear（DSS）</b></td></tr>
+      <tr><td>Embankment：滑動面右側（坡趾外）</td><td><b>extension</b></td></tr>
+      <tr><td>Vertical cut：開挖面後方的元素</td><td><b>compression</b>（σ<sub>v</sub> 不變、σ<sub>h</sub> 減少；PSC）</td></tr>
+      <tr><td>Drilled shaft：樁側元素</td><td><b>direct simple shear</b></td></tr>
+      <tr><td>Excavation：開挖底部的元素</td><td><b>extension</b>（σ<sub>v</sub> 減少）</td></tr>
+    </table></div></div>
+    <p class="tip"><b>要點：</b>判斷「破壞時垂直方向是最大還是最小主應力」：垂直最大 → compression，垂直最小 → extension，剪應力作用在近水平面 → DSS。</p>
+    <ul class="pitfalls"><li>2022 excavation 寫 DSS 被扣 2 分；2025 vertical cut 寫 DSS 被扣 1 分。</li></ul>
+    <p class="read">先讀：<a href="units/u03.html">單元 3 · 應力狀態、K0 與應力路徑</a></p>
+    <div class="quiz" data-answer="1">
+      <div class="qh">自我測驗（2022 Q15）</div>
+      <div class="qq">開挖（excavation）底部的土壤元素是哪一種應力狀態？</div>
+      <div class="opts"><button class="opt">compression</button><button class="opt">extension</button><button class="opt">direct simple shear</button></div>
+      <div class="fb">開挖移走上覆土，σ<sub>v</sub> 減少、σ<sub>h</sub> 相對變大，垂直方向成為最小主應力 → extension。2022 有人寫 DSS 被扣 2 分。</div>
+    </div>
+  </article>
+
+  <!-- A-16 -->
+  <article class="prob" id="a16">
+    <div class="ph"><span class="pno">A-16</span><h3>Loading type 命名</h3><span class="ptag must">6/7</span></div>
+    <p class="yrs">2019 Q15、2020 Q15、2021 Q15、2022 Q16、2023 Q14、2025 Q16</p>
+    <div class="bh">題目</div>
+    <div class="qen"><p>Write down the name of loading type (e.g., vertical compression unloading):</p>
+      <p>① σ<sub>v</sub> = 100, σ<sub>h1</sub> = σ<sub>h2</sub> = 100 → σ<sub>v</sub> = 200, σ<sub>h1</sub> = σ<sub>h2</sub> = 100</p>
+      <p>② σ<sub>v</sub> = 100, σ<sub>h1</sub> = σ<sub>h2</sub> = 100 → σ<sub>v</sub> = 50, σ<sub>h1</sub> = σ<sub>h2</sub> = 100</p>
+      <p>③ σ<sub>v</sub> = 100, σ<sub>h1</sub> = σ<sub>h2</sub> = 100 → σ<sub>v</sub> = 100, σ<sub>h1</sub> = σ<sub>h2</sub> = 50</p>
+      <p>2019、2023 考 ①②③；2020 考 ①③；2021、2022、2025 考 ①②。</p></div>
+    <div class="bh">標準答案</div>
+    <div class="ansbox"><p>① <b>vertical compression loading（VCL）</b>　② <b>vertical extension unloading（VEU）</b>　③ <b>vertical compression unloading（VCU）</b></p></div>
+    <p class="tip"><b>要點：</b>compression／extension 看垂直方向是最大還是最小主應力；loading／unloading 看平均應力 p 增加或減少。這個命名也用在 B-10、B-11 的 TC loading（σ<sub>h</sub> 固定、σ<sub>v</sub> 增加）與 TC unloading（σ<sub>v</sub> 固定、σ<sub>h</sub> 減少）。</p>
+    <p class="read">先讀：<a href="units/u03.html">單元 3 · 應力狀態、K0 與應力路徑</a></p>
+    <div class="quiz" data-answer="2">
+      <div class="qh">自我測驗</div>
+      <div class="qq">σ<sub>v</sub> = σ<sub>h</sub> = 100 → σ<sub>v</sub> = 100、σ<sub>h</sub> = 50。這是哪一種 loading type？</div>
+      <div class="opts"><button class="opt">vertical extension unloading</button><button class="opt">vertical compression loading</button><button class="opt">vertical compression unloading</button></div>
+      <div class="fb">σ<sub>v</sub> = 100 &gt; σ<sub>h</sub> = 50，垂直為最大主應力 → compression；平均應力由 100 降到 75 → unloading。</div>
+    </div>
+  </article>
+</section>
+
+<section class="sec" id="partB" data-num="3" data-short="B 計算題" data-title="B 計算題（Calculations）">
+  <div class="sec-head"><span class="sec-num">3</span><h2>B 計算題</h2></div>
+  <p class="src">出處：期中考古 B-1…B-11（含各題「最複雜版本」與題組版詳解）；數字照考古詳解，並以程式重算</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>每年換數字的題目，要怎麼確定自己的答案和詳解一樣？</p>
+  </div>
+  <p>先認題型，再照固定步驟寫，每一步寫成「公式 = 代入 = 結果（單位）」。下表是 11 個題型的步驟摘要；各卡片列出歷年改過的數字與答案，展開「完整詳解」可對照計算過程。2026 年考卷明寫 answers alone receive no credit，步驟不能省。</p>
+
+  <div class="tablewrap"><table class="data ty">
+    <tr><th>題型</th><th>典型已知</th><th>解題步驟</th><th class="go">詳解</th></tr>
+    <tr><td class="tn"><b>SPT → φ′<span class="star">★</span></b><span class="zh">B-1</span></td><td>z、E<sub>r</sub>、N、γ<sub>sat</sub></td><td><ol><li>N<sub>60</sub> = N·E<sub>r</sub>/60</li><li>σ′<sub>v0</sub> = z(γ<sub>sat</sub> − γ<sub>w</sub>)</li><li>C<sub>N</sub> = (P<sub>a</sub>/σ′<sub>v0</sub>)<sup>0.5</sup> → (N<sub>1</sub>)<sub>60</sub></li><li>φ′ = √(15.4(N<sub>1</sub>)<sub>60</sub>) + 20°</li></ol></td><td class="go"><a href="#b1">B-1</a></td></tr>
+    <tr><td class="tn"><b>CPT q<sub>t</sub></b><span class="zh">B-2</span></td><td>q<sub>c</sub>、u<sub>2</sub>、a</td><td><ol><li>q<sub>t</sub> = q<sub>c</sub> + (1 − a)u<sub>2</sub></li><li>（延伸）s<sub>u</sub> = (q<sub>t</sub> − σ<sub>v0</sub>)/N<sub>kt</sub></li></ol></td><td class="go"><a href="#b2">B-2</a></td></tr>
+    <tr><td class="tn"><b>K<sub>0</sub>、α、β<span class="star">★</span></b><span class="zh">B-3、B-4</span></td><td>φ′、OCR、z</td><td><ol><li>K<sub>0</sub> = (1 − sin φ′)OCR<sup>sin φ′</sup> → σ′<sub>h0</sub> = K<sub>0</sub>σ′<sub>v0</sub></li><li>tan α = sin φ′</li><li>tan β = (1 − K<sub>0</sub>)/(1 + K<sub>0</sub>)</li></ol></td><td class="go"><a href="#b3">B-3</a><a href="#b4">B-4</a></td></tr>
+    <tr><td class="tn"><b>砂的 φ<sub>cv</sub>、φ<sub>d</sub></b><span class="zh">B-5、B-6</span></td><td>偏差應力（或 D<sub>r</sub>、φ′<sub>cv</sub>）</td><td><ol><li>σ′<sub>1</sub> = σ′<sub>3</sub> + (σ<sub>1</sub> − σ<sub>3</sub>)，sin φ′ = (R − 1)/(R + 1)</li><li>φ<sub>d</sub> = φ′<sub>peak</sub> − φ<sub>cv</sub>；依 e 或 D<sub>r</sub> 線性內插</li><li>Bolton：猜 φ′ → σ′<sub>1f</sub> → p′<sub>f</sub> → I<sub>RD</sub> → φ′，迭代</li></ol></td><td class="go"><a href="#b5">B-5</a><a href="#b6">B-6</a></td></tr>
+    <tr><td class="tn"><b>毛細區土柱</b><span class="zh">B-7</span></td><td>H、h、S、γ</td><td><ol><li>u<sub>w</sub> = −hγ<sub>w</sub></li><li>u* = S·u<sub>w</sub></li><li>σ<sub>v</sub> = γ(H − h)</li><li>σ′<sub>v</sub> = σ<sub>v</sub> − u*</li></ol></td><td class="go"><a href="#b7">B-7</a></td></tr>
+    <tr><td class="tn"><b>CD 表 → CU、DSS</b><span class="zh">B-8</span></td><td>兩組 σ′<sub>3</sub>、σ′<sub>1f</sub></td><td><ol><li>(p′<sub>f</sub>, q<sub>f</sub>) → tan α′ → φ′</li><li>CU（A<sub>f</sub> = 1）：x = (p′<sub>0</sub> − x)tan α′</li><li>DSS：R = 75 sin φ′、τ<sub>f</sub> = √(R² − 25²)</li></ol></td><td class="go"><a href="#b8">B-8</a></td></tr>
+    <tr><td class="tn"><b>完美取樣<span class="star">★</span></b><span class="zh">B-9</span></td><td>z、γ<sub>sat</sub>、K<sub>0</sub>、φ′</td><td><ol><li>現地 σ′<sub>v0</sub>、σ′<sub>h0</sub>、u<sub>0</sub></li><li>Δu（A = 1/3）→ u<sub>r</sub> = −σ′<sub>v0</sub>[K<sub>0</sub> + A(1 − K<sub>0</sub>)]</li><li>u<sub>r</sub> &lt; −101.3 → cavitation</li><li>s<sub>u</sub> = p′<sub>0</sub>/3；u<sub>f</sub> = u<sub>剪前</sub> + 2s<sub>u</sub></li></ol></td><td class="go"><a href="#b9">B-9</a></td></tr>
+    <tr><td class="tn"><b>Weald clay 讀圖<span class="star">★</span></b><span class="zh">B-10、B-11</span></td><td>σ′<sub>c</sub>（OC 另有 σ′<sub>p</sub> = 827）</td><td><ol><li>排水：ESP（+1、−1、2/3）交 K<sub>f</sub> → p′<sub>f</sub>、q<sub>f</sub> → 由 q<sub>f</sub> 讀 w<sub>f</sub></li><li>不排水：σ′<sub>c</sub> 讀 w<sub>0</sub> → w<sub>f</sub> = w<sub>0</sub> 讀 p′<sub>f</sub>、q<sub>f</sub></li><li>畫 TSP，u<sub>f</sub> = p<sub>f</sub> − p′<sub>f</sub>；Skempton 定義算 A<sub>f</sub></li></ol></td><td class="go"><a href="#b10">B-10</a><a href="#b11">B-11</a></td></tr>
+  </table></div>
+
+  <!-- B-1 -->
+  <article class="prob" id="b1">
+    <div class="ph"><span class="pno">B-1</span><h3>SPT N → φ′</h3><span class="ptag must">7/7 必考</span><span class="ptag y26">2026 Q5</span></div>
+    <p class="yrs">2019 Q16、2020 Q16、2021 Q21、2022 Q17、2023 Q15、2024 Q18、2025 Q17、2026 Q5</p>
+    <div class="bh">題目</div>
+    <div class="qen"><p>A sand is at depth z at a site in Japan (SPT efficiency = E<sub>r</sub>). Its SPT N value is N. Suppose the water table is at ground surface, and soil saturated unit weight is 20 kN/m³. Please estimate its friction angle. φ′ ≈ √(15.4·(N<sub>1</sub>)<sub>60</sub>) + 20°</p>
+      <p><span class="zh-d">每年只改三個數字：深度 z（10／12／15／20 m）、能量效率 E<sub>r</sub>（75／78 %）、N（15／16／20／30）。2025、2026 只要填答案。</span></p></div>
+    <div class="bh">各年答案</div>
+    <div class="tablewrap"><table class="data">
+      <tr><th>年份</th><th class="num">z (m)</th><th class="num">E<sub>r</sub> (%)</th><th class="num">N</th><th class="num">N<sub>60</sub></th><th class="num">σ′<sub>v0</sub></th><th class="num">C<sub>N</sub></th><th class="num">(N<sub>1</sub>)<sub>60</sub></th><th class="num">φ′ (°)</th></tr>
+      <tr><td>2019–2021</td><td class="num">10</td><td class="num">78</td><td class="num">20</td><td class="num">26</td><td class="num">101.90</td><td class="num">0.9971</td><td class="num">25.92</td><td class="num"><b>39.98</b></td></tr>
+      <tr><td>2022</td><td class="num">20</td><td class="num">78</td><td class="num">30</td><td class="num">39</td><td class="num">203.80</td><td class="num">0.7050</td><td class="num">27.50</td><td class="num"><b>40.58</b></td></tr>
+      <tr><td>2023</td><td class="num">10</td><td class="num">75</td><td class="num">20</td><td class="num">25</td><td class="num">101.90</td><td class="num">0.9971</td><td class="num">24.93</td><td class="num"><b>39.59</b></td></tr>
+      <tr><td>2024</td><td class="num">20</td><td class="num">78</td><td class="num">20</td><td class="num">26</td><td class="num">203.80</td><td class="num">0.7050</td><td class="num">18.33</td><td class="num"><b>36.80</b></td></tr>
+      <tr><td>2025</td><td class="num">15</td><td class="num">75</td><td class="num">15</td><td class="num">18.75</td><td class="num">152.85</td><td class="num">0.8141</td><td class="num">15.26</td><td class="num"><b>35.33</b></td></tr>
+      <tr class="hl"><td>2026（γ<sub>w</sub> = 10）</td><td class="num">12</td><td class="num">75</td><td class="num">16</td><td class="num">20</td><td class="num">120.00</td><td class="num">0.9188</td><td class="num">18.38</td><td class="num"><b>36.82</b></td></tr>
+    </table></div>
+    <details class="derive"><summary>完整詳解（2019–2021：z = 10 m、E<sub>r</sub> = 78 %、N = 20）</summary><div class="body sol">
+      <div class="stp"><div class="sh">① 能量修正<span class="zh">日本 SPT 的效率不是 60 %</span></div>
+\[ N_{60} = N\,\frac{E_r}{60} = 20 \times \frac{78}{60} = 26 \]</div>
+      <div class="stp"><div class="sh">② 現地有效應力</div>
+\[ \sigma'_{v0} = z(\gamma_{sat}-\gamma_w) = 10\,(20-9.81) = 101.9\ \text{kPa} \]</div>
+      <div class="stp"><div class="sh">③ 覆土修正<span class="zh">砂用指數 0.5，P<sub>a</sub> = 101.3 kPa</span></div>
+\[ C_N = \left(\frac{P_a}{\sigma'_{v0}}\right)^{0.5} = \left(\frac{101.3}{101.9}\right)^{0.5} = 0.9971,\qquad (N_1)_{60} = 0.9971 \times 26 = 25.92 \]</div>
+      <div class="stp"><div class="sh">④ 摩擦角</div>
+\[ \phi' \approx \sqrt{15.4 \times 25.92} + 20^\circ = \boxed{39.98^\circ} \]</div>
+      <p class="ansl">2026：N<sub>60</sub> = 16 × 75/60 = 20；σ′<sub>v0</sub> = 12 × (20 − 10) = 120；C<sub>N</sub> = 0.9188；(N<sub>1</sub>)<sub>60</sub> = 18.38；φ′ = 36.82°。</p>
+    </div></details>
+    <ul class="pitfalls"><li>σ′<sub>v0</sub> 要用有效應力 γ<sub>sat</sub> − γ<sub>w</sub>，不是 γ<sub>sat</sub>z。</li><li>換算方向：N<sub>60</sub> = N × E<sub>r</sub>/60，E<sub>r</sub> &gt; 60 % 時 N<sub>60</sub> 比 N 大。</li><li>投影片取 P<sub>a</sub> ≈ 100 kPa，對答案影響很小；2026 指定 γ<sub>w</sub> = 10。</li></ul>
+    <p class="read">先讀：<a href="units/u02.html">單元 2 · 現地試驗：SPT 與 CPT</a></p>
+    <div class="quiz" data-num="35.33" data-tol="0.005">
+      <div class="qh">自我測驗（2025 Q17）</div>
+      <div class="qq">z = 15 m、E<sub>r</sub> = 75 %、N = 15、γ<sub>sat</sub> = 20、γ<sub>w</sub> = 9.81、地下水位在地表。φ′ 是幾度？</div>
+      <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="φ′ (°)"><button class="btn">檢查</button></div>
+      <div class="fb">N<sub>60</sub> = 18.75；σ′<sub>v0</sub> = 152.85；C<sub>N</sub> = 0.8141；(N<sub>1</sub>)<sub>60</sub> = 15.26；φ′ = √(15.4 × 15.26) + 20 = 35.33°。</div>
+    </div>
+  </article>
+
+  <!-- B-2 -->
+  <article class="prob" id="b2">
+    <div class="ph"><span class="pno">B-2</span><h3>CPT 修正錐尖阻抗 q<sub>t</sub></h3><span class="ptag">1/7</span><span class="ptag y26">2026 Q6 相關</span></div>
+    <p class="yrs">2021 Q18（3 %）</p>
+    <div class="bh">題目</div>
+    <div class="qen"><p>Cone penetration test is also conducted on soil at 10 m deep. The test results are q<sub>c</sub> = 1500 kN/m² &amp; u<sub>2</sub> = 200 kN/m². Suppose the cone has an area ratio a = 0.7. Please determine the corrected cone resistance q<sub>t</sub>.</p></div>
+    <div class="bh">標準答案</div>
+    <div class="ansbox"><p>\(q_t = q_c + (1-a)u_2 = 1500 + (1-0.7)(200) = \boxed{1560\ \text{kPa}}\)</p></div>
+    <p class="tip"><b>要點：</b>錐頭肩部後方的孔隙水壓作用在不等面積上，量到的 q<sub>c</sub> 偏低，要把 (1 − a)u<sub>2</sub> 加回去。可能的續問（上課有教）：\(s_u = (q_t-\sigma_{v0})/N_{kt}\)（N<sub>kt</sub> ≈ 14–15）、\(OCR = 0.32(q_t-\sigma_{v0})/\sigma'_{v0}\)。2026 Q6 就考了「淨錐尖阻抗扣 σ<sub>v0</sub>」。</p>
+    <ul class="pitfalls"><li>2021 批改卷算成 1479.7（減掉 u）被扣 3 分。</li></ul>
+    <p class="read">先讀：<a href="units/u02.html">單元 2 · 現地試驗：SPT 與 CPT</a></p>
+  </article>
+
+  <!-- B-3 -->
+  <article class="prob" id="b3">
+    <div class="ph"><span class="pno">B-3</span><h3>K<sub>0</sub> 與水平有效應力</h3><span class="ptag must">7/7 必考</span><span class="ptag y26">2026 Q8</span></div>
+    <p class="yrs">2019 Q17、2020 Q17、2021 Q20、2022 Q18、2023 Q16、2024 Q15、2025 Q18、2026 Q8</p>
+    <div class="bh">題目</div>
+    <div class="qen"><p>A soil at z m deep has friction angle = 30° and OCR = 4. Suppose the water table is at ground surface, and soil saturated unit weight is 20 kN/m³. Please estimate its horizontal effective stress.（2021 只問 K<sub>0</sub>；2025 指定 generalized Jaky’s equation）</p>
+      <p>2026 Q8：Estimate K<sub>0</sub> for a clay with φ′ = 30° and <b>OCR = 9</b>.</p></div>
+    <div class="bh">標準答案</div>
+    <div class="ansbox">
+      <p>\(K_0 = (1-\sin\phi')\,OCR^{\sin\phi'} = (1-0.5)(4)^{0.5} = \boxed{1.0}\)</p>
+      <p>z = 2 m（2019–2023）：σ′<sub>v0</sub> = 2 × (20 − 9.81) = 20.38 → <b>σ′<sub>h0</sub> = 20.38 kPa</b></p>
+      <p>z = 5 m（2024、2025）：σ′<sub>v0</sub> = 5 × 10.19 = 50.95 → <b>σ′<sub>h0</sub> = 50.95 kPa</b></p>
+      <p>2026（OCR = 9）：K<sub>0</sub> = 0.5 × 9<sup>0.5</sup> = <b>1.5</b>（重度 OC，σ′<sub>h0</sub> &gt; σ′<sub>v0</sub>）</p>
+    </div>
+    <ul class="pitfalls"><li>2019 有批改卷把 K<sub>0</sub> 算成 1.33，只拿 3/5。</li><li>φ = 30°、OCR = 4 七年沒變，答案永遠是 K<sub>0</sub> = 1；2026 終於改成 OCR = 9。</li></ul>
+    <p class="read">先讀：<a href="units/u03.html">單元 3 · 應力狀態、K0 與應力路徑</a>、<a href="units/u06.html">單元 6 · 壓密、應力歷史與排水剪力</a></p>
+  </article>
+
+  <!-- B-4 -->
+  <article class="prob" id="b4">
+    <div class="ph"><span class="pno">B-4</span><h3>K<sub>f</sub>-line 的 α 與 K<sub>0</sub>-line 的 β</h3><span class="ptag">3/7</span></div>
+    <p class="yrs">2021 Q16、2022 Q19、2025 Q19</p>
+    <div class="bh">題目</div>
+    <div class="qen"><p>A NC soil (2025: sand) has friction angle φ′. In the p′–q space, K<sub>f</sub> line has the form q<sub>f</sub> = p′<sub>f</sub>·tan(α) and K<sub>0</sub> line has the form q = p′·tan(β). Please determine α and estimate β.（2025：For β, you can assume Jaky’s equation roughly holds.）</p>
+      <p><span class="zh-d">φ′ = 30°（2021、2022），2025 改成 36°。</span></p></div>
+    <div class="bh">標準答案</div>
+    <div class="ansbox">
+      <p>\(\tan\alpha = \sin\phi'\)；\(\tan\beta = \dfrac{1-K_0}{1+K_0}\)，NC 用 Jaky \(K_0 = 1-\sin\phi'\) → \(\tan\beta = \dfrac{\sin\phi'}{2-\sin\phi'}\)</p>
+      <p>φ′ = 30°：<b>α = 26.57°</b>；tan β = 0.5/1.5 = 1/3 → <b>β = 18.43°</b></p>
+      <p>φ′ = 36°：tan α = 0.5878 → <b>α = 30.45°</b>；K<sub>0</sub> = 0.412、tan β = 0.4162 → <b>β = 22.60°</b></p>
+    </div>
+    <details class="derive"><summary>推導：為什麼 tan α = sin φ′、tan β = (1 − K<sub>0</sub>)/(1 + K<sub>0</sub>)</summary><div class="body"><ol class="steps">
+      <li>MIT 記號下 p′ 是 Mohr 圓圓心、q 是半徑。破壞時圓與 τ = σ′ tan φ′ 相切，半徑/圓心 = sin φ′，所以 \(q_f = p'_f\sin\phi'\)，即 \(\tan\alpha = \sin\phi'\)。</li>
+      <li>K<sub>0</sub> 狀態 \(\sigma'_h = K_0\sigma'_v\)：\(q/p' = \dfrac{\sigma'_v - K_0\sigma'_v}{\sigma'_v + K_0\sigma'_v} = \dfrac{1-K_0}{1+K_0}\)。</li>
+    </ol></div></details>
+    <ul class="pitfalls"><li>β 不能寫成 tan β = K<sub>0</sub>，也不能和 α 相同：2021 批改卷 β 寫 30° 扣 2 分，2022 有人寫 26.57° 被判錯。</li></ul>
+    <p class="read">先讀：<a href="units/u03.html">單元 3 · 應力狀態、K0 與應力路徑</a></p>
+  </article>
+
+  <!-- B-5 -->
+  <article class="prob" id="b5">
+    <div class="ph"><span class="pno">B-5</span><h3>兩種乾石英砂：φ<sub>cv</sub>、φ<sub>d</sub> 與 e<sub>0</sub> = 0.7 的內插</h3><span class="ptag">5/7</span><span class="ptag y26">2026 Q14</span></div>
+    <p class="yrs">2019 Q18、2020 Q18、2021 Q17（只考 a、b）、2022 Q20、2023 Q17；2026 Q14 改成數據表</p>
+    <div class="bh">題目</div>
+    <div class="qen"><p>Two dry quartz sands (e<sub>0</sub> = 0.605 and 0.834) are isotropically consolidated to σ<sub>3</sub> = 200 kN/m² and sheared to failure (drained). The plots show the experimental results.</p>
+      <p>a. Please estimate their critical state friction angle (φ<sub>cv</sub>). b. Please estimate their dilation angles (φ<sub>d</sub>). c. For the same sand with e<sub>0</sub> = 0.7 and subjected to σ<sub>3</sub> = 200 kN/m², please estimate its peak strength (σ′<sub>1f</sub>), residual strength (σ′<sub>1r</sub>), and void ratio at critical state (e<sub>cv</sub>).</p></div>
+    <div class="bh">考卷附圖的讀值（Lambe Fig. 10.18，Taylor 1948）</div>
+    <p>左圖偏差應力–軸應變：e<sub>0</sub> = 0.605 的峰值約 <b>930</b> kPa，e<sub>0</sub> = 0.834 約 <b>550</b> kPa，大應變時兩條都收斂到約 <b>515</b> kPa。右圖孔隙比–軸應變：兩條曲線收斂於 <b>e ≈ 0.84</b>。原圖說明 e<sub>0</sub> = 0.605 ≈ D<sub>r</sub> 100 %、0.834 ≈ D<sub>r</sub> 20 %。</p>
+    <div class="bh">標準答案</div>
+    <div class="ansbox"><p>(a) <b>φ<sub>cv</sub> = 34.25°</b>　(b) <b>φ<sub>d</sub> = 10.11°</b>（e<sub>0</sub> = 0.605）、<b>1.12°</b>（e<sub>0</sub> = 0.834）</p><p>(c) φ′ = 40.64° → <b>σ′<sub>1f</sub> = 947 kPa</b>；<b>σ′<sub>1r</sub> = 715 kPa</b>；<b>e<sub>cv</sub> ≈ 0.84</b></p></div>
+    <details class="derive"><summary>完整詳解</summary><div class="body sol">
+      <p>乾砂排水 u = 0，σ′ = σ。Mohr–Coulomb：\(\sigma'_1 = \sigma'_3\tan^2(45^\circ+\phi'/2)\)，或 \(\sin\phi' = \dfrac{R-1}{R+1}\)，\(R = \sigma'_1/\sigma'_3\)。</p>
+      <div class="stp"><div class="sh">(a) critical state<span class="zh">兩條曲線收斂的偏差應力</span></div>
+\[ \sigma'_1 = 200 + 515 = 715,\qquad 715 = 200\tan^2\!\left(45^\circ+\tfrac{\phi_{cv}}{2}\right) \Rightarrow \phi_{cv} = 34.25^\circ \]</div>
+      <div class="stp"><div class="sh">(b) dilation angle<span class="zh">φ<sub>d</sub> = φ′<sub>peak</sub> − φ<sub>cv</sub></span></div>
+\[ \begin{aligned} e_0 = 0.605:&amp;\quad \sigma'_1 = 1130 \Rightarrow \phi' = 44.37^\circ,\quad \phi_d = 10.11^\circ \\ e_0 = 0.834:&amp;\quad \sigma'_1 = 750 \Rightarrow \phi' = 35.38^\circ,\quad \phi_d = 1.12^\circ \end{aligned} \]</div>
+      <div class="stp"><div class="sh">(c) e<sub>0</sub> = 0.7<span class="zh">以 e 線性內插 φ′（與 D<sub>r</sub> 內插相同，D<sub>r</sub> = 66.8 %）</span></div>
+\[ \begin{aligned} \phi'_{0.7} &amp;= 35.38^\circ + (44.37-35.38)\,\frac{0.834-0.7}{0.834-0.605} = 40.64^\circ \\ \sigma'_{1f} &amp;= 200\tan^2(45^\circ + 20.32^\circ) = 947\ \text{kPa}\quad(\sigma_1-\sigma_3 = 747) \end{aligned} \]</div>
+      <p>殘餘強度與 e<sub>cv</sub> 與初始密度無關（同一砂、同一圍壓的 critical state 唯一）：σ′<sub>1r</sub> = 515 + 200 = 715 kPa，e<sub>cv</sub> ≈ 0.84。</p>
+    </div></details>
+    <p class="tip"><b>各來源差異：</b>琮淯詳解 φ<sub>d</sub> 寫 10.12°／1.13°（四捨五入不同）；何政恩讀 917.65／541.18／505.88 → φ<sub>cv</sub> 33.95°、σ′<sub>1f</sub> 873.2，也拿滿分。2019 批改卷 (c) 直接內插偏差應力得 978，只給 4/6：要內插的是 φ′。</p>
+    <ul class="pitfalls"><li>內插方向：e 越小越密、φ′ 越大。何政恩把 35.1° 放在 e = 0.605 那端，得 38.85°（方向反了）。</li></ul>
+    <p class="read">先讀：<a href="units/u04.html">單元 4 · 砂土強度：摩擦、鎖合與剪脹</a>；2026 版本見 <a href="#m2026-q14">Q14</a></p>
+  </article>
+
+  <!-- B-6 -->
+  <article class="prob" id="b6">
+    <div class="ph"><span class="pno">B-6</span><h3>Bolton 經驗式</h3><span class="ptag">5/7</span><span class="ptag y26">2026 Q13</span></div>
+    <p class="yrs">2020 Q21、2021 Q19、2022 Q22、2023 Q21、2024 Q19；2026 Q13</p>
+    <div class="bh">題目</div>
+    <div class="qen"><p>A quartz sand is with φ′<sub>cv</sub> = 33° and D<sub>r</sub> = 70 %. In a CD test, the initial confining stress is 100 kN/m². Please estimate φ′ using Bolton’s empirical equation. φ′<sub>d</sub> = 3I<sub>RD</sub> (triaxial compression) / 5I<sub>RD</sub> (plane strain), I<sub>RD</sub> = D<sub>r</sub>[10 − ln(100·p′<sub>f</sub>/P<sub>a</sub>)] − 1</p>
+      <p>2021：iterate p′<sub>f</sub> for one time；2022：iterate twice。</p>
+      <p>2024：A quartz sand at 20 m deep has D<sub>r</sub> = 80 %. Water table at ground surface, γ<sub>sat</sub> = 20. Estimate φ′ using Bolton’s equation (after the initial guess, do 1 iteration; make a reasonable assumption on φ<sub>cv</sub>).</p></div>
+    <div class="bh">標準答案（φ′<sub>cv</sub> = 33°、D<sub>r</sub> = 0.7、σ′<sub>3</sub> = 100）</div>
+    <div class="tablewrap"><table class="data">
+      <tr><th>次數</th><th class="num">代入 φ′</th><th class="num">σ′<sub>1f</sub></th><th class="num">p′<sub>f</sub></th><th class="num">I<sub>RD</sub></th><th class="num">φ′<sub>d</sub></th><th class="num">結果 φ′</th></tr>
+      <tr><td>初始猜</td><td class="num">33.00°</td><td class="num">339.21</td><td class="num">179.74</td><td class="num">2.375</td><td class="num">7.125°</td><td class="num"><b>40.13°</b></td></tr>
+      <tr><td>迭代 1 次（2021）</td><td class="num">40.13°</td><td class="num">462.52</td><td class="num">220.84</td><td class="num">2.231</td><td class="num">6.693°</td><td class="num"><b>39.69°</b></td></tr>
+      <tr class="hl"><td>迭代 2 次（2022）</td><td class="num">39.69°</td><td class="num">453.51</td><td class="num">217.84</td><td class="num">2.240</td><td class="num">6.721°</td><td class="num"><b>39.72°</b></td></tr>
+      <tr><td>第 3 次</td><td class="num">39.72°</td><td class="num">454.10</td><td class="num">218.03</td><td class="num">2.240</td><td class="num">6.719°</td><td class="num">39.72°（收斂）</td></tr>
+    </table></div>
+    <details class="derive"><summary>完整詳解（含 2024 變化題的兩種假設）</summary><div class="body sol">
+      <p>TC 試驗 σ′<sub>2</sub> = σ′<sub>3</sub>，所以 Bolton 用三維平均應力：</p>
+\[ \phi' = \phi'_{cv} + 3I_{RD},\quad I_{RD} = D_r\!\left[10-\ln\frac{100\,p'_f}{P_a}\right]-1,\quad \sigma'_{1f} = \sigma'_3\tan^2\!\left(45^\circ+\frac{\phi'}{2}\right),\quad p'_f = \frac{\sigma'_{1f}+2\sigma'_3}{3} \]
+      <div class="stp"><div class="sh">初始猜 φ′ = 33°</div>
+\[ \begin{aligned} K_p &amp;= \tan^2 61.5^\circ = 3.3921 \Rightarrow \sigma'_{1f} = 339.21,\quad p'_f = \frac{339.21+200}{3} = 179.74 \\ I_{RD} &amp;= 0.7\,[10-\ln 177.43]-1 = 0.7(10-5.1786)-1 = 2.3750 \\ \phi' &amp;= 33^\circ + 3(2.3750) = 40.13^\circ \end{aligned} \]</div>
+      <div class="stp"><div class="sh">迭代 1：代入 40.13°</div>
+\[ K_p = 4.6252,\ \sigma'_{1f} = 462.52,\ p'_f = 220.84,\ I_{RD} = 0.7(10-5.3845)-1 = 2.2308 \Rightarrow \phi' = 39.69^\circ \]</div>
+      <div class="stp"><div class="sh">迭代 2：代入 39.69°</div>
+\[ K_p = 4.5351,\ \sigma'_{1f} = 453.51,\ p'_f = 217.84,\ I_{RD} = 2.2404 \Rightarrow \phi' = \boxed{39.72^\circ} \]</div>
+      <div class="stp"><div class="sh">2024：20 m、D<sub>r</sub> = 0.8、假設 φ<sub>cv</sub> = 33°<span class="zh">批改卷 +5 滿分的假設：σ′<sub>1</sub> = σ′<sub>v0</sub> 固定</span></div>
+\[ \begin{aligned} \sigma'_{v0} &amp;= 20(20-9.81) = 203.8 \\ \text{guess } 40^\circ:&amp;\ K_p = 4.5989,\ \sigma'_{3f} = 44.31,\ p'_f = \frac{203.8+2(44.31)}{3} = 97.48,\ I_{RD} = 3.3466 \Rightarrow 43.04^\circ \\ \text{iter } 1:&amp;\ K_p = 5.2994,\ \sigma'_{3f} = 38.46,\ p'_f = 93.57,\ I_{RD} = 3.3794 \Rightarrow \boxed{43.14^\circ} \end{aligned} \]</div>
+      <p>若改設 σ′<sub>3</sub> = σ′<sub>v0</sub> = 203.8 固定（像前幾年的 CD 試驗）：33° → 39.86° → 39.39°，收斂約 39.4°。題目要「合理假設」，寫清楚哪個應力固定、φ<sub>cv</sub> 取多少，兩種都給分。</p>
+    </div></details>
+    <ul class="pitfalls"><li>p′<sub>f</sub> 要用 (σ′<sub>1</sub> + 2σ′<sub>3</sub>)/3，不是 MIT 的 (σ′<sub>1</sub> + σ′<sub>3</sub>)/2。</li><li>D<sub>r</sub> 代小數 0.7，不是 70；TC 乘 3，5 是平面應變。</li><li>每一輪都要用新的 φ′ 重算 K<sub>p</sub> 與 σ′<sub>1f</sub>，不能只改 I<sub>RD</sub>；題目寫 iterate twice 就列出每一輪的 φ′。</li><li>Bolton 建議 0 ≤ I<sub>RD</sub> ≤ 4；2026 把下限寫進 max{0, 3I<sub>RD</sub>}。</li></ul>
+    <p class="read">先讀：<a href="units/u04.html">單元 4 · 砂土強度：摩擦、鎖合與剪脹</a>；延伸見 <a href="#c5">C-5</a>、<a href="#m2026-q13">2026 Q13</a></p>
+  </article>
+
+  <!-- B-7 -->
+  <article class="prob" id="b7">
+    <div class="ph"><span class="pno">B-7</span><h3>毛細區非飽和土柱（Lambe Fig. 16.4）</h3><span class="ptag">5/7</span><span class="ptag y26">2026 Q15</span></div>
+    <p class="yrs">2020 Q19、2021 Q23、2023 Q18、2024 Q20、2025 Q20；2026 Q15</p>
+    <div class="bh">題目</div>
+    <div class="qen"><p>（附圖 Lambe Fig. 16.4：2 m 高的無凝聚性土柱，底部浸水；右圖為飽和度對距 phreatic line 高度）Estimate σ<sub>v</sub>, u<sub>w</sub>, u*, and σ′<sub>v</sub> for Point a (moisture unit weight γ = 20 kN/m³; the plot is to the scale).</p>
+      <p>2020：Point d。2024：h<sub>cx</sub> = 1.3 m、S = 40 % 直接給。2025：h<sub>cx</sub> = 1.4 m（S 仍要讀圖）。</p></div>
+    <div class="bh">讀圖值</div>
+    <p>Point a 在 Line A（乾燥路徑）由垂直轉彎處：h<sub>cx</sub> ≈ <b>1.35 m</b>、S ≈ <b>40 %</b>（a 點以上 S 不變）。Point d 在 Line B（濕潤路徑）的轉折點：h ≈ <b>0.2 m</b>、S ≈ <b>75 %</b>。外框左 S = 0、右 100 %，下框 phreatic line、上框土柱頂 2.0 m，用比例量。</p>
+    <div class="bh">各年答案（kPa）</div>
+    <div class="tablewrap"><table class="data">
+      <tr><th>年份／點</th><th class="num">h (m)</th><th class="num">S</th><th class="num">u<sub>w</sub></th><th class="num">σ<sub>v</sub></th><th class="num">u*</th><th class="num">σ′<sub>v</sub></th></tr>
+      <tr><td>2020 Point d</td><td class="num">0.20</td><td class="num">75 %</td><td class="num">−1.96</td><td class="num">36.00</td><td class="num">−1.47</td><td class="num"><b>37.47</b></td></tr>
+      <tr><td>2021、2023 Point a</td><td class="num">1.35</td><td class="num">40 %</td><td class="num">−13.24</td><td class="num">13.00</td><td class="num">−5.30</td><td class="num"><b>18.30</b></td></tr>
+      <tr><td>2024 Point a</td><td class="num">1.30</td><td class="num">40 %</td><td class="num">−12.75</td><td class="num">14.00</td><td class="num">−5.10</td><td class="num"><b>19.10</b></td></tr>
+      <tr><td>2025 Point a</td><td class="num">1.40</td><td class="num">40 %</td><td class="num">−13.73</td><td class="num">12.00</td><td class="num">−5.49</td><td class="num"><b>17.49</b></td></tr>
+      <tr class="hl"><td>2026 Point P（H = 2.4、γ = 19、γ<sub>w</sub> = 10）</td><td class="num">1.20</td><td class="num">60 %</td><td class="num">−12.00</td><td class="num">22.80</td><td class="num">−7.20</td><td class="num"><b>30.00</b></td></tr>
+    </table></div>
+    <details class="derive"><summary>完整詳解（2025 Point a，h<sub>cx</sub> = 1.4 m）</summary><div class="body sol">
+      <div class="stp"><div class="sh">① 孔隙水壓<span class="zh">靜水平衡，phreatic line 處 u = 0</span></div>
+\[ u_w = -h\gamma_w = -1.4 \times 9.81 = -13.73\ \text{kPa} \]</div>
+      <div class="stp"><div class="sh">② 總應力<span class="zh">只算該點以上的土重</span></div>
+\[ \sigma_v = \gamma(H-h) = 20\,(2-1.4) = 12\ \text{kPa} \]</div>
+      <div class="stp"><div class="sh">③ 等效孔隙壓<span class="zh">u<sub>a</sub> = 0，a<sub>w</sub> ≈ S</span></div>
+\[ u^* = u_a a_a + u_w a_w \approx S\,u_w = 0.40 \times (-13.73) = -5.49\ \text{kPa} \]</div>
+      <div class="stp"><div class="sh">④ 有效應力</div>
+\[ \sigma'_v = \sigma_v - u^* = 12 - (-5.49) = \boxed{17.49\ \text{kPa}} \]</div>
+    </div></details>
+    <ul class="pitfalls"><li>h<sub>cx</sub> 改了 σ<sub>v</sub> 也要跟著改：2025 批改卷沿用 2024 的 14，答 19.49 被扣分。</li><li>水位以上用濕單位重 γ，不扣 γ<sub>w</sub>：2026 卷面寫 1.2 × (19 − 10) 被扣 2 分。</li><li>不要把 u<sub>w</sub> 直接當 u*；u* 為負，σ′<sub>v</sub> = σ<sub>v</sub> − u* 是加上 |u*|。</li></ul>
+    <p class="read">先讀：<a href="units/u05.html">單元 5 · 有效應力、毛細與滲流</a></p>
+  </article>
+
+  <!-- B-8 -->
+  <article class="prob" id="b8">
+    <div class="ph"><span class="pno">B-8</span><h3>CD 試驗表 → α′、φ′、CU、CIUE 與 drained DSS</h3><span class="ptag must">6/7</span></div>
+    <p class="yrs">2019 Q19、2020 Q20、2021 Q22（silt DSS）、2023 Q19、2024 Q21、2025 Q21</p>
+    <div class="bh">題目</div>
+    <div class="qen"><p>Given the following CD test results: σ′<sub>3</sub> = 50 → σ′<sub>1f</sub> = 120 kN/m²; σ′<sub>3</sub> = 100 → σ′<sub>1f</sub> = 240 kN/m².（<b>2025 改為 150／300</b>）</p>
+      <p>a. Determine (p′<sub>f</sub>, q<sub>f</sub>) and α′, φ′. b. CIUC with initial σ′<sub>3</sub> = 100, A<sub>f</sub> = 1: plot TSP／ESP, determine q<sub>f</sub> (s<sub>u</sub>), u<sub>f</sub>, σ′<sub>1f</sub>. c. Drained DSS with σ′<sub>v</sub> = 100, σ′<sub>h</sub> = 50: plot the path, mark (p′, q), determine τ<sub>f</sub>.</p>
+      <p>2024 c：<b>CIUE</b>（σ<sub>v</sub> = 100 kept constant, σ<sub>h</sub> = 100 + Δσ increases to failure, A<sub>f</sub> = Δu<sub>f</sub>/Δσ<sub>f</sub> = 1）: paths, s<sub>u</sub>, u<sub>f</sub>.</p>
+      <p>2021 Q22：A silt (φ′ = 30°) is subjected to drained DSS with σ′<sub>v</sub> = 100, σ′<sub>h</sub> = 50: sketch path, mark p′<sub>f</sub>, q<sub>f</sub>; determine applied τ<sub>f</sub>.</p></div>
+    <div class="bh">標準答案（kPa）</div>
+    <div class="ansbox"><div class="tablewrap"><table class="data">
+      <tr><th>項目</th><th>120／240（2019–2024）</th><th>150／300（2025）</th></tr>
+      <tr><td>CD (p′<sub>f</sub>, q<sub>f</sub>)</td><td>(85, 35)、(170, 70)</td><td>(100, 50)、(200, 100)</td></tr>
+      <tr><td>α′、φ′、c′</td><td><b>22.38°、24.32°</b>、0</td><td><b>26.57°、30.00°</b>、0</td></tr>
+      <tr><td>CU：p′<sub>f</sub>、q<sub>f</sub> = s<sub>u</sub></td><td>70.83、<b>29.17</b></td><td>66.67、<b>33.33</b></td></tr>
+      <tr><td>CU：u<sub>f</sub>、σ′<sub>1f</sub>、σ′<sub>3f</sub></td><td><b>58.33</b>、100、41.67</td><td><b>66.67</b>、100、33.33</td></tr>
+      <tr><td>CIUE：q<sub>f</sub>、u<sub>f</sub></td><td>−29.17、58.33</td><td>−33.33、66.67</td></tr>
+      <tr><td>DSS：p′<sub>f</sub>、q<sub>f</sub>（= R）、τ<sub>f</sub></td><td>75、30.88、<b>18.13</b></td><td>75、37.50、<b>27.95</b></td></tr>
+    </table></div><p>2021 silt（φ′ = 30°）的 DSS 與 2025 相同：τ<sub>f</sub> = 27.95。</p></div>
+    <figure class="diagram">
+      <svg viewBox="0 0 560 345" width="560" role="img" aria-label="2025 數字的 p′–q 應力路徑：CD、CU、CIUE 與 drained DSS">
+        <g class="s-ink" fill="none" stroke-width="1.3"><line x1="50" y1="10" x2="50" y2="335"/><line x1="50" y1="230" x2="525" y2="230"/></g>
+        <line x1="50" y1="230" x2="470" y2="20" class="s-gray" stroke-width="1.6"/>
+        <line x1="50" y1="230" x2="230" y2="320" class="s-gray" stroke-width="1.6" stroke-dasharray="6 4"/>
+        <line x1="150" y1="230" x2="250" y2="130" class="s-blue" stroke-width="2.2"/>
+        <line x1="250" y1="230" x2="450" y2="30" class="s-blue" stroke-width="2.2"/>
+        <line x1="250" y1="230" x2="183.3" y2="163.3" class="s-red" stroke-width="2.2"/>
+        <line x1="250" y1="230" x2="316.7" y2="163.3" class="s-red" stroke-width="1.6" stroke-dasharray="6 4"/>
+        <line x1="250" y1="230" x2="183.3" y2="296.7" class="s-red" stroke-width="2.2"/>
+        <line x1="250" y1="230" x2="316.7" y2="296.7" class="s-red" stroke-width="1.6" stroke-dasharray="6 4"/>
+        <line x1="200" y1="180" x2="200" y2="155" class="s-ink" stroke-width="3.2"/>
+        <line x1="198" y1="150" x2="150" y2="122" class="s-gray" stroke-width="1"/>
+        <g class="f-ink"><circle cx="250" cy="130" r="3.5"/><circle cx="450" cy="30" r="3.5"/><circle cx="183.3" cy="163.3" r="3.5"/><circle cx="183.3" cy="296.7" r="3.5"/><circle cx="200" cy="155" r="3.5"/></g>
+        <text x="262" y="146" class="txt">(100, 50)</text>
+        <text x="462" y="44" class="txt">(200, 100)</text>
+        <text x="176" y="158" class="txt" text-anchor="end">(66.7, 33.3)</text>
+        <text x="176" y="314" class="txt" text-anchor="end">(66.7, −33.3)</text>
+        <text x="146" y="118" class="txt" text-anchor="end">DSS (75, 37.5)</text>
+        <text x="476" y="24" class="txt-muted">Kf</text>
+        <g class="txt-muted" text-anchor="middle"><text x="150" y="247">50</text><text x="350" y="247">150</text><text x="450" y="247">200</text></g>
+        <g class="txt-muted" text-anchor="end"><text x="44" y="134">50</text><text x="44" y="34">100</text></g>
+        <text x="525" y="222" class="txt" text-anchor="end">p′</text>
+        <text x="58" y="20" class="txt">q</text>
+        <line x1="70" y1="40" x2="100" y2="40" class="s-blue" stroke-width="2.2"/><text x="106" y="44" class="txt">CD（ESP = TSP）</text>
+        <line x1="70" y1="60" x2="100" y2="60" class="s-red" stroke-width="2.2"/><text x="106" y="64" class="txt">CU、CIUE 的 ESP（Af = 1）</text>
+        <line x1="70" y1="80" x2="100" y2="80" class="s-red" stroke-width="1.6" stroke-dasharray="6 4"/><text x="106" y="84" class="txt">CU、CIUE 的 TSP</text>
+      </svg>
+      <figcaption>2025 的數字（φ′ = 30°，K<sub>f</sub>：q = 0.5p′；伸張側虛線 q = −0.5p′）。CU 與 CIUE 都從 (100, 0) 出發：CU 的 ESP 斜率 −1 往左上、TSP 斜率 +1（剛好和 σ′<sub>3</sub> = 100 的 CD 路徑重疊）；CIUE 在 p′ 軸下方對稱。兩者 ESP 與 TSP 在破壞高度的水平距離都是 u<sub>f</sub> = 66.67。DSS 是 p′ = 75 的鉛直短線，q 由 25 增加到 37.5。</figcaption>
+    </figure>
+    <details class="derive"><summary>完整詳解（2025 數字；2019–2024 只要把 tan α′ 換成 0.4118）</summary><div class="body sol">
+      <div class="stp"><div class="sh">(a) CD 破壞點、α′、φ′</div>
+\[ \begin{aligned} (p'_f, q_f) &amp;= \left(\tfrac{\sigma'_1+\sigma'_3}{2}, \tfrac{\sigma'_1-\sigma'_3}{2}\right) = (100, 50),\ (200, 100) \\ \tan\alpha' &amp;= \frac{100-50}{200-100} = 0.5 \Rightarrow \alpha' = 26.57^\circ,\quad \text{intercept} = 50 - 0.5(100) = 0 \Rightarrow c' = 0 \\ \sin\phi' &amp;= \tan\alpha' = 0.5 \Rightarrow \phi' = 30^\circ\qquad (\text{check } 150/50 = 3 = \tan^2 60^\circ) \end{aligned} \]</div>
+      <div class="stp"><div class="sh">(b) CIUC，A<sub>f</sub> = 1，p′<sub>0</sub> = 100<span class="zh">σ<sub>3</sub> 固定，Δu = A<sub>f</sub>Δσ<sub>1</sub> = Δσ<sub>1</sub>，所以 σ′<sub>1</sub> 維持 100</span></div>
+\[ \begin{aligned} p' &amp;= 100 - x,\quad q = x \quad (\text{ESP slope } -1) \\ x &amp;= (100-x)\tan\alpha' = 0.5(100-x) \Rightarrow q_f = s_u = 33.33,\quad p'_f = 66.67 \\ u_f &amp;= \Delta\sigma_{1f} = 2q_f = 66.67,\quad p_f = 133.33,\quad \sigma'_{1f} = 100,\ \sigma'_{3f} = 33.33 \end{aligned} \]
+      <p>一般 A<sub>f</sub>：\(q_f = \dfrac{p'_0\tan\alpha'}{1-(1-2A_f)\tan\alpha'}\)；A<sub>f</sub> = 1 → 33.33，A<sub>f</sub> = 1/2 → 50（ESP 垂直），A<sub>f</sub> = 0 → 100（同 CD）。</p></div>
+      <div class="stp"><div class="sh">(c) CIUE（2024）<span class="zh">σ<sub>v</sub> = 100 固定、σ<sub>h</sub> = 100 + Δσ，Δu = Δσ</span></div>
+\[ \begin{aligned} \sigma'_h &amp;= 100\ (\sigma'_1),\quad \sigma'_v = 100-\Delta\sigma\ (\sigma'_3),\quad p' = 100-\tfrac{\Delta\sigma}{2},\quad q = -\tfrac{\Delta\sigma}{2} \\ \tfrac{\Delta\sigma}{2} &amp;= 0.5\left(100-\tfrac{\Delta\sigma}{2}\right) \Rightarrow \Delta\sigma_f = 66.67,\quad s_u = 33.33,\quad q_f = -33.33,\quad u_f = 66.67 \end{aligned} \]
+      <p>和 CU 完全對稱，只是 σ<sub>1</sub> 從垂直轉到水平。考題假設伸張與壓縮的 φ′ 相同；實際上 TE 的 φ′ 較大（<a href="#a13">A-13</a>）。若改成 TE unloading（σ<sub>h</sub> 固定、σ<sub>v</sub> 減少），ESP 相同但 u<sub>f</sub> = 0。</p></div>
+      <div class="stp"><div class="sh">(d) Drained DSS<span class="zh">σ′<sub>v</sub> = 100、σ′<sub>h</sub> = 50 不變，只在水平面加 τ</span></div>
+\[ \begin{aligned} p' &amp;= 75\ (\text{center fixed}),\quad R = \sqrt{25^2 + \tau^2} \\ \text{failure: } R &amp;= p'\sin\phi' = 75(0.5) = 37.5 = q_f \\ \tau_f &amp;= \sqrt{R^2 - 25^2} = \sqrt{37.5^2 - 25^2} = \boxed{27.95\ \text{kPa}} \end{aligned} \]
+      <p>破壞時 σ′<sub>1</sub> = 112.5、σ′<sub>3</sub> = 37.5；主應力方向旋轉 \(\tfrac12\tan^{-1}(2\tau_f/50) = 24.1^\circ\)。Pole 在 (50, 27.95)，破壞面切點 (56.25, 32.48)、與水平夾 35.9°。水平面上只動員 tan<sup>−1</sup>(27.95/100) = 15.6° &lt; 30°，所以水平面不是破壞面。</p></div>
+    </div></details>
+    <ul class="pitfalls"><li>CU 把 σ′<sub>3</sub> 當固定（那是排水 TC）；A<sub>f</sub> = 1 時固定的是 σ′<sub>1</sub>。</li><li>DSS 的 p′<sub>f</sub> 一定是 75；q<sub>f</sub> 是半徑 R，不是 τ<sub>f</sub>（2025 批改卷寫 q<sub>f</sub> = 13.98、p′<sub>f</sub> = 27.95 被判錯；2023 寫 22.59 被改成 18.13）。</li><li>32.48 是破壞面上的 τ = R cos φ′，不是題目問的 applied τ<sub>f</sub>。</li><li>CIUE 的 q 寫成負值，路徑畫在 p′ 軸下方。</li></ul>
+    <p class="read">先讀：<a href="units/u03.html">單元 3 · 應力路徑</a>、<a href="units/u07.html">單元 7 · 孔隙水壓參數與 UU／CU／CD</a></p>
+    <div class="quiz" data-num="18.13" data-tol="0.01">
+      <div class="qh">自我測驗（2019–2024 版）</div>
+      <div class="qq">φ′ = 24.32°，drained DSS 初始 σ′<sub>v</sub> = 100、σ′<sub>h</sub> = 50。破壞時水平面上的 τ<sub>f</sub> 是多少 kPa？</div>
+      <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="τf (kPa)"><button class="btn">檢查</button></div>
+      <div class="fb">R = 75 sin 24.32° = 30.88，τ<sub>f</sub> = √(30.88² − 25²) = 18.13 kPa。</div>
+    </div>
+  </article>
+
+  <!-- B-9 -->
+  <article class="prob" id="b9">
+    <div class="ph"><span class="pno">B-9</span><h3>NC 黏土完美取樣、UC／UU 試驗與 cavitation</h3><span class="ptag must">6/7</span><span class="ptag y26">2026 Q16</span></div>
+    <p class="yrs">2019 Q20、2021 Q24、2022 Q21、2023 Q20、2024 Q22、2025 Q22；2026 Q16</p>
+    <div class="bh">題目</div>
+    <div class="qen"><p>A NC clay is at depth = 10 m (K<sub>0</sub> = 0.5, φ′ = 30°, γ<sub>sat</sub> = 20). Water table at ground surface. The clay is perfectly sampled. a. Draw the total and effective stress paths before and after sampling. b. Sheared to failure in UC test (A<sub>f</sub> = 1): draw paths. c. Determine s<sub>u</sub>.</p>
+      <p>2022：γ<sub>sat</sub> = 18；c. If the NC clay is at depth = 30 m, determine s<sub>u</sub> in UC test (please consider cavitation).</p>
+      <p>2021：depth 20 m, γ<sub>sat</sub> = 18, UU test with consolidation stress = 200; draw ESP for (a) in situ (b) right after sampling (c) right after consolidation (d) failure (judge whether there is cavitation).</p>
+      <p>2023：depth 20 m; show detailed derivations for the negative pore water pressure.　2024：depth 20 m, sample quickly sealed; determine the negative pore water pressure after sampling.　2025：depth 20 m, UU test (confining stress = 100), s<sub>u</sub> = ?</p></div>
+    <div class="bh">各年答案（kPa）</div>
+    <div class="tablewrap"><table class="data">
+      <tr><th>年份</th><th>z、γ<sub>sat</sub></th><th class="num">σ′<sub>v0</sub></th><th class="num">Δu</th><th class="num">u<sub>r</sub></th><th>cavitation</th><th class="num">σ′<sub>ps</sub></th><th class="num">s<sub>u</sub></th></tr>
+      <tr><td>2019</td><td>10 m、20</td><td class="num">101.90</td><td class="num">−166.03</td><td class="num">−67.93</td><td>否</td><td class="num">67.93</td><td class="num"><b>22.64</b></td></tr>
+      <tr><td>2022 (b)</td><td>10 m、18</td><td class="num">81.90</td><td class="num">−152.70</td><td class="num">−54.60</td><td>否</td><td class="num">54.60</td><td class="num"><b>18.20</b></td></tr>
+      <tr><td>2022 (c)</td><td>30 m、18</td><td class="num">245.70</td><td class="num">−458.10</td><td class="num">−163.80</td><td>是</td><td class="num">101.30</td><td class="num"><b>33.77</b></td></tr>
+      <tr><td>2021</td><td>20 m、18</td><td class="num">163.80</td><td class="num">−305.40</td><td class="num">−109.20</td><td>邊界</td><td class="num">109.20</td><td class="num"><b>36.40</b></td></tr>
+      <tr><td>2023–2025</td><td>20 m、20</td><td class="num">203.80</td><td class="num">−332.07</td><td class="num">−135.87</td><td>是</td><td class="num">101.30</td><td class="num"><b>33.77</b></td></tr>
+      <tr class="hl"><td>2026（γ<sub>w</sub> = 10）</td><td>18 m、20</td><td class="num">180.00</td><td class="num">−300.00</td><td class="num">−120.00</td><td>是</td><td class="num">101.30</td><td class="num"><b>33.77</b></td></tr>
+    </table></div>
+    <p class="tip"><b>2021 的特例：</b>u<sub>r</sub> = −109.2 其實略低於 −101.3，但琮淯詳解與老師批註都直接用 109.2（s<sub>u</sub> = 36.4，UU 加 200 後 u = 90.8、u<sub>f</sub> = 163.6，破壞時沒有 cavitation）。依 2022 以後的標準考慮 cavitation 則 s<sub>u</sub> = 33.77。考試時兩種都寫並說明。</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 580 230" width="580" role="img" aria-label="20 m 深 NC 黏土的取樣、加圍壓與 UU、UC 剪切應力路徑">
+        <g class="s-ink" fill="none" stroke-width="1.3"><line x1="50" y1="70" x2="50" y2="190"/><line x1="50" y1="190" x2="560" y2="190"/></g>
+        <line x1="50" y1="190" x2="263" y2="83.5" class="s-gray" stroke-width="1.6"/>
+        <line x1="515.3" y1="122.1" x2="50" y2="190" class="s-red" stroke-width="1.6" stroke-dasharray="6 4"/>
+        <line x1="253.8" y1="122.1" x2="185" y2="190" class="s-blue" stroke-width="2.2"/>
+        <line x1="185" y1="190" x2="140" y2="145" class="s-blue" stroke-width="2.2"/>
+        <line x1="183.3" y1="190" x2="228.3" y2="145" class="s-red" stroke-width="1.6" stroke-dasharray="6 4"/>
+        <line x1="50" y1="190" x2="95" y2="145" class="s-gray" stroke-width="1.6" stroke-dasharray="3 3"/>
+        <g class="f-ink"><circle cx="515.3" cy="122.1" r="3.5"/><circle cx="253.8" cy="122.1" r="3.5"/><circle cx="185" cy="190" r="3.5"/><circle cx="140" cy="145" r="3.5"/><circle cx="228.3" cy="145" r="3.5"/><circle cx="95" cy="145" r="3.5"/></g>
+        <text x="231" y="194" class="txt-muted" text-anchor="middle">×</text>
+        <text x="521" y="118" class="txt">A</text>
+        <text x="259" y="116" class="txt">A′</text>
+        <text x="134" y="141" class="txt" text-anchor="end">D</text>
+        <text x="222" y="138" class="txt" text-anchor="end">E</text>
+        <text x="89" y="140" class="txt" text-anchor="end">F</text>
+        <text x="184" y="208" class="txt" text-anchor="middle">B, C</text>
+        <text x="236" y="208" class="txt-muted">135.9</text>
+        <text x="560" y="182" class="txt" text-anchor="end">p, p′</text>
+        <text x="58" y="80" class="txt">q</text>
+        <line x1="300" y1="30" x2="330" y2="30" class="s-blue" stroke-width="2.2"/><text x="336" y="34" class="txt">ESP</text>
+        <line x1="390" y1="30" x2="420" y2="30" class="s-red" stroke-width="1.6" stroke-dasharray="6 4"/><text x="426" y="34" class="txt">TSP</text>
+        <line x1="300" y1="52" x2="330" y2="52" class="s-gray" stroke-width="1.6" stroke-dasharray="3 3"/><text x="336" y="56" class="txt">UC 的 TSP</text>
+        <line x1="420" y1="52" x2="450" y2="52" class="s-gray" stroke-width="1.6"/><text x="456" y="56" class="txt">Kf</text>
+      </svg>
+      <figcaption>2023–2025（z = 20 m）。A (349.05, 50.95)、A′ (152.85, 50.95)：現地 TSP 與 ESP；取樣後 TSP 回到原點，ESP 到 B (101.3, 0)（× 是不考慮 cavitation 的 135.87）；UU 加圍壓 100 後 TSP 在 C (100, 0)、ESP 不動。剪切 ESP 斜率 −1 到 D (67.53, 33.77)；UU 的 TSP 到 E (133.77, 33.77)，UC 的 TSP 從原點到 F (33.77, 33.77)。</figcaption>
+    </figure>
+    <details class="derive"><summary>完整詳解（2025：z = 20 m、γ<sub>sat</sub> = 20、UU σ<sub>c</sub> = 100）</summary><div class="body sol">
+      <div class="stp"><div class="sh">A　現地應力</div>
+\[ \begin{aligned} \sigma_{v0} &amp;= 20(20) = 400,\quad u_0 = 9.81(20) = 196.2,\quad \sigma'_{v0} = 203.8 \\ \sigma'_{h0} &amp;= 0.5(203.8) = 101.9,\quad \sigma_{h0} = 101.9 + 196.2 = 298.1 \\ \text{TSP}_A &amp;= (349.05,\ 50.95),\qquad \text{ESP}_{A'} = (152.85,\ 50.95) \end{aligned} \]</div>
+      <div class="stp"><div class="sh">B　完美取樣的負孔隙水壓<span class="zh">總應力全卸、不排水；彈性卸載取 A = 1/3（不是 A<sub>f</sub>）</span></div>
+\[ \begin{aligned} \Delta u &amp;= B[\Delta\sigma_3 + A(\Delta\sigma_1-\Delta\sigma_3)] = -298.1 + \tfrac13(-400+298.1) = -332.07 \\ u_r &amp;= u_0 + \Delta u = 196.2 - 332.07 = -135.87\ \text{kPa} \\ u_r &amp;= -\sigma_{h0}' - A(\sigma'_{v0}-\sigma'_{h0}) = -\sigma'_{v0}\,[K_0 + A(1-K_0)] = -203.8 \times \tfrac23 \end{aligned} \]
+      <p>A = 1/3 表示平均有效應力不變：(203.8 + 2 × 101.9)/3 = 135.87。u<sub>r</sub> = −135.87 &lt; −101.3 → <b>cavitation</b>，u = −101.3、σ′<sub>ps</sub> = 101.3 kPa。只要 σ′<sub>v0</sub> &gt; 152 kPa（約 15 m）就會發生。</p></div>
+      <div class="stp"><div class="sh">C　UU 加圍壓 100<span class="zh">B = 1，有效應力不變</span></div>
+\[ u_C = -101.3 + 100 = -1.3,\qquad \sigma'_1 = \sigma'_3 = 101.3 \]</div>
+      <div class="stp"><div class="sh">D　剪切到破壞<span class="zh">A<sub>f</sub> = 1 → ESP 斜率 −1</span></div>
+\[ \begin{aligned} x &amp;= 0.5\,(101.3 - x) \Rightarrow s_u = q_f = \tfrac{101.3}{3} = \boxed{33.77\ \text{kPa}},\quad p'_f = 67.53 \\ u_f &amp;= u_C + 2q_f = -1.3 + 67.53 = 66.23\ \text{kPa}\quad(\text{UC: } -101.3 + 67.53 = -33.77) \end{aligned} \]
+      <p>UC 就是 σ<sub>c</sub> = 0 的 UU：有效應力路徑完全相同，s<sub>u</sub> 一樣；只差 TSP 與 u<sub>f</sub>。UC 試體側向沒有圍壓，全靠吸力 σ′<sub>3</sub> = −u = 33.77 站住。若不考慮 cavitation，s<sub>u</sub> = 135.87/3 = 45.29，cavitation 讓強度少約 25 %。</p></div>
+      <p class="ansl">一行背誦版：u<sub>r</sub> = −(2/3)σ′<sub>v0</sub> → 取 max(u<sub>r</sub>, −101.3) → p′<sub>0</sub> = −u → s<sub>u</sub> = p′<sub>0</sub>/3 → u<sub>f</sub> = u<sub>剪前</sub> + 2s<sub>u</sub>。</p>
+    </div></details>
+    <ul class="pitfalls"><li>取樣用 A = 1/3，剪到破壞才用 A<sub>f</sub> = 1（2022 琮淯一度用 A = 1/2；何政恩 u<sub>r</sub> 算成 −152.7）。</li><li>UU 的 s<sub>u</sub> 與圍壓無關：2025 批改卷寫 60 被判錯。</li><li>UU 的 TSP 剪切起點是實際施加的圍壓（2026 是 90，不是 101.3）。</li></ul>
+    <p class="read">先讀：<a href="units/u07.html">單元 7 · 孔隙水壓參數與 UU／CU／CD</a>、<a href="units/u08.html">單元 8 · Ladd 三原則與 φ = 0 概念</a></p>
+    <div class="quiz" data-num="22.64" data-tol="0.01">
+      <div class="qh">自我測驗（2019 Q20）</div>
+      <div class="qq">NC 黏土 z = 10 m、γ<sub>sat</sub> = 20、K<sub>0</sub> = 0.5、φ′ = 30°，完美取樣後做 UC（A<sub>f</sub> = 1）。s<sub>u</sub> 是多少 kPa？</div>
+      <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="su (kPa)"><button class="btn">檢查</button></div>
+      <div class="fb">σ′<sub>v0</sub> = 101.9，u<sub>r</sub> = −(2/3)(101.9) = −67.93 &gt; −101.3，不 cavitation；s<sub>u</sub> = 67.93/3 = 22.64 kPa。</div>
+    </div>
+  </article>
+
+  <!-- B-10 -->
+  <article class="prob" id="b10">
+    <div class="ph"><span class="pno">B-10</span><h3>NC Weald clay 的 CD、CU（loading 與 unloading）</h3><span class="ptag">3/7</span><span class="ptag y26">2026 Q18</span></div>
+    <p class="yrs">2019 Q21（σ′<sub>c</sub> = 200）、2024 Q23（500）、2025 Q23（700）；2026 Q18(a)(b)（600、反求）</p>
+    <div class="bh">題目</div>
+    <div class="qen"><p>Consider the NC clay below (Lambe Fig. 21.1, 21.3). Initial isotropic σ′<sub>3</sub> = 200. a. p′<sub>f</sub>, q<sub>f</sub>, w<sub>f</sub> for a CD test. b. p′<sub>f</sub>, q<sub>f</sub>, w<sub>f</sub>, u<sub>f</sub> for a CU test; A<sub>f</sub>. c. … for a CU unloading test (the two horizontal stresses are reduced until failure).</p>
+      <p>2025（σ′<sub>c</sub> = 700）：a. TC loading drained b. TC unloading drained c. TC loading undrained d. TC unloading undrained.</p></div>
+    <div class="bh">讀圖值</div>
+    <p>Fig. 21.1(c)：Test 3 由 (700, 0) 以斜率 +1 走到 (1100, 400) → <b>tan ᾱ = 4/11 = 0.364</b>（φ̄ = 21.3°，各卷讀 0.364–0.385 都給分）。Fig. 21.3 三條平行線（數位化）：</p>
+    <div class="eqbox">\[ w_0 = 41.05 - 7.77\log\bar p_0,\qquad w_f = 40.05 - 7.70\log\bar p_f,\qquad w_f = 36.84 - 7.77\log q_f \]</div>
+    <div class="bh">標準答案（kPa；tan ᾱ = 0.364）</div>
+    <div class="tablewrap"><table class="data">
+      <tr><th>σ′<sub>c</sub></th><th>試驗</th><th class="num">p̄<sub>f</sub></th><th class="num">q<sub>f</sub></th><th class="num">w<sub>f</sub> (%)</th><th class="num">u<sub>f</sub></th><th>備註</th></tr>
+      <tr><td>200</td><td>CD loading</td><td class="num">314.5</td><td class="num">114.5</td><td class="num">20.8</td><td class="num">0</td><td>批改卷用 375/975 讀得 325、125、20.6 % ✓</td></tr>
+      <tr><td>200</td><td>CD unloading</td><td class="num">146.6</td><td class="num">53.4</td><td class="num">23.4</td><td class="num">0</td><td>σ′<sub>1f</sub> = 200</td></tr>
+      <tr><td>200</td><td>CU loading／unloading</td><td class="num">156</td><td class="num">57.4</td><td class="num">23.2</td><td class="num"><b>102／−13</b></td><td>A<sub>f</sub> = 0.89</td></tr>
+      <tr><td>500</td><td>CD loading</td><td class="num">786.2</td><td class="num">286.2</td><td class="num">17.8</td><td class="num">0</td><td></td></tr>
+      <tr><td>500</td><td>CU loading／unloading</td><td class="num">393</td><td class="num">143.3</td><td class="num">20.1</td><td class="num"><b>251／−36</b></td><td>2024 批改卷讀 400、150、u<sub>f</sub> 250／−50 ✓</td></tr>
+      <tr class="hl"><td>700</td><td>CD loading</td><td class="num">1100</td><td class="num">400</td><td class="num">16.6</td><td class="num">0</td><td>σ′<sub>1f</sub> = 1500</td></tr>
+      <tr class="hl"><td>700</td><td>CD unloading</td><td class="num">513.3</td><td class="num">186.7</td><td class="num">19.2</td><td class="num">0</td><td>σ′<sub>1f</sub> = 700</td></tr>
+      <tr class="hl"><td>700</td><td>CU loading／unloading</td><td class="num">550</td><td class="num">200</td><td class="num">18.9</td><td class="num"><b>350／−50</b></td><td>A<sub>f</sub> = 0.875</td></tr>
+    </table></div>
+    <details class="derive"><summary>完整詳解（2025：σ′<sub>c</sub> = 700，四種試驗）</summary><div class="body sol">
+      <div class="stp"><div class="sh">(a) TC loading drained<span class="zh">σ<sub>3</sub> 固定，ESP = TSP 斜率 +1</span></div>
+\[ \bar p - 700 = \tfrac{4}{11}\bar p \Rightarrow \bar p_f = 1100,\ q_f = 400;\quad \sigma'_{1f} = 1500,\ \sigma'_{3f} = 700;\quad w_f = 36.84 - 7.77\log 400 = 16.6\% \]
+      <p>剪前 w<sub>0</sub> = 41.05 − 7.77 log 700 = 18.9 %，Δw = −2.3 %：NC 黏土排水剪會壓縮。</p></div>
+      <div class="stp"><div class="sh">(b) TC unloading drained<span class="zh">σ<sub>1</sub> = 700 固定、σ<sub>3</sub> 減少，斜率 −1</span></div>
+\[ 700 - \bar p = \tfrac{4}{11}\bar p \Rightarrow \bar p_f = 513.33,\ q_f = 186.67;\quad \sigma'_{1f} = 700,\ \sigma'_{3f} = 326.67;\quad w_f = 19.2\% \]</div>
+      <div class="stp"><div class="sh">(c) TC loading undrained<span class="zh">不排水 w<sub>f</sub> = w<sub>0</sub>，沿水平線讀圖</span></div>
+\[ \begin{aligned} w_f &amp;= w_0 = 18.9\% \Rightarrow \bar p_f \approx 550,\quad q_f \approx 200\quad(200/550 = 0.364\ \checkmark) \\ p_f &amp;= 700 + 200 = 900 \Rightarrow u_f = p_f - \bar p_f = 350,\quad A_f = \frac{350}{400-0} = 0.875 \end{aligned} \]</div>
+      <div class="stp"><div class="sh">(d) TC unloading undrained<span class="zh">Principle II：同一初始狀態，ESP 唯一</span></div>
+\[ \begin{aligned} p_f &amp;= 700 - 200 = 500 \Rightarrow u_f = 500 - 550 = -50 \\ -50 &amp;= \Delta\sigma_3 + A_f(\Delta\sigma_1-\Delta\sigma_3) = -400 + A_f(400) \Rightarrow A_f = 0.875 \end{aligned} \]
+      <p>(c)(d) 有效應力破壞點相同，只差 TSP：u<sub>f</sub> 差 350 − (−50) = 400 = 2q<sub>f</sub>。自我檢查：NC Weald clay s<sub>u</sub>/p̄<sub>0</sub> ≈ 0.29，700 × 0.29 ≈ 203。</p></div>
+      <p><b>要畫的圖：</b>p̄–q 圖畫 K<sub>f</sub>（q = 0.364p̄），起點 (700, 0)；CD loading 直線到 (1100, 400)、CD unloading 直線到 (513, 187)；CU 的 ESP 先近乎垂直再往左彎到 (550, 200)（曲線，不是直線）；CU loading／unloading 的 TSP 斜率 +1／−1 到 (900, 200)、(500, 200)。w–log p̄ 圖上標出 w<sub>0</sub> 與讀圖的水平線。</p>
+    </div></details>
+    <ul class="pitfalls"><li>不排水題不能用 A<sub>f</sub> = 1 直接推（2019 批改卷被扣分）：先由 w<sub>0</sub> = w<sub>f</sub> 讀 p̄<sub>f</sub>、q<sub>f</sub>，再由 TSP 算 u<sub>f</sub>。</li><li>2019 有人用左圖猜 q<sub>f</sub> = 136.67，沒用 w<sub>0</sub>，被判錯。</li><li>琮淯用 Δu<sub>f</sub>/Δσ<sub>d</sub> 算 unloading 的 A<sub>f</sub> 會得到 −0.125，那是不同定義；依 Skempton 定義 loading 與 unloading 的 A<sub>f</sub> 相同。</li></ul>
+    <p class="read">先讀：<a href="units/u06.html">單元 6 · 壓密、應力歷史與排水剪力</a>、<a href="units/u08.html">單元 8 · Ladd 三原則與 φ = 0 概念</a></p>
+    <div class="quiz" data-num="350" data-tol="0.03">
+      <div class="qh">自我測驗（2025 Q23c）</div>
+      <div class="qq">NC Weald clay 等向壓密到 700 kPa 後做 CU loading，讀得 p̄<sub>f</sub> ≈ 550、q<sub>f</sub> ≈ 200。u<sub>f</sub> 是多少 kPa？</div>
+      <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="uf (kPa)"><button class="btn">檢查</button></div>
+      <div class="fb">TSP 斜率 +1：p<sub>f</sub> = 700 + 200 = 900，u<sub>f</sub> = 900 − 550 = 350 kPa。若是 unloading，p<sub>f</sub> = 500、u<sub>f</sub> = −50。</div>
+    </div>
+  </article>
+
+  <!-- B-11 -->
+  <article class="prob" id="b11">
+    <div class="ph"><span class="pno">B-11</span><h3>OC Weald clay（σ′<sub>p</sub> = 827 kPa）</h3><span class="ptag must">6/7</span><span class="ptag y26">2026 Q17、Q18</span></div>
+    <p class="yrs">2020 Q22（σ′<sub>c</sub> = 200）、2021 Q25（200）、2022 Q23（100）、2023 Q22（200）、2024 Q24（500）、2025 Q24（300）；2026 Q18(c)(d)（250）</p>
+    <div class="bh">題目</div>
+    <div class="qen"><p>Consider the OC clay below with σ′<sub>p</sub> = 827 kPa (Lambe Fig. 21.5, 21.7). Suppose the clay is subjected to initial isotropic confining stress σ′<sub>c</sub>. Please determine p′<sub>f</sub>, q<sub>f</sub>, w<sub>f</sub> (σ′<sub>1f</sub>; undrained: u<sub>f</sub>, A<sub>f</sub>) for …</p>
+      <p>2020：drained vertical compression loading／unloading。2021：CD loading、CIUC loading、CIUC unloading。2022（100）：CD loading、CD with <b>Δσ<sub>v</sub> = 5Δσ<sub>h</sub></b>、CU loading、CU with Δσ<sub>v</sub> = 5Δσ<sub>h</sub>。2023：CD loading／unloading、CU loading。2024（500）：CD loading／unloading。2025（300）：TC loading drained／undrained。</p></div>
+    <div class="bh">讀圖值</div>
+    <p>Fig. 21.5(b) OC K<sub>f</sub>：<b>q = 5.9 + 0.365p̄</b>；σ′<sub>c</sub> ≥ 300（OCR ≤ 2.8）可改用 NC 線 q = 0.364p̄（差 2–3 %）。Fig. 21.7(a)：q<sub>f</sub> &lt; 130 時 <b>w<sub>f</sub> = 30.48 − 4.83 log q<sub>f</sub></b>，q<sub>f</sub> &gt; 190 的點落在 NC 的 q<sub>f</sub>–w<sub>f</sub> 線上。Fig. 21.7(b) 回彈線 (p̄<sub>0</sub>, w<sub>0</sub>)：(35, 22.5)、(108, 20.6)、(218, 19.7)、(529, 19.0)；OC 破壞線 (p̄<sub>f</sub>, w<sub>f</sub>)：(62, 23.6)、(103, 22.5)、(183, 21.4)、(361, 20.0)、(687, 18.4)。</p>
+    <div class="bh">標準答案（kPa；不排水採考古讀值）</div>
+    <div class="tablewrap"><table class="data">
+      <tr><th>σ′<sub>c</sub></th><th>試驗（年份）</th><th class="num">p̄<sub>f</sub></th><th class="num">q<sub>f</sub></th><th class="num">w<sub>f</sub> (%)</th><th class="num">u<sub>f</sub></th><th class="num">σ′<sub>1f</sub>／A<sub>f</sub></th></tr>
+      <tr><td>100</td><td>CD loading（2022a）</td><td class="num">167</td><td class="num">67</td><td class="num">21.7</td><td class="num">0</td><td class="num">234</td></tr>
+      <tr><td>100</td><td>CD Δσ<sub>v</sub> = 5Δσ<sub>h</sub>（2022b）</td><td class="num">241</td><td class="num">94</td><td class="num">21.0</td><td class="num">0</td><td class="num">335</td></tr>
+      <tr><td>100</td><td>CU loading（2022c）</td><td class="num">300</td><td class="num">100</td><td class="num">20.6</td><td class="num">−100</td><td class="num">A<sub>f</sub> = −0.5</td></tr>
+      <tr><td>100</td><td>CU Δσ<sub>v</sub> = 5Δσ<sub>h</sub>（2022d）</td><td class="num">300</td><td class="num">100</td><td class="num">20.6</td><td class="num">−50</td><td class="num">A<sub>f</sub> = −0.5</td></tr>
+      <tr><td>200</td><td>CD loading（2020a、2021a、2023a）</td><td class="num">324</td><td class="num">124</td><td class="num">20.4</td><td class="num">0</td><td class="num">449</td></tr>
+      <tr><td>200</td><td>CD unloading（2020b、2023b）</td><td class="num">142</td><td class="num">58</td><td class="num">22.0</td><td class="num">0</td><td class="num">200</td></tr>
+      <tr><td>200</td><td>CIUC loading（2021b、2023c）</td><td class="num">400</td><td class="num">160</td><td class="num">19.8</td><td class="num">−40</td><td class="num">A<sub>f</sub> = −0.125</td></tr>
+      <tr><td>200</td><td>CIUC unloading（2021c）</td><td class="num">400</td><td class="num">160</td><td class="num">19.8</td><td class="num">−360</td><td class="num">A<sub>f</sub> = −0.125</td></tr>
+      <tr class="hl"><td>300</td><td>CD loading（2025a）</td><td class="num">471.7</td><td class="num">171.7</td><td class="num">19.3</td><td class="num">0</td><td class="num">643</td></tr>
+      <tr class="hl"><td>300</td><td>CU loading（2025b）</td><td class="num">490</td><td class="num">175</td><td class="num">19.4</td><td class="num">−15</td><td class="num">A<sub>f</sub> = −0.043</td></tr>
+      <tr><td>500</td><td>CD loading（2024a）</td><td class="num">786</td><td class="num">286</td><td class="num">≈ 18</td><td class="num">0</td><td class="num">1072</td></tr>
+      <tr><td>500</td><td>CD unloading（2024b）</td><td class="num">367</td><td class="num">133</td><td class="num">≈ 20</td><td class="num">0</td><td class="num">500</td></tr>
+    </table></div>
+    <details class="derive"><summary>完整詳解（2025：σ′<sub>c</sub> = 300，排水三種 + 不排水三種）</summary><div class="body sol">
+      <p>OCR = 827/300 = 2.76（輕度 OC）→ K<sub>f</sub> 取 NC 線 q = 0.364p̄。剪前 w<sub>0</sub>：Fig. 21.7(b) 回彈線讀 <b>19.4 %</b>（讀到 NC 的 w<sub>0</sub>–p̄<sub>0</sub> 線會變成 21.8 %，是錯的）。</p>
+      <div class="stp"><div class="sh">(a) TC loading drained<span class="zh">斜率 +1</span></div>
+\[ \bar p - 300 = 0.364\bar p \Rightarrow \bar p_f = 471.7,\ q_f = 171.7,\ \sigma'_{1f} = 643.4;\quad w_f \approx 19.3\% \]</div>
+      <div class="stp"><div class="sh">(b) TC unloading drained<span class="zh">斜率 −1</span></div>
+\[ 300 - \bar p = 0.364\bar p \Rightarrow \bar p_f = 219.9,\ q_f = 80.1,\ \sigma'_{1f} = 300,\ \sigma'_{3f} = 139.9;\quad w_f \approx 21.1\% \]</div>
+      <div class="stp"><div class="sh">(c) Δσ<sub>v</sub> = 5Δσ<sub>h</sub> drained<span class="zh">Δp = 3Δσ<sub>h</sub>、Δq = 2Δσ<sub>h</sub> → 斜率 2/3</span></div>
+\[ \tfrac23(\bar p - 300) = 0.364\bar p \Rightarrow \bar p_f = 660.8,\ q_f = 240.5;\quad \sigma'_{1f} = 901.3,\ \sigma'_{3f} = 420.3;\quad w_f \approx 18.4\% \]</div>
+      <div class="stp"><div class="sh">(d) TC loading undrained<span class="zh">w<sub>f</sub> = w<sub>0</sub> = 19.4 % → OC 破壞線</span></div>
+\[ \begin{aligned} \bar p_f &amp;\approx 490,\quad q_f \approx 175,\quad p_f = 300 + 175 = 475 \\ u_f &amp;= 475 - 490 = -15,\quad A_f = \frac{-15}{350} = -0.043 \end{aligned} \]</div>
+      <div class="stp"><div class="sh">(e) CIUC unloading、(f) Δσ<sub>v</sub> = 5Δσ<sub>h</sub> undrained<span class="zh">ESP 與破壞點同 (d)，只換 TSP</span></div>
+\[ \begin{aligned} \text{(e)}:&amp;\ p_f = 300 - 175 = 125 \Rightarrow u_f = -365,\quad -365 = -350 + A_f(350) \Rightarrow A_f = -0.043 \\ \text{(f)}:&amp;\ \Delta\sigma_h = 87.5,\ p_f = 300 + 3(87.5) = 562.5 \Rightarrow u_f = +72.5,\quad A_f = \frac{72.5-87.5}{437.5-87.5} = -0.043 \end{aligned} \]
+      <p>同一個 ESP、三條 TSP：u<sub>f</sub> = −15、−365、+72.5，A<sub>f</sub> 全部相同。u<sub>f</sub> 的正負由總應力路徑決定，A<sub>f</sub> 才是土的性質。</p></div>
+      <p class="ansl">σ′<sub>c</sub> = 100 的 Δσ<sub>v</sub> = 5Δσ<sub>h</sub> 不排水（2022d）：q<sub>f</sub> = 2Δσ<sub>h</sub> = 100 → Δσ<sub>h</sub> = 50、p<sub>f</sub> = 100 + 150 = 250 → u<sub>f</sub> = 250 − 300 = −50，A<sub>f</sub> = (−50 − 50)/(250 − 50) = −0.5。</p>
+    </div></details>
+    <p class="tip"><b>各來源差異：</b>w<sub>f</sub> 的舊版整理把 σ′<sub>c</sub> = 300 的排水值寫成 19.7／21.3／19.0 %（線性式只適用 q<sub>f</sub> &lt; 130），已依 Fig. 21.7(a) 圓點修正為 19.3／21.1／18.4 %。不排水的 p̄<sub>f</sub> 數位化約 255／393／452，考古採 300／400／490，都有給分；Lambe Ex. 28.5（p̄<sub>0</sub> = 207）的課本答案是 358.5／136.5（A<sub>f</sub> ≈ −0.06），可用來自我檢查。琮淯 2021(c) 寫 A<sub>f</sub> = −1.125 是用 Δu<sub>f</sub>/Δσ<sub>d</sub> 定義。</p>
+    <ul class="pitfalls"><li>2021 有人把 CIUC unloading 寫成排水 unloading 的值，被判錯：不排水要先讀 w<sub>0</sub>。</li><li>2023 CU 寫 A<sub>f</sub> = −0.5（應為 −0.125），只拿 7/9。</li><li>OC 黏土不排水強度可以大於排水強度（負 Δu）；排水 unloading 永遠最低。</li></ul>
+    <p class="read">先讀：<a href="units/u06.html">單元 6 · 壓密、應力歷史與排水剪力</a>、<a href="units/u08.html">單元 8 · Ladd 三原則與 φ = 0 概念</a></p>
+  </article>
+</section>
+
+<section class="sec" id="partC" data-num="4" data-short="C 作業延伸" data-title="C 作業延伸題">
+  <div class="sec-head"><span class="sec-num">4</span><h2>C 作業延伸題</h2></div>
+  <p class="src">出處：期中考古 C-1…C-5（HW1–HW3，2026）；數字與作業繳交版相同</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>考古沒出過的作業題，會不會變成今年的新題？</p>
+  </div>
+  <p>2026 年的 Q17 就是 HW2 的 Lambe 11.4（C-4）改成黏土再出一次。下面五題是作業中考古沒考過（C-1 到 C-3），或考古只考過類似形式（C-4、C-5）的題目，附完整步驟。</p>
+
+  <!-- C-1 -->
+  <article class="prob" id="c1">
+    <div class="ph"><span class="pno">C-1</span><h3>HW1 Q1：SPT 鑽孔資料 → USCS、砂土與黏土參數</h3><span class="ptag hw">HW1</span></div>
+    <div class="bh">題目</div>
+    <div class="qen"><p>Consider the borehole data below. Assume that the ground water table is at the ground surface and that the saturated unit weight is 20 kN/m³. For each depth, determine the USCS soil classification symbols. For sands, estimate (N<sub>1</sub>)<sub>60</sub>, D<sub>r</sub>, and φ′. For clays, estimate LI, OCR, and s<sub>u</sub>. For silts, estimate all above.</p>
+      <p>Hint：φ′ ≈ √(15.4(N<sub>1</sub>)<sub>60</sub>) + 20°；s<sub>u</sub>/σ′<sub>v0</sub> = 0.23·OCR<sup>0.8</sup>；OCR from Soil Property Manual Fig. 3-18.</p></div>
+    <div class="tablewrap"><table class="data">
+      <tr><th>Sample</th><th class="num">Depth (m)</th><th class="num">N<sub>60</sub></th><th class="num">w (%)</th><th class="num">LL</th><th class="num">PI</th><th class="num">% fines</th></tr>
+      <tr><td>S-4</td><td class="num">7.2</td><td class="num">7</td><td class="num">40.3</td><td class="num">NP</td><td class="num">NP</td><td class="num">44</td></tr>
+      <tr><td>S-9</td><td class="num">14.8</td><td class="num">16</td><td class="num">26.6</td><td class="num">NP</td><td class="num">NP</td><td class="num">28</td></tr>
+      <tr><td>S-11</td><td class="num">17.8</td><td class="num">10</td><td class="num">34.2</td><td class="num">35.7</td><td class="num">11.8</td><td class="num">99</td></tr>
+      <tr><td>S-15</td><td class="num">23.8</td><td class="num">33</td><td class="num">22.4</td><td class="num">24.4</td><td class="num">2.8</td><td class="num">89</td></tr>
+    </table></div>
+    <div class="bh">答案</div>
+    <div class="ansbox"><div class="tablewrap"><table class="data">
+      <tr><th>Sample</th><th>USCS</th><th class="num">σ′<sub>v0</sub></th><th class="num">(N<sub>1</sub>)<sub>60</sub></th><th class="num">D<sub>r</sub> (%)</th><th class="num">φ′ (°)</th><th class="num">LI</th><th class="num">OCR</th><th class="num">s<sub>u</sub> (kPa)</th></tr>
+      <tr><td>S-4</td><td><b>SM</b></td><td class="num">73.4</td><td class="num">8.23</td><td class="num">37.0</td><td class="num">31.3</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+      <tr><td>S-9</td><td><b>SM</b></td><td class="num">150.8</td><td class="num">13.11</td><td class="num">46.8</td><td class="num">34.2</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+      <tr><td>S-11</td><td><b>CL</b></td><td class="num">181.4</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">0.87</td><td class="num">3.2</td><td class="num">107</td></tr>
+      <tr><td>S-15</td><td><b>ML</b></td><td class="num">242.5</td><td class="num">21.33</td><td class="num">59.6</td><td class="num">38.1</td><td class="num">0.29</td><td class="num">8.0</td><td class="num">294</td></tr>
+    </table></div></div>
+    <details class="derive"><summary>完整步驟</summary><div class="body sol">
+      <div class="stp"><div class="sh">① USCS 分類</div>
+        <p>S-4、S-9：細料 &lt; 50 % → 粗粒（砂）；細料 &gt; 12 % 且 NP → SM。S-11：細料 99 %、LL = 35.7 &lt; 50；A-line PI = 0.73(35.7 − 20) = 11.5 &lt; 11.8 → 在 A-line 上方，CL（貼著 A-line，寫 CL–ML 也可）。S-15：LL = 24.4、PI = 2.8 &lt; 4 且在 A-line（3.2）下方 → ML，兩組參數都算。</p></div>
+      <div class="stp"><div class="sh">② 砂土參數（S-4）<span class="zh">N 已是 N<sub>60</sub>，只做覆土修正</span></div>
+\[ \sigma'_{v0} = 10.19(7.2) = 73.37,\quad C_N = (101.3/73.37)^{0.5} = 1.175,\quad (N_1)_{60} = 8.23 \]
+\[ D_r = 100\sqrt{(N_1)_{60}/60} = 37.0\%,\qquad \phi' = \sqrt{15.4(8.23)} + 20^\circ = 31.3^\circ \]</div>
+      <div class="stp"><div class="sh">③ 黏土參數（S-11）</div>
+\[ PL = 35.7 - 11.8 = 23.9,\quad LI = \frac{34.2-23.9}{11.8} = 0.87 \]
+\[ \frac{N P_a}{\sigma'_{v0}} = \frac{10(101.3)}{181.4} = 5.58,\quad OCR \approx 0.58(5.58) = 3.2,\quad s_u = 0.23(3.24)^{0.8}(181.4) = 107\ \text{kPa} \]</div>
+      <p>注意：S-11 的 LI = 0.87 接近 1，依 <a href="#a6">A-6</a> 應接近 NC，但 SPT 估的 OCR ≈ 3.2；Fig. 3-18 本身離散 2–3 倍，作答可加一句「LI 顯示 OCR 約 1–2，與 SPT 估計不一致」。</p>
+    </div></details>
+    <p class="read">先讀：<a href="units/u01.html">單元 1 · 土壤組成與指數性質</a>、<a href="units/u02.html">單元 2 · 現地試驗：SPT 與 CPT</a></p>
+  </article>
+
+  <!-- C-2 -->
+  <article class="prob" id="c2">
+    <div class="ph"><span class="pno">C-2</span><h3>HW1 Q2：CPTu 判釋 Q<sub>tn</sub>、I<sub>c</sub> 與 φ′、s<sub>u</sub> 剖面</h3><span class="ptag hw">HW1</span></div>
+    <div class="bh">題目</div>
+    <div class="qen"><p>Consider the CPT data (0.1–5.0 m, every 0.05 m). Area ratio a = 0.7. GWT at the ground surface, γ<sub>sat</sub> = 20 kN/m³. (a) plot Q<sub>tn</sub> versus depth, (b) determine sand-like／clay-like depths by I<sub>c</sub> (I<sub>c</sub> &gt; 2.6 clay-like), (c) estimate φ′ for sand-like layers, (d) estimate s<sub>u</sub> for clay-like layers. Remember to correct q<sub>c</sub> into q<sub>t</sub>.</p>
+      <p>Hint：φ′ = 17.6° + 11.0 log Q<sub>tn</sub>；s<sub>u</sub> = (q<sub>t</sub> − σ<sub>v0</sub>)/16；I<sub>c</sub> = √((3.47 − log Q<sub>tn</sub>)² + (log F<sub>r</sub> + 1.22)²)；Q<sub>tn</sub> = [(q<sub>t</sub> − σ<sub>v0</sub>)/P<sub>a</sub>](P<sub>a</sub>/σ′<sub>v0</sub>)<sup>n</sup>；n = 0.381I<sub>c</sub> + 0.05(σ′<sub>v0</sub>/P<sub>a</sub>) − 0.15 ≤ 1</p></div>
+    <div class="bh">單一深度的作法（z = 2.00 m：q<sub>c</sub> = 1081.6、f<sub>s</sub> = 60.71、u<sub>2</sub> = 550.0 kPa）</div>
+    <div class="ansbox"><p>q<sub>t</sub> = 1081.6 + 0.3 × 550 = <b>1246.6</b>；σ<sub>v0</sub> = 40.0、σ′<sub>v0</sub> = 20.4；F<sub>r</sub> = 60.71/1206.6 = <b>5.03 %</b></p>
+      <p>迭代 n：1.000 → 0.837 → 0.866 → 0.861 → 0.862；收斂 Q<sub>tn</sub> = <b>47.4</b>、I<sub>c</sub> = <b>2.63</b> &gt; 2.6 → clay-like → s<sub>u</sub> = 1206.6/16 = <b>75.4 kPa</b></p>
+      <p>Sand-like 例（z = 0.50 m）：q<sub>t</sub> = 2493.6、F<sub>r</sub> = 2.22 %，n = 0.622、Q<sub>tn</sub> = 157.3、I<sub>c</sub> = 2.02 → φ′ = 17.6 + 11 log 157.3 = <b>41.8°</b></p></div>
+    <div class="tablewrap"><table class="data">
+      <tr><th>深度 (m)</th><th>行為</th><th class="num">平均 I<sub>c</sub></th><th>φ′ (°)</th><th>s<sub>u</sub> (kPa)</th></tr>
+      <tr><td>0.10–1.70</td><td>sand-like</td><td class="num">2.27</td><td>36.3–42.9（平均 40.3）</td><td>—</td></tr>
+      <tr><td>1.75–3.40</td><td>clay-like</td><td class="num">2.65</td><td>—</td><td>75–124（平均 90）</td></tr>
+      <tr><td>3.45–3.60</td><td>sand-like</td><td class="num">2.59</td><td>36.4</td><td>—</td></tr>
+      <tr><td>3.65–3.70</td><td>clay-like</td><td class="num">2.61</td><td>—</td><td>135</td></tr>
+      <tr><td>3.75–4.95</td><td>sand-like</td><td class="num">2.56</td><td>36.1–37.1</td><td>—</td></tr>
+      <tr><td>5.00</td><td>clay-like</td><td class="num">2.61</td><td>—</td><td>155</td></tr>
+    </table></div>
+    <p class="tip"><b>要點：</b>Q<sub>tn</sub> 要 n、n 要 I<sub>c</sub>、I<sub>c</sub> 又要 Q<sub>tn</sub>，每個深度都要迭代。考試若出 CPT 計算，最可能只算單一深度。表層 1 m 的 Q<sub>tn</sub> 高達 200 是 σ′<sub>v0</sub> 太小造成的正規化效應，參數不可靠；大部分深度 I<sub>c</sub> 貼近 2.6，屬過渡性粉土。</p>
+    <p class="read">先讀：<a href="units/u02.html">單元 2 · 現地試驗：SPT 與 CPT</a></p>
+  </article>
+
+  <!-- C-3 -->
+  <article class="prob" id="c3">
+    <div class="ph"><span class="pno">C-3</span><h3>HW3 Lambe 17.6：層狀土壤穩態滲流與 seepage force</h3><span class="ptag hw">HW3</span></div>
+    <div class="bh">題目</div>
+    <div class="qen"><p>In the profile shown in Fig. P17.6, steady vertical seepage is occurring. Make a scaled plot of elevation versus pressure head, pore pressure, seepage velocity, and vertical effective stress. Determine the seepage force on a 0.3 m cube whose center is at elevation −4.5 m. G for all soils = 2.75.</p>
+      <p><span class="zh-d">剖面：水面在地表上方，總水頭 +1.2 m；Soil A（k = 1 cm/s、γ<sub>t</sub> = 19.64）由 +1.2 到 −3.0 m；Soil B（k = 0.5 cm/s、γ<sub>t</sub> = 18.85）到 −7.5 m；B 底部 piezometer 水位 −3.6 m。</span></p></div>
+    <div class="bh">答案</div>
+    <div class="ansbox"><p>Δh<sub>A</sub> = <b>1.527 m</b>、Δh<sub>B</sub> = <b>3.273 m</b>；i<sub>A</sub> = 0.3636、i<sub>B</sub> = 0.7273；v = 0.3636 cm/s</p>
+      <p>界面（−3.0 m）：u = 26.22、σ′<sub>v</sub> = <b>56.27</b> kPa；底部（−7.5 m）：u = 38.26、σ′<sub>v</sub> = <b>129.05</b> kPa</p>
+      <p>Seepage velocity：A <b>0.851</b>、B <b>0.768</b> cm/s；Seepage force（局部梯度，物理上正確）J = i<sub>B</sub>γ<sub>w</sub>V = <b>0.193 kN</b> 向下。2023 解答用地表到 −4.5 m 的平均梯度 i = (1.2 + 1.418)/5.7 = 0.4593，得 0.12 kN；作業繳交版兩種都列並以 0.12 為準，考試建議寫 0.193 並附一句說明（立方體整個在 Soil B，應用 B 層梯度）。</p></div>
+    <details class="derive"><summary>完整步驟</summary><div class="body sol">
+      <div class="stp"><div class="sh">① 各層水頭損失<span class="zh">串聯流量相同</span></div>
+\[ k_A\frac{\Delta h_A}{4.2} = k_B\frac{\Delta h_B}{4.5},\quad \Delta h_A + \Delta h_B = 1.2-(-3.6) = 4.8 \Rightarrow \Delta h_A = 1.527,\ \Delta h_B = 3.273 \]
+        <p>也可以用阻抗 H/k 分配：A 層 4.2、B 層 9.0，B 承擔 9/13.2 = 68 %。</p></div>
+      <div class="stp"><div class="sh">② 界面與底部的 u、σ′<sub>v</sub></div>
+\[ \begin{aligned} h_{-3.0} &amp;= 1.2 - 1.527 = -0.327,\quad u = 9.81\,(-0.327+3.0) = 26.22,\quad \sigma_v = 19.64(4.2) = 82.49,\quad \sigma'_v = 56.27 \\ u_{-7.5} &amp;= 9.81\,(-3.6+7.5) = 38.26,\quad \sigma_v = 82.49 + 18.85(4.5) = 167.31,\quad \sigma'_v = 129.05 \end{aligned} \]</div>
+      <div class="stp"><div class="sh">③ 孔隙率與 seepage velocity</div>
+\[ e = \frac{G\gamma_w - \gamma_t}{\gamma_t-\gamma_w}:\ e_A = 0.746,\ n_A = 0.427;\ e_B = 0.899,\ n_B = 0.473;\qquad v_s = \frac{v}{n} = 0.851,\ 0.768\ \text{cm/s} \]</div>
+      <div class="stp"><div class="sh">④ Seepage force（立方體全在 Soil B）</div>
+\[ J = i_B\gamma_w V = 0.7273(9.81)(0.027) = 0.193\ \text{kN}\ (\downarrow) \]
+        <p>檢核：上下表面 u = 29.83、30.63，淨上推 0.0722 kN；靜水浮力 0.2649 kN，差 0.193 kN ✓。向下滲流使 σ′<sub>v</sub> 增加：底部比靜水壓時大 γ<sub>w</sub>Δh = 47.1 kPa。</p></div>
+    </div></details>
+    <p class="read">先讀：<a href="units/u05.html">單元 5 · 有效應力、毛細與滲流</a></p>
+  </article>
+
+  <!-- C-4 -->
+  <article class="prob" id="c4">
+    <div class="ph"><span class="pno">C-4</span><h3>HW2 Lambe 11.4：Δσ′<sub>1</sub> = 4Δσ′<sub>3</sub> 的應力路徑與破壞</h3><span class="ptag hw">HW2</span><span class="ptag y26">2026 Q17</span></div>
+    <div class="bh">題目</div>
+    <div class="qen"><p>A specimen of sand has φ′ = 30° and c′ = 0. The initial effective stresses are σ′<sub>1</sub> = σ′<sub>3</sub> = 138 kPa. The sample is sheared such that σ′<sub>1</sub> increases at a rate four times the rate of increase of σ′<sub>3</sub>. Determine the stresses at failure.</p></div>
+    <div class="bh">答案</div>
+    <div class="ansbox"><p>K<sub>p</sub> = tan²60° = 3；138 + 4x = 3(138 + x) → x = 276 → <b>σ′<sub>3f</sub> = 414 kPa、σ′<sub>1f</sub> = 1242 kPa</b></p>
+      <p>p′–q 驗算：ESP 斜率 Δq/Δp′ = 1.5x/2.5x = 3/5；0.6(p′ − 138) = 0.5p′ → (p′<sub>f</sub>, q<sub>f</sub>) = (828, 414) ✓</p></div>
+    <p class="tip"><b>一般式：</b>Δσ′<sub>1</sub> = kΔσ′<sub>3</sub> 時 ESP 斜率 = (k − 1)/(k + 1)：k = 3 → 1/2、k = 4 → 3/5、k = 5 → 2/3。c′ = 0、φ′ = 30° 時 tan α = 1/2，所以 k ≤ K<sub>p</sub> = 3 的路徑從等向狀態出發永遠碰不到 K<sub>f</sub>（2026 Q17(c)）。</p>
+    <p class="read">先讀：<a href="units/u03.html">單元 3 · 應力狀態、K0 與應力路徑</a>；2026 版本見 <a href="#m2026-q17">Q17</a></p>
+  </article>
+
+  <!-- C-5 -->
+  <article class="prob" id="c5">
+    <div class="ph"><span class="pno">C-5</span><h3>HW2 Q3：Bolton 摩擦角隨圍壓的變化</h3><span class="ptag hw">HW2</span></div>
+    <div class="bh">題目</div>
+    <div class="qen"><p>Consider a quartz sand (φ′<sub>cv</sub> ≈ 33°) with e<sub>min</sub> = 0.30, e<sub>max</sub> = 0.80, and e = 0.50. Use Bolton’s equation to estimate φ′ at different confining stresses (σ′<sub>3</sub> = 1, 10, 100, 1000, 10000 kPa) in a triaxial compression test.</p></div>
+    <div class="bh">答案（D<sub>r</sub> = (0.80 − 0.50)/(0.80 − 0.30) = 0.60）</div>
+    <div class="tablewrap"><table class="data">
+      <tr><th class="num">σ′<sub>3</sub> (kPa)</th><th class="num">迭代次數</th><th class="num">p′<sub>f</sub></th><th class="num">I<sub>RD</sub></th><th class="num">φ′<sub>d</sub> (°)</th><th class="num">φ′ (°)</th></tr>
+      <tr><td class="num">1</td><td class="num">4</td><td class="num">2.73</td><td class="num">4.405</td><td class="num">13.21</td><td class="num"><b>46.21</b></td></tr>
+      <tr><td class="num">10</td><td class="num">4</td><td class="num">23.74</td><td class="num">3.107</td><td class="num">9.32</td><td class="num"><b>42.32</b></td></tr>
+      <tr><td class="num">100</td><td class="num">4</td><td class="num">209.34</td><td class="num">1.801</td><td class="num">5.40</td><td class="num"><b>38.40</b></td></tr>
+      <tr><td class="num">1000</td><td class="num">3</td><td class="num">1868.8</td><td class="num">0.488</td><td class="num">1.46</td><td class="num"><b>34.46</b></td></tr>
+      <tr><td class="num">10000</td><td class="num">1</td><td class="num">17974</td><td class="num">−0.870</td><td class="num">0.00</td><td class="num"><b>33.00</b></td></tr>
+    </table></div>
+    <p class="tip"><b>要點：</b>每個圍壓都從 φ′ = φ′<sub>cv</sub> 起算，迭代到差 &lt; 0.01°；I<sub>RD</sub> &lt; 0 取 φ′<sub>d</sub> = 0。σ′<sub>3</sub> = 1 kPa 的 I<sub>RD</sub> ≈ 4.4 超過 Bolton 建議上限 4，若取上限則 φ′ = 45°。圍壓每增加 10 倍，φ′<sub>d</sub> 約少 3 × 0.6 × 2.3 ≈ 4°：這是 <a href="#a12">A-12</a>「φ′ 隨 σ′ 下降」的定量版本。φ′<sub>d</sub> = 0 的圍壓：p′<sub>f</sub> = 1.013·e<sup>10 − 1/D<sub>r</sub></sup> ≈ 4200 kPa。</p>
+    <p class="read">先讀：<a href="units/u04.html">單元 4 · 砂土強度：摩擦、鎖合與剪脹</a></p>
+  </article>
+</section>
+
+<section class="sec" id="m2026" data-num="5" data-short="115 期中考" data-title="115 期中考 2026">
+  <div class="sec-head"><span class="sec-num">5</span><h2>115 期中考 2026</h2></div>
+  <p class="src">出處：2026 115Midterm（作答並批改過的考卷，卷面 99/110）；Part A Q&amp;A 50 分、Part B Calculations 60 分；考卷指定 γ<sub>w</sub> = 10 kN/m³</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>今年和歷屆比，到底改了什麼？被扣的 11 分扣在哪裡？</p>
+  </div>
+
+  <div class="tablewrap"><table class="data">
+    <tr><th>題號</th><th class="num">配分</th><th>對應題型</th><th>和歷屆相比</th></tr>
+    <tr><td><a href="#m2026-qa">Q1</a></td><td class="num">4</td><td><a href="#a1">A-1</a></td><td>先問 clay 再問 sand，順序相反</td></tr>
+    <tr><td><a href="#m2026-qa">Q2</a></td><td class="num">4</td><td><a href="#a6">A-6</a></td><td>只問 K<sub>0</sub> 與 strength</td></tr>
+    <tr class="hl"><td><a href="#m2026-qa">Q3</a></td><td class="num">5</td><td>新（近 <a href="#a2">A-2</a>）</td><td>第一次考黏土礦物</td></tr>
+    <tr><td><a href="#m2026-qa">Q4</a></td><td class="num">2</td><td><a href="#a9">A-9</a></td><td>改成 Yes／No</td></tr>
+    <tr><td><a href="#m2026-qa">Q5</a></td><td class="num">3</td><td><a href="#b1">B-1</a></td><td>z = 12、E<sub>r</sub> = 75 %、N = 16，移到 Part A 只填答案</td></tr>
+    <tr class="hl"><td><a href="#m2026-qa">Q6</a></td><td class="num">2</td><td>新（近 <a href="#a10">A-10</a>、<a href="#b2">B-2</a>）</td><td>CPT 淨錐尖阻抗扣什麼</td></tr>
+    <tr><td><a href="#m2026-qa">Q7</a></td><td class="num">6</td><td><a href="#a12">A-12</a></td><td>多問「峰後軟化因為什麼減少」</td></tr>
+    <tr><td><a href="#m2026-qa">Q8</a></td><td class="num">3</td><td><a href="#b3">B-3</a></td><td>OCR 改成 9，只求 K<sub>0</sub></td></tr>
+    <tr><td><a href="#m2026-qa">Q9</a></td><td class="num">6</td><td><a href="#a15">A-15</a></td><td>沒有改</td></tr>
+    <tr class="hl"><td><a href="#m2026-qa">Q10</a></td><td class="num">5</td><td>新</td><td>取樣擾動 → 選 CU 或 UU</td></tr>
+    <tr><td><a href="#m2026-qa">Q11</a></td><td class="num">4</td><td><a href="#a14">A-14</a></td><td>簡答改成選擇（正負、有無峰值）</td></tr>
+    <tr class="hl"><td><a href="#m2026-qa">Q12</a></td><td class="num">6</td><td>新（數值用在 <a href="#b9">B-9</a>）</td><td>直接問 B、A、A<sub>f</sub> 典型值</td></tr>
+    <tr><td><a href="#m2026-q13">Q13</a></td><td class="num">6</td><td><a href="#b6">B-6</a></td><td>D<sub>r</sub> 由 e 先算、σ′<sub>3</sub> = 200、給表格</td></tr>
+    <tr><td><a href="#m2026-q14">Q14</a></td><td class="num">10</td><td><a href="#b5">B-5</a></td><td>給數據表，依 D<sub>r</sub> 內插</td></tr>
+    <tr><td><a href="#m2026-q15">Q15</a></td><td class="num">8</td><td><a href="#b7">B-7</a></td><td>不讀圖，直接給 h、S</td></tr>
+    <tr><td><a href="#m2026-q16">Q16</a></td><td class="num">14</td><td><a href="#b9">B-9</a></td><td>18 m、A = 1/3 直接給、UU 圍壓 90，畫四個狀態</td></tr>
+    <tr><td><a href="#m2026-q17">Q17</a></td><td class="num">10</td><td><a href="#c4">C-4</a>＋<a href="#b11">B-11</a></td><td>Δσ′<sub>v</sub> = 5Δs；(c) 3Δs 與 K<sub>f</sub> 平行</td></tr>
+    <tr><td><a href="#m2026-q18">Q18</a></td><td class="num">12</td><td><a href="#b10">B-10</a>＋<a href="#b11">B-11</a></td><td>NC 600、反求 σ′<sub>c</sub>、OC 250</td></tr>
+  </table></div>
+
+  <h3 id="m2026-qa">Part A — Q&amp;A（50 分）</h3>
+  <div class="tablewrap"><table class="data">
+    <tr><th>題</th><th>題目重點</th><th>答案</th><th>卷面批改</th></tr>
+    <tr><td>Q1</td><td>(a) most important index property for clay (b) for sand</td><td><b>LI；D<sub>r</sub></b></td><td>✓</td></tr>
+    <tr><td>Q2</td><td>Clays with a higher LI tend to have (a) a ____ K<sub>0</sub> (b) a ____ strength</td><td><b>lower；lower</b></td><td>✓</td></tr>
+    <tr><td>Q3</td><td>(a) Which mineral has higher LL and greater swelling (kaolinite / montmorillonite)? (b) Why is montmorillonite-rich soil more plastic?</td><td><b>montmorillonite</b>；2:1 layers held only by weak van der Waals forces, water enters between layers; much larger specific surface adsorbs far more double-layer water → higher LL and PI</td><td>卷面只寫「凡得瓦力」仍滿分</td></tr>
+    <tr><td>Q4</td><td>For clay, does a larger N<sub>60</sub> necessarily imply a larger OCR?</td><td><b>No</b></td><td>✓</td></tr>
+    <tr><td>Q5</td><td>SPT N = 16, z = 12 m, E<sub>r</sub> = 75 %, γ<sub>sat</sub> = 20</td><td><b>36.82°</b>（N<sub>60</sub> = 20、σ′<sub>v0</sub> = 120、(N<sub>1</sub>)<sub>60</sub> = 18.38）</td><td>✓</td></tr>
+    <tr class="hl"><td>Q6</td><td>To estimate s<sub>u</sub>, subtract ____ from q<sub>t</sub> (σ<sub>v0</sub> / σ′<sub>v0</sub>)</td><td><b>σ<sub>v0</sub></b>；s<sub>u</sub> = (q<sub>t</sub> − σ<sub>v0</sub>)/N<sub>kt</sub>，N<sub>kt</sub> ≈ 10–20</td><td>寫 σ′<sub>v0</sub> ✗ −2</td></tr>
+    <tr class="hl"><td>Q7</td><td>Higher confining stress: (a) dilation angle (b) critical-state angle (c) dense sand softens after peak mainly because of decreasing ____</td><td><b>lower；the same；interlocking</b></td><td>(c) 寫 particle crushing ✗ −2</td></tr>
+    <tr><td>Q8</td><td>K<sub>0</sub> for φ′ = 30°, OCR = 9</td><td><b>1.5</b></td><td>✓</td></tr>
+    <tr><td>Q9</td><td>Stress states：embankment ×3、vertical cut、drilled shaft</td><td><b>compression、DSS、extension；compression；DSS</b></td><td>✓</td></tr>
+    <tr><td>Q10</td><td>(a) Disturbance substantial (b) negligible：CU or UU? (c) explain</td><td><b>CU；UU</b>；disturbance destroys the specimen’s effective stress, so it must be reconsolidated (CU, Recompression／SHANSEP); a nearly perfect sample keeps σ′<sub>ps</sub> at the same w, so UU measures s<sub>u</sub> directly</td><td>✓</td></tr>
+    <tr class="hl"><td>Q11</td><td>Heavily OC clay, undrained TC: (a) excess pore pressure sign (b) pronounced peak?</td><td><b>negative；No</b>（strain hardening）</td><td>(b) 寫 Yes ✗ −2</td></tr>
+    <tr class="hl"><td>Q12</td><td>Saturated NC clay：(a) B (b) initial A (c) A<sub>f</sub></td><td><b>B ≈ 1；A ≈ 1/3；A<sub>f</sub> ≈ 1</b></td><td>只寫定義式 ✗ −3</td></tr>
+  </table></div>
+  <div class="grid2">
+    <div class="callout pitfall"><div class="ct">Q12 為什麼是 1、1/3、1</div>
+      <p>B = 1/[1 + n(C<sub>w</sub>/C<sub>c3</sub>)]，飽和黏土 C<sub>w</sub> ≪ C<sub>c3</sub>，B ≈ 0.998–0.9998。剪切初期骨架近似彈性等向，A = 1/3（就是 B-9 取樣用的值）。破壞時 NC 黏土剪縮，A<sub>f</sub> ≈ 0.5–1，課堂與考古一律取 1。題目問 approximate values，要寫數字，不是定義式。</p>
+    </div>
+    <div class="callout pitfall"><div class="ct">Q6、Q7、Q11 的陷阱</div>
+      <p>Q6：Q<sub>tn</sub> 的分子扣總應力、正規化才用有效應力，淨錐尖阻抗扣 σ<sub>v0</sub>。Q7(c)：particle crushing 是高圍壓壓低 φ′ 的原因，峰後軟化是 interlocking 減少。Q11(b)：明顯峰值是排水剪的行為，不排水的重度 OC 黏土 strain hardening。</p>
+    </div>
+  </div>
+
+  <h3>Part B — Calculations（60 分）</h3>
+
+  <!-- Q13 -->
+  <article class="prob" id="m2026-q13">
+    <div class="ph"><span class="pno">Q13</span><h3>Bolton 迭代（6 分）</h3><span class="ptag">B-6</span></div>
+    <div class="qen"><p>A quartz sand has e<sub>min</sub> = 0.40, e<sub>max</sub> = 0.90, and e<sub>0</sub> = 0.58. It is tested in drained triaxial compression at a constant σ′<sub>3</sub> = 200 kPa. Take φ′<sub>cv</sub> = 33° and c′ = 0. (a) Calculate D<sub>r</sub>. (b) Starting from φ′ = 33°, perform two iterations to estimate φ′<sub>d</sub> and peak φ′. φ′<sub>d</sub> = max{0, 3[D<sub>r</sub>(10 − ln(100p′<sub>f</sub>/P<sub>a</sub>)) − 1]}</p></div>
+    <div class="ansbox"><p>(a) D<sub>r</sub> = (0.90 − 0.58)/(0.90 − 0.40) = <b>0.64</b></p>
+      <div class="tablewrap"><table class="data">
+        <tr><th>Iteration</th><th class="num">Input φ′</th><th class="num">σ′<sub>1f</sub></th><th class="num">p′<sub>f</sub></th><th class="num">φ′<sub>d</sub></th><th class="num">Updated φ′</th></tr>
+        <tr><td>1</td><td class="num">33°</td><td class="num">678.42</td><td class="num">359.47</td><td class="num">4.93°</td><td class="num"><b>37.93°</b></td></tr>
+        <tr><td>2</td><td class="num">37.93°</td><td class="num">838.15</td><td class="num">412.72</td><td class="num">4.66°</td><td class="num"><b>37.66°</b></td></tr>
+      </table></div></div>
+    <details class="derive"><summary>完整詳解</summary><div class="body sol">
+\[ \begin{aligned} \text{iter 1}:&amp;\ K_p = \tan^2 61.5^\circ = 3.3921,\ \sigma'_{1f} = 678.42,\ p'_f = \frac{678.42+400}{3} = 359.47 \\ &amp;\ I_{RD} = 0.64\,(10-\ln 354.86)-1 = 1.6421 \Rightarrow \phi'_d = 4.93^\circ,\ \phi' = 37.93^\circ \\ \text{iter 2}:&amp;\ K_p = \tan^2 63.965^\circ = 4.1907,\ \sigma'_{1f} = 838.15,\ p'_f = 412.72 \\ &amp;\ I_{RD} = 0.64\,(10-\ln 407.42)-1 = 1.5537 \Rightarrow \phi'_d = 4.66^\circ,\ \phi' = 37.66^\circ \end{aligned} \]
+      <p>再迭代一次 37.68°，已收斂。圍壓加倍，所以剪脹分量比 B-6（6.7°）小。卷面全對 +6。</p>
+    </div></details>
+  </article>
+
+  <!-- Q14 -->
+  <article class="prob" id="m2026-q14">
+    <div class="ph"><span class="pno">Q14</span><h3>三個砂試體：φ<sub>cv</sub>、φ<sub>d</sub> 與依 D<sub>r</sub> 內插（10 分）</h3><span class="ptag">B-5</span></div>
+    <div class="qen"><p>Two specimens of the same clean sand are tested in drained TC at constant σ′<sub>3</sub> = 150 kPa (c′ = 0). Specimen A: e<sub>0</sub> = 0.55, peak σ′<sub>1</sub> − σ′<sub>3</sub> = 600, critical-state 360 kPa. Specimen B: e<sub>0</sub> = 0.85, peak 360, critical-state 360 kPa. e<sub>min</sub> = 0.50, e<sub>max</sub> = 0.90. A third specimen C has e<sub>0</sub> = 0.65. (a) φ′<sub>cv</sub> (b) A’s peak φ′ and φ′<sub>d</sub> (c) D<sub>r</sub> for A, B, C (d) assume peak φ′ linear in D<sub>r</sub>: estimate φ′<sub>peak</sub> and σ′<sub>1</sub> at peak for C.</p></div>
+    <div class="ansbox"><p>(a) σ′<sub>1</sub> = 510、R = 3.4 → sin φ′<sub>cv</sub> = 2.4/4.4 → <b>φ′<sub>cv</sub> = 33.06°</b></p>
+      <p>(b) σ′<sub>1</sub> = 750、R = 5 → sin φ′ = 4/6 → <b>φ′<sub>peak,A</sub> = 41.81°</b>、<b>φ′<sub>d,A</sub> = 8.75°</b></p>
+      <p>(c) D<sub>r</sub> = (0.90 − e<sub>0</sub>)/0.40：A <b>0.875</b>、B <b>0.125</b>、C <b>0.625</b></p>
+      <p>(d) φ′<sub>C</sub> = 33.06 + (0.625 − 0.125)/(0.875 − 0.125) × 8.75 = <b>38.89°</b>；σ′<sub>1</sub> = 150 tan²(64.45°) = <b>656.1 kPa</b></p></div>
+    <p class="tip">B 的峰值等於臨界值（鬆砂沒有峰值），所以 φ′<sub>peak,B</sub> = φ′<sub>cv</sub>。試體 C 的 critical-state σ′<sub>1</sub> 也是 510：殘餘強度與密度無關。卷面全對 +10。</p>
+  </article>
+
+  <!-- Q15 -->
+  <article class="prob" id="m2026-q15">
+    <div class="ph"><span class="pno">Q15</span><h3>毛細區土柱（8 分）</h3><span class="ptag">B-7</span></div>
+    <div class="qen"><p>A soil column is 2.4 m high, with its base at the water table. γ = 19 kN/m³. Point P is 1.2 m above the water table, within the capillary zone under hydrostatic conditions; S = 60 % at P; a<sub>w</sub> ≈ S. (a) u<sub>w</sub> at P (b) u* at P (c) σ′<sub>v</sub> at P.</p></div>
+    <div class="ansbox"><p>(a) u<sub>w</sub> = −1.2 × 10 = <b>−12 kPa</b>　(b) u* = 0.6 × (−12) = <b>−7.2 kPa</b>　(c) σ<sub>v</sub> = 19 × (2.4 − 1.2) = 22.8 → σ′<sub>v</sub> = 22.8 + 7.2 = <b>30.0 kPa</b></p></div>
+    <ul class="pitfalls"><li>卷面 (c) 寫 1.2 × (19 − 10) = 10.8 → 18 kPa，被扣 2 分：P 以上的土在毛細區、不是浸水，σ<sub>v</sub> 用濕單位重；負水壓已經在 u* 裡。</li></ul>
+  </article>
+
+  <!-- Q16 -->
+  <article class="prob" id="m2026-q16">
+    <div class="ph"><span class="pno">Q16</span><h3>NC 黏土完美取樣、cavitation 與 UU（14 分）</h3><span class="ptag">B-9</span></div>
+    <div class="qen"><p>A saturated NC clay is at a depth of 18 m. Water table at ground level, γ<sub>sat</sub> = 20, K<sub>0</sub> = 0.50, c′ = 0, φ′ = 30°, B = 1. Perfect sampling: proportional reduction of in-situ total stresses to zero without drainage, A = 1/3. Then an isotropic cell pressure of 90 kPa without drainage, followed by axial compression to failure at constant cell pressure, A<sub>f</sub> = 1. (a) σ′<sub>v0</sub>, σ′<sub>h0</sub>, residual u after sampling (show calculations; answers alone receive no credit) (b) u and σ′ after cell pressure (c) u<sub>f</sub> and s<sub>u</sub> (d) draw TSP／ESP through the four states with coordinates.</p></div>
+    <div class="ansbox"><div class="tablewrap"><table class="data">
+      <tr><th>狀態</th><th>TSP (p, q)</th><th>ESP (p′, q)</th><th class="num">u</th></tr>
+      <tr><td>① 現地</td><td>(315, 45)</td><td>(135, 45)</td><td class="num">180</td></tr>
+      <tr><td>② 取樣後</td><td>(0, 0)</td><td>(101.3, 0)（不考慮 cavitation 為 (120, 0)）</td><td class="num">−101.3</td></tr>
+      <tr><td>③ 加圍壓 90</td><td>(90, 0)</td><td>(101.3, 0)</td><td class="num">−11.3</td></tr>
+      <tr><td>④ 破壞</td><td>(123.77, 33.77)</td><td>(67.53, 33.77)</td><td class="num">56.23</td></tr>
+    </table></div><p><b>s<sub>u</sub> = 33.77 kPa、u<sub>f</sub> = 56.23 kPa</b></p></div>
+    <details class="derive"><summary>完整詳解</summary><div class="body sol">
+      <div class="stp"><div class="sh">(a) 現地與取樣後</div>
+\[ \begin{aligned} \sigma_{v0} &amp;= 360,\ u_0 = 180,\ \sigma'_{v0} = 180,\ \sigma'_{h0} = 90,\ \sigma_{h0} = 270 \\ \Delta u &amp;= -270 + \tfrac13(-360+270) = -300,\quad u_r = 180 - 300 = -120\ \text{kPa} \end{aligned} \]
+        <p>−120 &lt; −101.3 → cavitation：u<sub>r</sub> = −101.3、σ′<sub>1</sub> = σ′<sub>3</sub> = 101.3 kPa。</p></div>
+      <div class="stp"><div class="sh">(b) 不排水加圍壓 90</div>
+\[ u = -101.3 + 90 = -11.3,\qquad \sigma'_1 = \sigma'_3 = 90 - (-11.3) = 101.3 \]</div>
+      <div class="stp"><div class="sh">(c) UU 剪切<span class="zh">ESP 斜率 −1</span></div>
+\[ q_f = 0.5\,(101.3 - q_f) \Rightarrow s_u = 33.77,\ p'_f = 67.53;\quad u_f = -11.3 + 2(33.77) = 56.23\ (= 123.77 - 67.53) \]</div>
+      <p>若不考慮 cavitation：σ′<sub>ps</sub> = 120 → s<sub>u</sub> = 40、u<sub>f</sub> = 50。2022 以後都要判斷 cavitation，採 33.77。</p>
+    </div></details>
+    <ul class="pitfalls"><li>卷面的 TSP 剪切段從 (101.3, 0) 出發，得 u<sub>f</sub> = 67.54；依題目圍壓 90，TSP 應從 (90, 0) 出發，u<sub>f</sub> = 56.23（由總分反推這題沒被扣分，自己作答仍以 56.23 為準）。</li></ul>
+  </article>
+
+  <!-- Q17 -->
+  <article class="prob" id="m2026-q17">
+    <div class="ph"><span class="pno">Q17</span><h3>Δσ′<sub>v</sub> = 5Δs、Δσ′<sub>h</sub> = Δs 的排水應力路徑（10 分）</h3><span class="ptag">C-4＋B-11</span></div>
+    <div class="qen"><p>A saturated NC clay specimen is isotropically consolidated to σ′<sub>v0</sub> = σ′<sub>h0</sub> = 100 kPa; c′ = 0, φ′ = 30°. Drained, axisymmetric loading Δσ′<sub>v</sub> = 5Δs, Δσ′<sub>h</sub> = Δs. (a) Δs at failure and σ′<sub>v</sub>, σ′<sub>h</sub> (b) plot ESP and K<sub>f</sub> in p′–q space with coordinates (c) a second specimen follows Δσ′<sub>v</sub> = 3Δs, Δσ′<sub>h</sub> = Δs. Will it reach the envelope at any finite Δs ≥ 0?</p></div>
+    <div class="ansbox"><p>(a) 100 + 5Δs = 3(100 + Δs) → <b>Δs = 100</b>、<b>σ′<sub>v</sub> = 600、σ′<sub>h</sub> = 200 kPa</b></p>
+      <p>(b) ESP 斜率 Δq/Δp′ = 2Δs/3Δs = 2/3，由 <b>(100, 0)</b> 到 <b>(400, 200)</b>；K<sub>f</sub>：q = 0.5p′</p>
+      <p>(c) <b>No.</b> ESP：q = 0.5(p′ − 100)，和 K<sub>f</sub> q = 0.5p′ 平行，永遠在下方 50 kPa；σ′<sub>v</sub>/σ′<sub>h</sub> = (100 + 3Δs)/(100 + Δs) &lt; 3，只在 Δs → ∞ 時趨近 K<sub>p</sub> = 3。</p></div>
+    <figure class="diagram">
+      <svg viewBox="0 0 560 280" width="560" role="img" aria-label="兩條排水應力路徑：斜率 2/3 會破壞，斜率 1/2 與 Kf 平行">
+        <g class="s-ink" fill="none" stroke-width="1.3"><line x1="50" y1="10" x2="50" y2="250"/><line x1="50" y1="250" x2="535" y2="250"/></g>
+        <line x1="50" y1="250" x2="510" y2="20" class="s-gray" stroke-width="1.6"/>
+        <line x1="150" y1="250" x2="450" y2="50" class="s-blue" stroke-width="2.2"/>
+        <line x1="150" y1="250" x2="500" y2="75" class="s-red" stroke-width="2.2"/>
+        <line x1="480" y1="35" x2="480" y2="85" class="s-gray" stroke-width="1" stroke-dasharray="3 3"/>
+        <g class="f-ink"><circle cx="150" cy="250" r="3.5"/><circle cx="450" cy="50" r="3.5"/></g>
+        <text x="442" y="40" class="txt" text-anchor="end">(400, 200)</text>
+        <text x="486" y="64" class="txt-muted">50</text>
+        <text x="516" y="24" class="txt-muted">Kf</text>
+        <g class="txt-muted" text-anchor="middle"><text x="150" y="266">100</text><text x="250" y="266">200</text><text x="350" y="266">300</text><text x="450" y="266">400</text></g>
+        <g class="txt-muted" text-anchor="end"><text x="44" y="154">100</text><text x="44" y="54">200</text></g>
+        <text x="535" y="242" class="txt" text-anchor="end">p′</text>
+        <text x="58" y="20" class="txt">q</text>
+        <line x1="70" y1="34" x2="100" y2="34" class="s-blue" stroke-width="2.2"/><text x="106" y="38" class="txt">Δσ′v = 5Δs：斜率 2/3，破壞</text>
+        <line x1="70" y1="56" x2="100" y2="56" class="s-red" stroke-width="2.2"/><text x="106" y="60" class="txt">Δσ′v = 3Δs：斜率 1/2，與 Kf 平行</text>
+      </svg>
+      <figcaption>K<sub>f</sub>：q = 0.5p′（tan α = sin 30°）。兩條路徑都從等向 (100, 0) 出發；Δσ′<sub>1</sub> = kΔσ′<sub>3</sub> 的斜率是 (k − 1)/(k + 1)，k = 3 時剛好等於 tan α，垂直距離固定 50 kPa。</figcaption>
+    </figure>
+    <p class="tip">改用 Cambridge p′–q 結論一樣：M = 1.2，(a) 路徑斜率 12/7、破壞點 (333.3, 400)，(c) 路徑斜率 1.2 = M。破壞條件本質上就是 σ′<sub>1</sub>/σ′<sub>3</sub> = 3，和座標系無關。卷面全對 +10。</p>
+  </article>
+
+  <!-- Q18 -->
+  <article class="prob" id="m2026-q18">
+    <div class="ph"><span class="pno">Q18</span><h3>NC 與 OC Weald clay 讀圖（12 分）</h3><span class="ptag">B-10＋B-11</span></div>
+    <div class="qen"><p>Use the supplied NC- and OC-clay plots (Lambe Fig. 21.1, 21.3, 21.5, 21.7). (a) σ′<sub>c</sub> = 600, drained TC: p′<sub>f</sub>, q<sub>f</sub>, w<sub>f</sub>. (b) CU TC with target q<sub>f</sub> = 200: required σ′<sub>c</sub> and u<sub>f</sub>. (c) σ′<sub>p</sub> = 827 unloaded to σ′<sub>c</sub> = 250, drained TC: p′<sub>f</sub>, q<sub>f</sub>, w<sub>f</sub>. (d) Same OC specimen, CU TC: p′<sub>f</sub>, q<sub>f</sub>, u<sub>f</sub>, including w<sub>0</sub>.</p></div>
+    <div class="ansbox"><div class="tablewrap"><table class="data">
+      <tr><th>小題</th><th class="num">σ′<sub>c</sub></th><th class="num">p′<sub>f</sub></th><th class="num">q<sub>f</sub></th><th class="num">w<sub>0</sub>／w<sub>f</sub> (%)</th><th class="num">u<sub>f</sub></th></tr>
+      <tr><td>(a) NC CD</td><td class="num">600</td><td class="num">943</td><td class="num">343</td><td class="num">— ／ 17.1</td><td class="num">0</td></tr>
+      <tr><td>(b) NC CU</td><td class="num">≈ 700</td><td class="num">550</td><td class="num">200</td><td class="num">18.9 ／ 18.9</td><td class="num">350</td></tr>
+      <tr><td>(c) OC CD</td><td class="num">250</td><td class="num">≈ 403</td><td class="num">≈ 153</td><td class="num">— ／ 19.9</td><td class="num">0</td></tr>
+      <tr><td>(d) OC CU</td><td class="num">250</td><td class="num">≈ 445</td><td class="num">≈ 168</td><td class="num">19.6 ／ 19.6</td><td class="num">≈ −27</td></tr>
+    </table></div></div>
+    <details class="derive"><summary>完整詳解</summary><div class="body sol">
+      <div class="stp"><div class="sh">(a) NC，σ′<sub>c</sub> = 600，CD</div>
+\[ p' - 600 = 0.364p' \Rightarrow p'_f = 943,\ q_f = 343;\quad w_f = 36.84 - 7.77\log 343 = 17.1\% \]</div>
+      <div class="stp"><div class="sh">(b) 反求 σ′<sub>c</sub><span class="zh">由 q<sub>f</sub> 讀 w<sub>f</sub> → w<sub>0</sub> → σ′<sub>c</sub></span></div>
+\[ \begin{aligned} w_f &amp;= 36.84 - 7.77\log 200 = 18.96\% = w_0 \Rightarrow \log\bar p_0 = \frac{41.05-18.96}{7.77} \Rightarrow \sigma'_c \approx 700\ (696) \\ p'_f &amp;= 200/0.364 = 550,\quad p_f = 700 + 200 = 900 \Rightarrow u_f = 350,\quad A_f = 0.875 \end{aligned} \]
+        <p>這就是 2025 Q23(c) 的反向問法。</p></div>
+      <div class="stp"><div class="sh">(c) OC 827 → 250（OCR = 3.3），CD</div>
+\[ p' - 250 = 5.9 + 0.365p' \Rightarrow p'_f \approx 403,\ q_f \approx 153;\quad w_f = 30.48 - 4.83\log 153 \approx 19.9\% \]
+        <p>用 NC 線 0.364 得 393／143／20.1 %；卷面讀 15/39 得 406.25／156.25／19.8 %，差異都在 5 % 內。</p></div>
+      <div class="stp"><div class="sh">(d) OC，σ′<sub>c</sub> = 250，CU</div>
+\[ \begin{aligned} w_0 &amp;\approx 19.6\%\ (\text{rebound line between } (218, 19.7) \text{ and } (529, 19.0)) \\ p'_f &amp;\approx 445,\quad q_f = 5.9 + 0.365(445) \approx 168,\quad p_f = 250 + 168 = 418 \Rightarrow u_f \approx -27,\ A_f \approx -0.08 \end{aligned} \]
+        <p>p′<sub>f</sub> 由考古讀值 200 → 400、300 → 490 內插（數位化線約 425）；讀圖不同時 u<sub>f</sub> 約在 −15 到 −30 之間，符合 Fig. 28.9：OCR ≈ 3–4 時 A<sub>f</sub> ≈ 0。</p></div>
+    </div></details>
+    <p class="tip">卷面四小題全對 +12。卷面 (a) 把 q<sub>f</sub> 寫成 324.86（應為 342.86，筆誤）、(d) 把 u<sub>f</sub> 的單位寫成 %，自己作答要注意。</p>
+  </article>
+
+  <h3>今年和歷屆的差異</h3>
+  <div class="tablewrap"><table class="data">
+    <tr><th>題</th><th class="num">扣分</th><th>原因</th></tr>
+    <tr><td>Q6</td><td class="num">−2</td><td>寫 σ′<sub>v0</sub>，正解 σ<sub>v0</sub></td></tr>
+    <tr><td>Q7(c)</td><td class="num">−2</td><td>寫 particle crushing，正解 interlocking</td></tr>
+    <tr><td>Q11(b)</td><td class="num">−2</td><td>寫 Yes；不排水的重度 OC 黏土 strain hardening、沒有峰值</td></tr>
+    <tr><td>Q12</td><td class="num">−3</td><td>只寫定義式，沒寫 1、1/3、1</td></tr>
+    <tr><td>Q15(c)</td><td class="num">−2</td><td>σ<sub>v</sub> 誤用浮力單位重</td></tr>
+  </table></div>
+  <ul class="pitfalls">
+    <li><b>新題型都來自「上課有教但沒考過」</b>：Q3 黏土礦物（L1）、Q6 CPT 淨錐尖阻抗（L2）、Q10 擾動與 CU／UU（L4–L5）、Q12 Skempton B、A、A<sub>f</sub>（L5）。見<a href="#untested">未考重點</a>。</li>
+    <li><b>Q&amp;A 改成選擇或填數字</b>：Q2、Q7、Q11 給選項，簡答只剩 Q3(b)、Q10(c) 兩題 one short sentence。選項題更容易被字面騙，先判斷排水／不排水、NC／OC 再選。</li>
+    <li><b>計算題給更多條件、少讀圖</b>：Q15 不讀 Fig. 16.4、Q14 給數據表、Q16 直接給 A = 1/3、Q13 給迭代表格；重點變成步驟完整。</li>
+    <li><b>γ<sub>w</sub> = 10</b>：Q5、Q15、Q16 都要用 10，不要沿用考古的 9.81。</li>
+    <li><b>反向與整合</b>：Q18(b) 給 q<sub>f</sub> 反求 σ′<sub>c</sub>；Q17(c) 問「會不會破壞」要用斜率論證；Q16 把取樣與 UU 串成四個狀態。</li>
+    <li><b>沒出的歷屆題型</b>：A-3、A-4、A-5、A-7、A-8、A-11、A-13、A-16、B-4、B-8。B-8 幾乎年年出，今年改由 Q17 考應力路徑。</li>
+  </ul>
+</section>
+
+<section class="sec" id="formulas" data-num="6" data-short="公式與讀圖值" data-title="期中公式與讀圖值">
+  <div class="sec-head"><span class="sec-num">6</span><h2>期中公式與讀圖值</h2></div>
+  <p class="src">出處：期中考 公式與讀圖值；讀圖值為考古採用值與數位化結果</p>
+
+  <p>考前最後翻這張表。搜尋框可以輸入題型代號（B-9）、英文（cavitation、Bolton）或中文（毛細、讀圖）篩選。右欄連到用到這條公式的題型。</p>
+
+  <div class="gl-ctrl">
+    <input type="search" id="glq" placeholder="搜尋公式、題型或關鍵字…" aria-label="搜尋公式">
+    <span class="gl-count" id="glCount"></span>
+  </div>
+
+  <h3 class="grp">應力與破壞準則</h3>
+  <div class="tablewrap"><table class="data gl">
+    <tr><th>#</th><th>名稱</th><th>公式與說明</th><th class="go">題型</th></tr>
+    <tr><td class="no">1</td><td class="term"><b>MIT p–q</b><span class="zh">應力路徑座標</span></td><td class="desc"><div class="fx">\[ p = \frac{\sigma_1+\sigma_3}{2},\quad q = \frac{\sigma_1-\sigma_3}{2},\quad p' = p - u \]</div><p>q 不受孔隙水壓影響；TSP 與 ESP 的水平距離就是 u。伸張（σ<sub>h</sub> &gt; σ<sub>v</sub>）時 q 取負值。</p></td><td class="go"><a href="#b8">B-8</a><a href="#b9">B-9</a></td></tr>
+    <tr><td class="no">2</td><td class="term"><b>Mohr–Coulomb</b><span class="zh">c′ = 0</span></td><td class="desc"><div class="fx">\[ \sigma'_1 = \sigma'_3\tan^2\!\left(45^\circ+\frac{\phi'}{2}\right),\qquad \sin\phi' = \frac{R-1}{R+1},\ R = \frac{\sigma'_1}{\sigma'_3} \]</div><p>破壞面與大主應力面夾 45° + φ′/2。φ′ = 30° 時 K<sub>p</sub> = 3。</p></td><td class="go"><a href="#b5">B-5</a><a href="#c4">C-4</a></td></tr>
+    <tr><td class="no">3</td><td class="term"><b>K<sub>f</sub>-line</b><span class="zh">tan α = sin φ′</span></td><td class="desc"><div class="fx">\[ q_f = a + p'_f\tan\alpha,\qquad \tan\alpha = \sin\phi',\qquad a = c'\cos\phi' \]</div><p>φ′ = 30° → α = 26.57°；φ′ = 36° → α = 30.45°。</p></td><td class="go"><a href="#b4">B-4</a><a href="#b8">B-8</a></td></tr>
+    <tr><td class="no">4</td><td class="term"><b>K<sub>0</sub>（Mayne &amp; Kulhawy）</b><span class="zh">generalized Jaky</span></td><td class="desc"><div class="fx">\[ K_0 = (1-\sin\phi')\,OCR^{\sin\phi'},\qquad \tan\beta = \frac{1-K_0}{1+K_0} \]</div><p>φ′ = 30°：OCR = 1 → 0.5、OCR = 4 → 1.0、OCR = 9 → 1.5。</p></td><td class="go"><a href="#b3">B-3</a><a href="#b4">B-4</a><a href="#a14">A-14</a></td></tr>
+    <tr><td class="no">5</td><td class="term"><b>應力路徑斜率</b><span class="zh">Δσ′<sub>1</sub> = kΔσ′<sub>3</sub></span></td><td class="desc"><div class="fx">\[ \frac{\Delta q}{\Delta p'} = \frac{k-1}{k+1} \]</div><p>TC loading +1、TC unloading −1、k = 4 → 3/5、k = 5 → 2/3。斜率 ≤ tan α 的路徑從等向狀態出發不會破壞。</p></td><td class="go"><a href="#c4">C-4</a><a href="#m2026-q17">Q17</a><a href="#b11">B-11</a></td></tr>
+    <tr><td class="no">6</td><td class="term"><b>Drained DSS</b><span class="zh">圓心固定</span></td><td class="desc"><div class="fx">\[ p' = \frac{\sigma'_v+\sigma'_h}{2},\quad R = p'\sin\phi' = q_f,\quad \tau_f = \sqrt{R^2 - q_0^2},\ q_0 = \frac{\sigma'_v-\sigma'_h}{2} \]</div><p>100／50 起始：φ′ = 30° → τ<sub>f</sub> = 27.95；φ′ = 24.32° → 18.13。</p></td><td class="go"><a href="#b8">B-8</a></td></tr>
+  </table></div>
+
+  <h3 class="grp">現地試驗與指數性質</h3>
+  <div class="tablewrap"><table class="data gl">
+    <tr><th>#</th><th>名稱</th><th>公式與說明</th><th class="go">題型</th></tr>
+    <tr><td class="no">7</td><td class="term"><b>D<sub>r</sub>、LI</b><span class="zh">最重要的指數性質</span></td><td class="desc"><div class="fx">\[ D_r = \frac{e_{max}-e}{e_{max}-e_{min}},\qquad LI = \frac{w_n-PL}{LL-PL} \]</div></td><td class="go"><a href="#a1">A-1</a><a href="#a6">A-6</a></td></tr>
+    <tr><td class="no">8</td><td class="term"><b>SPT → φ′</b><span class="zh">Hatanaka &amp; Uchida</span></td><td class="desc"><div class="fx">\[ N_{60} = \frac{N E_r}{60},\quad C_N = \left(\frac{P_a}{\sigma'_{v0}}\right)^{0.5},\quad (N_1)_{60} = C_N N_{60},\quad \phi' \approx \sqrt{15.4(N_1)_{60}} + 20^\circ \]</div></td><td class="go"><a href="#b1">B-1</a></td></tr>
+    <tr><td class="no">9</td><td class="term"><b>SPT → D<sub>r</sub>、OCR、s<sub>u</sub></b><span class="zh">HW1</span></td><td class="desc"><div class="fx">\[ D_r = 100\sqrt{\frac{(N_1)_{60}}{60}}\ (\%),\quad OCR \approx 0.58\,\frac{N P_a}{\sigma'_{v0}},\quad s_u = 0.23\,OCR^{0.8}\sigma'_{v0} \]</div><p>OCR 出自 Soil Property Manual Fig. 3-18。USCS A-line：PI = 0.73(LL − 20)。</p></td><td class="go"><a href="#c1">C-1</a></td></tr>
+    <tr><td class="no">10</td><td class="term"><b>CPT q<sub>t</sub> 與 s<sub>u</sub></b><span class="zh">淨錐尖阻抗扣 σ<sub>v0</sub></span></td><td class="desc"><div class="fx">\[ q_t = q_c + (1-a)u_2,\qquad s_u = \frac{q_t-\sigma_{v0}}{N_{kt}},\qquad OCR = 0.32\,\frac{q_t-\sigma_{v0}}{\sigma'_{v0}} \]</div><p>N<sub>kt</sub> ≈ 10–20（初估 14–15；HW1 取 16）。</p></td><td class="go"><a href="#b2">B-2</a><a href="#a10">A-10</a><a href="#c2">C-2</a></td></tr>
+    <tr><td class="no">11</td><td class="term"><b>CPTu 判釋</b><span class="zh">Robertson</span></td><td class="desc"><div class="fx">\[ \begin{gathered} F_r = \frac{f_s}{q_t-\sigma_{v0}},\quad Q_{tn} = \frac{q_t-\sigma_{v0}}{P_a}\left(\frac{P_a}{\sigma'_{v0}}\right)^{n},\quad n = 0.381I_c + 0.05\frac{\sigma'_{v0}}{P_a} - 0.15 \le 1 \\ I_c = \sqrt{(3.47-\log Q_{tn})^2 + (\log F_r + 1.22)^2},\quad \phi' = 17.6^\circ + 11\log Q_{tn} \end{gathered} \]</div><p>F<sub>r</sub> 用百分比代入；I<sub>c</sub> &gt; 2.6 為 clay-like。n 要迭代。</p></td><td class="go"><a href="#c2">C-2</a></td></tr>
+  </table></div>
+
+  <h3 class="grp">砂土強度</h3>
+  <div class="tablewrap"><table class="data gl">
+    <tr><th>#</th><th>名稱</th><th>公式與說明</th><th class="go">題型</th></tr>
+    <tr><td class="no">12</td><td class="term"><b>摩擦角組成</b><span class="zh">peak = critical + dilation</span></td><td class="desc"><div class="fx">\[ \phi'_{peak} = \phi_{cv} + \phi_d \]</div><p>φ<sub>cv</sub>、φ<sub>μ</sub> 與 D<sub>r</sub>、圍壓無關；φ<sub>d</sub> 隨 D<sub>r</sub> 增加、隨圍壓減少。</p></td><td class="go"><a href="#a12">A-12</a><a href="#b5">B-5</a></td></tr>
+    <tr><td class="no">13</td><td class="term"><b>Bolton</b><span class="zh">TC 乘 3、平面應變乘 5</span></td><td class="desc"><div class="fx">\[ \phi' = \phi'_{cv} + 3I_{RD},\quad I_{RD} = D_r\!\left[10-\ln\frac{100\,p'_f}{P_a}\right] - 1,\quad p'_f = \frac{\sigma'_{1f}+2\sigma'_{3f}}{3} \]</div><p>0 ≤ I<sub>RD</sub> ≤ 4；D<sub>r</sub> 代小數；每一輪重算 σ′<sub>1f</sub>。</p></td><td class="go"><a href="#b6">B-6</a><a href="#c5">C-5</a><a href="#m2026-q13">Q13</a></td></tr>
+    <tr><td class="no">14</td><td class="term"><b>依密度內插</b><span class="zh">內插 φ′，不是偏差應力</span></td><td class="desc"><div class="fx">\[ \phi'_C = \phi'_B + (\phi'_A-\phi'_B)\,\frac{D_{r,C}-D_{r,B}}{D_{r,A}-D_{r,B}} \]</div><p>殘餘強度與 e<sub>cv</sub> 與初始密度無關。</p></td><td class="go"><a href="#b5">B-5</a><a href="#m2026-q14">Q14</a></td></tr>
+  </table></div>
+
+  <h3 class="grp">有效應力、毛細與滲流</h3>
+  <div class="tablewrap"><table class="data gl">
+    <tr><th>#</th><th>名稱</th><th>公式與說明</th><th class="go">題型</th></tr>
+    <tr><td class="no">15</td><td class="term"><b>非飽和有效應力</b><span class="zh">毛細區</span></td><td class="desc"><div class="fx">\[ u_w = -h\gamma_w,\quad u^* = u_a a_a + u_w a_w \approx S\,u_w,\quad \sigma_v = \gamma(H-h),\quad \sigma'_v = \sigma_v - u^* \]</div><p>水位以上用濕單位重 γ，不扣 γ<sub>w</sub>。</p></td><td class="go"><a href="#b7">B-7</a><a href="#m2026-q15">Q15</a></td></tr>
+    <tr><td class="no">16</td><td class="term"><b>層狀土滲流</b><span class="zh">串聯流量相同</span></td><td class="desc"><div class="fx">\[ k_A i_A = k_B i_B,\quad e = \frac{G\gamma_w-\gamma_t}{\gamma_t-\gamma_w},\quad v_s = \frac{ki}{n},\quad J = i\gamma_w V \]</div></td><td class="go"><a href="#c3">C-3</a></td></tr>
+  </table></div>
+
+  <h3 class="grp">孔隙水壓與不排水黏土</h3>
+  <div class="tablewrap"><table class="data gl">
+    <tr><th>#</th><th>名稱</th><th>公式與說明</th><th class="go">題型</th></tr>
+    <tr><td class="no">17</td><td class="term"><b>Skempton</b><span class="zh">B ≈ 1、A ≈ 1/3、A<sub>f</sub> ≈ 1</span></td><td class="desc"><div class="fx">\[ \Delta u = B\left[\Delta\sigma_3 + A(\Delta\sigma_1-\Delta\sigma_3)\right],\qquad A_f = \frac{\Delta u_f - \Delta\sigma_{3f}}{\Delta\sigma_{1f}-\Delta\sigma_{3f}} \]</div><p>飽和 NC 黏土的典型值：B ≈ 1、彈性段 A ≈ 1/3、破壞 A<sub>f</sub> ≈ 1；重度 OC 的 A<sub>f</sub> &lt; 0。</p></td><td class="go"><a href="#m2026-qa">Q12</a><a href="#b10">B-10</a></td></tr>
+    <tr><td class="no">18</td><td class="term"><b>完美取樣</b><span class="zh">cavitation 下限 −101.3</span></td><td class="desc"><div class="fx">\[ \sigma'_{ps} = \sigma'_{v0}\left[K_0 + A(1-K_0)\right],\qquad u_r = -\sigma'_{ps}\ \ (\ge -101.3\ \text{kPa}) \]</div><p>K<sub>0</sub> = 0.5、A = 1/3 → σ′<sub>ps</sub> = (2/3)σ′<sub>v0</sub>；σ′<sub>v0</sub> &gt; 152 kPa 就會 cavitation。</p></td><td class="go"><a href="#b9">B-9</a><a href="#m2026-q16">Q16</a></td></tr>
+    <tr><td class="no">19</td><td class="term"><b>CU，A<sub>f</sub> = 1</b><span class="zh">σ′<sub>1</sub> 不變，ESP 斜率 −1</span></td><td class="desc"><div class="fx">\[ s_u = q_f = \frac{p'_0\tan\alpha}{1+\tan\alpha},\qquad u_f = u_{\text{before}} + 2s_u \]</div><p>φ′ = 30°：s<sub>u</sub> = p′<sub>0</sub>/3。一般 A<sub>f</sub>：q<sub>f</sub> = p′<sub>0</sub>tan α / [1 − (1 − 2A<sub>f</sub>)tan α]。</p></td><td class="go"><a href="#b8">B-8</a><a href="#b9">B-9</a></td></tr>
+    <tr><td class="no">20</td><td class="term"><b>OC 黏土與 SHANSEP</b></td><td class="desc"><div class="fx">\[ \frac{s_u}{\sigma'_{v0}} = S\cdot OCR^{m}\ (S \approx 0.22,\ m \approx 0.8),\qquad C_c \approx \frac{PI}{74},\ \ C_c \approx 0.009(LL-10) \]</div></td><td class="go"><a href="#a6">A-6</a><a href="#c1">C-1</a></td></tr>
+  </table></div>
+
+  <h3 class="grp">讀圖採用值</h3>
+  <div class="tablewrap"><table class="data gl">
+    <tr><th>#</th><th>名稱</th><th>公式與說明</th><th class="go">題型</th></tr>
+    <tr><td class="no">21</td><td class="term"><b>兩種乾石英砂</b><span class="zh">Lambe Fig. 10.18</span></td><td class="desc"><p>峰值偏差應力 930（e<sub>0</sub> = 0.605）／550（0.834）；critical 515；e<sub>cv</sub> ≈ 0.84；σ′<sub>3</sub> = 200。</p></td><td class="go"><a href="#b5">B-5</a></td></tr>
+    <tr><td class="no">22</td><td class="term"><b>毛細區土柱</b><span class="zh">Lambe Fig. 16.4</span></td><td class="desc"><p>Point a：h<sub>cx</sub> = 1.35 m、S = 40 %；Point d：h ≈ 0.2 m、S ≈ 75 %；土柱高 2.0 m、γ = 20。</p></td><td class="go"><a href="#b7">B-7</a></td></tr>
+    <tr><td class="no">23</td><td class="term"><b>NC Weald clay K<sub>f</sub></b><span class="zh">Fig. 21.1(c)</span></td><td class="desc"><div class="fx">\[ q_f = 0.364\,\bar p_f\qquad (\bar\alpha = 20^\circ,\ \bar\phi = 21.3^\circ) \]</div></td><td class="go"><a href="#b10">B-10</a><a href="#m2026-q18">Q18</a></td></tr>
+    <tr><td class="no">24</td><td class="term"><b>NC Weald clay w–log p̄</b><span class="zh">Fig. 21.3</span></td><td class="desc"><div class="fx">\[ w_0 = 41.05 - 7.77\log\bar p_0,\quad w_f = 40.05 - 7.70\log\bar p_f,\quad w_f = 36.84 - 7.77\log q_f \]</div><p>不排水 w<sub>f</sub> = w<sub>0</sub>：σ′<sub>c</sub> = 200 → 23.2 %、500 → 20.1 %、700 → 18.9 %。s<sub>u</sub>/p̄<sub>0</sub> ≈ 0.29。</p></td><td class="go"><a href="#b10">B-10</a><a href="#m2026-q18">Q18</a></td></tr>
+    <tr><td class="no">25</td><td class="term"><b>OC Weald clay K<sub>f</sub></b><span class="zh">Fig. 21.5(b)，σ′<sub>p</sub> = 827</span></td><td class="desc"><div class="fx">\[ q_f = 5.9 + 0.365\,\bar p_f \]</div><p>σ′<sub>c</sub> ≥ 300 可改用 NC 線。</p></td><td class="go"><a href="#b11">B-11</a></td></tr>
+    <tr><td class="no">26</td><td class="term"><b>OC Weald clay w<sub>f</sub></b><span class="zh">Fig. 21.7</span></td><td class="desc"><div class="fx">\[ w_f = 30.48 - 4.83\log q_f\quad (q_f &lt; 130) \]</div><p>回彈線 (p̄<sub>0</sub>, w<sub>0</sub>)：(35, 22.5)、(108, 20.6)、(218, 19.7)、(529, 19.0)。破壞線 (p̄<sub>f</sub>, w<sub>f</sub>)：(62, 23.6)、(103, 22.5)、(183, 21.4)、(361, 20.0)、(687, 18.4)。考古不排水採用 σ′<sub>c</sub> 100 → p̄<sub>f</sub> 300、200 → 400、300 → 490。</p></td><td class="go"><a href="#b11">B-11</a><a href="#m2026-q18">Q18</a></td></tr>
+  </table></div>
+</section>
+
+<section class="sec" id="untested" data-num="7" data-short="未考重點" data-title="上課有教但未考的重點">
+  <div class="sec-head"><span class="sec-num">7</span><h2>上課有教但未考的重點</h2></div>
+  <p class="src">出處：期中考 上課有教但未考的重點（上課簡報整理 Ch1–Ch5）</p>
+
+  <p>以下投影片內容在 2019–2025 期中考都沒有直接考過，但屬於期中範圍。標 <span class="ptag y26">2026 已考</span> 的四項在 2026 年第一次出題，證明這張表值得讀；其餘項目是下一次最可能出現的新題。</p>
+
+  <h3>Ch1 指數性質</h3>
+  <div class="tablewrap"><table class="data">
+    <tr><th>投影片</th><th>可能的考法／重點</th></tr>
+    <tr><td>§2.3–2.5 USCS 分類（粗粒土流程、塑性圖）</td><td>考古只問 Ex. 3.1 哪個土最好、最差，沒考過給 LL、PL 或 C<sub>u</sub>、C<sub>c</sub> 直接定 USCS 符號（A-line、C<sub>u</sub> ≥ 4／6、1 ≤ C<sub>c</sub> ≤ 3）。C-1 有練習。</td></tr>
+    <tr><td>§5.7 比表面積與活性</td><td>Activity A = PI／clay fraction 的計算，以及由 A 推測礦物（kaolinite、illite、montmorillonite）。</td></tr>
+    <tr class="hl"><td>§5.4–5.6 三種黏土礦物 <span class="ptag y26">2026 Q3</span></td><td>1:1 與 2:1 結構、層間鍵結（氫鍵、K<sup>+</sup>、van der Waals）與膨脹性比較。</td></tr>
+    <tr><td>§4.3 PL、LL 試驗</td><td>LL：Casagrande 杯敲 25 下溝槽閉合 13 mm 的含水量；PL：搓到 3 mm 開始碎裂的含水量。</td></tr>
+    <tr><td>§2.1 粒狀與非粒狀土壤</td><td>各分類系統粒徑界線不同；USCS 砂與細料界線 No. 200 = 0.075 mm，No. 4 = 4.75 mm。</td></tr>
+  </table></div>
+  <p class="read">先讀：<a href="units/u01.html">單元 1 · 土壤組成與指數性質</a></p>
+
+  <h3>Ch2 現地試驗</h3>
+  <div class="tablewrap"><table class="data">
+    <tr><th>投影片</th><th>可能的考法／重點</th></tr>
+    <tr><td>§3.3 由 CPT 推估 D<sub>r</sub></td><td>\(D_r(\%) = 68\left[\log\left(q_c/\sqrt{p_a\sigma'_{v0}}\right) - 1\right]\)，可出成 CPT 版的 B-1 計算題（標定槽、乾淨砂）。</td></tr>
+    <tr><td>§4.2 由 CPT 推估摩擦角</td><td>\(\phi'_{tc} = 17.6^\circ + 11.0\log q_{c1}\)，\(q_{c1} = (q_c/p_a)/(\sigma'_{v0}/p_a)^{0.5}\)；與 B-1 同型。</td></tr>
+    <tr><td>§5.2 由 CPTu 推估 OCR</td><td>\(OCR = 0.32(q_t-\sigma_{v0})/\sigma'_{v0}\)、\(\sigma'_p \approx (q_t-\sigma_{v0})/3\)，可接在 B-2 算完 q<sub>t</sub> 之後續問。</td></tr>
+    <tr class="hl"><td>§5.5 由 CPT 推估 s<sub>u</sub> <span class="ptag y26">2026 Q6</span></td><td>\(s_u = (q_t-\sigma_{v0})/N_{kt}\)，N<sub>kt</sub> 常見 10–20（初估 14–15）。</td></tr>
+    <tr><td>§2.4 SPT-N 與 CPT 的關係</td><td>\((q_c/p_a)/N = 5.44\,D_{50}^{0.26}\)，比值隨粒徑增加；SPT 量動態、CPT 量靜態的貫入阻抗。</td></tr>
+    <tr><td>§1.3 SPT 誤差來源（Table A-1）</td><td>可能考「某誤差使 N 增加或減少」：多數誤差 → N 偏高（不保守），鑽孔水頭不足 → N 偏低。</td></tr>
+  </table></div>
+  <p class="read">先讀：<a href="units/u02.html">單元 2 · 現地試驗：SPT 與 CPT</a></p>
+
+  <h3>Ch3 乾燥粒狀土</h3>
+  <div class="tablewrap"><table class="data">
+    <tr><th>投影片</th><th>可能的考法／重點</th></tr>
+    <tr><td>§2.2 Mohr–Coulomb 破壞準則</td><td>老師問「c &gt; 0 → cohesive?」：乾砂直線擬合彎曲包絡線得到的 c 是 apparent cohesion，不代表有凝聚力，低應力時用它不安全；θ<sub>cr</sub> = 45° + φ/2。</td></tr>
+    <tr><td>§2.1 Mohr 圓與極點</td><td>Pole（origin of planes）作圖求任一平面應力與主應力面方向；Lambe 符號慣例壓為正、τ 逆時針為正。</td></tr>
+    <tr><td>§2.6 應力路徑例題（儲槽）</td><td>Lambe Example 8.9：起點在 K<sub>0</sub>-line，淺處 Δσ<sub>h</sub>/Δσ<sub>v</sub> 大、路徑較平緩；越深路徑越陡但增量越小。</td></tr>
+    <tr><td>§3.4 直剪試驗</td><td>優缺點（可比照 A-10 出法）：便宜快速；但強迫中間面破壞、應力狀態難控制、剪應力不均、不能做不排水。</td></tr>
+    <tr><td>§3.8 三軸試驗</td><td>優點：破壞面不受強迫、可不排水並量孔隙水壓與體積變化、應力較均勻；缺點：昂貴。</td></tr>
+    <tr><td>§3.2–3.3 側限壓縮</td><td>Oedometer 側壁摩擦（floating ring 約減半）；\(D = \Delta\sigma'_v/\Delta\varepsilon_v = 1/m_v\)；彈性 \(K_0 = \mu'/(1-\mu')\)，μ′ = 1/3 時 0.5。</td></tr>
+    <tr><td>§4.4 卸載與再加載</td><td>permanent strain、rebound 來自儲存彈性能、stiffer upon reloading、hysteresis loop（阻尼來源）。</td></tr>
+    <tr><td>§5.1 三軸壓縮的應力應變階段</td><td>initial（locking 微縮）→ yielding（peak）→ ultimate（critical state）；ε<sub>h</sub>/ε<sub>v</sub> 比 −0.5 更負表示體積增加。</td></tr>
+    <tr><td>§5.2 剪脹</td><td>Fig. 10.16 規則球體排列：受剪時要爬過下方顆粒 → 體積增加；\(\tan\psi \approx -d\varepsilon_v/d\gamma\)。</td></tr>
+    <tr><td>§6.5 高圍壓下的 Mohr 包絡線</td><td>粒狀材料（尤其 rockfill）高圍壓下包絡線下彎，割線角由 40°–50° 降到 30°–35°。</td></tr>
+    <tr><td>§7.5 依用途選擇摩擦角</td><td>Lambe Table 11.1：小應變內部強度用 φ<sub>peak</sub>、大應變用 φ<sub>cv</sub>、砂在光滑面滑動用 φ<sub>μ</sub>、粗糙面用 φ<sub>cv</sub>（可能出填空）。</td></tr>
+    <tr><td>§7.6 由土壤分類估計摩擦角</td><td>angle of repose ≈ φ<sub>cv</sub>；Table 11.3 峰值只列 medium dense／dense，因為現地幾乎沒有鬆砂。</td></tr>
+  </table></div>
+  <p class="read">先讀：<a href="units/u03.html">單元 3 · 應力狀態、K0 與應力路徑</a>、<a href="units/u04.html">單元 4 · 砂土強度</a></p>
+
+  <h3>Ch4 排水黏土</h3>
+  <div class="tablewrap"><table class="data">
+    <tr><th>投影片</th><th>可能的考法／重點</th></tr>
+    <tr><td>§3.5 預壓密應力與 Casagrande 法</td><td>Casagrande 圖解求 σ′<sub>p</sub>（最小曲率點 → 水平線、切線、角平分線交 VCL 延伸），C<sub>c</sub>、C<sub>r</sub>、C<sub>s</sub> 的定義，OCR = σ′<sub>p</sub>/σ′<sub>v0</sub>。</td></tr>
+    <tr class="hl"><td>§3.6 取樣擾動的影響 <span class="ptag y26">2026 Q10</span></td><td>擾動使 σ′<sub>p</sub>、C<sub>c</sub> 低估；Schmertmann 以 0.42e<sub>0</sub> 交點重建現地 VCL。2026 Q10 由此延伸成「擾動大選 CU、擾動小選 UU」。</td></tr>
+    <tr><td>§4.3 OC 成因：力學、乾縮與老化</td><td>老化造成的 OCR：\(\sigma'_p/\sigma'_{v0} = (t/t_p)^{C_{\alpha e}/C_c}\)；由 σ′<sub>p</sub> 深度分佈判斷成因（常數差 vs 常數 OCR）。</td></tr>
+    <tr><td>§4.7、§5.4 十字片剪 VST</td><td>σ′<sub>p</sub> = 3.54s<sub>u</sub>(VST)、OCR = 3.22(s<sub>u</sub>/σ′<sub>v0</sub>)；SHANSEP s<sub>u</sub>/σ′<sub>v0</sub> = S·OCR<sup>m</sup>（S ≈ 0.22、m ≈ 0.8）。</td></tr>
+    <tr><td>§5.6 C<sub>c</sub>、C<sub>ur</sub> 與塑性指數</td><td>C<sub>c</sub> ≈ PI/74、C<sub>ur</sub> ≈ PI/370（≈ 0.2C<sub>c</sub>）；λ = C<sub>c</sub>/2.303、κ = C<sub>s</sub>/2.303。</td></tr>
+    <tr><td>§6.4 尖峰強度與極限強度</td><td>Skempton：殘餘摩擦角隨黏粒含量增加而下降（片狀顆粒定向排列）；OC 與 NC 大應變收斂到同一強度與含水量。</td></tr>
+    <tr><td>§6.6 正規化行為與 sin φ̄–PI</td><td>NC 黏土正規化行為（SHANSEP 的基礎）；Kenney 圖 PI 越高 φ′ 越小（PI 10 → 約 35°、PI 100 → 約 20°）。</td></tr>
+  </table></div>
+  <p class="read">先讀：<a href="units/u06.html">單元 6 · 壓密、應力歷史與排水剪力</a></p>
+
+  <h3>Ch5 不排水黏土</h3>
+  <div class="tablewrap"><table class="data">
+    <tr><th>投影片</th><th>可能的考法／重點</th></tr>
+    <tr><td>§2.1–2.2 側限壓縮參數 C</td><td>體積相容推出 \(C = 1/[1 + n(C_w/C_{c1})]\)；飽和土 C ≈ 0.997–0.9998 → 大面積填土下 u<sub>0</sub> = Δq<sub>s</sub>。</td></tr>
+    <tr><td>§1.4 地表加載的超額水壓</td><td>Fig. 26.2 填土 29.4 kPa 下黏土層 u、總水頭隨時間消散的讀圖；「短期最危險」觀念。</td></tr>
+    <tr class="hl"><td>§2.4 參數 B 與典型值 <span class="ptag y26">2026 Q12</span></td><td>岩石 0.29–0.58、飽和土 ≈ 1、S 由 93 % 降到 76 % 時 B 由 0.69 降到 0.10；B-check（B ≥ 0.95）確認飽和。2026 Q12 連 A ≈ 1/3、A<sub>f</sub> ≈ 1 一起問。</td></tr>
+    <tr><td>§1.2 不排水條件</td><td>為何黏土短期不排水、砂土通常排水破壞；判斷 short-term（TSA，s<sub>u</sub>）或 long-term（ESA，c′、φ′）。</td></tr>
+    <tr><td>§6.1 黏土三大原則</td><td>原則 I、II、III 的敘述與邏輯（不排水 → w 不變 → 原則 III → 原則 II）可能出概念題。</td></tr>
+    <tr><td>§7.1–7.2 φ = 0 概念</td><td>φ = 0 概念的來源與兩個不適用情況（部分飽和 B &lt; 1、cavitation）；φ<sub>u</sub> = 0 不代表 φ′ = 0。</td></tr>
+    <tr><td>§2.5 單軸加載參數</td><td>單軸加載時側向有效應力減少用膨脹壓縮性 C<sub>s</sub>，這就是剪應力產生孔隙水壓（A）的來源。</td></tr>
+  </table></div>
+  <p class="read">先讀：<a href="units/u05.html">單元 5 · 有效應力、毛細與滲流</a>、<a href="units/u07.html">單元 7 · 孔隙水壓參數與 UU／CU／CD</a>、<a href="units/u08.html">單元 8 · Ladd 三原則與 φ = 0 概念</a></p>
+</section>
+
+</main>
+
+<footer class="site">Intermediate Soil Mechanics · Personal Study Notes · From Prof. Jianye Ching 2026 Slides、Homework and Past Exams</footer>
+
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/common.js"></script>
+<script>
+document.addEventListener('sd:ready', function () {
+  var q = document.getElementById('glq');
+  var cnt = document.getElementById('glCount');
+  if (!q || !cnt) return;
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#formulas table.gl tr')).filter(function (r) { return r.querySelector('td'); });
+  function apply() {
+    var term = q.value.trim().toLowerCase();
+    var n = 0;
+    rows.forEach(function (r) {
+      var ok = !term || r.textContent.toLowerCase().indexOf(term) !== -1;
+      r.style.display = ok ? '' : 'none';
+      if (ok) n++;
+    });
+    cnt.textContent = n === rows.length ? ('共 ' + n + ' 條公式') : ('顯示 ' + n + ' / ' + rows.length + ' 條公式');
+  }
+  q.addEventListener('input', apply);
+  apply();
+});
+</script>
+</body>
+</html>

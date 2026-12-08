@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>期末考觀念公式整理 · Intermediate Soil Mechanics</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .gl-ctrl { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; margin: 34px auto 0; }
+  .gl-ctrl input[type=search] { font: inherit; font-size: 16px; padding: 10px 18px; border-radius: 980px; border: 1px solid var(--line); background: var(--inset); color: var(--ink); width: min(420px, 100%); }
+  .gl-ctrl input[type=search]:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .gl-count { font-size: 14px; color: var(--muted); margin-top: 12px; text-align: center; }
+  table.gl { table-layout: fixed; width: 100%; }
+  table.gl th:nth-child(1) { width: 2.6em; }
+  table.gl th:nth-child(2) { width: 15em; }
+  table.gl th.go { width: 7.5em; }
+  table.gl.concepts th:nth-child(1) { width: 16em; }
+  table.gl td.no { color: var(--muted); font-variant-numeric: tabular-nums; }
+  table.gl td.term b { display: block; font-size: 15.5px; }
+  table.gl td.term .zh { color: var(--muted); font-size: 14px; }
+  table.gl td.desc { line-height: 1.65; }
+  table.gl td.desc p { max-width: none; }
+  table.gl td.desc .fx .katex-display { margin: 0 0 8px; text-align: left; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+  table.gl td.desc .fx .katex-display > .katex { text-align: left; }
+  table.gl td.desc .en { margin: 0; font-size: 14.5px; }
+  td.desc .en .pt { display: block; }
+  td.desc .en .pt + .pt { margin-top: 6px; }
+  table.gl td.go, table.gl th.go { text-align: right; white-space: nowrap; }
+  table.gl td.go a { display: block; font-size: 14px; }
+  @media (max-width: 760px) {
+    table.gl, table.gl tbody, table.gl tr, table.gl td { display: block; width: auto; }
+    table.gl tr:first-child { display: none; }
+    table.gl tr { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    table.gl td { border: 0; padding: 2px 0; text-align: left !important; }
+    table.gl td.no { display: none; }
+    table.gl td.go a { display: inline; margin-right: 14px; }
+  }
+</style>
+</head>
+<body data-page="final-formulas" data-root="" data-title="期末考觀念公式整理">
+
+<main>
+
+<header class="hero" id="top">
+  <div class="eyebrow">Final Exam Formula Sheet · 期末考觀念公式整理</div>
+  <h1>期末考觀念公式整理</h1>
+  <p class="lede"><b>考前一晚看這一頁。</b>期末範圍是 L5–L9：孔隙水壓參數、三原則、su 的異向性與速率、SHANSEP，以及臨界狀態與 Cam-clay。每條公式附考古數字，最右欄連回單元與 <a href="final.html">期末考整理</a> 的題型。<span class="star">★</span> 是 2019–2021 期末考用到的公式；最後一節是可以直接寫上考卷的觀念題答案。</p>
+  <div class="gl-ctrl">
+    <input type="search" id="glq" placeholder="搜尋，例如 SHANSEP、Hvorslev、N_K0、彈性牆" aria-label="搜尋公式">
+    <button class="btn" id="glStar">只看 ★</button>
+  </div>
+  <div class="gl-count" id="glCount"></div>
+  <div class="callout pitfall"><div class="ct">記號切換</div>
+    <p>第 1–6 組（L5、L6）用 MIT 記號 p = (σ1 + σ3)/2、q = (σ1 − σ3)/2，su = q<sub>f</sub>。第 7 組以後（L7–L9）用 Cambridge 記號 p′ = (σ′1 + σ′2 + σ′3)/3、q = σ′1 − σ′3，su = q<sub>f</sub>/2。考古參數：N = 3.25、Γ = 3.1、λ = 0.2、κ = 0.05、M = 1（或 0.9）、h = 0.6。</p>
+  </div>
+</header>
+
+<section class="sec" id="g-pore" data-num="1" data-short="孔隙水壓參數" data-title="孔隙水壓參數 A、B（L5）">
+  <div class="sec-head"><span class="sec-num">1</span><h2>孔隙水壓參數 A、B（L5）</h2></div>
+  <p class="src">MIT 記號 p = (σ1 + σ3)/2、q = (σ1 − σ3)/2</p>
+  <div class="tablewrap"><table class="data gl">
+    <tr><th>#</th><th>名稱</th><th>公式與說明</th><th class="go">單元／考古</th></tr>
+    <tr><td class="no">1</td><td class="term"><b>Skempton pore pressure equation</b><span class="zh">Skempton 孔隙水壓式</span></td><td class="desc"><div class="fx">\[ \Delta u = B\left[\Delta\sigma_3 + A(\Delta\sigma_1 - \Delta\sigma_3)\right] \]</div><p class="en"><span class="pt">飽和土 B ≈ 1；A 隨剪動改變，破壞時記為 A<sub>f</sub>。</span><span class="pt">典型 A<sub>f</sub>：NC 黏土 0.5–1；高敏感黏土 0.75–1.5；輕度 OC 0–0.5；重度 OC −0.5–0（OCR ≈ 4 時約 0）。</span></p></td><td class="go"><a href="units/u07.html">單元 7</a></td></tr>
+    <tr><td class="no">2</td><td class="term"><b>B parameter</b><span class="zh">參數 B</span></td><td class="desc"><div class="fx">\[ B = \frac{\Delta u}{\Delta\sigma_3} = \frac{1}{1 + n\,C_w/C_{c3}} \]</div><p class="en"><span class="pt">C<sub>w</sub> 孔隙流體壓縮性、C<sub>c3</sub> 土骨架壓縮性、n 孔隙率。飽和土 C<sub>w</sub> ≪ C<sub>c</sub>，所以 B ≈ 1。</span></p></td><td class="go"><a href="units/u07.html">單元 7</a></td></tr>
+    <tr data-star><td class="no">3</td><td class="term"><b>Af in CK0U compression / extension<span class="star">★</span></b><span class="zh">壓縮與伸張的 A<sub>f</sub> 定義</span></td><td class="desc"><div class="fx">\[ A_f(C) = \frac{\Delta u - \Delta\sigma_h}{\Delta\sigma_v - \Delta\sigma_h},\qquad A_f(E) = \frac{\Delta u - \Delta\sigma_v}{\Delta\sigma_h - \Delta\sigma_v} \]</div><p class="en"><span class="pt">分母都是 Δσ<sub>1</sub> − Δσ<sub>3</sub>；F-7 題目直接給 Δu<sub>f</sub> = A<sub>f</sub>Δσ<sub>v</sub>。</span></p></td><td class="go"><a href="units/u09.html">單元 9</a><a href="final.html#f7">F-7</a></td></tr>
+  </table></div>
+</section>
+<section class="sec" id="g-principles" data-num="2" data-short="三原則" data-title="Ladd 黏土三原則與 φ = 0（L5）">
+  <div class="sec-head"><span class="sec-num">2</span><h2>Ladd 黏土三原則與 φ = 0（L5）</h2></div>
+  
+  <div class="tablewrap"><table class="data gl">
+    <tr><th>#</th><th>名稱</th><th>公式與說明</th><th class="go">單元／考古</th></tr>
+    <tr><td class="no">4</td><td class="term"><b>Principle I</b><span class="zh">原則 I</span></td><td class="desc"><p class="en"><span class="pt">同一黏土、同一應力歷史：破壞時 q<sub>f</sub>–p′<sub>f</sub> 關係唯一，與排水條件、加載方式無關。CSSM 中對應 \(q' = Mp'\)。</span></p></td><td class="go"><a href="units/u08.html">單元 8</a><a href="units/u11.html#s11-1">11.1</a></td></tr>
+    <tr data-star><td class="no">5</td><td class="term"><b>Principle II<span class="star">★</span></b><span class="zh">原則 II</span></td><td class="desc"><p class="en"><span class="pt">不排水強度與不排水有效應力路徑只由剪前狀態（w、σ′<sub>c</sub>、OCR）決定，與怎麼加剪力無關。這是 F-3「w<sub>f</sub> &lt; w<sub>N</sub> → su 偏高」的理論依據；CSSM 中對應不排水平面 v<sub>f</sub> = v<sub>0</sub>。</span></p></td><td class="go"><a href="units/u08.html">單元 8</a><a href="final.html#f3">F-3</a></td></tr>
+    <tr><td class="no">6</td><td class="term"><b>Principle III</b><span class="zh">原則 III</span></td><td class="desc"><p class="en"><span class="pt">破壞時 p′<sub>f</sub>–w<sub>f</sub>、q<sub>f</sub>–w<sub>f</sub> 關係唯一。飽和土 v = 1 + wG<sub>s</sub>，所以對應 CSL：\(v = \Gamma - \lambda\ln p'\)。</span></p></td><td class="go"><a href="units/u08.html">單元 8</a></td></tr>
+    <tr><td class="no">7</td><td class="term"><b>φ = 0 concept</b><span class="zh">φ = 0 概念</span></td><td class="desc"><div class="fx">\[ s_u = \frac{\sigma_1 - \sigma_3}{2}\ \text{(UU: Mohr circles of equal size)} \]</div><p class="en"><span class="pt">飽和黏土 UU 試驗加圍壓只會增加等量孔隙水壓，有效應力不變，Mohr 圓等大。不適用於部分飽和土與孔蝕（cavitation）。</span></p></td><td class="go"><a href="units/u08.html">單元 8</a></td></tr>
+  </table></div>
+</section>
+<section class="sec" id="g-aniso" data-num="3" data-short="異向性" data-title="強度異向性（L6 p.4–9）">
+  <div class="sec-head"><span class="sec-num">3</span><h2>強度異向性（L6 p.4–9）</h2></div>
+  <p class="src">MIT 記號；破壞準則 q<sub>f</sub> = p′<sub>f</sub> sin φ′</p>
+  <div class="tablewrap"><table class="data gl">
+    <tr><th>#</th><th>名稱</th><th>公式與說明</th><th class="go">單元／考古</th></tr>
+    <tr><td class="no">8</td><td class="term"><b>Intermediate principal stress b</b><span class="zh">中間主應力參數 b</span></td><td class="desc"><div class="fx">\[ b = \frac{\sigma_2 - \sigma_3}{\sigma_1 - \sigma_3} \]</div><p class="en"><span class="pt">TC：b = 0；TE：b = 1；平面應變 b ≈ 0.3–0.4。δ 是 σ<sub>1f</sub> 與鉛直的夾角：TC 0°、DSS ≈ 45°、TE 90°。</span></p></td><td class="go"><a href="units/u09.html">單元 9</a></td></tr>
+    <tr data-star><td class="no">9</td><td class="term"><b>K0-consolidated compression strength<span class="star">★</span></b><span class="zh">CK0UC 不排水強度</span></td><td class="desc"><div class="fx">\[ \frac{q_f(C)}{\sigma'_{vc}} = \frac{[K_0 + A_f(1-K_0)]\sin\phi'}{1 + (2A_f - 1)\sin\phi'} \]</div><p class="en"><span class="pt">初始 \(q_0 = \tfrac12\sigma'_{vc}(1-K_0)\)、\(p'_0 = \tfrac12\sigma'_{vc}(1+K_0)\)。F-7：K<sub>0</sub> = 0.5、A<sub>f</sub> = 1、φ′ = 30° → 1/3，su = 33.33 kPa（MIT 記號 su = q<sub>f</sub>）。</span></p></td><td class="go"><a href="units/u09.html">單元 9</a><a href="final.html#f7">F-7</a></td></tr>
+    <tr data-star><td class="no">10</td><td class="term"><b>K0-consolidated extension strength<span class="star">★</span></b><span class="zh">CK0UE 不排水強度</span></td><td class="desc"><div class="fx">\[ \frac{q_f(E)}{\sigma'_{vc}} = \frac{[1 - A_f(1-K_0)]\sin\phi'}{1 + (2A_f - 1)\sin\phi'} \]</div><p class="en"><span class="pt">伸張時 q 要先從 +q<sub>0</sub> 降到 0 再反向，路徑長、正 Δu 大，所以 \(q_f(E)/q_f(C) = [1 - A_f(1-K_0)]/[K_0 + A_f(1-K_0)]\)；K<sub>0</sub> = 0.5、A<sub>f</sub> = 1 時只有一半。K<sub>0</sub> = 1 時沒有異向性。</span></p></td><td class="go"><a href="units/u09.html">單元 9</a><a href="final.html#f1">F-1</a></td></tr>
+    <tr data-star><td class="no">11</td><td class="term"><b>Ranking of su<span class="star">★</span></b><span class="zh">su 排序</span></td><td class="desc"><div class="fx">\[ s_u(\text{PSC}) > s_u(\text{TC}) > s_u(\text{DSS}) > s_u(\text{PSE}) > s_u(\text{TE}) \]</div><p class="en"><span class="pt">TC 低於 PSC 約 8 ± 5%（b = 0），TE 低於 PSE 約 18 ± 2%（b = 1）。NC 黏土 su/σ′<sub>vc</sub> 約 TC 0.32、DSS 0.22–0.27、TE 0.13–0.25。</span></p></td><td class="go"><a href="units/u09.html">單元 9</a><a href="final.html#f1">F-1</a></td></tr>
+    <tr data-star><td class="no">12</td><td class="term"><b>Design su (embankment)<span class="star">★</span></b><span class="zh">路堤設計 su</span></td><td class="desc"><div class="fx">\[ s_{u,\text{design}} = \frac{s_u(\text{PSC}) + s_u(\text{DSS}) + s_u(\text{PSE})}{3}\left[1 + 0.1\log\frac{\dot\varepsilon_\text{field}}{\dot\varepsilon_\text{lab}}\right] \]</div><p class="en"><span class="pt">實務近似：\(s_u(\text{ave}) \approx \tfrac12[s_u(C) + s_u(E)] \approx s_u(\text{DSS})\)。擋土牆同理（主動 PSC、底部 DSS、被動 PSE）；樁身用 DSS。</span></p></td><td class="go"><a href="units/u09.html">單元 9</a><a href="final.html#f1">F-1</a></td></tr>
+  </table></div>
+</section>
+<section class="sec" id="g-rate" data-num="4" data-short="應變速率" data-title="應變速率（L6 p.10–12）">
+  <div class="sec-head"><span class="sec-num">4</span><h2>應變速率（L6 p.10–12）</h2></div>
+  
+  <div class="tablewrap"><table class="data gl">
+    <tr><th>#</th><th>名稱</th><th>公式與說明</th><th class="go">單元／考古</th></tr>
+    <tr data-star><td class="no">13</td><td class="term"><b>Strain rate correction<span class="star">★</span></b><span class="zh">速率修正</span></td><td class="desc"><div class="fx">\[ \frac{s_u}{s_u(1\%/\text{hr})} = 1 + 0.1\log\dot\varepsilon\quad(\dot\varepsilon\ \text{in}\ \%/\text{hr}) \]</div><p class="en"><span class="pt">應變速率每增加 10 倍，su 增加約 10%；100 倍約 20%。現地破壞慢，修正係數 &lt; 1。例：7% 應變、3 天破壞 → 0.097 %/hr → 0.899。</span></p></td><td class="go"><a href="units/u09.html">單元 9</a><a href="final.html#f2">F-2</a></td></tr>
+    <tr><td class="no">14</td><td class="term"><b>Rate parameter λ</b><span class="zh">速率參數</span></td><td class="desc"><div class="fx">\[ \lambda = \frac{\Delta s_u / s_{u0}}{\Delta\log t_f} \]</div><p class="en"><span class="pt">t<sub>f</sub> 破壞時間。CPT 以秒計；FV、UU、UC 以分鐘計；CU 以小時計；現地以天到週計。</span></p></td><td class="go"><a href="units/u09.html">單元 9</a></td></tr>
+    <tr data-star><td class="no">15</td><td class="term"><b>Rate ranking<span class="star">★</span></b><span class="zh">試驗速率排序</span></td><td class="desc"><div class="fx">\[ \text{CPT} > \text{FV} > \text{UU} > \text{UC} > \text{CU} > \text{field failure} \]</div><p class="en"><span class="pt">CU 要等孔隙水壓均勻，0.5–1 %/hr，比 UU／UC 的 1 %/min 慢約 60 倍。</span></p></td><td class="go"><a href="final.html#f2">F-2</a></td></tr>
+  </table></div>
+</section>
+<section class="sec" id="g-fv" data-num="5" data-short="Bjerrum μ" data-title="Field vane 與 Bjerrum 修正（L6 p.18–19）">
+  <div class="sec-head"><span class="sec-num">5</span><h2>Field vane 與 Bjerrum 修正（L6 p.18–19）</h2></div>
+  
+  <div class="tablewrap"><table class="data gl">
+    <tr><th>#</th><th>名稱</th><th>公式與說明</th><th class="go">單元／考古</th></tr>
+    <tr data-star><td class="no">16</td><td class="term"><b>Bjerrum correction<span class="star">★</span></b><span class="zh">Bjerrum 修正</span></td><td class="desc"><div class="fx">\[ s_{u,\text{design}} = \mu\,s_u(\text{FV}),\qquad PI = LL - PL \]</div><p class="en"><span class="pt">μ 由 Bjerrum (1972) 曲線讀：PI 20 ≈ 1.0、PI 40 ≈ 0.85、PI 100 ≈ 0.6；近似式 μ ≈ 1.7 − 0.54 log PI。μ 同時修正速率與異向性，不要再乘速率修正。F-4：PI = 40 → 0.85 × 50 = 42.5、0.85 × 30 = 25.5 kPa。</span></p></td><td class="go"><a href="units/u10.html">單元 10</a><a href="final.html#f4">F-4</a></td></tr>
+  </table></div>
+</section>
+<section class="sec" id="g-shansep" data-num="6" data-short="SHANSEP" data-title="SHANSEP（L6 p.22–28）">
+  <div class="sec-head"><span class="sec-num">6</span><h2>SHANSEP（L6 p.22–28）</h2></div>
+  
+  <div class="tablewrap"><table class="data gl">
+    <tr><th>#</th><th>名稱</th><th>公式與說明</th><th class="go">單元／考古</th></tr>
+    <tr data-star><td class="no">17</td><td class="term"><b>SHANSEP equation<span class="star">★</span></b><span class="zh">SHANSEP 式</span></td><td class="desc"><div class="fx">\[ \frac{s_u}{\sigma'_{v0}} = S\cdot\text{OCR}^m,\qquad \log\frac{s_u}{\sigma'_{v0}} = \log S + m\log\text{OCR} \]</div><p class="en"><span class="pt">OCR = σ′<sub>vm</sub>/σ′<sub>v0</sub>。S = OCR = 1 的截距，m = log–log 斜率。F-6 表：S ≈ 0.32、m ≈ 0.83；σ′<sub>v0</sub> = 100 時 OCR 2 → 56.9、OCR 3 → 79.7 kPa。</span></p></td><td class="go"><a href="units/u10.html">單元 10</a><a href="final.html#f6">F-6</a></td></tr>
+    <tr data-star><td class="no">18</td><td class="term"><b>Applicability check<span class="star">★</span></b><span class="zh">適用性判斷</span></td><td class="desc"><p class="en"><span class="pt">壓到 1.5、2.5、4 倍 σ′<sub>p</sub> 的 NC 試驗，su/σ′<sub>vm</sub> 要是常數（至少較高的兩個）；否則不適用（高敏感黏土）。F-6 三個 NC 值 0.306、0.333、0.313 → 適用、不是高敏感。</span></p></td><td class="go"><a href="final.html#f6">F-6</a><a href="final.html#f5">F-5</a></td></tr>
+  </table></div>
+</section>
+<section class="sec" id="g-cssm" data-num="7" data-short="CSSM 基本線" data-title="臨界狀態：基本線（L7）">
+  <div class="sec-head"><span class="sec-num">7</span><h2>臨界狀態：基本線（L7）</h2></div>
+  <p class="src">Cambridge 記號：p′ = (σ′1 + σ′2 + σ′3)/3、q = σ′1 − σ′3、v = 1 + e、su = q<sub>f</sub>/2</p>
+  <div class="tablewrap"><table class="data gl">
+    <tr><th>#</th><th>名稱</th><th>公式與說明</th><th class="go">單元／考古</th></tr>
+    <tr data-star><td class="no">19</td><td class="term"><b>NCL<span class="star">★</span></b><span class="zh">正常壓密線</span></td><td class="desc"><div class="fx">\[ v = N - \lambda\ln p' \]</div><p class="en"><span class="pt">N：p′ = 1 kPa 時的 v。考古 N = 3.25、λ = 0.2。</span></p></td><td class="go"><a href="units/u11.html#s11-2">11.2</a></td></tr>
+    <tr data-star><td class="no">20</td><td class="term"><b>CSL<span class="star">★</span></b><span class="zh">臨界狀態線</span></td><td class="desc"><div class="fx">\[ q' = Mp',\qquad v = \Gamma - \lambda\ln p' \]</div><p class="en"><span class="pt">與 NCL 平行。考古 Γ = 3.1、M = 1 或 0.9。</span></p></td><td class="go"><a href="units/u11.html#s11-2">11.2</a></td></tr>
+    <tr data-star><td class="no">21</td><td class="term"><b>M from φ′<span class="star">★</span></b><span class="zh">M 與摩擦角</span></td><td class="desc"><div class="fx">\[ M = \frac{6\sin\phi'_{cs}}{3 - \sin\phi'_{cs}}\ \text{(TC)},\qquad \sin\phi' = \frac{3\eta}{6 + \eta} \]</div><p class="en"><span class="pt">φ′ = 30° → M = 1.2；M = 1 → 25.4°。分母寫成 3 + sin φ′ 是三軸伸張（F-15 常錯）。</span></p></td><td class="go"><a href="final.html#f15">F-15</a><a href="final.html#f12">F-12</a></td></tr>
+    <tr data-star><td class="no">22</td><td class="term"><b>Swelling line<span class="star">★</span></b><span class="zh">膨脹線</span></td><td class="desc"><div class="fx">\[ v = v_\kappa - \kappa\ln p',\qquad v_0 = N - \lambda\ln p'_m + \kappa\ln\frac{p'_m}{p'_0} \]</div><p class="en"><span class="pt">先壓密到 p′<sub>m</sub> 再回脹到 p′<sub>0</sub>。F-10：v<sub>0</sub> = 2.1903 + 0.05 ln 20 = 2.3401。</span></p></td><td class="go"><a href="units/u12.html">單元 12</a><a href="final.html#f10">F-10</a></td></tr>
+    <tr data-star><td class="no">23</td><td class="term"><b>Original Cam-clay relation<span class="star">★</span></b><span class="zh">由 N、Γ、λ 推 κ</span></td><td class="desc"><div class="fx">\[ N - \Gamma = \lambda - \kappa \]</div><p class="en"><span class="pt">題目沒給 κ 時用這條：3.25 − 3.1 = 0.2 − κ → κ = 0.05。</span></p></td><td class="go"><a href="final.html#f10">F-10</a><a href="final.html#f8">F-8</a></td></tr>
+    <tr data-star><td class="no">24</td><td class="term"><b>Undrained failure (EX 10-1)<span class="star">★</span></b><span class="zh">不排水破壞</span></td><td class="desc"><div class="fx">\[ v_f = v_0,\quad p'_f = \exp\!\left[\frac{\Gamma - v_0}{\lambda}\right],\quad q_f = Mp'_f,\quad s_u = \frac{q_f}{2} \]</div><p class="en"><span class="pt">F-10：p′<sub>f</sub> = q<sub>f</sub> = 44.67、su = 22.34 kPa。</span></p></td><td class="go"><a href="units/u11.html#s11-3">11.3</a><a href="final.html#f10">F-10</a></td></tr>
+    <tr data-star><td class="no">25</td><td class="term"><b>Pore pressure at failure<span class="star">★</span></b><span class="zh">破壞時孔隙水壓</span></td><td class="desc"><div class="fx">\[ p_f = p_0 + \frac{q_f}{3},\qquad u_f = p_f - p'_f \]</div><p class="en"><span class="pt">CIUC 總應力路徑斜率 3；起始 u = 0 時 p<sub>0</sub> = p′<sub>0</sub>。F-10：u<sub>f</sub> = 24.89 − 44.67 = −19.78 kPa。</span></p></td><td class="go"><a href="units/u11.html#s11-3">11.3</a><a href="final.html#f10">F-10</a></td></tr>
+    <tr data-star><td class="no">26</td><td class="term"><b>Drained failure (EX 10-2)<span class="star">★</span></b><span class="zh">排水破壞</span></td><td class="desc"><div class="fx">\[ q = 3(p' - p'_0) \Rightarrow p'_f = \frac{3p'_0}{3 - M},\quad q_f = Mp'_f,\quad v_f = \Gamma - \lambda\ln p'_f \]</div><p class="en"><span class="pt">F-9：p′<sub>0</sub> = 200 → (300, 300)、v<sub>f</sub> = 1.959。</span></p></td><td class="go"><a href="units/u11.html#s11-4">11.4</a><a href="final.html#f9">F-9</a></td></tr>
+  </table></div>
+</section>
+<section class="sec" id="g-norm" data-num="8" data-short="正規化平面" data-title="等效壓力與正規化平面（L7）">
+  <div class="sec-head"><span class="sec-num">8</span><h2>等效壓力與正規化平面（L7）</h2></div>
+  
+  <div class="tablewrap"><table class="data gl">
+    <tr><th>#</th><th>名稱</th><th>公式與說明</th><th class="go">單元／考古</th></tr>
+    <tr data-star><td class="no">27</td><td class="term"><b>Equivalent pressure<span class="star">★</span></b><span class="zh">等效壓力</span></td><td class="desc"><div class="fx">\[ p'_e = \exp\!\left[\frac{N - v}{\lambda}\right] \]</div><p class="en"><span class="pt">同一 v 在 NCL 上的 p′。不排水時不變；排水時隨 v 改變，F-9 從 200 增加到 635.1。</span></p></td><td class="go"><a href="units/u11.html#s11-5">11.5</a><a href="final.html#f9">F-9</a></td></tr>
+    <tr data-star><td class="no">28</td><td class="term"><b>NCL and CSL points<span class="star">★</span></b><span class="zh">NCL、CSL 正規化座標</span></td><td class="desc"><div class="fx">\[ \text{NCL}: (1,\ 0),\qquad \text{CSL}: \left(e^{(\Gamma-N)/\lambda},\ Me^{(\Gamma-N)/\lambda}\right) \]</div><p class="en"><span class="pt">考古參數 CSL = (0.472, 0.472)，與應力歷史無關。OC 試體只有起點不同：F-10 起點 (0.106, 0)。</span></p></td><td class="go"><a href="units/u11.html#s11-6">11.6</a><a href="final.html#f9">F-9</a><a href="final.html#f10">F-10</a></td></tr>
+    <tr data-star><td class="no">29</td><td class="term"><b>OC start point<span class="star">★</span></b><span class="zh">回脹試體的正規化起點</span></td><td class="desc"><div class="fx">\[ \frac{p'_0}{p'_e} = R_p^{-(1-\kappa/\lambda)} \]</div><p class="en"><span class="pt">R<sub>p</sub> = p′<sub>m</sub>/p′<sub>0</sub>。F-10：20<sup>−0.75</sup> = 0.106。</span></p></td><td class="go"><a href="units/u12.html">單元 12</a></td></tr>
+  </table></div>
+</section>
+<section class="sec" id="g-hvorslev" data-num="9" data-short="Hvorslev 面" data-title="Hvorslev 面（L7、L8）">
+  <div class="sec-head"><span class="sec-num">9</span><h2>Hvorslev 面（L7、L8）</h2></div>
+  
+  <div class="tablewrap"><table class="data gl">
+    <tr><th>#</th><th>名稱</th><th>公式與說明</th><th class="go">單元／考古</th></tr>
+    <tr data-star><td class="no">30</td><td class="term"><b>Hvorslev surface<span class="star">★</span></b><span class="zh">Hvorslev 面</span></td><td class="desc"><div class="fx">\[ q' = (M - h)\exp\!\left(\frac{\Gamma - v}{\lambda}\right) + hp' \]</div><div class="fx">\[ \frac{q'}{p'_e} = g + h\frac{p'}{p'_e},\qquad g = (M-h)e^{(\Gamma-N)/\lambda} \]</div><p class="en"><span class="pt">固定 v 時是斜率 h 的直線，在 p′ = p′<sub>cs</sub>(v) 接上 CSL。F-10（2021）：q = 0.6p′ + 17.87，彈性段在 p′ = 10 碰到它於 q = 23.87。</span></p></td><td class="go"><a href="units/u12.html">單元 12</a><a href="final.html#f10">F-10</a></td></tr>
+    <tr><td class="no">31</td><td class="term"><b>Wet side and dry side</b><span class="zh">濕側與乾側</span></td><td class="desc"><div class="fx">\[ p'_0 > p'_{cs}(v_0)\ \text{wet};\qquad p'_0 < p'_{cs}(v_0)\ \text{dry} \]</div><p class="en"><span class="pt">濕側：壓縮、正 Δu、無尖峰（Roscoe 面）。乾側：剪脹、負 Δu、排水有尖峰（Hvorslev 面）。無拉力邊界 q = 3p′。</span></p></td><td class="go"><a href="units/u12.html">單元 12</a></td></tr>
+    <tr><td class="no">32</td><td class="term"><b>Drained peak on Hvorslev surface</b><span class="zh">乾側排水尖峰</span></td><td class="desc"><div class="fx">\[ 3(p' - p'_0) = (M-h)\,p'_{cs}(v_0) + hp' \Rightarrow p'_{peak} = \frac{3p'_0 + (M-h)p'_{cs}}{3 - h} \]</div><p class="en"><span class="pt">假設尖峰前 v ≈ v<sub>0</sub>（考古題的假設）。</span></p></td><td class="go"><a href="units/u12.html">單元 12</a></td></tr>
+  </table></div>
+</section>
+<section class="sec" id="g-cssm-shansep" data-num="10" data-short="CSSM 推 SHANSEP" data-title="CSSM 推 SHANSEP（L7 p.29）">
+  <div class="sec-head"><span class="sec-num">10</span><h2>CSSM 推 SHANSEP（L7 p.29）</h2></div>
+  
+  <div class="tablewrap"><table class="data gl">
+    <tr><th>#</th><th>名稱</th><th>公式與說明</th><th class="go">單元／考古</th></tr>
+    <tr data-star><td class="no">33</td><td class="term"><b>CSSM form of SHANSEP<span class="star">★</span></b><span class="zh">S 與 m</span></td><td class="desc"><div class="fx">\[ \frac{s_u}{p'_0} = \frac{M}{2}\exp\!\left(\frac{\Gamma - N}{\lambda}\right)\text{OCR}^{\,1-\kappa/\lambda} \]</div><div class="fx">\[ S = \frac{M}{2}e^{(\Gamma-N)/\lambda},\qquad m = \Lambda = 1 - \frac{\kappa}{\lambda} \]</div><p class="en"><span class="pt">F-11：S = 0.5e<sup>−0.75</sup> = 0.236、m = 1 − 0.05/0.2 = 0.75；σ′ = 1 kPa 時 su = 0.236 kPa。m 不是 κ/λ。</span></p></td><td class="go"><a href="units/u12.html">單元 12</a><a href="final.html#f11">F-11</a></td></tr>
+  </table></div>
+</section>
+<section class="sec" id="g-sand" data-num="11" data-short="砂土" data-title="砂土的臨界狀態（L8）">
+  <div class="sec-head"><span class="sec-num">11</span><h2>砂土的臨界狀態（L8）</h2></div>
+  
+  <div class="tablewrap"><table class="data gl">
+    <tr><th>#</th><th>名稱</th><th>公式與說明</th><th class="go">單元／考古</th></tr>
+    <tr data-star><td class="no">34</td><td class="term"><b>vλ<span class="star">★</span></b><span class="zh">投影比體積</span></td><td class="desc"><div class="fx">\[ v_\lambda = v + \lambda\ln p' \]</div><p class="en"><span class="pt">沿 CSL 斜率投影到 p′ = 1 的 v。v<sub>λ</sub> &lt; Γ → 乾側（剪脹）；&gt; Γ → 濕側。F-12：1.5 + 0.05 ln 10 = 1.615 &lt; 1.65。小數至少留三位。</span></p></td><td class="go"><a href="units/u13.html">單元 13</a><a href="final.html#f12">F-12</a></td></tr>
+    <tr data-star><td class="no">35</td><td class="term"><b>Hvorslev surface in vλ form<span class="star">★</span></b><span class="zh">vλ 形式的 Hvorslev 面</span></td><td class="desc"><div class="fx">\[ \frac{q}{p'} = h + (M - h)\exp\!\left(\frac{\Gamma - v_\lambda}{\lambda}\right) \]</div><p class="en"><span class="pt">不需要 N。F-12：0.6 + 0.6e<sup>0.698</sup> = 1.805；與 p′ = 10 + q/3 聯立 → p′<sub>f</sub> = 25.1、q<sub>f</sub> = 45.3 kPa。</span></p></td><td class="go"><a href="units/u13.html">單元 13</a><a href="final.html#f12">F-12</a></td></tr>
+    <tr data-star><td class="no">36</td><td class="term"><b>Friction angles<span class="star">★</span></b><span class="zh">峰值、臨界與剪脹角</span></td><td class="desc"><div class="fx">\[ \sin\phi' = \frac{3\eta_f}{6+\eta_f},\qquad \phi'_d = \phi' - \phi'_{cv} \]</div><p class="en"><span class="pt">F-12：η = 1.805 → φ′ = 43.9°；η = M = 1.2 → φ′<sub>cv</sub> = 30°；φ′<sub>d</sub> ≈ 14°。</span></p></td><td class="go"><a href="units/u13.html">單元 13</a><a href="final.html#f12">F-12</a></td></tr>
+  </table></div>
+</section>
+<section class="sec" id="g-elastic" data-num="12" data-short="彈性牆" data-title="彈性牆與彈性應變（L9）">
+  <div class="sec-head"><span class="sec-num">12</span><h2>彈性牆與彈性應變（L9）</h2></div>
+  
+  <div class="tablewrap"><table class="data gl">
+    <tr><th>#</th><th>名稱</th><th>公式與說明</th><th class="go">單元／考古</th></tr>
+    <tr data-star><td class="no">37</td><td class="term"><b>Elastic wall<span class="star">★</span></b><span class="zh">彈性牆</span></td><td class="desc"><div class="fx">\[ v = v_\kappa - \kappa\ln p',\qquad v_\kappa = v_{NCL}(p'_m) + \kappa\ln p'_m \]</div><p class="en"><span class="pt">膨脹線正上方的垂直面，牆內只有彈性變形。F-14：v = 2.455 − 0.05 ln p′。</span></p></td><td class="go"><a href="units/u14.html">單元 14</a><a href="final.html#f14">F-14</a></td></tr>
+    <tr data-star><td class="no">38</td><td class="term"><b>Elastic strains<span class="star">★</span></b><span class="zh">彈性應變</span></td><td class="desc"><div class="fx">\[ \delta\varepsilon_v^e = \frac{\kappa\,\delta p'}{vp'},\qquad K' = \frac{vp'}{\kappa} \]</div><div class="fx">\[ \delta\varepsilon_s^e = \frac{\delta q}{3G'} = \frac{2\kappa(1+\nu')}{9vp'(1-2\nu')}\delta q \]</div><p class="en"><span class="pt">F-13 b 卸載：Δε<sub>v</sub> = −0.000376、Δε<sub>s</sub> = −0.000815。不排水彈性段 δε<sub>v</sub> = 0 → p′ 不變，ESP 垂直上升。</span></p></td><td class="go"><a href="units/u14.html">單元 14</a><a href="final.html#f13">F-13</a></td></tr>
+  </table></div>
+</section>
+<section class="sec" id="g-camclay" data-num="13" data-short="Cam-clay" data-title="Cam-clay（L9）">
+  <div class="sec-head"><span class="sec-num">13</span><h2>Cam-clay（L9）</h2></div>
+  
+  <div class="tablewrap"><table class="data gl">
+    <tr><th>#</th><th>名稱</th><th>公式與說明</th><th class="go">單元／考古</th></tr>
+    <tr data-star><td class="no">39</td><td class="term"><b>Flow rule<span class="star">★</span></b><span class="zh">流動法則</span></td><td class="desc"><div class="fx">\[ \frac{\delta\varepsilon_s^p}{\delta\varepsilon_v^p} = \frac{1}{M - \eta},\qquad \eta = \frac{q'}{p'} \]</div><p class="en"><span class="pt">由正交條件與塑性功 p′δε<sub>v</sub><sup>p</sup> + qδε<sub>s</sub><sup>p</sup> = Mp′δε<sub>s</sub><sup>p</sup> 推得。η &gt; M（乾側）時 δε<sub>v</sub><sup>p</sup> &lt; 0。</span></p></td><td class="go"><a href="units/u14.html">單元 14</a></td></tr>
+    <tr><td class="no">40</td><td class="term"><b>Hardening law</b><span class="zh">硬化律</span></td><td class="desc"><div class="fx">\[ \delta\varepsilon_v^p = \frac{\lambda - \kappa}{v}\ln\frac{p'_C}{p'_B} \]</div><p class="en"><span class="pt">塑性體積應變是硬化參數。</span></p></td><td class="go"><a href="units/u14.html">單元 14</a></td></tr>
+    <tr><td class="no">41</td><td class="term"><b>Yield curve</b><span class="zh">降伏曲線</span></td><td class="desc"><div class="fx">\[ \frac{q'}{Mp'} + \ln\frac{p'}{p'_X} = 1 \]</div><p class="en"><span class="pt">頂點 X 在 CSL 上；與 p′ 軸交於 e·p′<sub>X</sub>。</span></p></td><td class="go"><a href="units/u14.html">單元 14</a></td></tr>
+    <tr data-star><td class="no">42</td><td class="term"><b>State boundary surface<span class="star">★</span></b><span class="zh">狀態邊界面</span></td><td class="desc"><div class="fx">\[ v = \Gamma + \lambda - \kappa - \lambda\ln p' - \frac{(\lambda-\kappa)\,q'}{Mp'} \]</div><div class="fx">\[ q_y = \frac{Mp'}{\lambda-\kappa}\left(\Gamma + \lambda - \kappa - v - \lambda\ln p'\right) \]</div><p class="en"><span class="pt">F-14：v = 2.3401、p′ = 10 → q<sub>y</sub> = 29.96M（M = 1：29.96；M = 0.9：26.96）；u<sub>y</sub> = q<sub>y</sub>/3。2020 b 兩根取靠近的 p′ = 13.88。</span></p></td><td class="go"><a href="units/u14.html">單元 14</a><a href="final.html#f14">F-14</a></td></tr>
+    <tr data-star><td class="no">43</td><td class="term"><b>Strain increment on the boundary<span class="star">★</span></b><span class="zh">邊界上的應變增量</span></td><td class="desc"><div class="fx">\[ \delta v = -\lambda\frac{\delta p'}{p'} - \frac{(\lambda-\kappa)\,\delta q}{Mp'} + \frac{(\lambda-\kappa)\,q\,\delta p'}{Mp'^2},\qquad \delta\varepsilon_v = -\frac{\delta v}{v} \]</div><div class="fx">\[ \delta\varepsilon_v^p = \delta\varepsilon_v - \delta\varepsilon_v^e,\qquad \delta\varepsilon_s = \delta\varepsilon_s^p = \frac{\delta\varepsilon_v^p}{M - \eta} \]</div><p class="en"><span class="pt">Cam-clay 假設降伏時 δε<sub>s</sub><sup>e</sup> = 0。F-13 a（M = 1）：Δε<sub>v</sub> = 0.00495（彈性 0.00038）、Δε<sub>s</sub> = 0.00457；M = 0.9：0.00533、0.00550。</span></p></td><td class="go"><a href="units/u14.html">單元 14</a><a href="final.html#f13">F-13</a></td></tr>
+    <tr data-star><td class="no">44</td><td class="term"><b>Reading Cam-clay parameters<span class="star">★</span></b><span class="zh">參數讀圖</span></td><td class="desc"><div class="fx">\[ \lambda = \frac{\Delta v}{\Delta\ln p'},\quad N = v + \lambda\ln p'\big|_{NCL},\quad \Gamma = v + \lambda\ln p'\big|_{CSL},\quad \kappa = \lambda - (N - \Gamma) \]</div><p class="en"><span class="pt">F-8：M ≈ 0.9、λ ≈ 0.09、N ≈ 2.11、Γ ≈ 2.07、κ ≈ 0.05（讀圖誤差可接受）。</span></p></td><td class="go"><a href="units/u14.html">單元 14</a><a href="final.html#f8">F-8</a></td></tr>
+  </table></div>
+</section>
+<section class="sec" id="g-k0" data-num="14" data-short="K0 NCL" data-title="K0 壓密 NCL（L9）">
+  <div class="sec-head"><span class="sec-num">14</span><h2>K0 壓密 NCL（L9）</h2></div>
+  
+  <div class="tablewrap"><table class="data gl">
+    <tr><th>#</th><th>名稱</th><th>公式與說明</th><th class="go">單元／考古</th></tr>
+    <tr data-star><td class="no">45</td><td class="term"><b>K0 stress ratio<span class="star">★</span></b><span class="zh">K0 狀態的應力比</span></td><td class="desc"><div class="fx">\[ \eta_0 = \frac{3(1 - K_0)}{1 + 2K_0} \]</div><p class="en"><span class="pt">K<sub>0</sub> = 0.5 → 0.75。</span></p></td><td class="go"><a href="final.html#f15">F-15</a></td></tr>
+    <tr data-star><td class="no">46</td><td class="term"><b>K0 NCL<span class="star">★</span></b><span class="zh">K0 正常壓密線</span></td><td class="desc"><div class="fx">\[ v = N_{K0} - \lambda\ln p',\qquad N_{K0} = N - \frac{(\lambda - \kappa)\eta_0}{M} \]</div><p class="en"><span class="pt">K<sub>0</sub>-NCL 在狀態邊界面上（hint）。2021：3.25 − 0.15(0.75)/1 = 3.1375；2020（M = 1.2）：3.2263。3.189 是錯的。</span></p></td><td class="go"><a href="units/u14.html">單元 14</a><a href="final.html#f15">F-15</a></td></tr>
+    <tr data-star><td class="no">47</td><td class="term"><b>Undrained strength after K0 consolidation<span class="star">★</span></b><span class="zh">K0 壓密後不排水強度</span></td><td class="desc"><div class="fx">\[ v_0 = N_{K0} - \lambda\ln p'_0,\quad p'_f = \exp\!\left[\frac{\Gamma - v_0}{\lambda}\right],\quad u_f = p'_0 + \frac{q_f - q_0}{3} - p'_f \]</div><p class="en"><span class="pt">F-15（2020）：p′<sub>0</sub> = 133.33、q<sub>0</sub> = 100 → v<sub>f</sub> = 2.248、su = 60.4、u<sub>f</sub> = 39.6 kPa；Γ = 3.32 − 0.15 = 3.17。</span></p></td><td class="go"><a href="final.html#f15">F-15</a></td></tr>
+  </table></div>
+</section>
+
+<section class="sec" id="g-concepts" data-num="15" data-short="觀念題答案" data-title="觀念題標準答案">
+  <div class="sec-head"><span class="sec-num">15</span><h2>觀念題標準答案</h2></div>
+  <p class="src">2020、2021 問答題幾乎逐題重複，以下是可以直接寫上考卷的答案。</p>
+  <div class="tablewrap"><table class="data gl concepts">
+    <tr><th>題目</th><th>答案</th><th class="go">考古</th></tr>
+    <tr data-star><td class="term"><b>su 排序（同一有效應力）</b></td><td class="desc"><p class="en">PSC &gt; TC &gt; DSS &gt; PSE &gt; TE</p></td><td class="go"><a href="final.html#f1">F-1</a></td></tr>
+    <tr data-star><td class="term"><b>路堤設計 su</b></td><td class="desc"><p class="en">[su(PSC) + su(DSS) + su(PSE)]/3 × [1 + 0.1 log(ε̇<sub>field</sub>/ε̇<sub>lab</sub>)]；實務近似 TC、DSS、TE 平均或 DSS</p></td><td class="go"><a href="final.html#f1">F-1</a></td></tr>
+    <tr data-star><td class="term"><b>擋土牆設計 su</b></td><td class="desc"><p class="en">平面應變：主動側 PSC、底部 DSS、被動側 PSE，取平均 × 速率修正</p></td><td class="go"><a href="final.html#f1">F-1</a></td></tr>
+    <tr data-star><td class="term"><b>樁身摩擦設計 su</b></td><td class="desc"><p class="en">su(DSS) × 速率修正（垂直面上的剪動）</p></td><td class="go"><a href="final.html#f1">F-1</a></td></tr>
+    <tr data-star><td class="term"><b>為何 su(TE) ≪ su(TC)</b></td><td class="desc"><p class="en">主應力方向旋轉 90°、b = 1；K<sub>0</sub> 壓密的 q<sub>0</sub> 與伸張方向相反，TE 的 ESP 往左下且較長，破壞時正 Δu 大、p′<sub>f</sub> 小</p></td><td class="go"><a href="final.html#f1">F-1</a></td></tr>
+    <tr data-star><td class="term"><b>試驗速率排序</b></td><td class="desc"><p class="en">CPT &gt; FV &gt; UU &gt; UC &gt; CU &gt; field failure</p></td><td class="go"><a href="final.html#f2">F-2</a></td></tr>
+    <tr data-star><td class="term"><b>10% 法則</b></td><td class="desc"><p class="en">su increases by 10% when the strain rate increases by 10 times</p></td><td class="go"><a href="final.html#f2">F-2</a></td></tr>
+    <tr data-star><td class="term"><b>CIUC（σ′<sub>c</sub> = σ′<sub>v0</sub>）不保守三理由</b></td><td class="desc"><p class="en">① 等向再壓密體積大減，w<sub>f</sub> ≪ w<sub>N</sub>；② 異向性 su(C) &gt; su(ave)；③ 室內剪得比現地快</p></td><td class="go"><a href="final.html#f3">F-3</a></td></tr>
+    <tr data-star><td class="term"><b>Recompression 對 NC 黏土不保守</b></td><td class="desc"><p class="en">σ′<sub>v0</sub> = σ′<sub>p</sub>，擾動試體再壓密體積大減，w<sub>f</sub> &lt; w<sub>N</sub>，su 太高</p></td><td class="go"><a href="final.html#f3">F-3</a></td></tr>
+    <tr data-star><td class="term"><b>Bjerrum 修正</b></td><td class="desc"><p class="en">su = μ·su(FV)，PI = 40 → μ ≈ 0.85</p></td><td class="go"><a href="final.html#f4">F-4</a></td></tr>
+    <tr data-star><td class="term"><b>SHANSEP 如何消除擾動</b></td><td class="desc"><p class="en">K<sub>0</sub> 壓密到 1.5–4 倍 σ′<sub>p</sub> 成為 NC，再解壓到已知 OCR；量的是只與 OCR 有關的 su/σ′<sub>vc</sub></p></td><td class="go"><a href="final.html#f5">F-5</a></td></tr>
+    <tr data-star><td class="term"><b>SHANSEP 三步驟</b></td><td class="desc"><p class="en">① 單向壓密求 σ′<sub>p</sub>、OCR 剖面；② 不同 OCR、不同模式的 CK<sub>0</sub>U 試驗求 S、m；③ su = σ′<sub>v0</sub>·S·OCR<sup>m</sup> 得 su 隨深度</p></td><td class="go"><a href="final.html#f5">F-5</a></td></tr>
+    <tr data-star><td class="term"><b>SHANSEP 適用／是否高敏感</b></td><td class="desc"><p class="en">NC 試驗的 su/σ′<sub>vc</sub> 近乎常數 → 適用、不是高敏感；高敏感黏土改用 Recompression</p></td><td class="go"><a href="final.html#f6">F-6</a></td></tr>
+  </table></div>
+</section>
+
+</main>
+<footer class="site">Intermediate Soil Mechanics · Personal Study Notes · From Prof. Jianye Ching 2026 Slides、Homework and Past Exams</footer>
+
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/common.js"></script>
+<script>
+document.addEventListener('sd:ready', () => {
+  const q = document.getElementById('glq'), starBtn = document.getElementById('glStar'), cnt = document.getElementById('glCount');
+  const secs = [...document.querySelectorAll('main section.sec')];
+  const rows = [...document.querySelectorAll('table.gl tr')].filter(r => r.querySelector('td'));
+  let starOnly = false;
+  function apply() {
+    const term = q.value.trim().toLowerCase();
+    let n = 0;
+    rows.forEach(r => {
+      const ok = (!starOnly || r.hasAttribute('data-star')) && (!term || r.textContent.toLowerCase().includes(term));
+      r.style.display = ok ? '' : 'none';
+      if (ok) n++;
+    });
+    secs.forEach(s => {
+      const any = [...s.querySelectorAll('table.gl tr')].some(r => r.querySelector('td') && r.style.display !== 'none');
+      s.style.display = any ? '' : 'none';
+    });
+    cnt.textContent = n === rows.length ? `共 ${n} 列（47 條公式＋13 題觀念題）` : `顯示 ${n} / ${rows.length} 列`;
+  }
+  q.addEventListener('input', apply);
+  starBtn.addEventListener('click', () => { starOnly = !starOnly; starBtn.classList.toggle('on', starOnly); apply(); });
+  apply();
+});
+</script>
+</body>
+</html>

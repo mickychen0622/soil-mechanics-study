@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>期末考整理 · Intermediate Soil Mechanics</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .fq { background: var(--tile); border-radius: 22px; padding: 22px 26px 18px; margin: 22px 0; }
+  .fq > h3 { margin: 0 0 4px; font-size: 21px; }
+  .fq > h3 .code { color: var(--accent); margin-right: 8px; }
+  .fq .yr { color: var(--muted); font-size: 14.5px; margin: 0 0 12px; }
+  .fq .callout { margin: 12px 0; }
+  .fq .go { font-size: 14.5px; margin: 10px 0 0; color: var(--muted); }
+  .fq .go a { margin-right: 10px; white-space: nowrap; }
+  .fq ol, .fq ul { margin: 6px 0; padding-left: 1.3em; line-height: 1.7; }
+  .fq .en { font-size: 14.5px; color: var(--muted); }
+  .ans-box { background: var(--inset); border-radius: 14px; padding: 12px 16px; margin: 10px 0; border-left: 4px solid var(--green); }
+  .ans-box .ct { font-size: 13px; font-weight: 700; color: var(--green); margin-bottom: 4px; }
+  table.mx td, table.mx th { text-align: center; }
+  table.mx td:nth-child(2), table.mx th:nth-child(2) { text-align: left; }
+  table.mx td.y { font-variant-numeric: tabular-nums; }
+  table.mx td.no { color: var(--muted); }
+  .eqbox .katex-display, .ans-box .katex-display, details .katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+</style>
+</head>
+<body data-page="final" data-root="" data-title="期末考整理">
+
+<main>
+
+<header class="hero" id="top">
+  <div class="eyebrow">Final Exam Review · 期末考整理（2019–2021 考古）</div>
+  <h1>期末考整理</h1>
+  <p class="lede"><b>期末考是同一個題庫重複出。</b>2020 與 2021 的問答題幾乎逐題相同，計算題用的都是同一組黏土參數（N = 3.25、Γ = 3.1、λ = 0.2），只換 M、h 或 κ。這一頁把三年的考題歸成 15 個題型（F-1 到 F-15），每一型都附題目、可以直接寫上考卷的答案、詳解，以及學長姐版本的常見錯誤。</p>
+  <div class="callout question"><div class="ct">怎麼用這一頁</div><p>先看 <a href="#overview">題型矩陣</a> 知道哪些年年考。問答題（F-1 到 F-7）把答案背熟；計算題（F-8 到 F-15）先遮住詳解自己算一次，再對答案。公式都整理在 <a href="final-formulas.html">期末考觀念公式整理</a>。</p></div>
+  <div class="grid2">
+    <a class="card" href="final-formulas.html"><h4>期末考觀念公式整理</h4><p>可搜尋的公式表，加上觀念題標準答案。考前一晚看這一頁。</p></a>
+    <a class="card" href="units/u09.html"><h4>從頭學：單元 9 到 14</h4><p>期末考範圍是 L5–L9，也就是網站的單元 7–14；問答題集中在單元 9、10，計算題集中在 11–14。</p></a>
+  </div>
+</header>
+
+<section class="sec" id="overview" data-num="0" data-short="題型矩陣" data-title="題型矩陣與出題規律">
+  <div class="sec-head"><span class="sec-num">0</span><h2>題型矩陣與出題規律</h2></div>
+  <p class="src">來源：考古/期末考 1081、1091、1101（2021 考卷為掃描檔，題目由同學詳解卷的文字層對照）</p>
+
+  <div class="tablewrap"><table class="data mx">
+    <tr><th>代碼</th><th>題型</th><th>2019 彙編</th><th>2020</th><th>2021</th><th>單元</th></tr>
+    <tr><td><a href="#f1">F-1</a></td><td>su 異向性：排序、路堤／擋土牆／樁身設計 su、TE ≪ TC</td><td class="y">Q1–4、15</td><td class="y">Q1–4</td><td class="y">Q1–3</td><td><a href="units/u09.html">9</a></td></tr>
+    <tr><td><a href="#f2">F-2</a></td><td>應變速率排序與 10% 法則</td><td class="y">Q5–6</td><td class="y">Q5–6</td><td class="y">Q4–5</td><td><a href="units/u09.html">9</a></td></tr>
+    <tr><td><a href="#f3">F-3</a></td><td>CIUC 與 Recompression 為何不保守</td><td class="y">Q7–9</td><td class="y">Q7</td><td class="y">Q6–7</td><td><a href="units/u10.html">10</a></td></tr>
+    <tr><td><a href="#f4">F-4</a></td><td>Field vane 與 Bjerrum 修正</td><td class="y">Q10</td><td class="y">Q9</td><td class="y">Q8</td><td><a href="units/u10.html">10</a></td></tr>
+    <tr><td><a href="#f5">F-5</a></td><td>SHANSEP 觀念：消除擾動、三步驟</td><td class="y">Q11、13</td><td class="y">Q10–11</td><td class="y">Q9、11</td><td><a href="units/u10.html">10</a></td></tr>
+    <tr><td><a href="#f6">F-6</a></td><td>SHANSEP 表格求 S、m、su</td><td class="y">Q12</td><td class="y">Q8</td><td class="y">Q10</td><td><a href="units/u10.html">10</a></td></tr>
+    <tr><td><a href="#f7">F-7</a></td><td>CK0UC，A<sub>f</sub> = 1 求 su</td><td class="y">Q14</td><td class="y">Q12</td><td class="y">Q12</td><td><a href="units/u09.html">9</a></td></tr>
+    <tr><td><a href="#f8">F-8</a></td><td>Cam-clay 參數讀圖</td><td class="y">Q22</td><td class="y">Q13</td><td class="y">Q17</td><td><a href="units/u14.html">14</a></td></tr>
+    <tr><td><a href="#f9">F-9</a></td><td>NC 黏土 CIDC 與正規化平面</td><td class="y">Q16</td><td class="no">—</td><td class="y">Q13</td><td><a href="units/u11.html">11</a></td></tr>
+    <tr><td><a href="#f10">F-10</a></td><td>重壓密黏土 CIUC：su、uf、正規化路徑</td><td class="y">Q17、20</td><td class="y">Q14</td><td class="y">Q14</td><td><a href="units/u12.html">12</a></td></tr>
+    <tr><td><a href="#f11">F-11</a></td><td>CSSM 推 SHANSEP 的 S 與 m</td><td class="y">Q19、21</td><td class="y">Q15</td><td class="y">Q16</td><td><a href="units/u12.html">12</a></td></tr>
+    <tr><td><a href="#f12">F-12</a></td><td>砂土 vλ、Hvorslev 峰值與 φ′</td><td class="y">Q18</td><td class="y">Q16</td><td class="y">Q15</td><td><a href="units/u13.html">13</a></td></tr>
+    <tr><td><a href="#f13">F-13</a></td><td>Cam-clay 應變增量：NC 排水加卸載與不排水</td><td class="y">Q23</td><td class="y">Q17</td><td class="y">Q18</td><td><a href="units/u14.html">14</a></td></tr>
+    <tr><td><a href="#f14">F-14</a></td><td>Cam-clay 彈性牆與降伏</td><td class="y">Q24–25</td><td class="y">Q18</td><td class="y">Q19</td><td><a href="units/u14.html">14</a></td></tr>
+    <tr><td><a href="#f15">F-15</a></td><td>K0 壓密 NCL（N<sub>K0</sub>）與不排水強度</td><td class="y">Q26–27</td><td class="y">Q19</td><td class="y">Q20</td><td><a href="units/u14.html">14</a></td></tr>
+  </table></div>
+
+  <h3>出題規律</h3>
+  <ul>
+    <li><b>配分</b>：2020 為問答 55% ＋ 計算 55%（19 題），2021 為問答 50% ＋ 計算 60%（20 題）。</li>
+    <li><b>每年必考</b>：F-1、F-2、F-4、F-5、F-6、F-7、F-8、F-10、F-11、F-12、F-13、F-14、F-15。F-3、F-9 兩年中出現一年。</li>
+    <li><b>問答題只換情境</b>：路堤、擋土牆或樁；FV 的數字；SHANSEP 表問 OCR = 2 或 3。</li>
+    <li><b>計算題同一組黏土</b>：N = 3.25、Γ = 3.1、λ = 0.2，M 在 0.9 與 1 之間換；κ 有時不給，要自己用 N − Γ = λ − κ 推出 0.05。</li>
+    <li><b>「2019」考卷其實是彙編卷</b>：<code>1081/ISM_Final_2019.pdf</code> 有 27 題、沒有配分，內容是 2020 與 2021 合併，部分已預填答案。只有 Q19（給 h、不給 κ 的 SHANSEP 題）沒出現在 2020、2021。</li>
+  </ul>
+  <div class="callout pitfall"><div class="ct">五個有爭議或常錯的地方</div>
+    <p>① su 排序是 PSC &gt; TC，不是 TC &gt; PSC（<a href="#f1">F-1</a>）。② N<sub>K0</sub> 用狀態邊界面推，答案 3.1375，不是 3.189（<a href="#f15">F-15</a>）。③ Cam-clay 彈性體積應變 0.000380，不是 0.0038（<a href="#f13">F-13</a>）。④ 正規化平面的 CSL 點永遠是 (0.472, 0.472)（<a href="#f10">F-10</a>）。⑤ 2020 Q18b 的方程式有兩個根，要取靠近的 p′ = 13.88（<a href="#f14">F-14</a>）。</p>
+  </div>
+</section>
+
+<section class="sec" id="s-aniso" data-num="1" data-short="異向性與速率" data-title="su 異向性與應變速率（F-1、F-2）">
+  <div class="sec-head"><span class="sec-num">1</span><h2>su 異向性與應變速率</h2></div>
+  <p class="src">講義 L6 p.3–12；單元 <a href="units/u09.html">9</a></p>
+
+  <div class="fq" id="f1">
+    <h3><span class="code">F-1</span>su 異向性：排序與設計 su 選用</h3>
+    <p class="yr">2020 Q1–4；2021 Q1–3；彙編 Q1–4、Q15。每年 10–14 分。</p>
+    <div class="callout question"><div class="ct">題目</div>
+      <p><b>排序</b>：Rank the following undrained shear strengths (from the largest to the smallest) if they are subjected to the same effective stress: su(TC), su(PSC), su(TE), su(PSE), su(DSS).</p>
+      <p><b>設計 su</b>：If you are to design an <b>embankment</b>（或 <b>retaining wall</b>、<b>pile shaft resistance</b>）in a clay, how would you represent the design su in terms of su(TC), su(PSC), su(TE), su(PSE), and su(DSS)? 2021 起加一句：Remember to account for the strain rate effect.</p>
+      <p><b>TE ≪ TC</b>：Explain why su(TE) is significantly less than su(TC)?</p>
+    </div>
+    <div class="ans-box"><div class="ct">答案</div>
+      <ul>
+        <li><b>排序</b>：PSC &gt; TC &gt; DSS &gt; PSE &gt; TE</li>
+        <li><b>路堤</b>：\( s_{u,\text{design}} = \dfrac{s_u(\text{PSC}) + s_u(\text{DSS}) + s_u(\text{PSE})}{3}\left[1 + 0.1\log\dfrac{\dot\varepsilon_\text{field}}{\dot\varepsilon_\text{lab}}\right] \)；實務上常以 TC、DSS、TE 平均或直接用 DSS 近似</li>
+        <li><b>擋土牆</b>：長牆為平面應變；主動側 PSC、底部 DSS、被動側 PSE，取平均乘速率修正（實務可寫 TC、DSS、TE 平均）</li>
+        <li><b>樁身摩擦</b>：su(DSS)（樁周是垂直面上的剪動），乘速率修正</li>
+        <li><b>TE ≪ TC</b>：主應力方向旋轉 90°（δ = 90°、b = 1）；K<sub>0</sub> 壓密的初始剪應力 q<sub>0</sub> 與伸張方向相反，TE 的有效應力路徑要先把 q 降到 0 再反向，路徑往左下且較長，破壞時累積較大的正孔隙水壓，p′<sub>f</sub> 小，所以 su 小</li>
+      </ul>
+    </div>
+    <details class="derive"><summary>詳解：排序的依據與路堤三區</summary><div class="body">
+      <ol class="steps">
+        <li>L6 p.4 的路堤剖面：滑動面上 C（主動區，σ<sub>1f</sub> 垂直，δ = 0°）、D（底部，δ ≈ 45°）、E（被動區，σ<sub>1f</sub> 水平，δ = 90°）。現地是平面應變，所以「應該」做 CK<sub>0</sub>UPSC、DSS、CK<sub>0</sub>UPSE。</li>
+        <li>講義寫：C 區若用 TC 模擬（b = 0），su 低 8 ± 5%，所以 PSC &gt; TC；E 區若用 TE 模擬（b = 1），su 低 18 ± 2%，所以 PSE &gt; TE。</li>
+        <li>L6 p.8（Ladd 1991）：NC 黏土 su/σ′<sub>vc</sub> 約為 TC 0.32 &gt; DSS 0.22–0.27 &gt; TE 0.13–0.25。</li>
+        <li>合起來：壓縮類 &gt; 單剪 &gt; 伸張類；同一類中平面應變 &gt; 三軸，得到 PSC &gt; TC &gt; DSS &gt; PSE &gt; TE。</li>
+        <li>速率修正：現地破壞（天到週）比室內 CU（約 1%/hr）慢，\(\dot\varepsilon_\text{field}/\dot\varepsilon_\text{lab} &lt; 1\)，修正係數小於 1。</li>
+      </ol>
+    </div></details>
+    <div class="callout pitfall"><div class="ct">版本分歧</div>
+      <p>幾乎所有學長姐版本與 cheat sheet 都寫 TC &gt; PSC，但講義 L6 p.4 明寫「modeled via TC → lower su by 8 ± 5%」，整理.pdf 的批改卷也把 TC &gt; PSC 扣分並訂正。採用 PSC &gt; TC。樁身不要寫 TC 或 TE（有一份寫 TE，錯）。</p>
+    </div>
+    <p class="go">先讀：<a href="units/u09.html">單元 9</a><a href="final-formulas.html#g-aniso">公式：異向性</a></p>
+  </div>
+
+  <div class="fq" id="f2">
+    <h3><span class="code">F-2</span>應變速率排序與 10% 法則</h3>
+    <p class="yr">2020 Q5–6；2021 Q4–5；彙編 Q5–6。每年 7–8 分。</p>
+    <div class="callout question"><div class="ct">題目</div>
+      <p>Rank the strain rates for the following tests (from the fastest to the slowest): CU, FV, UU, UC, CPT &amp; field failure.（2020 只有 5 格，2021 有 6 格）</p>
+      <p>The rule of thumb for strain rate effect on su is that su ____ (increases/decreases) by ____ % when the strain rate increases by 10 times.</p>
+    </div>
+    <div class="ans-box"><div class="ct">答案</div>
+      <p><b>CPT &gt; FV &gt; UU &gt; UC &gt; CU &gt; field failure</b>（只有 5 格時，FV 和 UU 合寫一格）</p>
+      <p>su <b>increases</b> by <b>10</b> %（增加 100 倍約 20%）。</p>
+    </div>
+    <details class="derive"><summary>詳解：用時間尺度記</summary><div class="body">
+      <div class="tablewrap"><table class="data">
+        <tr><th>時間尺度</th><th>試驗</th></tr>
+        <tr><td>秒</td><td>CPT（2 cm/s 貫入）</td></tr>
+        <tr><td>分鐘</td><td>FV、室內 UU、UC（約 1%/min）</td></tr>
+        <tr><td>小時</td><td>室內 CU（0.5–1%/hr，要等孔隙水壓均勻）</td></tr>
+        <tr><td>天到週</td><td>現地破壞（路堤填築）</td></tr>
+      </table></div>
+      <p>經驗式（以 1%/hr 為基準）：\( s_u/s_u(1\%/\text{hr}) = 1 + 0.1\log\dot\varepsilon \)。算例（HW5 Q1e）：現地 7% 應變、3 天破壞，\(\dot\varepsilon = 7/72 = 0.097\)%/hr，修正係數 \(1 + 0.1\log 0.097 = 0.899\)。</p>
+    </div></details>
+    <div class="callout pitfall"><div class="ct">易錯</div>
+      <p>CU 不是快速試驗：它比 UU、UC 慢約 60 倍，要排在 UC 之後。有一份 2021 詳解寫 CPT &gt; FV &gt; CU &gt; UU &gt; UC，是錯的。</p>
+    </div>
+    <p class="go">先讀：<a href="units/u09.html">單元 9</a><a href="final-formulas.html#g-rate">公式：應變速率</a></p>
+  </div>
+</section>
+
+<section class="sec" id="s-methods" data-num="2" data-short="試驗方法" data-title="估計 su 的方法（F-3、F-4）">
+  <div class="sec-head"><span class="sec-num">2</span><h2>估計 su 的方法</h2></div>
+  <p class="src">講義 L6 p.13–19；單元 <a href="units/u10.html">10</a></p>
+
+  <div class="fq" id="f3">
+    <h3><span class="code">F-3</span>CIUC 與 Recompression 為何不保守</h3>
+    <p class="yr">2020 Q7；2021 Q6–7；彙編 Q7–9。3–9 分。</p>
+    <div class="callout question"><div class="ct">題目</div>
+      <p>Why is su(CIUC) with σ′<sub>c</sub> = σ′<sub>v0</sub> unconservative for the design of an embankment? List 3 reasons.</p>
+      <p>Why is the recompression method of determining su of a NC clay unconservative for design?（2020 版沒寫 NC）</p>
+    </div>
+    <div class="ans-box"><div class="ct">答案</div>
+      <p><b>CIUC 三個理由</b>：</p>
+      <ol>
+        <li>等向再壓密到 σ′<sub>v0</sub>（現地 K<sub>0</sub> &lt; 1，所以這個圍壓比現地平均有效應力大），試體體積明顯減少，w<sub>f</sub> ≪ w<sub>N</sub>，su 偏高。</li>
+        <li>強度異向性：CIUC 是壓縮試驗，su(C) &gt; 滑動面上的平均強度 su(ave)。</li>
+        <li>應變速率：室內剪得比現地破壞快，su 偏高（每 10 倍約 10%）。</li>
+      </ol>
+      <p><b>Recompression（NC 黏土）</b>：NC 黏土 σ′<sub>v0</sub> = σ′<sub>p</sub>，擾動後的試體再壓密回 σ′<sub>v0</sub> 會產生明顯的體積減少，w<sub>f</sub> &lt; w<sub>N</sub>，量到的 su 太高。所以 Recompression 對現地 OCR = 1 的黏土不安全；OC 黏土還在再壓縮段，影響小。</p>
+    </div>
+    <div class="callout pitfall"><div class="ct">易錯</div>
+      <p>兩題都回到原則 II：su 只由含水量、壓密應力與 OCR 決定，只要 w<sub>f</sub> 比現地 w<sub>N</sub> 小，強度就被高估。2020 有一份答案把 Recompression 答成「圍壓用 σ′<sub>v0</sub> 使平均有效應力偏高」，那是 CIUC 的問題；Recompression 是 CK<sub>0</sub> 再壓密，初始應力已經修正。</p>
+    </div>
+    <p class="go">先讀：<a href="units/u10.html">單元 10</a><a href="units/u08.html">單元 8（原則 II）</a></p>
+  </div>
+
+  <div class="fq" id="f4">
+    <h3><span class="code">F-4</span>Field vane 與 Bjerrum 修正</h3>
+    <p class="yr">2020 Q9；2021 Q8；彙編 Q10。3 分，附 Bjerrum μ–PI 圖。</p>
+    <div class="callout question"><div class="ct">題目</div>
+      <p>You are to design an embankment in a clay with su(FV) = 50 kN/m², PL = 30 and LL = 70（2020：su(FV) = 30、PL = 20、LL = 60）. What is the design value for su?</p>
+    </div>
+    <div class="ans-box"><div class="ct">答案</div>
+      <p>兩年 PI = LL − PL 都是 40，由 Bjerrum (1972) 曲線讀 μ ≈ 0.85。</p>
+      <p>2021：\(s_u = 0.85 \times 50 = 42.5\) kPa；2020：\(s_u = 0.85 \times 30 = 25.5\) kPa。</p>
+    </div>
+    <div class="callout pitfall"><div class="ct">易錯</div>
+      <p>μ 已經同時修正了應變速率與異向性，不要再乘一次 1 + 0.1 log ε̇。μ 讀 0.84–0.86 都合理；近似式 μ ≈ 1.7 − 0.54 log PI 在 PI = 40 給 0.835。μ 隨 PI 增加而降低（PI 20 約 1.0、PI 100 約 0.6）。</p>
+    </div>
+    <p class="go">先讀：<a href="units/u10.html">單元 10</a><a href="final-formulas.html#g-fv">公式：Bjerrum μ</a></p>
+  </div>
+</section>
+
+<section class="sec" id="s-shansep" data-num="3" data-short="SHANSEP 與 CK0UC" data-title="SHANSEP 與 CK0UC（F-5、F-6、F-7）">
+  <div class="sec-head"><span class="sec-num">3</span><h2>SHANSEP 與 CK0UC</h2></div>
+  <p class="src">講義 L6 p.6、22–28；單元 <a href="units/u09.html">9</a>、<a href="units/u10.html">10</a></p>
+
+  <div class="fq" id="f5">
+    <h3><span class="code">F-5</span>SHANSEP 觀念：消除擾動與三步驟</h3>
+    <p class="yr">2020 Q10–11；2021 Q9、Q11；彙編 Q11、Q13。7–9 分。</p>
+    <div class="callout question"><div class="ct">題目</div>
+      <p>How does SHANSEP eliminate sampling disturbance? / Write down the three main steps for SHANSEP.</p>
+    </div>
+    <div class="ans-box"><div class="ct">答案</div>
+      <p><b>消除擾動</b>：在室內把試體 K<sub>0</sub> 壓密到遠大於 σ′<sub>p</sub> 的 σ′<sub>vm</sub>（約 1.5、2.5、4 倍 σ′<sub>p</sub>），試體進入 NC 狀態，取樣擾動造成的結構破壞被新的應力歷史覆蓋；再解壓到已知 OCR 後剪動。量到的是正規化強度 su/σ′<sub>vc</sub>，只取決於 OCR，與擾動程度無關。</p>
+      <p><b>三步驟</b>：</p>
+      <ol>
+        <li>做單向壓密試驗，求 σ′<sub>p</sub> 與 OCR 隨深度的分布。</li>
+        <li>做不同 OCR、不同加載模式（TC、DSS、TE）的 CK<sub>0</sub>U 試驗，由 \(\log(s_u/\sigma'_{vc}) = \log S + m\log\text{OCR}\) 求各模式的 S 與 m。</li>
+        <li>用 \(s_u/\sigma'_{v0} = S\cdot\text{OCR}^m\) 配合 σ′<sub>v0</sub> 與 OCR 剖面，求 su 隨深度的分布。</li>
+      </ol>
+    </div>
+    <div class="callout pitfall"><div class="ct">易錯</div>
+      <p>「加很大的圍壓」要講清楚是 K<sub>0</sub> 壓密、超過 σ′<sub>p</sub>。第 2 步要點出「不同加載模式各有一組 S、m」，2021 這題配 6 分。SHANSEP 不適用於高敏感黏土（壓到 σ′<sub>vm</sub> 會讓結構崩塌），這時改用 Recompression。</p>
+    </div>
+    <p class="go">先讀：<a href="units/u10.html">單元 10</a><a href="final-formulas.html#g-shansep">公式：SHANSEP</a></p>
+  </div>
+
+  <div class="fq" id="f6">
+    <h3><span class="code">F-6</span>SHANSEP 表格求 S、m 與 su</h3>
+    <p class="yr">2020 Q8（10 分）；2021 Q10（7 分）；彙編 Q12。兩年同一張表。</p>
+    <div class="callout question"><div class="ct">題目</div>
+      <p>Given the following table for CK<sub>0</sub>UC (SHANSEP) tests：</p>
+      <div class="tablewrap"><table class="data">
+        <tr><th>Boring</th><th>σ′<sub>v0</sub></th><th>σ′<sub>vm</sub></th><th>su</th></tr>
+        <tr><td>HS-1</td><td>252</td><td>252</td><td>77.0</td></tr>
+        <tr><td>RS-3</td><td>420</td><td>420</td><td>140.0</td></tr>
+        <tr><td>HF-2</td><td>672</td><td>672</td><td>210.0</td></tr>
+        <tr><td>RF-4</td><td>210</td><td>420</td><td>126.0</td></tr>
+        <tr><td>RF-4</td><td>105</td><td>420</td><td>105.0</td></tr>
+        <tr><td>RF-4</td><td>70</td><td>420</td><td>98.0</td></tr>
+      </table></div>
+      <p>a. Is SHANSEP applicable?（2020 問 Is the clay highly sensitive?）　b. Estimate S, m.　c. su for σ′<sub>v0</sub> = 100 kN/m² and OCR = 2（2020 問 OCR = 3）.</p>
+    </div>
+    <div class="ans-box"><div class="ct">答案</div>
+      <ul>
+        <li>a. <b>適用（Yes）／不是高敏感黏土（No）</b>：三個 OCR = 1 的試驗 su/σ′<sub>vc</sub> = 0.306、0.333、0.313 幾乎相同，正規化行為成立。若為高敏感黏土，壓到高 σ′<sub>vm</sub> 時結構崩塌，比值會隨壓力改變。</li>
+        <li>b. <b>S ≈ 0.32、m ≈ 0.83</b></li>
+        <li>c. OCR = 2：<b>su ≈ 56.9 kPa</b>；OCR = 3：<b>su ≈ 79.7 kPa</b>（S、m 取 0.316、0.83 時為 56.2、78.7，也對）</li>
+      </ul>
+    </div>
+    <details class="derive"><summary>詳解：正規化 → log–log 迴歸</summary><div class="body">
+      <div class="tablewrap"><table class="data">
+        <tr><th>Boring</th><th>OCR = σ′<sub>vm</sub>/σ′<sub>v0</sub></th><th>su/σ′<sub>v0</sub></th><th>log OCR</th><th>log(su/σ′<sub>v0</sub>)</th></tr>
+        <tr><td>HS-1</td><td>1</td><td>0.3056</td><td>0</td><td>−0.515</td></tr>
+        <tr><td>RS-3</td><td>1</td><td>0.3333</td><td>0</td><td>−0.477</td></tr>
+        <tr><td>HF-2</td><td>1</td><td>0.3125</td><td>0</td><td>−0.505</td></tr>
+        <tr><td>RF-4</td><td>2</td><td>0.600</td><td>0.301</td><td>−0.222</td></tr>
+        <tr><td>RF-4</td><td>4</td><td>1.000</td><td>0.602</td><td>0</td></tr>
+        <tr><td>RF-4</td><td>6</td><td>1.400</td><td>0.778</td><td>0.146</td></tr>
+      </table></div>
+      <p>六點最小平方得 S = 0.320、m = 0.830。只用 OCR = 4、6 兩點：\(m = \log(1.4/1.0)/\log(6/4) = 0.830\)。</p>
+      \[ s_u = \sigma'_{v0}\,S\,\text{OCR}^m = 100(0.320)(2^{0.83}) = 56.9\ \text{kPa} \]
+    </div></details>
+    <div class="callout pitfall"><div class="ct">易錯</div>
+      <p>OCR = σ′<sub>vm</sub>/σ′<sub>v0</sub>，不要倒過來。S 要用三個 NC 試驗的平均（或迴歸），不能只取一點；有一份詳解只用 RS-3 和 OCR = 2 那點，得 60.0／84.6，偏高 5–7%。網站上的 <a href="units/u10.html">SHANSEP 迴歸計算器</a> 內建這張表。</p>
+    </div>
+    <p class="go">先讀：<a href="units/u10.html">單元 10</a></p>
+  </div>
+
+  <div class="fq" id="f7">
+    <h3><span class="code">F-7</span>CK0UC，A<sub>f</sub> = 1 求 su</h3>
+    <p class="yr">2020 Q12；2021 Q12；彙編 Q14。5 分，兩年一字不差。</p>
+    <div class="callout question"><div class="ct">題目</div>
+      <p>A NC clay is with φ′ = 30°. It is K<sub>0</sub>-consolidated (K<sub>0</sub> = 0.5) to σ′<sub>v0</sub> = 100 kN/m², then subjected to undrained compression loading to failure (σ<sub>h</sub> kept constant, σ<sub>v</sub> increases). Assume A<sub>f</sub> = 1 (Δu<sub>f</sub> = A<sub>f</sub>Δσ<sub>v</sub>). Please determine su.</p>
+    </div>
+    <div class="ans-box"><div class="ct">答案</div>
+      <p><b>su = 33.33 kPa</b>（Δσ<sub>v</sub> = Δu<sub>f</sub> = 16.67 kPa）</p>
+    </div>
+    <details class="derive"><summary>詳解（MIT 記號 p = (σ′1 + σ′3)/2、q = (σ′1 − σ′3)/2）</summary><div class="body">
+      <ol class="steps">
+        <li>初始：σ′<sub>v0</sub> = 100、σ′<sub>h0</sub> = 50 → p′<sub>0</sub> = 75、q<sub>0</sub> = 25。K<sub>f</sub> 線 q = p′ tan α，tan α = sin φ′ = 0.5。</li>
+        <li>加 Δσ<sub>v</sub> = x，Δu = A<sub>f</sub>x = x：\( q_f = 25 + x/2,\ p'_f = 75 + x/2 - x = 75 - x/2 \)。</li>
+        <li>破壞在 K<sub>f</sub> 線：\( 25 + x/2 = 0.5(75 - x/2) \Rightarrow x = 16.67 \)，\( s_u = q_f = 33.33 \) kPa。</li>
+        <li>一般式（L6 p.6）：\[ \frac{q_f(C)}{\sigma'_{vc}} = \frac{[K_0 + A_f(1-K_0)]\sin\phi'}{1 + (2A_f - 1)\sin\phi'} = \frac{(0.5+0.5)(0.5)}{1 + 0.5} = \frac{1}{3} \]</li>
+      </ol>
+    </div></details>
+    <div class="callout pitfall"><div class="ct">易錯</div>
+      <p>這題用 MIT 記號，su 就是 q<sub>f</sub>，不用再除以 2。Δu = A<sub>f</sub>Δσ<sub>v</sub>，而 Δp = Δσ<sub>v</sub>/2，所以 A<sub>f</sub> = 1 時 ESP 往左上走。</p>
+    </div>
+    <p class="go">先讀：<a href="units/u09.html">單元 9</a><a href="units/u07.html">單元 7（A 參數）</a></p>
+  </div>
+</section>
+
+<section class="sec" id="s-cssm" data-num="4" data-short="CSSM 黏土" data-title="臨界狀態：黏土（F-9、F-10、F-11）">
+  <div class="sec-head"><span class="sec-num">4</span><h2>臨界狀態：黏土</h2></div>
+  <p class="src">講義 L7；單元 <a href="units/u11.html">11</a>、<a href="units/u12.html">12</a>。從這裡起改用 Cambridge 記號：p′ = (σ′1 + σ′2 + σ′3)/3、q = σ′1 − σ′3、su = q<sub>f</sub>/2。</p>
+
+  <div class="fq" id="f9">
+    <h3><span class="code">F-9</span>NC 黏土 CIDC 與正規化平面</h3>
+    <p class="yr">2021 Q13（8 分）；彙編 Q16。</p>
+    <div class="callout question"><div class="ct">題目</div>
+      <p>A clay is with N = 3.25, Γ = 3.1, λ = 0.2, h = 0.6, and M = 1. Such a clay is isotropically normally consolidated to p′ = 200 kN/m² and then sheared drained (CIDC) to failure. a. Sketch the stress path in the p′–q plane. b. Sketch the stress path in the p′/p′<sub>e</sub> – q/p′<sub>e</sub> plane; specify the coordinates of NCL and CSL. c. Compute v<sub>f</sub>.</p>
+    </div>
+    <div class="ans-box"><div class="ct">答案</div>
+      <ul>
+        <li>a. ESP 從 (200, 0) 以斜率 3 直線上升到 CSL：(p′<sub>f</sub>, q<sub>f</sub>) = <b>(300, 300)</b></li>
+        <li>b. NCL 點 <b>(1, 0)</b>，CSL 點 <b>(0.472, 0.472)</b>；NC 路徑沿 Roscoe 面由 (1, 0) 彎到 (0.472, 0.472)</li>
+        <li>c. <b>v<sub>f</sub> = 1.959</b>（p′<sub>e,f</sub> = 635.1 kPa）</li>
+      </ul>
+    </div>
+    <details class="derive"><summary>詳解</summary><div class="body">
+      \[ q = 3(p' - 200),\ q = Mp' \Rightarrow p'_f = 300,\ q_f = 300 \]
+      \[ v_f = \Gamma - \lambda\ln p'_f = 3.1 - 0.2\ln 300 = 1.959 \]
+      \[ \frac{p'_f}{p'_{e,f}} = \exp\!\left(\frac{\Gamma - N}{\lambda}\right) = e^{-0.75} = 0.472,\qquad \frac{q_f}{p'_{e,f}} = M(0.472) = 0.472 \]
+      <p>剪動中 v 一直減少、p′<sub>e</sub> 一直增加（200 → 635），所以 p′/p′<sub>e</sub> 從 1 往左移。排水與不排水的 NC 路徑在正規化平面上重合。</p>
+    </div></details>
+    <div class="callout pitfall"><div class="ct">易錯</div>
+      <p>排水試驗每一點都要用當下的 v 算 p′<sub>e</sub>。用剪前的 200 去正規化破壞點會得到 (1.5, 1.5)，跑到 NCL 外面。題目給的 h 在這題用不到。</p>
+    </div>
+    <p class="go">先讀：<a href="units/u11.html">單元 11</a><a href="final-formulas.html#g-norm">公式：正規化平面</a></p>
+  </div>
+
+  <div class="fq" id="f10">
+    <h3><span class="code">F-10</span>重壓密黏土 CIUC：su、uf 與正規化路徑</h3>
+    <p class="yr">2020 Q14（8 分）；2021 Q14（6 分）；彙編 Q17、Q20。</p>
+    <div class="callout question"><div class="ct">題目</div>
+      <p>A clay is with N = 3.25, Γ = 3.1, λ = 0.2, κ = 0.05（2021 改給 h = 0.6、不給 κ）, and M = 1. Such a clay is isotropically normally consolidated to p′ = 200 kN/m², swelled to p′ = 10 kN/m² with u = 0, and then sheared undrained (CIUC) to failure. Determine su, u<sub>f</sub>; sketch the stress path（2020 要正規化平面，2021 要 p′–q 平面）.</p>
+    </div>
+    <div class="ans-box"><div class="ct">答案</div>
+      <div class="tablewrap"><table class="data">
+        <tr><th>量</th><th>值</th></tr>
+        <tr><td>κ（2021 自己推）</td><td>λ − (N − Γ) = 0.05</td></tr>
+        <tr><td>v<sub>0</sub></td><td>2.340</td></tr>
+        <tr><td>p′<sub>f</sub> = q<sub>f</sub></td><td>44.67 kPa</td></tr>
+        <tr><td><b>su = q<sub>f</sub>/2</b></td><td><b>22.34 kPa</b></td></tr>
+        <tr><td><b>u<sub>f</sub> = p<sub>f</sub> − p′<sub>f</sub></b></td><td><b>−19.78 kPa</b></td></tr>
+        <tr><td>正規化：起點、NCL、CSL</td><td>(0.106, 0)、(1, 0)、(0.472, 0.472)</td></tr>
+        <tr><td>Hvorslev 交點（2021）</td><td>(10, 23.87)</td></tr>
+      </table></div>
+      <p>v<sub>0</sub> 四捨五入成 2.34 時 su = 22.35、u<sub>f</sub> = −19.80，同樣正確。</p>
+    </div>
+    <details class="derive"><summary>詳解</summary><div class="body">
+      \[ v_0 = 3.25 - 0.2\ln 200 + 0.05\ln\frac{200}{10} = 2.1903 + 0.1498 = 2.3401 \]
+      \[ p'_f = \exp\!\left(\frac{3.1 - 2.3401}{0.2}\right) = 44.67,\qquad q_f = 44.67,\qquad s_u = 22.34 \]
+      \[ p_f = 10 + \frac{44.67}{3} = 24.89,\qquad u_f = 24.89 - 44.67 = -19.78 \]
+      \[ p'_e = \exp\!\left(\frac{3.25 - 2.3401}{0.2}\right) = 94.57 \Rightarrow \text{start } (10/94.57,\ 0) = (0.106,\ 0) \]
+      <p>2021 的 p′–q 路徑：彈性段 p′ 不變，在 p′ = 10 垂直上升，碰到 Hvorslev 面 \(q = 0.6p' + (1 - 0.6)(44.67) = 0.6p' + 17.87\) 於 q = 23.87，再沿斜率 0.6 的直線到 CSL 點 (44.67, 44.67)。</p>
+    </div></details>
+    <div class="callout pitfall"><div class="ct">易錯</div>
+      <p>正規化平面上 CSL 點只由 N、Γ、λ、M 決定，必定是 (0.472, 0.472)；有一份答案寫 (0.223, 0.223) 是錯的。兩份 2021 詳解把 Hvorslev 交點算成 6.189，正確是 23.87。u<sub>f</sub> 是負的：重壓密黏土剪動有膨脹趨勢。可以用 <a href="units/u11.html#s11-4">CSSM 計算器</a> 的「F-10」按鈕驗算。</p>
+    </div>
+    <p class="go">先讀：<a href="units/u12.html">單元 12</a><a href="units/u11.html">單元 11</a></p>
+  </div>
+
+  <div class="fq" id="f11">
+    <h3><span class="code">F-11</span>CSSM 推 SHANSEP 的 S 與 m</h3>
+    <p class="yr">2020 Q15（7 分）；2021 Q16（6 分）；彙編 Q19、Q21。</p>
+    <div class="callout question"><div class="ct">題目</div>
+      <p>A clay is with N = 3.25, Γ = 3.1, λ = 0.2（κ = 0.05）, and M = 1. a. If the clay is isotropically normally consolidated to σ′ = 1 kN/m² and sheared undrained (CIUC), determine su. b. Determine the SHANSEP parameters m and S (su/σ′ = S × OCR<sup>m</sup>).</p>
+    </div>
+    <div class="ans-box"><div class="ct">答案</div>
+      <p><b>su(σ′ = 1) = 0.236 kPa，S = 0.236，m = 0.75</b></p>
+    </div>
+    <details class="derive"><summary>詳解</summary><div class="body">
+      \[ v_0 = N = 3.25 \Rightarrow p'_f = e^{(3.1 - 3.25)/0.2} = 0.4724,\quad s_u = 0.236 \]
+      <p>一般式：</p>
+      \[ \frac{s_u}{p'_0} = \frac{M}{2}\exp\!\left(\frac{\Gamma - N}{\lambda}\right)\text{OCR}^{\,1 - \kappa/\lambda} \Rightarrow S = 0.5e^{-0.75} = 0.236,\quad m = 1 - \frac{0.05}{0.2} = 0.75 \]
+      <p>數值驗證：OCR = 2 時 v<sub>0</sub> = 3.25 + 0.05 ln 2 = 3.2847，p′<sub>f</sub> = 0.3972，su/p′<sub>0</sub> = 0.3972，0.3972/0.236 = 2<sup>m</sup>，m = 0.75。</p>
+    </div></details>
+    <div class="callout pitfall"><div class="ct">易錯</div>
+      <p>m 是 Λ = 1 − κ/λ，不是 κ/λ。彙編卷 Q19 給 h 但不給 κ：κ 一樣用 N − Γ = λ − κ 推。</p>
+    </div>
+    <p class="go">先讀：<a href="units/u12.html">單元 12</a><a href="final-formulas.html#g-cssm-shansep">公式：CSSM 推 SHANSEP</a></p>
+  </div>
+</section>
+
+<section class="sec" id="s-sand" data-num="5" data-short="CSSM 砂土" data-title="臨界狀態：砂土（F-12）">
+  <div class="sec-head"><span class="sec-num">5</span><h2>臨界狀態：砂土</h2></div>
+  <p class="src">講義 L8；單元 <a href="units/u13.html">13</a></p>
+
+  <div class="fq" id="f12">
+    <h3><span class="code">F-12</span>砂土 vλ、Hvorslev 峰值與 φ′</h3>
+    <p class="yr">2020 Q16（10 分）；2021 Q15（8 分）；彙編 Q18。</p>
+    <div class="callout question"><div class="ct">題目</div>
+      <p>A sand is with Γ = 1.65, λ = 0.05, h = 0.6, and M = 1.2. Such a sand is isotropically normally consolidated to p′ = 100 kN/m², swelled to p′ = 10 kN/m² (v = 1.5 after the swell), and sheared drained (CIDC) to failure. a. Determine v<sub>λ</sub> right after the swell; dry side or wet side? b. Determine peak q<sub>f</sub> (assume peak on the Hvorslev surface; v<sub>λ</sub> roughly constant before reaching it). c. Determine φ′, φ′<sub>cv</sub>, φ′<sub>d</sub>（hint: q<sub>f</sub>/p′<sub>f</sub> = 6 sin φ′/(3 − sin φ′)）.</p>
+    </div>
+    <div class="ans-box"><div class="ct">答案</div>
+      <ul>
+        <li>a. <b>v<sub>λ</sub> = 1.615 &lt; Γ = 1.65 → 乾側（dilatant）</b></li>
+        <li>b. q/p′ = 1.805 → p′<sub>f</sub> = 25.1、<b>q<sub>f</sub> ≈ 45.3 kPa</b>（v<sub>λ</sub> 取 1.615 時 45.5）</li>
+        <li>c. <b>φ′ ≈ 44°，φ′<sub>cv</sub> = 30°，φ′<sub>d</sub> ≈ 14°</b></li>
+      </ul>
+    </div>
+    <details class="derive"><summary>詳解</summary><div class="body">
+      \[ v_\lambda = v + \lambda\ln p' = 1.5 + 0.05\ln 10 = 1.6151 \]
+      \[ \frac{q}{p'} = h + (M - h)\exp\!\left(\frac{\Gamma - v_\lambda}{\lambda}\right) = 0.6 + 0.6e^{0.698} = 1.805 \]
+      \[ p' = 10 + \frac{q}{3} \Rightarrow p'_f = \frac{30}{3 - 1.805} = 25.11,\qquad q_f = 45.3 \]
+      \[ \sin\phi' = \frac{3\eta}{6 + \eta} = \frac{3(1.805)}{7.805} = 0.694 \Rightarrow \phi' = 43.9^\circ;\qquad \eta = M = 1.2 \Rightarrow \phi'_{cv} = 30^\circ \]
+    </div></details>
+    <div class="callout pitfall"><div class="ct">易錯</div>
+      <p>指數裡除以 λ = 0.05，v<sub>λ</sub> 至少要留到小數第三位；取 1.62 會讓 q/p′ 掉到 1.69。換 φ′ 要用 sin 的關係，不是 tan。題目沒給 N，所以要用 v<sub>λ</sub> 版的 Hvorslev 式，不能用 p′<sub>e</sub>。</p>
+    </div>
+    <p class="go">先讀：<a href="units/u13.html">單元 13</a><a href="final-formulas.html#g-sand">公式：砂土</a></p>
+  </div>
+</section>
+
+<section class="sec" id="s-cam" data-num="6" data-short="Cam-clay" data-title="Cam-clay（F-8、F-13、F-14、F-15）">
+  <div class="sec-head"><span class="sec-num">6</span><h2>Cam-clay</h2></div>
+  <p class="src">講義 L9；單元 <a href="units/u14.html">14</a>。四題合計每年約 30 分。</p>
+
+  <div class="fq" id="f8">
+    <h3><span class="code">F-8</span>Cam-clay 參數讀圖</h3>
+    <p class="yr">2020 Q13（5 分）；2021 Q17（6 分）；彙編 Q22。附 Parry (1960) 的 q′–p′ 與 v–ln p′ 圖。</p>
+    <div class="callout question"><div class="ct">題目</div>
+      <p>The following figures show the data from (drained and undrained) TC tests. Find the Cam Clay parameters: N, Γ, λ, M, κ.</p>
+    </div>
+    <div class="ans-box"><div class="ct">答案（讀圖值）</div>
+      <p><b>M ≈ 0.9、λ ≈ 0.09、N ≈ 2.11、Γ ≈ 2.07、κ ≈ 0.05</b>；彙編卷預填 N = 2.096、Γ = 2.056、λ = 0.086、M = 0.9、κ = 0.046，也對。</p>
+    </div>
+    <details class="derive"><summary>詳解：讀圖步驟</summary><div class="body">
+      <ol class="steps">
+        <li><b>M</b>：左圖 CSL 過原點，取好讀的點算斜率，例如 p′ = 100 時 q = 90，M = 0.9。</li>
+        <li><b>λ</b>：右圖 NCL 與 CSL 平行，NCL 在 p′ = 100 時 v ≈ 1.70、在 p′ = 400 時 v ≈ 1.58：\(\lambda = 0.12/\ln 4 = 0.086\)。</li>
+        <li><b>N、Γ</b>：代回 \(v = N - \lambda\ln p'\)：N = 1.70 + 0.086 ln 100 = 2.096；CSL 在 p′ = 100 時 v ≈ 1.66，Γ = 2.056。</li>
+        <li><b>κ</b>：不從圖讀，由原始 Cam-clay 的 \(N - \Gamma = \lambda - \kappa\) 推：κ = 0.086 − 0.040 = 0.046。</li>
+      </ol>
+    </div></details>
+    <div class="callout pitfall"><div class="ct">易錯</div>
+      <p>讀圖題沒有唯一答案，寫出讀了哪兩個點和算式就好。橫軸是 p′ 的對數刻度，算 λ 要用 ln p′ 的差。M 用 Cambridge 的 q，不是 MIT 的 tan α。</p>
+    </div>
+    <p class="go">先讀：<a href="units/u14.html">單元 14</a><a href="units/u11.html#s11-2">11.2 NCL 與 CSL</a></p>
+  </div>
+
+  <div class="fq" id="f13">
+    <h3><span class="code">F-13</span>Cam-clay 應變增量：NC 試體排水加卸載與不排水</h3>
+    <p class="yr">2020 Q17（10 分，M = 0.9）；2021 Q18（10 分，M = 1）；彙編 Q23。</p>
+    <div class="callout question"><div class="ct">題目</div>
+      <p>Assume Cam Clay model. N = 3.25, Γ = 3.1, λ = 0.2, M = 0.9（2020）或 1（2021）, Poisson ratio = 0.3. a. Sample A is isotropically NC to p′ = 200 kN/m² and then loaded drained (CIDC) with Δσ<sub>v</sub> = 10. Calculate Δε<sub>v</sub>, Δε<sub>s</sub>（and v）. b. Continue on a: unloaded (drained) with Δσ<sub>v</sub> = −10 back to the state right after consolidation. c.（2021）Sample B is NC to 200 and loaded undrained (CIUC) with Δσ<sub>v</sub> = 10. Calculate Δε<sub>s</sub> and Δu.</p>
+    </div>
+    <div class="ans-box"><div class="ct">答案（κ = λ − (N − Γ) = 0.05；v<sub>0</sub> = 2.1903）</div>
+      <div class="tablewrap"><table class="data">
+        <tr><th>小題</th><th>量</th><th>M = 1（2021）</th><th>M = 0.9（2020）</th></tr>
+        <tr><td>a</td><td>Δε<sub>v</sub></td><td><b>0.00495</b></td><td><b>0.00533</b></td></tr>
+        <tr><td>a</td><td>其中彈性／塑性</td><td>0.00038／0.00457</td><td>0.00038／0.00495</td></tr>
+        <tr><td>a</td><td>Δε<sub>s</sub> = δε<sub>s</sub><sup>p</sup></td><td><b>0.00457</b></td><td><b>0.00550</b></td></tr>
+        <tr><td>a</td><td>v</td><td>2.1795</td><td>2.1787</td></tr>
+        <tr><td>b</td><td>Δε<sub>v</sub>（彈性）</td><td>−0.000376</td><td>−0.000376</td></tr>
+        <tr><td>b</td><td>Δε<sub>s</sub>（彈性）</td><td>−0.000815</td><td>−0.000815</td></tr>
+        <tr><td>b</td><td>v</td><td>2.1803</td><td>2.1796</td></tr>
+        <tr><td>c</td><td>p′、Δu</td><td>192.35、<b>10.98</b></td><td>191.48、11.85</td></tr>
+        <tr><td>c</td><td>Δε<sub>s</sub></td><td>≈ 9 × 10<sup>−4</sup></td><td>≈ 1.1 × 10<sup>−3</sup></td></tr>
+      </table></div>
+    </div>
+    <details class="derive"><summary>詳解（以 M = 1 為例）</summary><div class="body">
+      <p>狀態邊界面與應變：</p>
+      \[ v = \Gamma + \lambda - \kappa - \lambda\ln p' - \frac{(\lambda - \kappa)q}{Mp'} \]
+      \[ \delta v = -\lambda\frac{\delta p'}{p'} - \frac{(\lambda-\kappa)\delta q}{Mp'} + \frac{(\lambda-\kappa)q\,\delta p'}{Mp'^2},\qquad \delta\varepsilon_v = -\frac{\delta v}{v} \]
+      \[ \delta\varepsilon_v^e = \frac{\kappa\,\delta p'}{vp'},\qquad \delta\varepsilon_s^p = \frac{\delta\varepsilon_v^p}{M - \eta},\qquad \delta\varepsilon_s^e = \frac{2\kappa(1+\nu')}{9vp'(1-2\nu')}\delta q \]
+      <ol class="steps">
+        <li><b>a</b>：δq = 10、δp′ = 3.333、η = 0。\(\delta v = -0.2(3.333/200) - 0.15(10)/200 = -0.010833\)，Δε<sub>v</sub> = 0.010833/2.1903 = 0.004946。彈性 0.05(3.333)/(2.1903 × 200) = 0.000380，塑性 0.004566；Δε<sub>s</sub> = 0.004566/(1 − 0)。Cam-clay 假設降伏時 δε<sub>s</sub><sup>e</sup> = 0。</li>
+        <li><b>b</b>：卸載在彈性牆內，只有彈性應變。用 a 結束時 v = 2.1795、p′ = 203.33：Δε<sub>v</sub> = 0.05(−3.333)/(2.1795 × 203.33) = −0.000376；\(\Delta\varepsilon_s = \frac{2(0.05)(1.3)}{9(2.1795)(203.33)(0.4)}(-10) = -0.000815\)。v = 2.1795 + 0.05 ln(203.33/200) = 2.1803，沒有回到 2.1903（塑性體積應變不可回復）。</li>
+        <li><b>c</b>：不排水 v = 2.1903 不變，q = 10 代入狀態邊界面：\(2.1903 = 3.25 - 0.2\ln p' - 0.15(10)/p'\)，p′ = 192.35；Δu = (200 + 10/3) − 192.35 = 10.98 kPa；Δε<sub>s</sub> ≈ κ|δp′|/[vp′(M − η)] ≈ 8.7–9.1 × 10<sup>−4</sup>。</li>
+      </ol>
+    </div></details>
+    <div class="callout pitfall"><div class="ct">易錯</div>
+      <p>彈性體積應變是 0.000380，不是 0.003805；有兩份 2021 詳解差了 10 倍，後面全錯。λ − κ = 0.15，不是 0.05。卸載的 Δε<sub>s</sub> 是負值，而且題目給了 ν′ 就要算，不是 0。</p>
+    </div>
+    <p class="go">先讀：<a href="units/u14.html">單元 14</a><a href="final-formulas.html#g-camclay">公式：Cam-clay</a></p>
+  </div>
+
+  <div class="fq" id="f14">
+    <h3><span class="code">F-14</span>Cam-clay 彈性牆與降伏</h3>
+    <p class="yr">2020 Q18（10 分，M = 0.9）；2021 Q19（8 分，M = 1）；彙編 Q24–25。</p>
+    <div class="callout question"><div class="ct">題目</div>
+      <p>N = 3.25, Γ = 3.1, λ = 0.2, M = 1（或 0.9）, ν′ = 0.3. Isotropically NC to p′ = 200 kN/m² and then swelled to p′ = 10. a. Write down the formula for the elastic wall after the swell. b. Loaded undrained (CIUC) in the vertical direction: compute Δσ<sub>v</sub> at which the stress path hits the yield surface（2020 還要 u at yielding；再加 Δσ<sub>v</sub> = 5 後的 Δε<sub>v</sub>、Δε<sub>s</sub>、u）.</p>
+    </div>
+    <div class="ans-box"><div class="ct">答案</div>
+      <div class="tablewrap"><table class="data">
+        <tr><th>量</th><th>M = 1（2021）</th><th>M = 0.9（2020）</th></tr>
+        <tr><td>彈性牆</td><td colspan="2"><b>v = 2.455 − 0.05 ln p′</b>（v<sub>0</sub> = 2.340）</td></tr>
+        <tr><td>降伏時 Δσ<sub>v</sub> = q<sub>y</sub></td><td><b>29.96 kPa</b></td><td><b>26.96 kPa</b></td></tr>
+        <tr><td>降伏時 u = q<sub>y</sub>/3</td><td>9.99</td><td><b>8.99</b></td></tr>
+        <tr><td>再加 5：p′、u</td><td>—</td><td><b>13.88、6.78 kPa</b></td></tr>
+        <tr><td>再加 5：Δε<sub>v</sub>、Δε<sub>s</sub></td><td>—</td><td><b>0、≈ 0.0044–0.0046</b></td></tr>
+      </table></div>
+    </div>
+    <details class="derive"><summary>詳解</summary><div class="body">
+      \[ v_\kappa = 2.1903 + 0.05\ln 200 = 2.4553 \Rightarrow v = 2.455 - 0.05\ln p',\qquad v_0 = 2.4553 - 0.05\ln 10 = 2.3401 \]
+      <p>不排水且在牆內：δε<sub>v</sub> = κδp′/(vp′) = 0，所以 p′ 不變，ESP 在 p′ = 10 垂直上升。碰到狀態邊界面：</p>
+      \[ q_y = \frac{Mp'}{\lambda - \kappa}\left(\Gamma + \lambda - \kappa - v - \lambda\ln p'\right) = \frac{10M}{0.15}(3.25 - 2.3401 - 0.2\ln 10) = 29.96M \]
+      <p>u<sub>y</sub> = p − p′ = (10 + q<sub>y</sub>/3) − 10 = q<sub>y</sub>/3。η<sub>y</sub> = 2.70 &gt; M：重壓密試體在乾側降伏。</p>
+      <p>2020 b（M = 0.9）：q = 31.96，v 仍為 2.3401，解 \(31.96 = 6p'(0.9099 - 0.2\ln p')\)，兩根 13.88 與 61.2，取靠近的 13.88。u = (10 + 31.96/3) − 13.88 = 6.78。Δε<sub>v</sub> = 0，δε<sub>v</sub><sup>p</sup> = −δε<sub>v</sub><sup>e</sup> ≈ −0.0070～−0.0083，η &gt; M 所以 δε<sub>s</sub><sup>p</sup> = δε<sub>v</sub><sup>p</sup>/(M − η) &gt; 0，約 0.0044–0.0046。</p>
+    </div></details>
+    <div class="callout pitfall"><div class="ct">易錯</div>
+      <p>題目問的是降伏，不是破壞，不要把 v<sub>0</sub> 代進 CSL。2020 b 有兩個根，取 61.2 是錯的：應力點從 p′ = 10 連續移動，不可能跳到濕側。彙編卷 Q24 誤植成 CIDC，原題是 CIUC。</p>
+    </div>
+    <p class="go">先讀：<a href="units/u14.html">單元 14</a><a href="final-formulas.html#g-elastic">公式：彈性牆</a></p>
+  </div>
+
+  <div class="fq" id="f15">
+    <h3><span class="code">F-15</span>K0 壓密 NCL（N<sub>K0</sub>）與不排水強度</h3>
+    <p class="yr">2020 Q19（10 分）；2021 Q20（8 分）；彙編 Q26–27。</p>
+    <div class="callout question"><div class="ct">題目</div>
+      <p><b>2021</b>：κ = 0.05, N = 3.25, λ = 0.2, M = 1. NC under the K<sub>0</sub> condition (K<sub>0</sub> = 0.5). The K<sub>0</sub> NCL is v = N<sub>K0</sub> − λ ln p′. Determine N<sub>K0</sub>.</p>
+      <p><b>2020</b>：κ = 0.05, N = 3.32, λ = 0.2, φ′ = 30°. a. Find N<sub>K0</sub> (hint: the K<sub>0</sub>-consolidation NCL is also on the yield surface). b. Consolidated with K<sub>0</sub> = 0.5 to σ′<sub>v0</sub> = 200, σ′<sub>h0</sub> = 100, then undrained shear to failure: estimate su, u<sub>f</sub>, v<sub>f</sub>.</p>
+    </div>
+    <div class="ans-box"><div class="ct">答案</div>
+      <div class="tablewrap"><table class="data">
+        <tr><th>量</th><th>2021</th><th>2020</th></tr>
+        <tr><td>η<sub>0</sub> = 3(1 − K<sub>0</sub>)/(1 + 2K<sub>0</sub>)</td><td>0.75</td><td>0.75</td></tr>
+        <tr><td>M</td><td>1</td><td>6 sin 30°/(3 − sin 30°) = 1.2</td></tr>
+        <tr><td>Γ = N − (λ − κ)</td><td>3.10</td><td>3.17</td></tr>
+        <tr><td><b>N<sub>K0</sub></b></td><td><b>3.1375</b></td><td><b>3.2263</b></td></tr>
+        <tr><td>v<sub>0</sub> = v<sub>f</sub></td><td>—</td><td><b>2.248</b></td></tr>
+        <tr><td>p′<sub>f</sub>、q<sub>f</sub></td><td>—</td><td>100.6、120.8</td></tr>
+        <tr><td>su、u<sub>f</sub></td><td>—</td><td><b>60.4、39.6 kPa</b></td></tr>
+      </table></div>
+    </div>
+    <details class="derive"><summary>詳解</summary><div class="body">
+      <p>K<sub>0</sub> 正常壓密時應力比固定，且一直在狀態邊界面上。把 q = η<sub>0</sub>p′ 代入：</p>
+      \[ v = N - \frac{(\lambda - \kappa)\eta_0}{M} - \lambda\ln p' \Rightarrow N_{K0} = N - \frac{(\lambda-\kappa)\eta_0}{M} \]
+      <p>2021：3.25 − 0.15(0.75)/1 = 3.1375。2020：3.32 − 0.15(0.75)/1.2 = 3.2263。</p>
+      \[ p'_0 = \frac{200 + 2(100)}{3} = 133.33,\quad v_0 = 3.2263 - 0.2\ln 133.33 = 2.2477 \]
+      \[ p'_f = \exp\!\left(\frac{3.17 - 2.2477}{0.2}\right) = 100.6,\quad q_f = 120.8,\quad s_u = 60.4 \]
+      \[ p_f = 133.33 + \frac{120.8 - 100}{3} = 140.3,\quad u_f = 140.3 - 100.6 = 39.6 \]
+    </div></details>
+    <div class="callout pitfall"><div class="ct">易錯</div>
+      <p>三份 2021 詳解寫 3.189（N + (λ − κ) ln[(1 + 2K<sub>0</sub>)/3]），假設 K<sub>0</sub> 狀態在彈性牆內，與 hint 矛盾；2021 特地給 M = 1，只有狀態邊界面的作法會用到 M。三軸壓縮 M = 6 sin φ′/(3 − sin φ′) = 1.2；分母寫成 3 + sin φ′ 是三軸伸張。2020 的 Γ 是 3.32 − 0.15 = 3.17，不是 3.1。</p>
+    </div>
+    <p class="go">先讀：<a href="units/u14.html">單元 14</a><a href="final-formulas.html#g-k0">公式：K0 NCL</a></p>
+  </div>
+</section>
+
+<section class="sec" id="s-sheets" data-num="7" data-short="Cheat sheet" data-title="學長姐 cheat sheet 與考前策略">
+  <div class="sec-head"><span class="sec-num">7</span><h2>學長姐 cheat sheet 與考前策略</h2></div>
+  <p class="src">來源：考古/期末考/Cheat Sheet、1131/ISMfinalCheatsheet.pdf、整理.pdf</p>
+
+  <p>期末考可以帶一張 A4 cheat sheet。資料夾裡有五份學長姐的版本，各有可取之處，但都有錯：</p>
+  <div class="tablewrap"><table class="data">
+    <tr><th>來源</th><th>內容</th><th>要注意的錯誤</th></tr>
+    <tr><td>ISMfinalCheatsheet 2024（LaTeX）</td><td>HW5、HW6 詳解（φ′ = 25° 版）、Cam-clay 例題、全部概念題答案</td><td>su 排序寫 TC &gt; PSC</td></tr>
+    <tr><td>Cheat Sheet 1</td><td>概念題打字答案，加 2020 Q8–Q19 手寫詳解</td><td>su 排序寫 TC &gt; PSC</td></tr>
+    <tr><td>Cheat Sheet 2</td><td>打字公式與算例</td><td>Recompression 答成 CIUC 的理由；PI 寫成 PL − LL；F-13 b 漏負號</td></tr>
+    <tr><td>琮淯、夏昀 Cheat Sheet</td><td>手寫詳解精簡版</td><td>N<sub>K0</sub> = 3.189（錯）</td></tr>
+  </table></div>
+
+  <h3>考前策略</h3>
+  <ol>
+    <li><b>問答題（約 50 分）背標準答案</b>：<a href="final-formulas.html#g-concepts">觀念題標準答案</a> 一頁全部背起來，這部分幾乎逐字重複。</li>
+    <li><b>計算題（約 60 分）練熟五條式子</b>：CSL 求不排水破壞、排水平面、膨脹線求 v<sub>0</sub>、Hvorslev 面、Cam-clay 狀態邊界面。F-10、F-13、F-14、F-15 都是這五條的組合。</li>
+    <li><b>κ 沒給就推</b>：N − Γ = λ − κ；考古參數 κ = 0.05。</li>
+    <li><b>M 有兩個版本</b>：0.9 和 1 的答案都算過一次。φ′ 給 30° 時 M = 1.2。</li>
+    <li><b>記號切換</b>：F-7 用 MIT（su = q<sub>f</sub>），F-8 之後用 Cambridge（su = q<sub>f</sub>/2）。</li>
+  </ol>
+  <div class="callout link"><div class="ct">下一步</div>
+    <p>把公式抄進自己的 cheat sheet：<a href="final-formulas.html">期末考觀念公式整理</a>。</p>
+  </div>
+</section>
+
+</main>
+<footer class="site">Intermediate Soil Mechanics · Personal Study Notes · From Prof. Jianye Ching 2026 Slides、Homework and Past Exams</footer>
+
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/common.js"></script>
+</body>
+</html>

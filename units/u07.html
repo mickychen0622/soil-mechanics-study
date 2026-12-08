@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7. 孔隙水壓參數與 UU／CU／CD · Intermediate Soil Mechanics</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="u07" data-root="../" data-title="7. 孔隙水壓參數">
+
+<main>
+
+<header class="hero" id="top">
+  <div class="eyebrow">Part 4 不排水黏土 · 單元 7 · Pore Pressure Parameters and UU / CU / CD Tests</div>
+  <h1>孔隙水壓參數與 UU／CU／CD</h1>
+  <p class="lede"><b>不排水加載時，總應力的增量有多少被水吃掉？</b>答案分兩部分：等向的部分由 B 決定，飽和黏土 B ≈ 1，幾乎全給水；剪應力的部分由 A 決定，NC 黏土剪到破壞時 A<sub>f</sub> ≈ 1，重度過壓密黏土 A<sub>f</sub> 會變負。把 A 畫進 p–q 圖，就是總應力路徑（TSP）和有效應力路徑（ESP）之間的水平距離。</p>
+  <div class="callout question"><div class="ct">這個單元要回答</div><p>只知道剪前有效應力、φ′ 和 A<sub>f</sub>，能不能畫出 CU 試驗的 TSP 與 ESP，並算出 \(s_u\) 和破壞時的孔隙水壓？</p></div>
+
+  <h3>讀完這個單元，你應該能夠</h3>
+  <ol class="goals">
+    <li>用「骨架體積變化 = 孔隙流體體積變化」推導 C、B、D、A，說明 B 與 \(C_w/C_{c3}\) 的關係</li>
+    <li>寫出 \(\Delta u = B[\Delta\sigma_3 + A(\Delta\sigma_1-\Delta\sigma_3)]\)，說出 B ≈ 1、初始 A ≈ 1/3、NC 黏土 \(A_f \approx 1\) 的由來（115 期中 Q12）</li>
+    <li>在 MIT p–q 圖上由 A 畫 ESP（斜率 \(1/(1-2A)\)），由 TSP 與 ESP 的水平距離讀 \(\Delta u\)</li>
+    <li>列出 CD、UU、CU 三種試驗在壓密與剪動階段的總應力、孔隙水壓、有效應力</li>
+    <li>說明 NC 與 OC 黏土 CU 試驗的應力–應變、孔隙水壓、ESP 差異，並算出 \(s_u\)、\(\Delta u_f\)（期中 B-8）</li>
+  </ol>
+
+  <h3>和前後單元的關係</h3>
+  <div class="grid2">
+    <a class="card" href="../units/u06.html"><h4>上一單元 · 壓密、應力歷史與排水剪力</h4><p>排水剪動時 u = 0，ESP 就是 TSP。這個單元關掉排水閥，看孔隙水壓怎麼讓兩條路徑分開。</p></a>
+    <a class="card" href="../units/u08.html"><h4>下一單元 · Ladd 三原則與 φ = 0 概念</h4><p>不排水強度為什麼只看剪前狀態？UU 試驗的 Mohr 圓為什麼等大？完美取樣後的試體靠什麼站著？</p></a>
+  </div>
+  <div class="callout pitfall"><div class="ct">符號提醒</div>
+    <p>單元 3–10 一律用 MIT／Lambe 記號：\(p = (\sigma_1+\sigma_3)/2\)、\(q = (\sigma_1-\sigma_3)/2\)、\(p' = p - u\)。Lambe 的圖把 p′ 寫成 \(\bar p\)。標準三軸壓縮（\(\sigma_3\) 固定）的 TSP 斜率是 <b>1</b>（45°），\(s_u = q_f\)。到了<a href="u11.html">單元 11</a> 改成 Cambridge 記號，TSP 斜率變 3、\(s_u = q_f/2\)。</p>
+  </div>
+</header>
+
+<section class="sec" id="s7-1" data-num="7.1" data-short="超額孔隙水壓" data-title="超額孔隙水壓從哪裡來">
+  <div class="sec-head"><span class="sec-num">7.1</span><h2>超額孔隙水壓從哪裡來</h2></div>
+  <p class="src">出處：L5 講義 p.2–4（Lambe Fig. 26.1、26.2）；考古 期中 A-8</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>在軟黏土上鋪一層填土，填土放上去的那一瞬間，新增的荷重是土壤骨架扛還是孔隙水扛？</p>
+  </div>
+
+  <p>加載速度遠快於孔隙水排出的速度時，土體體積來不及改變，這就是<b>不排水條件（undrained condition）</b>。黏土 k 約 \(10^{-9}\) m/s 以下，一般施工期間（填土、開挖）幾乎不排水；砂土 k 大，超額孔隙水壓幾秒到幾分鐘就消散，所以砂土通常在排水狀態破壞，只有地震這類極快荷載才會不排水。</p>
+  <p>不排水加載產生的是<b>超額孔隙水壓（excess pore water pressure）</b>：</p>
+  <div class="eqbox">\[ u_e = u - u_{ss} \]</div>
+  <p>\(u_{ss}\) 是靜水壓或穩態滲流的孔隙水壓，由邊界水位決定；只有 \(u_e\) 會隨時間消散，這個消散過程就是壓密。</p>
+
+  <h3>彈簧類比</h3>
+  <p>彈簧代表土壤骨架，筒裡的水代表孔隙流體，閥門代表排水邊界。閥門關閉時加荷，水幾乎不可壓縮，彈簧壓不下去，荷重幾乎全由水承擔，\(\Delta u \approx \Delta\sigma_1\)；打開閥門後水慢慢排出，荷重轉給彈簧，有效應力才增加。</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 640 260" width="640" role="img" aria-label="彈簧類比與加載後 σ1、u 隨時間的變化">
+      <path d="M50 60 L50 210 L170 210 L170 60" class="s-ink" fill="none" stroke-width="1.6"/>
+      <rect x="51" y="90" width="118" height="119" class="f-band"/>
+      <rect x="52" y="82" width="116" height="8" class="s-ink f-gray" stroke-width="1.2"/>
+      <line x1="110" y1="38" x2="110" y2="82" class="s-ink" stroke-width="2"/>
+      <path d="M110 22 L110 34" class="s-red" stroke-width="2"/>
+      <path d="M104 30 L110 38 L116 30 Z" class="s-red f-red"/>
+      <text x="120" y="30" class="txt-red">W</text>
+      <polyline points="110,90 96,100 124,112 96,124 124,136 96,148 124,160 96,172 124,184 96,196 110,208" class="s-ink" fill="none" stroke-width="1.6"/>
+      <line x1="170" y1="190" x2="222" y2="190" class="s-ink" stroke-width="1.3"/>
+      <line x1="170" y1="200" x2="222" y2="200" class="s-ink" stroke-width="1.3"/>
+      <path d="M188 186 L200 195 L188 204 Z M212 186 L200 195 L212 204 Z" class="s-ink f-surface" stroke-width="1.3"/>
+      <text x="200" y="180" class="txt" text-anchor="middle">閥門</text>
+      <text x="20" y="234" class="txt">彈簧 = 土壤骨架；水 = 孔隙流體</text>
+      <text x="20" y="252" class="txt-muted">閥門關閉 = 不排水</text>
+      <!-- σ1–t -->
+      <g class="s-ink" fill="none" stroke-width="1.3">
+        <line x1="300" y1="20" x2="300" y2="100"/><line x1="300" y1="100" x2="620" y2="100"/>
+        <line x1="300" y1="140" x2="300" y2="230"/><line x1="300" y1="230" x2="620" y2="230"/>
+      </g>
+      <text x="292" y="32" class="txt" text-anchor="end">σ₁</text>
+      <text x="626" y="104" class="txt">t</text>
+      <path d="M300 85 L360 85 L360 45 L610 45" class="s-blue" fill="none" stroke-width="2"/>
+      <text x="370" y="72" class="txt-blue">Δσ₁</text>
+      <line x1="360" y1="20" x2="360" y2="230" class="s-gray" stroke-width="1" stroke-dasharray="4 3"/>
+      <text x="360" y="124" class="txt-muted" text-anchor="middle">t₀（加載）</text>
+      <!-- u–t -->
+      <text x="292" y="152" class="txt" text-anchor="end">u</text>
+      <text x="626" y="234" class="txt">t</text>
+      <line x1="300" y1="215" x2="615" y2="215" class="s-gray" stroke-width="1" stroke-dasharray="5 4"/>
+      <text x="306" y="209" class="txt-muted">u<tspan baseline-shift="sub" font-size="72%">ss</tspan></text>
+      <path d="M300 215 L360 215 L360 175 C 420 192, 480 208, 610 213" class="s-red" fill="none" stroke-width="2"/>
+      <text x="370" y="166" class="txt-red">Δu ≈ Δσ₁</text>
+      <text x="470" y="188" class="txt-muted">排水後消散</text>
+    </svg>
+    <figcaption>左：彈簧類比（Lambe Fig. 26.1b）。右：加載瞬間總應力跳升 Δσ₁，孔隙水壓同步跳升 Δu ≈ Δσ₁，之後隨排水消散回 u<sub>ss</sub>。有效應力在消散過程中才慢慢增加。</figcaption>
+  </figure>
+
+  <p>Lambe Fig. 26.2 的場址例：大面積填土 \(\Delta q_s = 29.4\) kPa 放上去後，黏土層內的 u 整體右移約 29.4 kPa（總水頭升高約 3 m），之後靠近上下砂、礫石排水層的部分先消散。σ<sub>v</sub> 立即增加，σ′<sub>v</sub> 卻要等 \(u_e\) 消散才增加，所以<b>剛加載時最危險</b>：荷重已經上去，強度還沒長出來。</p>
+
+  <div class="callout intuition"><div class="ct">選分析方法的第一步</div>
+    <p>短期（施工期、不排水）用總應力分析（TSA），強度用 \(s_u\)；長期（排水完成）用有效應力分析（ESA），強度用 \(c'\)、\(\phi'\)。判斷問題是短期還是長期，決定後面所有計算。</p>
+  </div>
+
+  <div class="quiz" data-num="29.4" data-tol="0.02">
+    <div class="qh">小測驗</div>
+    <div class="qq">Fig. 26.2 的大面積填土 \(\Delta q_s = 29.4\) kPa 放在飽和黏土上。加載後瞬間，黏土層中某點的超額孔隙水壓 \(u_e\) 大約是多少 kPa？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="ue (kPa)"><button class="btn">檢查</button></div>
+    <div class="fb">大面積荷重下是一維（側限）加載，飽和黏土 \(C \approx 1\)（見 7.2），所以 \(u_e = C\,\Delta\sigma_v \approx 29.4\) kPa，約等於 3 m 水頭。</div>
+  </div>
+</section>
+
+<section class="sec" id="s7-2" data-num="7.2" data-short="C 與 B" data-title="C 與 B：水和骨架誰比較硬">
+  <div class="sec-head"><span class="sec-num">7.2</span><h2>C 與 B：水和骨架誰比較硬</h2></div>
+  <p class="src">出處：L5 講義 p.5–8（Lambe Eq. 26.1、26.2，Table 26.1、Values of parameter B）；115 期中 Q12(a)</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>同樣是 S = 100%，飽和黏土的 B 是 0.9998，砂岩只有 0.29。差別在哪裡？</p>
+  </div>
+
+  <p>所有孔隙水壓參數都由同一個條件推出：<b>不排水時，骨架的體積變化 = 孔隙流體的體積變化</b>（顆粒本身不可壓縮）。骨架體積由有效應力控制，流體體積由孔隙水壓控制，而且只有孔隙體積 \(nV_0\) 會被壓縮。</p>
+
+  <details class="derive"><summary>推導：側限壓縮的 C</summary><div class="body">
+    <ol class="steps">
+      <li>骨架壓縮性 \(C_{c1} = \dfrac{\Delta V}{V_0}\dfrac{1}{\Delta\sigma'_1}\)，流體壓縮性 \(C_w = \dfrac{\Delta V}{V_0}\dfrac{1}{\Delta u}\)。</li>
+      <li>體積相容：\(V_0C_{c1}\Delta\sigma'_1 = nV_0C_w\Delta u\)。</li>
+      <li>代入 \(\Delta\sigma'_1 = \Delta\sigma_1 - \Delta u\)：\(C_{c1}(\Delta\sigma_1-\Delta u) = nC_w\Delta u\)。</li>
+      <li>整理：\(C = \dfrac{\Delta u}{\Delta\sigma_1} = \dfrac{1}{1+nC_w/C_{c1}}\)。</li>
+    </ol>
+  </div></details>
+
+  <details class="derive"><summary>推導：等向壓縮的 B</summary><div class="body">
+    <ol class="steps">
+      <li>三個方向的骨架方向壓縮性 \(C_c^1, C_c^2, C_c^3\)；等向加載 \(\Delta\sigma'_i = \Delta\sigma - \Delta u\)。</li>
+      <li>\(V_0(C_c^1+C_c^2+C_c^3)(\Delta\sigma-\Delta u) = nV_0C_w\Delta u\)，得 \(\dfrac{\Delta u}{\Delta\sigma} = \dfrac{C_c^1+C_c^2+C_c^3}{nC_w+C_c^1+C_c^2+C_c^3}\)。</li>
+      <li>骨架等向時，\(C_{c3} = C_c^1+C_c^2+C_c^3\) 就是骨架的體積壓縮性（= 1/K<sub>skeleton</sub>），所以 \(B = 1/(1+nC_w/C_{c3})\)。</li>
+    </ol>
+  </div></details>
+
+  <div class="fcards">
+    <div class="fcard"><div class="ft">C：一維（側限）壓縮</div>\[ C = \frac{\Delta u}{\Delta\sigma_1} = \frac{1}{1+n\,C_w/C_{c1}} \]</div>
+    <div class="fcard"><div class="ft">B：三維等向壓縮</div>\[ B = \frac{\Delta u}{\Delta\sigma_3} = \frac{1}{1+n\,C_w/C_{c3}} \]</div>
+  </div>
+  <p><b>B 只看一個比值 \(C_w/C_{c3}\)</b>：流體壓縮性除以骨架壓縮性。有些課本把骨架壓縮性記成 \(C_s\)（skeleton），寫成 \(B = 1/(1+nC_w/C_s)\)，意思相同；本課的 \(C_s\) 另指膨脹壓縮性（7.3），不要混用。</p>
+  <ul class="pitfalls">
+    <li><b>飽和軟黏土</b>骨架很軟、水很硬，\(C_w/C_{c3} \to 0\)，B → 1。</li>
+    <li><b>岩石、混凝土</b>骨架硬到和水差不多，B 只有 0.29–0.58。</li>
+    <li><b>非飽和土</b>一點點空氣就讓 \(C_w\) 暴增，B 急降。</li>
+  </ul>
+
+  <div class="tablewrap"><table class="data">
+    <tr><th>材料（S = 100% 除非註明）</th><th class="num">B</th></tr>
+    <tr><td>砂岩、花崗岩、大理石、混凝土</td><td class="num">0.286、0.342、0.550、0.582</td></tr>
+    <tr><td>密砂、鬆砂</td><td class="num">0.9921、0.9984</td></tr>
+    <tr><td>London clay（OC）、Gosport clay（NC）</td><td class="num">0.9981、0.9998</td></tr>
+    <tr><td>Boulder clay，S = 93%、87%、76%</td><td class="num">0.69、0.33、0.10</td></tr>
+  </table></div>
+  <p>C 的典型值（Table 26.1）一樣接近 1：Vicksburg 黏土泥漿 0.99983、Lagunillas 軟黏土 0.99957、砂質粉土 0.99718。所以大面積填土下的初始超額孔隙水壓等於填土荷重。</p>
+
+  <div class="callout intuition"><div class="ct">B-check 與背壓</div>
+    <p>三軸試驗先加一個圍壓增量、量 Δu，算 B。<span class="xtag">115 期中 Q12</span> 問「飽和 NC 黏土的 B」答 <b>B ≈ 1</b>（要寫數字，只寫定義式會被扣分）。實驗室要求 B ≥ 0.95（軟土 0.97–0.98），不夠就提高背壓（back pressure）把空氣溶進水裡。B &lt; 1 時 φ = 0 概念不成立（<a href="u08.html">單元 8</a>）。</p>
+  </div>
+
+  <div class="quiz" data-num="31" data-tol="0.02">
+    <div class="qh">小測驗</div>
+    <div class="qq">S = 93% 的 boulder clay（B = 0.69）不排水施加等向圍壓增量 100 kPa。有效應力增加多少 kPa？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="Δσ′ (kPa)"><button class="btn">檢查</button></div>
+    <div class="fb">\(\Delta u = B\Delta\sigma_3 = 69\) kPa，\(\Delta\sigma' = 100 - 69 = 31\) kPa。飽和黏土則 \(\Delta\sigma' \approx 0\)：圍壓全部變成孔隙水壓。</div>
+  </div>
+</section>
+
+<section class="sec" id="s7-3" data-num="7.3" data-short="D 與 A" data-title="D 與 A：剪應力也會產生孔隙水壓">
+  <div class="sec-head"><span class="sec-num">7.3</span><h2>D 與 A：剪應力也會產生孔隙水壓</h2></div>
+  <p class="src">出處：L5 講義 p.9–13（Lambe Eq. 26.3–26.5、Fig. 26.9）；115 期中 Q12(b)；期中 B-9</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>只加軸向應力 \(\Delta\sigma_1\)、側向總應力不變，飽和的彈性土會產生多少孔隙水壓？</p>
+  </div>
+
+  <p><b>單軸加載</b>（uniaxial，側向可自由變形）時 \(\Delta\sigma_2 = \Delta\sigma_3 = 0\)。產生正的 Δu 後，側向有效應力反而減少：\(\Delta\sigma'_2 = \Delta\sigma'_3 = -\Delta u\)。側向是<b>卸載膨脹</b>，要用膨脹壓縮性 \(C_s^2\)、\(C_s^3\)，軸向是壓縮，用 \(C_c^1\)。體積相容：</p>
+  <div class="eqbox">\[ nC_w\Delta u = C_c^1(\Delta\sigma_1-\Delta u) - C_s^2\Delta u - C_s^3\Delta u \;\Rightarrow\; D = \frac{\Delta u}{\Delta\sigma_1} = \frac{1}{1+n\dfrac{C_w}{C_c^1}+\dfrac{C_s^2+C_s^3}{C_c^1}} \]</div>
+  <p>分母多了 \((C_s^2+C_s^3)/C_c^1\)：即使水完全不可壓縮，Δu 也不等於 \(\Delta\sigma_1\)，而是由骨架「軸向壓縮 vs 側向膨脹」的比例決定。這就是剪應力產生孔隙水壓的來源。</p>
+
+  <div class="callout example"><div class="ct">彈性等向、飽和：D = 1/3</div>
+    <p>所有壓縮性相等且 \(C_w = 0\)：\(D = 1/(0+3) = 1/3\)。數字例：\(\Delta\sigma_1 = 3\)、側向 0 → \(\Delta u = 1\)，有效應力增量 \((2, -1, -1)\)，總和為 0。平均有效應力不變 → 彈性骨架體積不變 → 符合不排水。換句話說，平均總應力增量 \(\Delta\sigma_1/3\) 全由水承擔，偏差應力不產生孔隙水壓。<span class="xtag">期中 B-9</span> 完美取樣用 A = 1/3 的根據就在這裡。</p>
+  </div>
+
+  <h3>三軸壓縮 = 等向 + 單軸</h3>
+  <p>三軸壓縮的增量拆成「等向 \(\Delta\sigma_3\)」加「單軸 \(\Delta\sigma_1-\Delta\sigma_3\)」，分別用 B 和 D，疊加：</p>
+  <div class="fcards">
+    <div class="fcard"><div class="ft">Lambe 寫法</div>\[ \Delta u = B\Delta\sigma_3 + D(\Delta\sigma_1-\Delta\sigma_3) \]</div>
+    <div class="fcard"><div class="ft">Skempton 寫法</div>\[ \Delta u = B\left[\Delta\sigma_3 + A(\Delta\sigma_1-\Delta\sigma_3)\right] \]</div>
+  </div>
+  <p>Lambe 的 D 等於 Skempton 的 \(B\cdot A\)（記為 \(\bar A\)）。飽和土 B = 1，兩者都變成 \(\Delta u = \Delta\sigma_3 + A(\Delta\sigma_1-\Delta\sigma_3)\)，A 只看骨架（\(C_{s2} = C_s^2+C_s^3\)）：</p>
+  <div class="eqbox">\[ A = \frac{\Delta u-\Delta\sigma_3}{\Delta\sigma_1-\Delta\sigma_3} = \frac{1}{1+C_{s2}/C_c^1} \]</div>
+  <figure class="diagram">
+    <svg viewBox="0 0 540 280" width="540" role="img" aria-label="A 與 Cs2/Cc1 的雙曲線關係">
+      <g class="s-ink" fill="none" stroke-width="1.2">
+        <line x1="60" y1="173.3" x2="510" y2="173.3"/><line x1="248.6" y1="15" x2="248.6" y2="255"/>
+      </g>
+      <line x1="185.7" y1="15" x2="185.7" y2="255" class="s-gray" stroke-width="1" stroke-dasharray="4 3"/>
+      <line x1="60" y1="156.3" x2="510" y2="156.3" class="s-gray" stroke-width="0.8" stroke-dasharray="2 3"/>
+      <path d="M207.1 23.0 L212.1 51.3 L217.0 70.7 L222.0 84.7 L226.9 95.4 L231.9 103.8 L236.9 110.5 L241.8 116.1 L246.8 120.7 L251.8 124.7 L256.7 128.1 L261.7 131.1 L266.7 133.6 L271.6 135.9 L276.6 138.0 L281.6 139.8 L286.5 141.5 L291.5 143.0 L296.4 144.3 L301.4 145.6 L306.4 146.7 L311.3 147.8 L316.3 148.7 L321.3 149.6 L326.2 150.5 L331.2 151.3 L336.2 152.0 L341.1 152.7 L346.1 153.3 L351.1 153.9 L356.0 154.5 L361.0 155.0 L366.0 155.5 L370.9 156.0 L375.9 156.4 L380.8 156.9 L385.8 157.3 L390.8 157.7 L395.7 158.0 L400.7 158.4 L405.7 158.7 L410.6 159.0 L415.6 159.4 L420.6 159.7 L425.5 159.9 L430.5 160.2 L435.5 160.5 L440.4 160.7 L445.4 161.0 L450.4 161.2 L455.3 161.4 L460.3 161.6 L465.2 161.8 L470.2 162.0 L475.2 162.2 L480.1 162.4 L485.1 162.6 L490.1 162.8 L495.0 162.9 L500.0 163.1" class="s-blue" fill="none" stroke-width="2.2"/>
+      <path d="M60.0 198.9 L65.0 199.9 L70.0 201.1 L75.0 202.3 L80.0 203.7 L85.0 205.2 L90.0 206.9 L95.0 208.7 L100.0 210.8 L105.0 213.1 L110.0 215.7 L115.0 218.7 L120.0 222.2 L125.0 226.2 L129.9 230.9 L134.9 236.6 L139.9 243.5 L144.9 252.1" class="s-blue" fill="none" stroke-width="2.2"/>
+      <text x="236" y="26" class="txt" text-anchor="end">A</text>
+      <text x="512" y="190" class="txt" text-anchor="end">C<tspan baseline-shift="sub" font-size="72%">s2</tspan> / C<tspan baseline-shift="sub" font-size="72%">c</tspan>¹</text>
+      <text x="244" y="186" class="txt-muted" text-anchor="end">0</text>
+      <text x="185.7" y="270" class="txt-muted" text-anchor="middle">−1</text>
+      <circle cx="248.6" cy="122.2" r="4.5" class="s-red f-red"/>
+      <text x="258" y="114" class="txt-red">C<tspan baseline-shift="sub" font-size="72%">s2</tspan> = 0：A = 1</text>
+      <circle cx="374.3" cy="156.3" r="4.5" class="s-red f-red"/>
+      <text x="380" y="146" class="txt-red">彈性等向（x = 2）：A = 1/3</text>
+      <line x1="174" y1="56" x2="210" y2="52" class="s-gray" stroke-width="1"/>
+      <text x="170" y="52" class="txt-blue" text-anchor="end">A &gt; 1</text>
+      <text x="170" y="68" class="txt-muted" text-anchor="end">崩塌性黏土</text>
+      <text x="62" y="262" class="txt-blue">A &lt; 0：剪脹</text>
+    </svg>
+    <figcaption>A = 1/(1 + x)，x = C<sub>s2</sub>/C<sub>c</sub>¹（Lambe Fig. 26.9 右下）。彈性等向 x = 2 → A = 1/3；側向幾乎不回彈 x → 0 → A → 1；剪動時骨架想膨脹（x &lt; −1）→ A &lt; 0。</figcaption>
+  </figure>
+
+  <h3>四種加載一張表（Fig. 26.9，老師說最值得背）</h3>
+  <div class="tablewrap"><table class="data">
+    <tr><th>加載型態</th><th>參數</th><th>公式</th></tr>
+    <tr><td>一維壓縮（側限）</td><td>C</td><td>\(1/(1+nC_w/C_{c1})\)</td></tr>
+    <tr><td>三維等向加載</td><td>B</td><td>\(1/(1+nC_w/C_{c3})\)</td></tr>
+    <tr><td>單軸加載</td><td>D</td><td>\(1/(1+nC_w/C_c^1 + C_{s2}/C_c^1)\)</td></tr>
+    <tr><td>等向後接單軸（三軸）</td><td>A</td><td>\(\Delta u = B\Delta\sigma_3 + D(\Delta\sigma_1-\Delta\sigma_3)\)；\(C_w\approx 0\) 時 \(D = A\)；彈性等向 \(A = 1/3\)</td></tr>
+  </table></div>
+
+  <div class="callout pitfall"><div class="ct">易錯</div>
+    <p>① A 的分母是 \(\Delta\sigma_1-\Delta\sigma_3\)，只有 \(\Delta\sigma_3 = 0\) 時才能寫成 \(\Delta u/\Delta\sigma_1\)。② Skempton 式的 B 乘在整個括號外面。③ <span class="xtag">115 期中 Q12</span>「剪動開始時的 A」答 <b>1/3</b>（彈性）；「破壞時的 \(A_f\)」答 <b>≈ 1</b>（NC），兩個不要混。④ 完美取樣的卸載用 A = 1/3，剪到破壞才用 \(A_f\)。</p>
+  </div>
+
+  <div class="quiz" data-num="70" data-tol="0.01">
+    <div class="qh">小測驗</div>
+    <div class="qq">飽和彈性等向土（A = 1/3）不排水，同時加 \(\Delta\sigma_3 = 50\)、\(\Delta\sigma_1 = 110\) kPa。\(\Delta u\) 是多少 kPa？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="Δu (kPa)"><button class="btn">檢查</button></div>
+    <div class="fb">\(\Delta u = 50 + \tfrac13(110-50) = 70\) kPa。檢查：平均總應力增量 \((110+50+50)/3 = 70\)，彈性材料剛好全給水。</div>
+  </div>
+</section>
+
+<section class="sec" id="s7-4" data-num="7.4" data-short="p–q 圖讀 A" data-title="在 p–q 圖上讀 A：TSP、ESP 與 Δu">
+  <div class="sec-head"><span class="sec-num">7.4</span><h2>在 p–q 圖上讀 A：TSP、ESP 與 Δu</h2></div>
+  <p class="src">出處：L5 講義 p.14–15（Lambe Eq. 26.7–26.8、Fig. 26.10–26.13）；HW4 Q1、Q2；考古 期中 A-14、A-16</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>給你一條 ESP，不看任何數字，能不能判斷 A 是大於 ½、小於 ½，還是負的？</p>
+  </div>
+
+  <h3>作圖法：三步驟</h3>
+  <ol class="steps">
+    <li><b>畫 TSP。</b>由剪前總應力點出發。標準三軸壓縮加載（\(\sigma_3\) 固定、\(\sigma_1\) 增加）\(\Delta p = \Delta q\)，斜率 +1；壓縮卸載（\(\sigma_1\) 固定、\(\sigma_3\) 減少）斜率 −1。一般 \(\Delta\sigma_v = k\Delta\sigma_h\) 時斜率 \((k-1)/(k+1)\)。</li>
+    <li><b>畫 ESP。</b>由剪前有效應力點出發，排水時 ESP = TSP；不排水時方向由 A 決定（下式）。</li>
+    <li><b>讀 Δu。</b>同一個 q 高度上，TSP 與 ESP 的水平距離就是孔隙水壓 \(u = p - p'\)；扣掉剪前的 \(u_0\)（背壓）就是 Δu。ESP 在 TSP 左邊 → Δu &gt; 0；在右邊 → Δu &lt; 0。</li>
+  </ol>
+
+  <p>標準三軸加載時 \(\Delta\sigma_3 = 0\)、\(\Delta u = A\Delta\sigma_1\)，所以 \(\Delta q = \tfrac12\Delta\sigma_1\)、\(\Delta p' = \tfrac12\Delta\sigma_1 - A\Delta\sigma_1\)。相除得 ESP 斜率，反過來由圖讀 A：</p>
+  <div class="eqbox">\[ \frac{\Delta q}{\Delta p'} = \frac{1}{1-2A},\qquad A = \frac{\Delta u}{2\,\Delta q} \]</div>
+  <figure class="diagram">
+    <svg viewBox="0 0 540 260" width="540" role="img" aria-label="不同 A 值的 ESP 方向">
+      <g class="s-ink" fill="none" stroke-width="1.2">
+        <line x1="40" y1="215" x2="520" y2="215"/><line x1="40" y1="215" x2="40" y2="30"/>
+      </g>
+      <text x="30" y="40" class="txt" text-anchor="end">q</text>
+      <text x="520" y="235" class="txt" text-anchor="end">p, p′</text>
+      <line x1="230" y1="215" x2="340" y2="105" class="s-gray" stroke-width="2.2" stroke-dasharray="7 4"/>
+      <line x1="230" y1="215" x2="450" y2="105" class="s-blue" stroke-width="1.6"/>
+      <line x1="230" y1="215" x2="266.7" y2="105" class="s-blue" stroke-width="1.6"/>
+      <line x1="230" y1="215" x2="230" y2="105" class="s-blue" stroke-width="1.6"/>
+      <line x1="230" y1="215" x2="120" y2="105" class="s-red" stroke-width="2.2"/>
+      <circle cx="230" cy="215" r="4.5" class="s-ink f-surface" stroke-width="1.3"/>
+      <text x="236" y="232" class="txt">起點</text>
+      <text x="344" y="98" class="txt">A = 0（= TSP）</text>
+      <text x="456" y="112" class="txt-blue">A = −½</text>
+      <text x="272" y="100" class="txt-blue">A = ⅓</text>
+      <text x="224" y="95" class="txt-blue" text-anchor="end">A = ½</text>
+      <text x="114" y="100" class="txt-red" text-anchor="end">A = 1</text>
+      <line x1="150" y1="135" x2="310" y2="135" class="s-ink" stroke-width="1" stroke-dasharray="2 3"/>
+      <circle cx="150" cy="135" r="3.5" class="s-red f-red"/>
+      <circle cx="310" cy="135" r="3.5" class="s-gray f-gray"/>
+      <text x="190" y="129" class="txt" text-anchor="middle">Δu</text>
+    </svg>
+    <figcaption>同一個起點、同樣的 Δσ₁（同一個 q 高度），A 越大 ESP 越往左倒。灰虛線是加載的 TSP（斜率 1）。A = 1 時 ESP 斜率 −1，在任一高度上與 TSP 的水平距離 Δu = 2q = Δσ₁。</figcaption>
+  </figure>
+
+  <div class="tablewrap"><table class="data">
+    <tr><th>A</th><th>ESP 斜率 \(1/(1-2A)\)</th><th>意義</th></tr>
+    <tr><td>&lt; 0</td><td>0 到 1 之間，在 TSP 右邊</td><td>剪脹，Δu &lt; 0，p′ 增加（重度 OC、密砂）</td></tr>
+    <tr><td>0</td><td>1（與 TSP 重合）</td><td>Δu = 0</td></tr>
+    <tr><td>1/3</td><td>3</td><td>彈性等向，p′ 略增：Δp′ = Δσ₁/6</td></tr>
+    <tr><td>½</td><td>∞（垂直）</td><td>p′ 不變</td></tr>
+    <tr><td>1</td><td>−1（往左上 45°）</td><td>NC 黏土考題常用，σ′₁ 不變、σ′₃ 一直降</td></tr>
+    <tr><td>&gt; 1</td><td>−1 到 0 之間</td><td>高敏感、崩塌性黏土，p′ 大降</td></tr>
+  </table></div>
+  <p>Lambe Fig. 26.10 的例子：某一高度上 UT（水平距離）與 TY（q 的增量）量得 \(A = UT/(2\,TY) = 0.60\)。</p>
+
+  <h3>A 不是常數</h3>
+  <p>Lambe Fig. 26.13 列出四個影響因素，<span class="xtag">期中 A-14</span> 曾考：</p>
+  <ol>
+    <li><b>應變</b>：同一條 ESP 的切線方向一路在變。NC 黏土小應變時約 1/3，越剪越大，破壞時 \(A_f\) 0.5–1。所以報告 A 要說是哪個應變，通常取破壞時的 \(A_f\)。</li>
+    <li><b>初始應力狀態</b>：等向壓密與 K<sub>0</sub> 壓密起點不同，ESP 不同。</li>
+    <li><b>應力歷史</b>：NC 往左彎（A 大），OCR = 4 往右（A 小或負）。</li>
+    <li><b>應力改變型態</b>：加載（\(\sigma_1\) 增加）與卸載（\(\sigma_3\) 減少）主應力變化方式不同，A 也不同<span class="xtag">期中 A-16</span>。</li>
+  </ol>
+  <p>HW4 Q1（Lambe 26.2）把這點算得很清楚：四種密度的砂在 5% 應變的 A 分別是 3.50、2.00、0.87、0.00，越鬆越想收縮、A 越大。HW4 Q2（26.3）Amuay clay 在 1% 應變的 A 隨 p′<sub>0</sub> 由 0.69 增到 0.81，接近定值，符合正規化行為。</p>
+
+  <div class="quiz" data-answer="1">
+    <div class="qh">小測驗</div>
+    <div class="qq">一個 CU 試驗（\(\sigma_3\) 固定）的 ESP 從起點垂直往上走。這段期間的 A 是多少？</div>
+    <div class="opts">
+      <button class="opt">0</button>
+      <button class="opt">½</button>
+      <button class="opt">1</button>
+    </div>
+    <div class="fb">ESP 垂直表示 \(\Delta p' = 0\)，即 \(\tfrac12\Delta\sigma_1 = A\Delta\sigma_1\)，A = ½。A = 0 時 ESP 與 TSP 重合（斜率 1），A = 1 時斜率 −1。</div>
+  </div>
+</section>
+
+<section class="sec" id="s7-5" data-num="7.5" data-short="CD／UU／CU" data-title="CD、UU、CU：三種試驗的三個步驟">
+  <div class="sec-head"><span class="sec-num">7.5</span><h2>CD、UU、CU：三種試驗的三個步驟</h2></div>
+  <p class="src">出處：L5 講義 p.16–19（Lambe Fig. 28.1–28.5）；115 期中 Q17；考古 期中 B-8、A-8</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>三軸試驗有兩個「關不關閥門」的選擇：壓密時、剪動時。這兩個選擇各自改變什麼？</p>
+  </div>
+
+  <h3>先看壓密試驗</h3>
+  <p>Lambe Fig. 28.1：試體在 K<sub>0</sub> 線上的 A 點，瞬間加 \(\Delta\sigma_v\)。C ≈ 1，增量全由水承擔，有效應力不變，所以水平總應力也同步增加 \(\Delta\sigma_h = \Delta\sigma_v\)，q 不變，扣掉靜水壓的總應力路徑從 A 水平右移到 C，水平距離就是 Δu。排水後它沿 C→B 回到 K<sub>0</sub> 線，而 ESP 一直沿 K<sub>0</sub> 線由 A 直接走到 B。Fig. 28.2 的結論是：<b>體積只由有效應力決定</b><span class="xtag">期中 A-8</span>。</p>
+
+  <h3>三軸試驗的三個步驟</h3>
+  <p>三種試驗都從取樣開始：取出的試體總應力為 0，孔隙水保持負的殘餘孔隙水壓 \(u_r\)，有效應力 \(-u_r &gt; 0\)，試體才站得住。</p>
+  <div class="tablewrap"><table class="data">
+    <tr><th>步驟</th><th>CD（Fig. 28.3）</th><th>UU（Fig. 28.4）</th><th>CU（Fig. 28.5）</th></tr>
+    <tr><td>1. 取樣</td><td colspan="3">\(u = u_r\)，\(\sigma'_v = \sigma'_h = -u_r\)</td></tr>
+    <tr><td>2. 加圍壓 \(\sigma_c\)</td><td>排水：\(u = 0\)，\(\sigma' = \sigma_c\)</td><td>不排水：\(u = u_r + B\sigma_c\)，\(\sigma' = -u_r + (1-B)\sigma_c\)</td><td>排水：\(u = 0\)，\(\sigma' = \sigma_c\)</td></tr>
+    <tr><td>3. 加軸差 \(\Delta\sigma_a\)</td><td>排水：\(u = 0\)，\(\sigma'_v = \sigma_c + \Delta\sigma_a\)，\(\sigma'_h = \sigma_c\)</td><td>不排水：\(u = u_r + B\sigma_c + D\Delta\sigma_a\)，\(\sigma'_h = -u_r + (1-B)\sigma_c - D\Delta\sigma_a\)</td><td>不排水：\(u = D\Delta\sigma_a\)，\(\sigma'_v = \sigma_c + (1-D)\Delta\sigma_a\)，\(\sigma'_h = \sigma_c - D\Delta\sigma_a\)</td></tr>
+    <tr><td>得到什麼</td><td>c′、φ′，體積變化；黏土要剪好幾天</td><td>快速的 \(s_u\)；飽和時與 \(\sigma_c\) 無關</td><td>\(s_u\) 隨 \(\sigma'_c\) 的變化、c′φ′（量 u）、\(A_f\)</td></tr>
+  </table></div>
+  <p>UU 那一欄是下一單元的伏筆：B = 1 時第 2 步的有效應力仍是 \(-u_r\)，<b>和圍壓多大無關</b>，所以剪出來的強度也一樣，這就是 φ = 0 概念（<a href="u08.html">單元 8</a>）。</p>
+
+  <div class="callout example"><div class="ct">例（115 期中 Q17）：排水的比例加載會不會破壞？</div>
+    <p>NC 黏土等向壓密到 \(\sigma'_v = \sigma'_h = 100\) kPa，c′ = 0、φ′ = 30°（\(\tan\alpha = \sin 30° = 0.5\)）。排水加載 \(\Delta\sigma'_v = 5\Delta s\)、\(\Delta\sigma'_h = \Delta s\)。</p>
+    <p>(a) \(\Delta p' = 3\Delta s\)、\(\Delta q = 2\Delta s\)，ESP 斜率 2/3：\(q = \tfrac23(p'-100)\)。與 \(q = 0.5p'\) 聯立得 \(p'_f = 400\)、\(q_f = 200\)，所以 <b>\(\Delta s = 100\) kPa，\(\sigma'_v = 600\)、\(\sigma'_h = 200\) kPa</b>。檢查：600/200 = 3 = tan²60°。</p>
+    <p>(c) 改成 \(\Delta\sigma'_v = 3\Delta s\)：斜率 \((3-1)/(3+1) = 0.5\)，ESP 為 \(q = 0.5(p'-100)\)，和 K<sub>f</sub> 線 <b>平行</b>，永遠在它下方 50 kPa，任何有限的 Δs 都不會破壞。用主應力比看：\((100+3\Delta s)/(100+\Delta s) &lt; 3\)，只在 Δs → ∞ 時趨近 \(K_p = 3\)。</p>
+  </div>
+
+  <div class="callout pitfall"><div class="ct">易錯</div>
+    <p>① 卸載（\(\sigma_3\) 減少）的 TSP 斜率是 −1，不是 +1。② TSP 的起點是<b>實際施加的總應力</b>，例如 UU 加了 90 kPa 圍壓，TSP 就從 (90, 0) 出發（115 期中 Q16 卷面錯在這裡，見<a href="u08.html">單元 8</a>）。③ 比例加載的斜率公式 \((k-1)/(k+1)\) 是 MIT 記號；用 Cambridge 記號 k = 3 的斜率是 1.2 = M，結論一樣平行。</p>
+  </div>
+
+  <div class="quiz" data-answer="2">
+    <div class="qh">小測驗（115 期中 Q17c）</div>
+    <div class="qq">同一個試體改成 \(\Delta\sigma'_v = 3\Delta s\)、\(\Delta\sigma'_h = \Delta s\) 的排水加載（φ′ = 30°、c′ = 0）。會不會破壞？</div>
+    <div class="opts">
+      <button class="opt">會，Δs = 200 kPa 時破壞</button>
+      <button class="opt">會，但要先卸載</button>
+      <button class="opt">不會：ESP 斜率 0.5 與 K<sub>f</sub> 線平行</button>
+    </div>
+    <div class="fb">斜率 \((3-1)/(3+1) = 0.5 = \tan\alpha\)，兩條線平行且 ESP 截距 −50，永遠碰不到。一般來說，c′ = 0 時只要 \(k \le K_p\)，從等向狀態出發的比例加載都到不了破壞線。</div>
+  </div>
+</section>
+
+<section class="sec" id="s7-6" data-num="7.6" data-short="NC 與 OC 的 CU" data-title="NC 與 OC 黏土的 CU 行為">
+  <div class="sec-head"><span class="sec-num">7.6</span><h2>NC 與 OC 黏土的 CU 行為</h2></div>
+  <p class="src">出處：L5 講義 p.20–23（Lambe Fig. 28.6–28.9、Ex. 28.1、28.2）；Ladd（1964）Eq. II-4b；115 期中 Q11、Q12(c)；考古 期中 A-14、B-8，期末 F-7</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>同一種 Weald clay，OCR = 12 的試體不排水剪動時，為什麼孔隙水壓會變負、而且強度一路上升沒有峰值？</p>
+  </div>
+
+  <h3>應力–應變與孔隙水壓</h3>
+  <p>Lambe Fig. 28.6 比較兩個 CU 試驗：(a) NC，壓密到 207 kPa；(b) 先壓到 827 kPa 再回脹到 69 kPa（OCR ≈ 12）。</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 560 300" width="560" role="img" aria-label="NC 與 OC 黏土 CU 試驗的軸差應力與孔隙水壓對軸應變">
+      <g class="s-ink" fill="none" stroke-width="1.2">
+        <line x1="60" y1="15" x2="60" y2="130"/><line x1="60" y1="130" x2="525" y2="130"/>
+        <line x1="60" y1="160" x2="60" y2="285"/><line x1="60" y1="242.1" x2="525" y2="242.1"/>
+      </g>
+      <text x="66" y="12" class="txt">Δ(σ₁ − σ₃) (kPa)</text>
+      <text x="66" y="157" class="txt">Δu (kPa)</text>
+      <text x="525" y="158" class="txt" text-anchor="end">ε (%)</text>
+      <g class="txt-muted" font-size="11">
+        <text x="56" y="134" text-anchor="end">0</text><text x="56" y="97" text-anchor="end">60</text><text x="56" y="60" text-anchor="end">120</text>
+        <text x="175" y="144" text-anchor="middle">5</text><text x="290" y="144" text-anchor="middle">10</text><text x="405" y="144" text-anchor="middle">15</text><text x="520" y="144" text-anchor="middle">20</text>
+        <text x="56" y="246" text-anchor="end">0</text><text x="56" y="182" text-anchor="end">100</text><text x="56" y="277" text-anchor="end">−50</text>
+      </g>
+      <path d="M60.0 130.0 L71.5 109.2 L83.0 94.3 L94.5 83.7 L106.0 76.0 L117.5 70.5 L129.0 66.6 L140.5 63.8 L152.0 61.8 L163.5 60.3 L175.0 59.3 L198.0 58.0 L221.0 57.4 L244.0 57.0 L290.0 56.8 L336.0 56.7 L520.0 56.7" class="s-blue" fill="none" stroke-width="2.2"/>
+      <path d="M60.0 130.0 L83.0 116.2 L106.0 104.2 L129.0 93.8 L152.0 84.9 L175.0 77.1 L198.0 70.3 L221.0 64.4 L244.0 59.4 L267.0 55.0 L290.0 51.1 L313.0 47.8 L336.0 45.0 L359.0 42.5 L382.0 40.3 L405.0 38.5 L428.0 36.8 L451.0 35.4 L474.0 34.2 L497.0 33.2 L520.0 32.2" class="s-red" fill="none" stroke-width="2.2"/>
+      <path d="M60.0 242.1 L71.5 230.9 L83.0 221.5 L94.5 213.5 L106.0 206.7 L117.5 201.0 L129.0 196.1 L140.5 192.0 L152.0 188.6 L175.0 183.1 L198.0 179.2 L221.0 176.4 L244.0 174.5 L290.0 172.0 L336.0 170.7 L382.0 170.1 L428.0 169.8 L520.0 169.5" class="s-blue" fill="none" stroke-width="2.2"/>
+      <path d="M60.0 242.1 L71.5 237.6 L83.0 236.5 L94.5 236.9 L106.0 238.2 L117.5 239.9 L129.0 241.7 L152.0 245.3 L175.0 248.6 L198.0 251.6 L221.0 254.3 L244.0 256.6 L267.0 258.7 L290.0 260.6 L313.0 262.2 L336.0 263.6 L359.0 264.9 L382.0 266.0 L405.0 266.9 L428.0 267.8 L451.0 268.6 L474.0 269.2 L497.0 269.8 L520.0 270.4" class="s-red" fill="none" stroke-width="2.2"/>
+      <text x="400" y="74" class="txt-blue">NC：約 5% 後持平</text>
+      <text x="380" y="26" class="txt-red">OC：一路上升（無峰值）</text>
+      <text x="400" y="162" class="txt-blue">NC：Δu &gt; 0</text>
+      <text x="380" y="258" class="txt-red">OC：先略正後轉負</text>
+    </svg>
+    <figcaption>示意 Lambe Fig. 28.6（kPa）。藍：NC，軸差應力約 5% 應變升到約 120 後持平，Δu 一路為正、量值和軸差應力相近（A<sub>f</sub> ≈ 0.9–1）。紅：OCR ≈ 12，軸差應力持續上升到 20% 約 160，Δu 先略為正，之後轉負到約 −45。</figcaption>
+  </figure>
+  <p>原因是<b>剪脹（dilatancy）</b>。重度 OC 黏土受剪時想膨脹，不排水時體積不能變，孔隙水被「拉」出負的超額孔隙水壓 → 有效應力增加 → 強度隨應變一路增加，這叫應變硬化（strain hardening）<span class="xtag">期中 A-14</span>。</p>
+
+  <div class="callout pitfall"><div class="ct">115 期中 Q11 的陷阱</div>
+    <p>「重度 OC 黏土<b>不排水</b>三軸壓縮，(a) 超額孔隙水壓正或負？(b) 應力–應變曲線有明顯峰值嗎？」答案是 <b>negative、No</b>。有峰值的是<b>排水</b>剪的重度 OC 黏土（像密砂）；不排水時是應變硬化。2026 年卷面就在 (b) 寫 Yes 被扣 2 分。</p>
+  </div>
+
+  <h3>有效應力路徑</h3>
+  <p>Lambe Fig. 28.7：NC 黏土從 p′<sub>0</sub> ≈ 110、407、830 kPa 出發的 ESP 都往左彎，終點落在 CD 試驗得到的同一條 K<sub>f</sub> 線上，而且三條形狀<b>幾何相似</b>，大小與 p′<sub>0</sub> 成比例，所以 \(s_u \propto p'_0\)。OC 黏土起點 p′<sub>0</sub> 小（OCR 大）的往右走，起點接近 p′<sub>m</sub> 的像 NC 一樣往左。</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 640 260" width="640" role="img" aria-label="NC 與 OC 黏土 CU 試驗的 TSP 與 ESP">
+      <g class="s-ink" fill="none" stroke-width="1.2">
+        <line x1="40" y1="230" x2="330" y2="230"/><line x1="40" y1="230" x2="40" y2="105"/>
+        <line x1="370" y1="230" x2="630" y2="230"/><line x1="370" y1="230" x2="370" y2="105"/>
+      </g>
+      <text x="50" y="100" class="txt">NC（p′₀ = 207）</text>
+      <text x="380" y="100" class="txt">OC（p′₀ = 69，OCR ≈ 12）</text>
+      <text x="32" y="118" class="txt" text-anchor="end">q</text>
+      <text x="362" y="118" class="txt" text-anchor="end">q</text>
+      <text x="330" y="248" class="txt" text-anchor="end">p, p′</text>
+      <text x="630" y="248" class="txt" text-anchor="end">p, p′</text>
+      <!-- NC -->
+      <line x1="40" y1="230" x2="320" y2="125.4" class="s-red" stroke-width="1.6"/>
+      <text x="322" y="138" class="txt-red">K<tspan baseline-shift="sub" font-size="72%">f</tspan></text>
+      <line x1="246.8" y1="230" x2="306.8" y2="170" class="s-gray" stroke-width="2" stroke-dasharray="7 4"/>
+      <path d="M246.8 230 C 248 200, 236 180, 200.6 170" class="s-blue" fill="none" stroke-width="2.2"/>
+      <circle cx="246.8" cy="230" r="4.5" class="s-ink f-surface" stroke-width="1.3"/>
+      <line x1="200.6" y1="170" x2="306.8" y2="170" class="s-ink" stroke-width="1" stroke-dasharray="2 3"/>
+      <circle cx="200.6" cy="170" r="4" class="s-blue f-blue"/>
+      <circle cx="306.8" cy="170" r="4" class="s-gray f-gray"/>
+      <text x="268" y="188" class="txt" text-anchor="middle">Δu<tspan baseline-shift="sub" font-size="72%">f</tspan></text>
+      <text x="312" y="196" class="txt-muted">TSP</text>
+      <text x="196" y="200" class="txt-blue" text-anchor="end">ESP</text>
+      <!-- OC -->
+      <line x1="370" y1="230" x2="625" y2="130" class="s-red" stroke-width="1.6"/>
+      <text x="612" y="120" class="txt-red">K<tspan baseline-shift="sub" font-size="72%">f</tspan></text>
+      <line x1="459.7" y1="230" x2="551.1" y2="138.6" class="s-gray" stroke-width="2" stroke-dasharray="7 4"/>
+      <path d="M459.7 230 C 475 205, 530 165, 603.1 138.6" class="s-blue" fill="none" stroke-width="2.2"/>
+      <circle cx="459.7" cy="230" r="4.5" class="s-ink f-surface" stroke-width="1.3"/>
+      <line x1="551.1" y1="138.6" x2="603.1" y2="138.6" class="s-ink" stroke-width="1" stroke-dasharray="2 3"/>
+      <circle cx="603.1" cy="138.6" r="4" class="s-blue f-blue"/>
+      <circle cx="551.1" cy="138.6" r="4" class="s-gray f-gray"/>
+      <text x="577" y="131" class="txt" text-anchor="middle">Δu<tspan baseline-shift="sub" font-size="72%">f</tspan></text>
+      <text x="484" y="160" class="txt-muted" text-anchor="end">TSP（45°）</text>
+      <text x="522" y="202" class="txt-blue">ESP</text>
+    </svg>
+    <figcaption>示意 Lambe Ex. 28.1（b）與 Ex. 28.2（各自等比例）。NC：ESP 在 TSP 左邊，破壞時 Δu<sub>f</sub> = 106 kPa &gt; 0。OC：ESP 在 TSP 右邊，Δu<sub>f</sub> = −40 kPa，p′<sub>f</sub> = 179 &gt; p<sub>f</sub> = 139。兩者都停在 K<sub>f</sub> 線上。</figcaption>
+  </figure>
+
+  <div class="callout example"><div class="ct">Lambe Ex. 28.1、28.2：由 TSP 和 ESP 讀出所有應力</div>
+    <p>流程：TSP \(p = \sigma_3 + q\) → 在指定 q 讀 ESP 上的 p′ → \(u = p - p'\) → \(\sigma_1 = p+q\)、\(\sigma_3 = p-q\)、\(\sigma'_1 = p'+q\)、\(\sigma'_3 = p'-q\) → \(A = \Delta u/(2q)\)。</p>
+    <div class="tablewrap"><table class="data">
+      <tr><th>情況</th><th class="num">q</th><th class="num">p</th><th class="num">p′</th><th class="num">u</th><th class="num">σ′₁、σ′₃</th><th class="num">A</th></tr>
+      <tr><td>NC 206.8，q = 34.5</td><td class="num">34.5</td><td class="num">241.3</td><td class="num">206.8</td><td class="num">34.5</td><td class="num">241.3、172.3</td><td class="num">0.50</td></tr>
+      <tr><td>NC 206.8，峰值</td><td class="num">60.0</td><td class="num">266.8</td><td class="num">160.6</td><td class="num">106.2</td><td class="num">220.6、100.6</td><td class="num">0.89</td></tr>
+      <tr><td>OC 827→69，破壞</td><td class="num">70.3</td><td class="num">139.3</td><td class="num">179.3</td><td class="num">−40.0</td><td class="num">249.6、109.0</td><td class="num">−0.28</td></tr>
+    </table></div>
+    <p>NC 的 A 從小應變的 0.50 長到破壞的 0.89；\(q_f/p'_0 = 60/206.8 = 0.29\)，就是 NC 黏土的正規化不排水強度（Ladd 的 Simple Clay 也是 0.290）。OCR 12 的 \(q_f/p'_0 = 70.3/69 \approx 1.0\)，大很多。</p>
+  </div>
+
+  <h3>A<sub>f</sub> 隨 OCR 遞減</h3>
+  <p>Weald clay 的 Fig. 28.9：OCR = 1 約 0.95，OCR ≈ 4 約 0，OCR ≈ 20 約 −0.3。Skempton 的典型範圍：</p>
+  <div class="tablewrap"><table class="data">
+    <tr><th>土壤</th><th class="num">A<sub>f</sub></th></tr>
+    <tr><td>高敏感黏土</td><td class="num">0.75–1.5</td></tr>
+    <tr><td>NC 黏土</td><td class="num">0.5–1（考題取 1）</td></tr>
+    <tr><td>壓實砂質黏土</td><td class="num">0.25–0.75</td></tr>
+    <tr><td>輕度 OC 黏土</td><td class="num">0–0.5</td></tr>
+    <tr><td>重度 OC 黏土</td><td class="num">−0.5–0</td></tr>
+  </table></div>
+  <p><span class="xtag">115 期中 Q12</span> 的 (c) 答 \(A_f \approx 1\)。</p>
+
+  <h3>A<sub>f</sub> 固定時的 s<sub>u</sub> 公式</h3>
+  <p>考題把 ESP 理想化成直線（整段用 \(A_f\)）。等向壓密 \(\sigma'_c\)、K<sub>f</sub> 線 \(q = p'\tan\alpha\)、\(\tan\alpha = \sin\phi'\)：</p>
+  <div class="eqbox">\[ \frac{s_u}{\sigma'_c} = \frac{\sin\phi'}{1+(2A_f-1)\sin\phi'} \]</div>
+  <details class="derive"><summary>推導</summary><div class="body">
+    <ol class="steps">
+      <li>破壞時施加 \(\Delta\sigma_1 = x\)：\(q_f = x/2\)，\(p'_f = \sigma'_c + x/2 - A_fx\)。</li>
+      <li>破壞條件 \(q_f = p'_f\sin\phi'\)：\(x/2 = (\sigma'_c + x/2 - A_fx)\sin\phi'\)。</li>
+      <li>解 x 再代回 \(q_f = x/2\)，得上式。φ′ = 30°、\(A_f = 1\)：\(0.5/(1+0.5) = 1/3\)。Ladd 的 Simple Clay（φ′ = 23°、\(A_f = 0.945\)）：0.290。</li>
+      <li>K<sub>0</sub> 壓密時起點不在 p 軸上，分子變成 \([K_c + A_f(1-K_c)]\sin\phi'\)，見<a href="u09.html">單元 9</a>。</li>
+    </ol>
+  </div></details>
+
+  <div class="callout example"><div class="ct">例（期中 B-8，2025 數字）</div>
+    <p>CD 試驗 \(\sigma'_3 = 50 \to \sigma'_{1f} = 150\)、\(100 \to 300\)：破壞點 (100, 50)、(200, 100)，\(\tan\alpha = 0.5\)，φ′ = 30°。同一 NC 黏土等向 100 kPa 做 CU，\(A_f = 1\)：ESP 斜率 −1，\(q_f = (100-q_f)(0.5)\)，<b>\(s_u = 33.33\) kPa</b>，\(p'_f = 66.67\)。\(\Delta u_f = A_f\Delta\sigma_1 = 2q_f = 66.67\) kPa；\(\sigma'_{1f} = 100\) 不變、\(\sigma'_{3f} = 33.33\)。2019–2024 年的數字（120 / 240）φ′ = 24.32°，答案 \(s_u = 29.17\)、\(\Delta u_f = 58.33\) kPa。</p>
+  </div>
+
+  <div class="callout link"><div class="ct">期末 F-7 也用 A<sub>f</sub></div>
+    <p>F-7 是 K<sub>0</sub> 壓密（\(\sigma'_{v0} = 100\)、\(K_0 = 0.5\)）後的 CK<sub>0</sub>UC，\(A_f = 1\)。起點 (75, 25) 不在 p 軸上，ESP 一樣斜率 −1：\(25 + x/2 = 0.5(75 - x/2)\)，\(x = 16.67\)，<b>\(s_u = 33.33\) kPa</b>。異向壓密與 TC／TE 的差別在 <a href="../units/u09.html">單元 9</a>。下面元件按「F-7」可以重現。</p>
+  </div>
+
+  <div id="w-u07-cu" data-title="CU 試驗的 TSP 與 ESP：求不排水強度與破壞孔隙水壓"></div>
+
+  <p>元件裡 A<sub>f</sub> 固定，所以 ESP 畫成直線；把應力路徑切成「卸載」，ESP 不變、TSP 改成斜率 −1，\(s_u\) 一樣，只有 \(u_f\) 變了，這就是<a href="u08.html">單元 8</a> 的原則 II。把 A<sub>f</sub> 拉到 −0.5、φ′ = 30°，ESP 與 K<sub>f</sub> 平行，算不出破壞點；實際上重度 OC 黏土會先孔蝕或沿著破壞線往上爬。</p>
+
+  <div class="quiz" data-num="66.67" data-tol="0.01">
+    <div class="qh">小測驗</div>
+    <div class="qq">B-8（2025）的 CU 試驗：等向 \(\sigma'_c = 100\) kPa、φ′ = 30°、\(A_f = 1\)。破壞時超額孔隙水壓 \(\Delta u_f\) 是多少 kPa？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="Δuf (kPa)"><button class="btn">檢查</button></div>
+    <div class="fb">\(s_u = q_f = 33.33\)，\(\Delta\sigma_{1f} = 2q_f = 66.67\)，\(\Delta u_f = A_f\Delta\sigma_{1f} = 66.67\) kPa。也可讀圖：\(p_f = 100 + 33.33 = 133.33\)，\(p'_f = 66.67\)，相減 66.67。</div>
+  </div>
+</section>
+
+<section class="sec" id="s7-7" data-num="7.7" data-short="綜合練習" data-title="綜合練習">
+  <div class="sec-head"><span class="sec-num">7.7</span><h2>綜合練習</h2></div>
+  <p class="src">出處：115 期中 Q11、Q12；期中 B-8；期末 F-7；Lambe Ex. 28.2</p>
+
+  <div class="quiz" data-answer="0">
+    <div class="qh">綜合題 1（115 期中 Q12）</div>
+    <div class="qq">飽和 NC 黏土的 B、剪動開始時的 A、破壞時的 \(A_f\) 依序約為多少？</div>
+    <div class="opts">
+      <button class="opt">1、1/3、1</button>
+      <button class="opt">1、1、1/3</button>
+      <button class="opt">1/3、1/3、1</button>
+    </div>
+    <div class="fb">B ≈ 1（水比骨架硬得多）；剪動初期骨架近似彈性等向，A = 1/3；NC 黏土剪縮，\(A_f\) 約 0.5–1，考題取 1。題目問 approximate values，要寫數字。</div>
+  </div>
+  <div class="quiz" data-num="29.17" data-tol="0.01">
+    <div class="qh">綜合題 2（期中 B-8，2019–2024）</div>
+    <div class="qq">CD 試驗 \(\sigma'_3 = 50 \to \sigma'_{1f} = 120\)、\(\sigma'_3 = 100 \to \sigma'_{1f} = 240\) kPa（c′ = 0）。同一黏土等向 100 kPa 做 CIUC，\(A_f = 1\)。\(s_u\) 是多少 kPa？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="su (kPa)"><button class="btn">檢查</button></div>
+    <div class="fb">破壞點 (85, 35)、(170, 70)，\(\tan\alpha = 0.4118\)（\(\phi' = 24.32°\)）。ESP 斜率 −1：\(q_f = (100-q_f)(0.4118)\)，\(q_f = 41.18/1.4118 = 29.17\) kPa。</div>
+  </div>
+  <div class="quiz" data-num="33.33" data-tol="0.01">
+    <div class="qh">綜合題 3（期末 F-7）</div>
+    <div class="qq">NC 黏土 φ′ = 30°，K<sub>0</sub> 壓密（K<sub>0</sub> = 0.5）到 \(\sigma'_{v0} = 100\) kPa，再不排水壓縮加載（\(\sigma_h\) 固定、\(\sigma_v\) 增加），\(A_f = 1\)。\(s_u\) 是多少 kPa？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="su (kPa)"><button class="btn">檢查</button></div>
+    <div class="fb">起點 \(p'_0 = 75\)、\(q_0 = 25\)。加 \(\Delta\sigma_v = x\)：\(q = 25 + x/2\)、\(p' = 75 - x/2\)。破壞 \(25 + x/2 = 0.5(75 - x/2)\) → \(x = 16.67\)，\(s_u = 33.33\) kPa。注意這是 MIT 記號，\(s_u = q_f\)。</div>
+  </div>
+  <div class="quiz" data-answer="2">
+    <div class="qh">綜合題 4</div>
+    <div class="qq">Ex. 28.2 的 OC 試體破壞時 \(q_f = 70.3\)、\(u_f = -40\) kPa（\(\Delta\sigma_3 = 0\)）。\(A_f\) 是多少？由此判斷 OCR 大約落在哪裡？</div>
+    <div class="opts">
+      <button class="opt">\(-0.57\)；OCR ≈ 2</button>
+      <button class="opt">\(+0.28\)；OCR ≈ 1</button>
+      <button class="opt">\(-0.28\)；OCR 在 10 以上</button>
+    </div>
+    <div class="fb">\(A_f = \Delta u_f/\Delta\sigma_{1f} = -40/(2\times 70.3) = -0.28\)。Fig. 28.9 上 \(A_f\) 約 −0.3 對應 OCR 10–20，本題 OCR ≈ 12。第一個選項忘了 \(\Delta\sigma_1 = 2q\)。</div>
+  </div>
+  <div class="callout link"><div class="ct">考前複習</div>
+    <p>考古題與詳解：<a href="../midterm.html#b8">期中 B-8 CD 試驗表 → CU、CIUE</a>、<a href="../midterm.html#a14">期中 A-14 過壓密黏土</a>、<a href="../midterm.html#m2026">115 期中考（Q11、Q12、Q17）</a>、<a href="../final.html#f7">期末 F-7 CK0UC</a>。公式整理在 <a href="../final-formulas.html#g-pore">期末考觀念公式整理：孔隙水壓參數</a>。</p>
+  </div>
+  <div class="callout link"><div class="ct">下一步</div>
+    <p>7.5 的 UU 欄位說：飽和時加多少圍壓，有效應力都不變。下一單元把這件事推到底：Ladd 三原則、φ = 0 概念、完美取樣與孔蝕。</p>
+  </div>
+</section>
+
+</main>
+<div class="pager-wrap"><nav class="pager">
+  <a href="../units/u06.html"><span class="dir">← 單元 6</span>壓密、應力歷史與排水剪力</a>
+  <a class="next" href="../units/u08.html"><span class="dir">單元 8 →</span>Ladd 三原則與 φ = 0 概念</a>
+</nav></div>
+<footer class="site">Intermediate Soil Mechanics · Personal Study Notes · From Prof. Jianye Ching 2026 Slides、Homework and Past Exams</footer>
+
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/katex/auto-render.min.js"></script>
+<script src="../assets/plot.js"></script>
+<script src="../assets/common.js"></script>
+<script src="../assets/widgets/porepressure.js"></script>
+</body>
+</html>
