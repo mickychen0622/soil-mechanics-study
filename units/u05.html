@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>5. 有效應力、毛細與滲流 · Intermediate Soil Mechanics</title>
+<title>5. Effective Stress, Capillarity and Seepage · Intermediate Soil Mechanics</title>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
-<body data-page="u05" data-root="../" data-title="5. 有效應力與毛細">
+<body data-page="u05" data-root="../" data-title="5. Effective Stress">
 
 <main>
 
 <header class="hero" id="top">
-  <div class="eyebrow">Part 3 黏土與有效應力 · 單元 5 · Effective Stress, Capillarity and Seepage</div>
-  <h1>有效應力、毛細與滲流</h1>
+  <div class="eyebrow">Part 3 · Clays and Effective Stress · Unit 5</div>
+  <h1>Effective Stress, Capillarity and Seepage <span class="zh-sub">有效應力、毛細與滲流</span></h1>
   <p class="lede"><b>土沒有變，只要孔隙裡的水變了，強度就跟著變。</b>強度與壓縮性只看有效應力 \(\sigma' = \sigma - u\)。這個單元把 \(u\) 的三種來源分開處理：水位以下的靜水壓、水位以上毛細區的負水壓、滲流把水壓重新分配。期中考幾乎每年都有一題毛細土柱（B-7），今年改成直接給數字（115 期中 Q15）。</p>
   <div class="callout question"><div class="ct">這個單元要回答</div><p>地下水位以上 1.2 m、飽和度 60 % 的一點，有效應力是多少？為什麼它比總應力還大？水往下流時，同一點的有效應力又會怎麼變？</p></div>
 
-  <h3>讀完這個單元，你應該能夠</h3>
+  <h3>After this unit you should be able to <span class="zh-sub">讀完這個單元，你應該能夠</span></h3>
   <ol class="goals">
     <li>寫出有效應力的概念定義與數學定義，說明它為什麼不是「顆粒接觸點上的應力」</li>
     <li>用 Lambe 的波浪面推導，區分飽和砂、飽和黏土、非飽和土三種情況</li>
@@ -26,18 +26,18 @@
     <li>解層狀土壤串聯滲流：依 \(H/k\) 分配水頭損失（Lambe 17.6、C-3）</li>
   </ol>
 
-  <h3>和前後單元的關係</h3>
+  <h3>How this unit connects <span class="zh-sub">和前後單元的關係</span></h3>
   <div class="grid2">
-    <a class="card" href="../units/u04.html"><h4>上一單元 · 砂土強度：摩擦、鎖合與剪脹</h4><p>乾砂沒有孔隙水，\(\sigma' = \sigma\)。這個單元把水放回來，說明 \(\sigma'\) 從哪裡來、為什麼摩擦強度只跟 \(\sigma'\) 有關。</p></a>
-    <a class="card" href="../units/u06.html"><h4>下一單元 · 壓密、應力歷史與排水剪力</h4><p>有了 \(\sigma'\)，就能談黏土的壓縮曲線、預壓密應力 \(\sigma'_p\)、OCR，以及 NC 與 OC 黏土的排水剪。</p></a>
+    <a class="card" href="../units/u04.html"><h4>Previous unit · Strength of Sands: Friction, Interlocking and Dilatancy <span class="zh-sub">上一單元 · 砂土強度：摩擦、鎖合與剪脹</span></h4><p>乾砂沒有孔隙水，\(\sigma' = \sigma\)。這個單元把水放回來，說明 \(\sigma'\) 從哪裡來、為什麼摩擦強度只跟 \(\sigma'\) 有關。</p></a>
+    <a class="card" href="../units/u06.html"><h4>Next unit · Consolidation, Stress History and Drained Shear <span class="zh-sub">下一單元 · 壓密、應力歷史與排水剪力</span></h4><p>有了 \(\sigma'\)，就能談黏土的壓縮曲線、預壓密應力 \(\sigma'_p\)、OCR，以及 NC 與 OC 黏土的排水剪。</p></a>
   </div>
   <div class="callout pitfall"><div class="ct">單位重與 γw</div>
     <p>115 期中考卷指定 \(\gamma_w = 10\) kN/m³，歷屆詳解多用 9.81。考試照考卷寫的用。本單元的今年考題用 10，歷屆考題照原詳解用 9.81。</p>
   </div>
 </header>
 
-<section class="sec" id="s5-1" data-num="5.1" data-short="有效應力定義" data-title="有效應力的定義">
-  <div class="sec-head"><span class="sec-num">5.1</span><h2>有效應力的定義</h2></div>
+<section class="sec" id="s5-1" data-num="5.1" data-short="Effective stress" data-title="Definition of Effective Stress">
+  <div class="sec-head"><span class="sec-num">5.1</span><h2>Definition of Effective Stress <span class="zh-sub">有效應力的定義</span></h2></div>
   <p class="src">出處：L4 講義 p.2–3（Lambe Eq. 16.5–16.6、Example E16.1）；Skempton (1960)；期中 A-8、B-3</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -83,8 +83,8 @@
   </div>
 </section>
 
-<section class="sec" id="s5-2" data-num="5.2" data-short="波浪面推導" data-title="顆粒之間傳的是什麼力：波浪面推導與 Skempton">
-  <div class="sec-head"><span class="sec-num">5.2</span><h2>顆粒之間傳的是什麼力</h2></div>
+<section class="sec" id="s5-2" data-num="5.2" data-short="Wavy-plane derivation" data-title="What Force Passes Between Grains: Wavy-Plane Derivation and Skempton">
+  <div class="sec-head"><span class="sec-num">5.2</span><h2>What Force Passes Between Grains <span class="zh-sub">顆粒之間傳的是什麼力</span></h2></div>
   <p class="src">出處：L4 講義 p.4–8（Lambe Fig. 16.2、Eq. 16.7–16.12）；Skempton (1960) Part I–II；HW3 Q1（Lambe 16.5）</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -95,7 +95,7 @@
   <div class="eqbox">\[ \sigma = \bar{\bar\sigma}\,a_m + u_a a_a + u_w a_w + R - A,\qquad a_m + a_a + a_w = 1 \]</div>
   <p>\(\bar{\bar\sigma}\)（雙上劃線）是接觸點上的<b>接觸應力</b>（contact stress），\(a_m, a_a, a_w\) 是各相佔波浪面的面積比。接觸面積非常小（\(a_m \to 0\)），但 \(\bar{\bar\sigma}\) 非常大，兩者乘積才是我們看到的有效應力量級。</p>
 
-  <h3>四種情況</h3>
+  <h3>Four cases <span class="zh-sub">四種情況</span></h3>
   <div class="tablewrap"><table class="data">
     <tr><th>土壤</th><th>保留的項</th><th>結果</th><th>有效應力的微觀意義</th></tr>
     <tr><td>飽和砂</td><td>\(R, A\) 忽略；\(a_a = 0\)</td><td>\(\sigma' = (\bar{\bar\sigma} - u_w)a_m \approx \bar{\bar\sigma}a_m\)</td><td>接觸力總和 ÷ 總面積</td></tr>
@@ -105,7 +105,7 @@
   </table></div>
   <p>計算式四種情況都一樣，差在微觀傳力方式。黏土的 \(\sigma'\) 靠雙電層（double layer）傳遞，所以要提高 \(\sigma'\) 必須把顆粒擠得更近、孔隙比變化大，這就是黏土壓縮性高的原因<span class="xtag">期中 A-2</span>。</p>
 
-  <h3>Skempton：有效應力不等於顆粒間應力</h3>
+  <h3>Skempton: effective stress is not the intergranular stress <span class="zh-sub">Skempton：有效應力不等於顆粒間應力</span></h3>
   <p>Skempton (1960) 證明「顆粒間應力」\(\sigma_g = \sigma - (1-a)u\)（\(a\) 為接觸面積比）<b>不是</b>控制強度和體積的應力。考慮固體本身的內稟摩擦角 \(\psi\) 與壓縮性 \(C_s\)，正確的形式是：</p>
   <div class="fcards">
     <div class="fcard"><div class="ft">控制剪力強度</div>\[ \sigma' = \sigma - \left(1 - \frac{a\tan\psi}{\tan\phi'}\right)u \]</div>
@@ -143,8 +143,8 @@
   </div>
 </section>
 
-<section class="sec" id="s5-3" data-num="5.3" data-short="非飽和 u*" data-title="非飽和土：等效孔隙壓力 u*">
-  <div class="sec-head"><span class="sec-num">5.3</span><h2>非飽和土：等效孔隙壓力 u*</h2></div>
+<section class="sec" id="s5-3" data-num="5.3" data-short="Unsaturated u*" data-title="Unsaturated Soil: Equivalent Pore Pressure u*">
+  <div class="sec-head"><span class="sec-num">5.3</span><h2>Unsaturated Soil: Equivalent Pore Pressure u* <span class="zh-sub">非飽和土：等效孔隙壓力 u*</span></h2></div>
   <p class="src">出處：L4 講義 p.6–8（Eq. 16.13–16.16）與同學筆記 aw–S 圖；Skempton (1960) Part III（Bishop 式）；期中 B-7</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -157,7 +157,7 @@
   <p>孔隙氣和大氣連通時 \(u_a = 0\)（錶壓），式子簡化成</p>
   <div class="eqbox">\[ \sigma' = \sigma - a_w u_w \approx \sigma - S\,u_w \]</div>
 
-  <h3>aw 和 S 不一樣</h3>
+  <h3>aw is not the same as S <span class="zh-sub">aw 和 S 不一樣</span></h3>
   <p>水會先聚在顆粒接觸點附近，形成彎液面（meniscus）。波浪面刻意穿過接觸點，所以少量的水就佔掉很大比例的面積：\(a_w &gt; S\)。兩端點相同：\(S = 0\) 時 \(a_w = 0\)，\(S = 1\) 時 \(a_w = 1\)。</p>
   <p>考題和 Lambe 都用 \(a_w \approx S\)（Lambe 16.5 的提示寫 \(a_w = S/100\%\)），這會稍微低估吸力的貢獻，但結果仍介於「忽略吸力」與「當作全飽和」之間。Bishop 在飽和度約 45 % 的粉土上反算出 \(\chi = 0.68\)，正好比 S 大。</p>
   <figure class="diagram">
@@ -209,8 +209,8 @@
   </div>
 </section>
 
-<section class="sec" id="s5-4" data-num="5.4" data-short="毛細區土柱" data-title="毛細上升與毛細區的孔隙水壓">
-  <div class="sec-head"><span class="sec-num">5.4</span><h2>毛細上升與毛細區的孔隙水壓</h2></div>
+<section class="sec" id="s5-4" data-num="5.4" data-short="Capillary soil column" data-title="Capillary Rise and Pore Pressure in the Capillary Zone">
+  <div class="sec-head"><span class="sec-num">5.4</span><h2>Capillary Rise and Pore Pressure in the Capillary Zone <span class="zh-sub">毛細上升與毛細區的孔隙水壓</span></h2></div>
   <p class="src">出處：L4 講義 p.9–10（Lambe Table 16.1、Fig. 16.4、Example E16.3）；HW3 Q1；期中 B-7；115 期中 Q15</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -221,7 +221,7 @@
   <div class="eqbox">\[ h_c = \frac{2T_s\cos\alpha}{R\,\gamma_w},\qquad u_w = -\gamma_w h\quad(\text{above the phreatic line}) \]</div>
   <p>孔隙越細，毛細上升越高：Lambe Table 16.1 由粗礫約 5–6 cm 到粉土 180–360 cm，黏土可達數公尺以上。第二式來自靜水條件下<b>總水頭處處相同</b>：phreatic line 處壓力水頭 0、位置水頭 0；高度 \(h\) 處位置水頭 \(+h\)，壓力水頭就是 \(-h\)。</p>
 
-  <h3>Fig. 16.4 的讀法</h3>
+  <h3>How to read Fig. 16.4 <span class="zh-sub">Fig. 16.4 的讀法</span></h3>
   <p>Lambe Fig. 16.4 是 2 m 高、底部泡在水盤裡的無凝聚性土柱，右圖畫飽和度 S 對距 phreatic line 的高度：</p>
   <ul>
     <li>Line A：乾燥（排水）路徑；Line B：濕潤（吸水）路徑。同一高度兩者的 S 不同，這是毛細滯後（hysteresis）。</li>
@@ -229,7 +229,7 @@
     <li>Point a 在 Line A 由斜轉直處：\(h_{cx} \approx 1.35\) m、S ≈ 40 %，以上 S 不變。Point d 在 Line B 的轉折：h ≈ 0.2 m、S ≈ 75 %。</li>
   </ul>
 
-  <h3>四步驟</h3>
+  <h3>Four steps <span class="zh-sub">四步驟</span></h3>
   <ol>
     <li>孔隙水壓：\(u_w = -h\gamma_w\)</li>
     <li>等效孔隙壓：\(u^* = S\,u_w\)（\(u_a = 0\)、\(a_w \approx S\)）</li>
@@ -300,7 +300,7 @@
     <p>批改卷 (c) 寫 \(\sigma_v = 1.2 \times (19 - 10) = 10.8\)、\(\sigma'_v = 18\)，扣 2 分。P 點上方的土在毛細區，<b>不是泡在水裡</b>，沒有浮力，要用 γ = 19；負水壓已經算在 \(u^*\) 裡，再扣 γw 等於重複計算。</p>
   </div>
 
-  <h3>歷屆 B-7 <span class="xtag">期中 B-7</span></h3>
+  <h3>B-7 across the years <span class="zh-sub">歷屆 B-7</span> <span class="xtag">期中 B-7</span></h3>
   <p>七年考五次，同一張 Fig. 16.4，改的是點位與 h、S 給不給。都用 γ = 20、H = 2 m、γw = 9.81：</p>
   <div class="tablewrap"><table class="data">
     <tr><th>年份／點</th><th class="num">h (m)</th><th class="num">S</th><th class="num">\(u_w\)</th><th class="num">\(\sigma_v\)</th><th class="num">\(u^*\)</th><th class="num">\(\sigma'_v\)</th></tr>
@@ -312,9 +312,9 @@
   <p>2025 批改卷改了 h 卻沿用 2024 的 \(\sigma_v = 14\)，被扣分。h 一變，上覆厚度 \(H - h\) 也要跟著變。</p>
 
 
-  <h3>互動：自己改 h、S、γ</h3>
+  <h3>Try it: change h, S and γ <span class="zh-sub">互動：自己改 h、S、γ</span></h3>
   <p>預設是今年 Q15。拉動 S 可以看到：S 越小，\(u^*\) 越接近 0，\(\sigma'_v\) 越接近 \(\sigma_v\)；灰色點線是「當作全飽和」的 \(\sigma_v - u_w\)，三條線的大小關係就是 Lambe E16.3 的結論。按「延伸到水位下 2 m」可以看到水位以下的飽和段，\(\sigma'\) 的斜率變成 \(\gamma_{sat} - \gamma_w\)。</p>
-  <div id="w-u05-col" data-title="毛細土柱：總應力、孔隙水壓、有效應力隨高度的分布"></div>
+  <div id="w-u05-col" data-title="Capillary Soil Column: Total Stress, Pore Pressure and Effective Stress versus Height · 毛細土柱"></div>
 
   <div class="callout intuition"><div class="ct">為什麼毛細吸力對邊坡重要</div>
     <p>負水壓把顆粒拉緊，濕砂能堆城堡、開挖面能暫時直立，這是假凝聚力（apparent cohesion）。下雨入滲使 S → 100 %、\(u_w \to 0\)，吸力消失、\(\sigma'\) 下降，是淺層崩塌的主要機制之一。忽略吸力（用 \(\sigma\)）是保守的；全額計入（\(\sigma - u_w\)）會高估。</p>
@@ -338,8 +338,8 @@
   </div>
 </section>
 
-<section class="sec" id="s5-5" data-num="5.5" data-short="滲流與滲流力" data-title="穩態滲流與滲流力">
-  <div class="sec-head"><span class="sec-num">5.5</span><h2>穩態滲流與滲流力</h2></div>
+<section class="sec" id="s5-5" data-num="5.5" data-short="Seepage &amp; seepage force" data-title="Steady Seepage and Seepage Force">
+  <div class="sec-head"><span class="sec-num">5.5</span><h2>Steady Seepage and Seepage Force <span class="zh-sub">穩態滲流與滲流力</span></h2></div>
   <p class="src">出處：HW3 Q2（Lambe 17.6）；考古 C-3</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -350,14 +350,14 @@
   <div class="eqbox">\[ h = z + \frac{u}{\gamma_w},\qquad v = k\,i = k\frac{\Delta h}{L},\qquad v_s = \frac{v}{n} \]</div>
   <p>\(h\) 是總水頭，\(z\) 是位置水頭（高程），\(u/\gamma_w\) 是壓力水頭。Darcy 式的 \(v\) 是流量除以<b>總斷面積</b>的流速（discharge velocity）；水實際只能走孔隙，所以滲流速度（seepage velocity）\(v_s = v/n\) 比較大。</p>
 
-  <h3>滲流力</h3>
+  <h3>Seepage force <span class="zh-sub">滲流力</span></h3>
   <p>水流過土體時損失總水頭，損失的能量以摩擦力的形式推在土骨架上，方向和水流相同。單位體積的滲流力與一塊體積 V 受到的滲流力：</p>
   <div class="fcards">
     <div class="fcard"><div class="ft">單位體積</div>\[ j = i\,\gamma_w \]</div>
     <div class="fcard"><div class="ft">體積 V</div>\[ J = i\,\gamma_w V \]</div>
   </div>
 
-  <h3>滲流方向對 σ′ 的影響</h3>
+  <h3>How flow direction changes σ′ <span class="zh-sub">滲流方向對 σ′ 的影響</span></h3>
   <p>從靜水狀態出發，一層土頂部到某深度累積了水頭損失 \(\Delta h\)，該處的孔隙水壓就比靜水壓少 \(\gamma_w\Delta h\)（向下流）或多 \(\gamma_w\Delta h\)（向上流）。總應力不變，所以：</p>
   <div class="tablewrap"><table class="data">
     <tr><th>情況</th><th>u 與靜水壓比較</th><th>\(\sigma'_v\)</th></tr>
@@ -390,8 +390,8 @@
   </div>
 </section>
 
-<section class="sec" id="s5-6" data-num="5.6" data-short="層狀土滲流" data-title="層狀土壤的穩態滲流：Lambe 17.6">
-  <div class="sec-head"><span class="sec-num">5.6</span><h2>層狀土壤的穩態滲流：Lambe 17.6</h2></div>
+<section class="sec" id="s5-6" data-num="5.6" data-short="Layered seepage" data-title="Steady Seepage Through Layered Soil: Lambe 17.6">
+  <div class="sec-head"><span class="sec-num">5.6</span><h2>Steady Seepage Through Layered Soil: Lambe 17.6 <span class="zh-sub">層狀土壤的穩態滲流：Lambe 17.6</span></h2></div>
   <p class="src">出處：HW3 Q2（Lambe 17.6，Fig. P17.6）；考古 C-3</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -401,7 +401,7 @@
   <p>垂直串聯時，每一層的<b>流量相同</b>（連續性），所以 \(k_A i_A = k_B i_B\)。每層的「阻抗」是 \(H/k\)，水頭損失依阻抗比例分配：</p>
   <div class="eqbox">\[ \frac{\Delta h_A}{\Delta h_B} = \frac{H_A/k_A}{H_B/k_B},\qquad \Delta h_A + \Delta h_B = \Delta h_{total} \]</div>
 
-  <h3>題目</h3>
+  <h3>The problem <span class="zh-sub">題目</span></h3>
   <p>水面與地表同高（+1.2 m），Soil A（k = 1 cm/s、γt = 19.64）到 −3.0 m，Soil B（k = 0.5 cm/s、γt = 18.85）到 −7.5 m，B 底的測壓管水位在 −3.6 m，G = 2.75。畫出壓力水頭、u、滲流速度、σ′v 對高程，並求中心在 −4.5 m、邊長 0.3 m 立方體受的滲流力。</p>
   <p>頂部總水頭 +1.2，B 底 −3.6，\(\Delta h = 4.8\) m，向下流。A 的阻抗 4.2/1 = 4.2、B 的阻抗 4.5/0.5 = 9.0，B 層較不透水，承擔 9/13.2 = 68 % 的水頭損失。</p>
   <figure class="diagram">
@@ -475,8 +475,8 @@
   </div>
 </section>
 
-<section class="sec" id="s5-7" data-num="5.7" data-short="綜合練習" data-title="綜合練習">
-  <div class="sec-head"><span class="sec-num">5.7</span><h2>綜合練習</h2></div>
+<section class="sec" id="s5-7" data-num="5.7" data-short="Review Problems" data-title="Review Problems">
+  <div class="sec-head"><span class="sec-num">5.7</span><h2>Review Problems <span class="zh-sub">綜合練習</span></h2></div>
   <p class="src">出處：期中 A-8、B-7、C-3；115 期中 Q15</p>
 
   <div class="quiz" data-num="19.10" data-tol="0.01">
@@ -511,8 +511,8 @@
 
 </main>
 <div class="pager-wrap"><nav class="pager">
-  <a href="../units/u04.html"><span class="dir">← 單元 4</span>砂土強度：摩擦、鎖合與剪脹</a>
-  <a class="next" href="../units/u06.html"><span class="dir">單元 6 →</span>壓密、應力歷史與排水剪力</a>
+  <a href="../units/u04.html"><span class="dir">← Unit 4</span>Strength of Sands: Friction, Interlocking and Dilatancy</a>
+  <a class="next" href="../units/u06.html"><span class="dir">Unit 6 →</span>Consolidation, Stress History and Drained Shear</a>
 </nav></div>
 <footer class="site">Intermediate Soil Mechanics · Personal Study Notes · From Prof. Jianye Ching 2026 Slides、Homework and Past Exams</footer>
 

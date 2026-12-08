@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>3. 應力狀態、K0 與應力路徑 · Intermediate Soil Mechanics</title>
+<title>3. Stress States, K0 and Stress Paths · Intermediate Soil Mechanics</title>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
-<body data-page="u03" data-root="../" data-title="3. 應力路徑">
+<body data-page="u03" data-root="../" data-title="3. Stress Paths">
 
 <main>
 
 <header class="hero" id="top">
-  <div class="eyebrow">Part 2 應力與砂土強度 · 單元 3 · Stress States, K0 and Stress Paths</div>
-  <h1>應力狀態、K0 與應力路徑</h1>
+  <div class="eyebrow">Part 2 · Stress and Sand Strength · Unit 3</div>
+  <h1>Stress States, K0 and Stress Paths <span class="zh-sub">應力狀態、K0 與應力路徑</span></h1>
   <p class="lede"><b>同一個砂、同一條破壞線，加載方式不同，破壞時的 σ′₁ 可以差好幾倍。</b>這個單元建立描述應力的三件工具：Mohr 圓與極點看一點上各方向的應力；p–q 圖把每個 Mohr 圓縮成一個點，連起來就是應力路徑；K0 告訴你路徑從哪裡出發。有了這三件，就能預測一個現地元素會怎麼走到破壞。</p>
   <div class="callout question"><div class="ct">這個單元要回答</div><p>已知現地 \(\sigma'_{v0}\)、K0 與 \(\phi'\)，分別「加垂直應力」「減水平應力」「加水平應力」時，破壞時的 \(\sigma'_1\)、\(\sigma'_3\) 各是多少？</p></div>
 
-  <h3>讀完這個單元，你應該能夠</h3>
+  <h3>After this unit you should be able to <span class="zh-sub">讀完這個單元，你應該能夠</span></h3>
   <ol class="goals">
     <li>用 Jaky 式與 \(K_0 = (1-\sin\phi')\,OCR^{\sin\phi'}\) 估 K0，算現地水平有效應力</li>
     <li>由 Mohr 圓與極點找出任一平面上的應力，以及破壞面的方向</li>
@@ -26,18 +26,18 @@
     <li>判斷堤防、開挖、樁側的元素屬於 compression、extension 或 DSS，並說明 b 值為什麼讓 TE 的 \(\phi'\) 較大</li>
   </ol>
 
-  <h3>和前後單元的關係</h3>
+  <h3>How this unit connects <span class="zh-sub">和前後單元的關係</span></h3>
   <div class="grid2">
-    <a class="card" href="../units/u02.html"><h4>上一單元 · 現地試驗：SPT 與 CPT</h4><p>SPT、CPT 都用 \(\sigma'_{v0}\) 正規化。這個單元補上水平應力 \(K_0\sigma'_{v0}\)，以及 \(\phi'\) 怎麼從破壞應力算出來。</p></a>
-    <a class="card" href="../units/u04.html"><h4>下一單元 · 砂土強度：摩擦、鎖合與剪脹</h4><p>這裡把 \(\phi'\) 當成已知，只看路徑怎麼走到 Kf 線。下一單元問 \(\phi'\) 本身從哪裡來，為什麼隨密度與圍壓改變。</p></a>
+    <a class="card" href="../units/u02.html"><h4>Previous unit · In-situ Tests: SPT and CPT <span class="zh-sub">上一單元 · 現地試驗：SPT 與 CPT</span></h4><p>SPT、CPT 都用 \(\sigma'_{v0}\) 正規化。這個單元補上水平應力 \(K_0\sigma'_{v0}\)，以及 \(\phi'\) 怎麼從破壞應力算出來。</p></a>
+    <a class="card" href="../units/u04.html"><h4>Next unit · Strength of Sands: Friction, Interlocking and Dilatancy <span class="zh-sub">下一單元 · 砂土強度：摩擦、鎖合與剪脹</span></h4><p>這裡把 \(\phi'\) 當成已知，只看路徑怎麼走到 Kf 線。下一單元問 \(\phi'\) 本身從哪裡來，為什麼隨密度與圍壓改變。</p></a>
   </div>
   <div class="callout pitfall"><div class="ct">符號提醒</div>
     <p>單元 3–10 用 MIT（Lambe）記號：\(p = (\sigma_1+\sigma_3)/2\)、\(q = (\sigma_1-\sigma_3)/2\)，正好是 Mohr 圓的圓心與半徑。三軸問題常寫成 \(p = (\sigma_v+\sigma_h)/2\)、\(q = (\sigma_v-\sigma_h)/2\)，所以 \(q &lt; 0\) 代表 \(\sigma_h &gt; \sigma_v\)（伸張側）。單元 4 的 Bolton 式與單元 11 起的 CSSM 用三維平均應力 \(p' = (\sigma'_1+\sigma'_2+\sigma'_3)/3\)，數值不同，不能混用。</p>
   </div>
 </header>
 
-<section class="sec" id="s3-1" data-num="3.1" data-short="地層應力與 K0" data-title="地層應力與靜止土壓力係數 K0">
-  <div class="sec-head"><span class="sec-num">3.1</span><h2>地層應力與靜止土壓力係數 K0</h2></div>
+<section class="sec" id="s3-1" data-num="3.1" data-short="Geostatic stress &amp; K0" data-title="Geostatic Stresses and the Coefficient of Earth Pressure at Rest K0">
+  <div class="sec-head"><span class="sec-num">3.1</span><h2>Geostatic Stresses and the Coefficient of Earth Pressure at Rest K0 <span class="zh-sub">地層應力與靜止土壓力係數 K0</span></h2></div>
   <p class="src">出處：L3 講義 p.2–5（Lambe Fig. 8.2、8.3、Table 8.1；Kulhawy &amp; Mayne Fig. 3-2、3-3、3-25）、p.13；期中 B-3、A-14、115 Q8</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -48,7 +48,7 @@
   <p>垂直應力由平衡求得：\(\sigma_v = \int_0^z \gamma\,dz\)，水位以下用有效單位重 \(\gamma' = \gamma_{sat}-\gamma_w\)。水平應力是靜不定量，<b>不能直接算</b>，只能用側向應變為零時的比值來描述：</p>
   <div class="eqbox">\[ K_0 = \frac{\sigma'_{h0}}{\sigma'_{v0}},\qquad K_{0,nc} \approx 1-\sin\phi',\qquad K_0 = (1-\sin\phi')\,OCR^{\sin\phi'} \]</div>
 
-  <h3>為什麼 OC 土的 K0 比較大</h3>
+  <h3>Why K0 is larger in OC soils <span class="zh-sub">為什麼 OC 土的 K0 比較大</span></h3>
   <p>初次加載（virgin loading）沿斜率 \(K_{0,nc}\) 的直線 O→A→B。從 B 卸載時，垂直應力降得快，水平應力被「鎖住」降得慢，所以在同一個 \(\sigma'_v\) 下，C 的水平應力比 A 大。卸載愈多，K0 愈大，可以超過 1，上限是被動破壞線 \(\sigma'_h = K_p\sigma'_v\)。再加載時走另一條較平的路，加卸載形成遲滯迴圈（3.5）。</p>
   <figure class="diagram">
     <svg viewBox="0 0 560 300" width="560" role="img" aria-label="σ′v–σ′h 平面上的初次加載與卸載">
@@ -105,8 +105,8 @@
   </div>
 </section>
 
-<section class="sec" id="s3-2" data-num="3.2" data-short="Mohr 圓與極點" data-title="Mohr 圓與極點">
-  <div class="sec-head"><span class="sec-num">3.2</span><h2>Mohr 圓與極點</h2></div>
+<section class="sec" id="s3-2" data-num="3.2" data-short="Mohr Circles and the Pole" data-title="Mohr Circles and the Pole">
+  <div class="sec-head"><span class="sec-num">3.2</span><h2>Mohr Circles and the Pole <span class="zh-sub">Mohr 圓與極點</span></h2></div>
   <p class="src">出處：L3 講義 p.6（Lambe Fig. 8.9）、p.16–17（Fig. Ex. 10.6、Ex. 10.9）；同學補充頁（K0 狀態的極點）</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -117,7 +117,7 @@
   <div class="eqbox">\[ \sigma_\theta = \frac{\sigma_1+\sigma_3}{2} + \frac{\sigma_1-\sigma_3}{2}\cos 2\theta,\qquad \tau_\theta = \frac{\sigma_1-\sigma_3}{2}\sin 2\theta \]</div>
   <p>這就是圓心 \((\sigma_1+\sigma_3)/2\)、半徑 \((\sigma_1-\sigma_3)/2\) 的圓。實際平面轉 θ，圓上要轉 2θ。</p>
 
-  <h3>極點：在圖上直接讀方向</h3>
+  <h3>The pole: reading directions straight off the diagram <span class="zh-sub">極點：在圖上直接讀方向</span></h3>
   <ol class="steps">
     <li>找一個已知方向與應力的平面，例如三軸試體的水平面，上面是 \((\sigma'_1, 0)\)。</li>
     <li>從這一點畫一條平行於該平面的線（水平線），與圓的另一個交點就是<b>極點</b>（pole）。三軸壓縮時極點在 \((\sigma'_3, 0)\)。</li>
@@ -162,8 +162,8 @@
   </div>
 </section>
 
-<section class="sec" id="s3-3" data-num="3.3" data-short="Mohr-Coulomb" data-title="Mohr-Coulomb 破壞準則">
-  <div class="sec-head"><span class="sec-num">3.3</span><h2>Mohr-Coulomb 破壞準則</h2></div>
+<section class="sec" id="s3-3" data-num="3.3" data-short="Mohr–Coulomb" data-title="Mohr–Coulomb Failure Criterion">
+  <div class="sec-head"><span class="sec-num">3.3</span><h2>Mohr–Coulomb Failure Criterion <span class="zh-sub">Mohr-Coulomb 破壞準則</span></h2></div>
   <p class="src">出處：L3 講義 p.7–8（Lambe Fig. 11.2、11.3、Example 11.1）；期中 B-5、115 Q14</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -192,7 +192,7 @@
     <p>四組 \(\phi'\) 介於 41.5° 到 42.6°，平均 42.1°；畫圓作切線也得約 42°。破壞面與水平面夾 \(45° + 42.1°/2 \approx 66°\)。</p>
   </div>
 
-  <h3>包絡線其實是彎的</h3>
+  <h3>The envelope is actually curved <span class="zh-sub">包絡線其實是彎的</span></h3>
   <p>Lambe Fig. 11.3 的乾砂資料畫到 1600 kPa，實際包絡線向下彎。強迫過原點的直線 A 得 \(\phi = 46°\)；最佳擬合直線 B 得 \(c = 38.8\) kPa、\(\phi = 37°\)。B 的 c 只是把曲線拉直產生的<b>表觀截距</b>，乾淨乾砂沒有凝聚力。在低應力處（淺基礎、邊坡表層）使用這個 c 會高估強度。粒狀土通常取 \(c' = 0\)，用隨應力變化的割線摩擦角描述（單元 4.5）。</p>
 
   <div class="quiz" data-num="36.87" data-tol="0.005">
@@ -203,8 +203,8 @@
   </div>
 </section>
 
-<section class="sec" id="s3-4" data-num="3.4" data-short="Kf 線與 K0 線" data-title="p–q 圖：Kf 線與 K0 線">
-  <div class="sec-head"><span class="sec-num">3.4</span><h2>p–q 圖：Kf 線與 K0 線</h2></div>
+<section class="sec" id="s3-4" data-num="3.4" data-short="Kf-line &amp; K0-line" data-title="The p–q Diagram: Kf-line and K0-line">
+  <div class="sec-head"><span class="sec-num">3.4</span><h2>The p–q Diagram: Kf-line and K0-line <span class="zh-sub">p–q 圖：Kf 線與 K0 線</span></h2></div>
   <p class="src">出處：L3 講義 p.8–9（Lambe Fig. 11.6、8.10）、p.12、25（Fig. 9.2）；期中 B-4</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -239,8 +239,8 @@
   </div>
 </section>
 
-<section class="sec" id="s3-5" data-num="3.5" data-short="試驗的應力路徑" data-title="各種試驗的應力路徑">
-  <div class="sec-head"><span class="sec-num">3.5</span><h2>各種試驗的應力路徑</h2></div>
+<section class="sec" id="s3-5" data-num="3.5" data-short="Test stress paths" data-title="Stress Paths of Common Tests">
+  <div class="sec-head"><span class="sec-num">3.5</span><h2>Stress Paths of Common Tests <span class="zh-sub">各種試驗的應力路徑</span></h2></div>
   <p class="src">出處：L3 講義 p.9–12、18、25（Lambe Fig. 8.11、9.1、9.8）；HW2 Lambe 8.8、9.1、11.4；期中 A-16、C-4</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -258,7 +258,7 @@
     <tr><td>NC 一維壓縮（壓密儀）</td><td class="num">\(K_0\)</td><td>沿 K0 線</td></tr>
   </table></div>
 
-  <h3>四種三軸路徑與命名（Lambe Fig. 9.8）</h3>
+  <h3>Four triaxial paths and their names (Lambe Fig. 9.8) <span class="zh-sub">四種三軸路徑與命名（Lambe Fig. 9.8）</span></h3>
   <p>三軸試體的兩個水平應力相等，所以只有兩種情形：\(\sigma_v\) 是大主應力（compression，\(\sigma_2 = \sigma_3 = \sigma_h\)，q &gt; 0），或 \(\sigma_h\) 是大主應力（extension，\(\sigma_2 = \sigma_1 = \sigma_h\)，q &lt; 0）。被改變的應力增加、p 跟著增加叫 loading，減少叫 unloading。</p>
   <div class="wide"><figure class="diagram">
     <svg viewBox="0 0 700 480" width="700" role="img" aria-label="p–q 圖上的 Kf 線、K0 線與 TC、TE 的加載和卸載路徑">
@@ -299,7 +299,7 @@
   </table></div>
   <p><span class="xtag">期中 A-16</span> 出現 6/7 年：從 \(\sigma_v = \sigma_h = 100\) 出發，① \(\sigma_v \to 200\) 是 VCL；② \(\sigma_v \to 50\) 是 VEU；③ \(\sigma_h \to 50\) 是 VCU。HW2 8.8(e) 的 \(\sigma_h\) 由 100 減到 70，q 變大，但仍是 VCU，不是 VCL。</p>
 
-  <h3>K0 壓縮與卸載</h3>
+  <h3>K0 compression and unloading <span class="zh-sub">K0 壓縮與卸載</span></h3>
   <p>壓密儀初次加載沿 K0 線。卸載時 q 很快變小，甚至變成負值（\(\sigma'_h &gt; \sigma'_v\)），路徑往 p 軸下方走；再加載又回到 K0 線，應力路徑形成迴圈。這和 3.1 的「OC 土 K0 較大」是同一件事。注意 q = 0 代表 \(\sigma'_v = \sigma'_h\)，不是垂直應力為零。</p>
 
   <div class="callout example"><div class="ct">例：C-4（HW2 Lambe 11.4）<span class="xtag">期中 C-4</span></div>
@@ -308,7 +308,7 @@
     <p>解法二：路徑斜率 \((4-1)/(4+1) = 3/5\)，與 \(q = 0.5p\) 交於 \(0.6(p-138) = 0.5p\)，\(p_f = 828\)、\(q_f = 414\)，同樣得 1242 與 414。標準 TC 只到 \(\sigma'_{1f} = 414\)；斜率愈平，走得愈遠。一般式：\(\Delta\sigma'_1 = k\Delta\sigma'_3\) 的斜率是 \((k-1)/(k+1)\)。</p>
   </div>
 
-  <div class="wide"><div id="w-u03-path" data-title="p–q 應力路徑：TC、TE 的加載與卸載、自訂 Δσ′v = kΔσ′h"></div></div>
+  <div class="wide"><div id="w-u03-path" data-title="p–q Stress Paths: TC and TE Loading and Unloading, Custom Δσ′v = kΔσ′h · p–q 應力路徑"></div></div>
 
   <p>預設是 B-4 的 \(\phi' = 30°\) NC 砂。按「C-4」重現上面的例題（\(p_f = 828\)、\(q_f = 414\)）；按「115 Q8」可以看到 OCR = 9 時起點在 p 軸下方（\(K_0 = 1.5\)）。把自訂 k 拉到 3，路徑與 Kf 線平行，永遠不會破壞。</p>
 
@@ -324,8 +324,8 @@
   </div>
 </section>
 
-<section class="sec" id="s3-6" data-num="3.6" data-short="現地應力狀態" data-title="現地應力狀態與試驗的選擇">
-  <div class="sec-head"><span class="sec-num">3.6</span><h2>現地應力狀態與試驗的選擇</h2></div>
+<section class="sec" id="s3-6" data-num="3.6" data-short="In-situ stress states" data-title="In-situ Stress States and Choosing a Test">
+  <div class="sec-head"><span class="sec-num">3.6</span><h2>In-situ Stress States and Choosing a Test <span class="zh-sub">現地應力狀態與試驗的選擇</span></h2></div>
   <p class="src">出處：L3 講義 p.11–20（Lambe Fig. 9.1、9.4、9.7、10.15；Kulhawy &amp; Mayne Fig. 4-6）；期中 A-15、115 Q9</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -342,7 +342,7 @@
   </table></div>
   <p>直接單剪（DSS）保持試體直徑不變、讓整個試體均勻扭成平行四邊形，剪切前先以 \(\sigma_h = K_0\sigma_v\) 壓密。它比直剪更能代表「主應力旋轉的剪切」，實務上常以直剪代替。</p>
 
-  <h3>沿滑動面的三種狀態</h3>
+  <h3>Three states along a slip surface <span class="zh-sub">沿滑動面的三種狀態</span></h3>
   <p>沿潛在破壞面，主應力方向一路改變（Kulhawy &amp; Mayne Fig. 4-6）：</p>
   <div class="wide"><figure class="diagram">
     <svg viewBox="0 0 660 290" width="660" role="img" aria-label="堤防滑動面上的三個元素，以及垂直開挖與開挖底部的元素">
@@ -400,8 +400,8 @@
   </div>
 </section>
 
-<section class="sec" id="s3-7" data-num="3.7" data-short="中間主應力" data-title="中間主應力與平面應變">
-  <div class="sec-head"><span class="sec-num">3.7</span><h2>中間主應力與平面應變</h2></div>
+<section class="sec" id="s3-7" data-num="3.7" data-short="Intermediate stress" data-title="Intermediate Principal Stress and Plane Strain">
+  <div class="sec-head"><span class="sec-num">3.7</span><h2>Intermediate Principal Stress and Plane Strain <span class="zh-sub">中間主應力與平面應變</span></h2></div>
   <p class="src">出處：L3 講義 p.18（Lambe Fig. 9.8）、p.38–39（Kulhawy &amp; Mayne Fig. 4-11、Table 4-2）；同學補充頁（TC 與 TE）；期中 A-13</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -438,8 +438,8 @@
   </div>
 </section>
 
-<section class="sec" id="s3-8" data-num="3.8" data-short="綜合練習" data-title="綜合練習">
-  <div class="sec-head"><span class="sec-num">3.8</span><h2>綜合練習</h2></div>
+<section class="sec" id="s3-8" data-num="3.8" data-short="Review Problems" data-title="Review Problems">
+  <div class="sec-head"><span class="sec-num">3.8</span><h2>Review Problems <span class="zh-sub">綜合練習</span></h2></div>
   <p class="src">出處：期中考古 A-15、A-16、B-3、B-4、C-4；HW2 Lambe 8.8、11.4</p>
 
   <div class="quiz" data-num="33.33" data-tol="0.01">
@@ -475,8 +475,8 @@
 
 </main>
 <div class="pager-wrap"><nav class="pager">
-  <a href="../units/u02.html"><span class="dir">← 單元 2</span>現地試驗：SPT 與 CPT</a>
-  <a class="next" href="../units/u04.html"><span class="dir">單元 4 →</span>砂土強度：摩擦、鎖合與剪脹</a>
+  <a href="../units/u02.html"><span class="dir">← Unit 2</span>In-situ Tests: SPT and CPT</a>
+  <a class="next" href="../units/u04.html"><span class="dir">Unit 4 →</span>Strength of Sands: Friction, Interlocking and Dilatancy</a>
 </nav></div>
 <footer class="site">Intermediate Soil Mechanics · Personal Study Notes · From Prof. Jianye Ching 2026 Slides、Homework and Past Exams</footer>
 

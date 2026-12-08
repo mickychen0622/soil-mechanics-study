@@ -7,26 +7,27 @@
   const SITE = {
     title: 'Intermediate Soil Mechanics',
     stages: ['土壤性質與現地試驗', '應力與砂土強度', '黏土與有效應力', '不排水黏土', '臨界狀態土壤力學'],
+    stagesEn: ['Soil Properties and In-situ Testing', 'Stress and Sand Strength', 'Clays and Effective Stress', 'Undrained Clays', 'Critical State Soil Mechanics'],
     units: [
-      { n: 1, stage: 0, short: '指數性質', name: '土壤組成與指數性質', lec: 'L1' },
-      { n: 2, stage: 0, short: 'SPT 與 CPT', name: '現地試驗：SPT 與 CPT', lec: 'L2' },
-      { n: 3, stage: 1, short: '應力路徑', name: '應力狀態、K0 與應力路徑', lec: 'L3' },
-      { n: 4, stage: 1, short: '砂土強度', name: '砂土強度：摩擦、鎖合與剪脹', lec: 'L3' },
-      { n: 5, stage: 2, short: '有效應力', name: '有效應力、毛細與滲流', lec: 'L4' },
-      { n: 6, stage: 2, short: '壓密與排水剪', name: '壓密、應力歷史與排水剪力', lec: 'L4' },
-      { n: 7, stage: 3, short: '孔隙水壓', name: '孔隙水壓參數與 UU／CU／CD', lec: 'L5' },
-      { n: 8, stage: 3, short: '三原則', name: 'Ladd 三原則與 φ = 0 概念', lec: 'L5' },
-      { n: 9, stage: 3, short: 'su 的複雜性', name: 'su 的三個複雜因素', lec: 'L6' },
-      { n: 10, stage: 3, short: '設計 su', name: '估計設計 su 與 SHANSEP', lec: 'L6' },
-      { n: 11, stage: 4, short: 'NC 黏土 CSSM', name: '臨界狀態：NC 黏土', lec: 'L7' },
-      { n: 12, stage: 4, short: 'OC 黏土 CSSM', name: '臨界狀態：OC 黏土與 Hvorslev 面', lec: 'L7' },
-      { n: 13, stage: 4, short: '砂土 CSSM', name: '臨界狀態：砂土', lec: 'L8' },
-      { n: 14, stage: 4, short: 'Cam-clay', name: '降伏、硬化與 Cam-clay', lec: 'L9' }
+      { n: 1, stage: 0, en: 'Soil Composition and Index Properties', short: '指數性質', name: '土壤組成與指數性質', lec: 'L1' },
+      { n: 2, stage: 0, en: 'In-situ Tests: SPT and CPT', short: 'SPT 與 CPT', name: '現地試驗：SPT 與 CPT', lec: 'L2' },
+      { n: 3, stage: 1, en: 'Stress States, K0 and Stress Paths', short: '應力路徑', name: '應力狀態、K0 與應力路徑', lec: 'L3' },
+      { n: 4, stage: 1, en: 'Strength of Sands: Friction, Interlocking and Dilatancy', short: '砂土強度', name: '砂土強度：摩擦、鎖合與剪脹', lec: 'L3' },
+      { n: 5, stage: 2, en: 'Effective Stress, Capillarity and Seepage', short: '有效應力', name: '有效應力、毛細與滲流', lec: 'L4' },
+      { n: 6, stage: 2, en: 'Consolidation, Stress History and Drained Shear', short: '壓密與排水剪', name: '壓密、應力歷史與排水剪力', lec: 'L4' },
+      { n: 7, stage: 3, en: 'Pore Pressure Parameters and UU / CU / CD Tests', short: '孔隙水壓', name: '孔隙水壓參數與 UU／CU／CD', lec: 'L5' },
+      { n: 8, stage: 3, en: "Ladd's Three Principles and the φ = 0 Concept", short: '三原則', name: 'Ladd 三原則與 φ = 0 概念', lec: 'L5' },
+      { n: 9, stage: 3, en: 'Three Complications of Undrained Strength', short: 'su 的複雜性', name: 'su 的三個複雜因素', lec: 'L6' },
+      { n: 10, stage: 3, en: 'Estimating Design su and SHANSEP', short: '設計 su', name: '估計設計 su 與 SHANSEP', lec: 'L6' },
+      { n: 11, stage: 4, en: 'Critical State: NC Clays', short: 'NC 黏土 CSSM', name: '臨界狀態：NC 黏土', lec: 'L7' },
+      { n: 12, stage: 4, en: 'Critical State: OC Clays and the Hvorslev Surface', short: 'OC 黏土 CSSM', name: '臨界狀態：OC 黏土與 Hvorslev 面', lec: 'L7' },
+      { n: 13, stage: 4, en: 'Critical State: Sands', short: '砂土 CSSM', name: '臨界狀態：砂土', lec: 'L8' },
+      { n: 14, stage: 4, en: 'Yielding, Hardening and Cam-clay', short: 'Cam-clay', name: '降伏、硬化與 Cam-clay', lec: 'L9' }
     ].map(u => Object.assign(u, { id: 'u' + String(u.n).padStart(2, '0'), href: 'units/u' + String(u.n).padStart(2, '0') + '.html' })),
     exams: [
-      { id: 'midterm', icon: '◎', name: '期中考整理', href: 'midterm.html' },
-      { id: 'final', icon: '◎', name: '期末考整理', href: 'final.html' },
-      { id: 'final-formulas', icon: 'ƒ', name: '期末考觀念公式整理', href: 'final-formulas.html' }
+      { id: 'midterm', icon: '◎', en: 'Midterm Review', name: '期中考整理', href: 'midterm.html' },
+      { id: 'final', icon: '◎', en: 'Final Exam Review', name: '期末考整理', href: 'final.html' },
+      { id: 'final-formulas', icon: 'ƒ', en: 'Final Exam Formula Sheet', name: '期末考觀念公式整理', href: 'final-formulas.html' }
     ]
   };
   /* ---------- 主題 ---------- */
@@ -46,16 +47,16 @@
       return `<a href="#${s.id}">${n}<span>${short}</span></a>`;
     }).join('')}</div>`;
     const item = (o, inner) => `<a class="sn-item${o.id === page ? ' cur' : ''}" href="${root}${o.href}">${inner}</a>${o.id === page && secs.length ? secList() : ''}`;
-    const units = SITE.stages.map((s, i) => `<div class="sn-stage">Part ${i + 1} · ${s}</div>${
-      SITE.units.filter(u => u.stage === i).map(u => item(u, `<b>${u.n}</b><span>${u.name}</span>`)).join('')}`).join('');
-    const exams = SITE.exams.map(x => item(x, `<b>${x.icon}</b><span>${x.name}</span>`)).join('');
+    const units = SITE.stages.map((s, i) => `<div class="sn-stage" title="${s}">Part ${i + 1} · ${SITE.stagesEn[i]}</div>${
+      SITE.units.filter(u => u.stage === i).map(u => item(u, `<b>${u.n}</b><span>${u.en}<small>${u.name}</small></span>`)).join('')}`).join('');
+    const exams = SITE.exams.map(x => item(x, `<b>${x.icon}</b><span>${x.en}<small>${x.name}</small></span>`)).join('');
     const side = document.createElement('aside');
     side.className = 'sidenav';
     side.innerHTML = `<div class="sn-top"><a class="brand" href="${root}index.html">${SITE.title}</a>
         <button class="icon-btn" id="themeBtn" title="切換深淺色">◐</button></div>
       <nav class="sn-scroll">
-        <a class="sn-item sn-home${page === 'home' ? ' cur' : ''}" href="${root}index.html"><b>⌂</b><span>首頁 · 學習路線</span></a>
-        <div class="sn-stage">考試整理</div>${exams}
+        <a class="sn-item sn-home${page === 'home' ? ' cur' : ''}" href="${root}index.html"><b>⌂</b><span>Home · Learning Path<small>首頁 · 學習路線</small></span></a>
+        <div class="sn-stage">Exam Reviews · 考試整理</div>${exams}
         ${units}</nav>`;
     const mbar = document.createElement('header');
     mbar.className = 'mbar';

@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>13. 臨界狀態：砂土 · Intermediate Soil Mechanics</title>
+<title>13. Critical State: Sands · Intermediate Soil Mechanics</title>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
-<body data-page="u13" data-root="../" data-title="13. 砂土 CSSM">
+<body data-page="u13" data-root="../" data-title="13. CSSM: Sands">
 
 <main>
 
 <header class="hero" id="top">
-  <div class="eyebrow">Part 5 臨界狀態土壤力學 · 單元 13 · Critical State Soil Mechanics for Sands</div>
-  <h1>臨界狀態：砂土</h1>
+  <div class="eyebrow">Part 5 · Critical State Soil Mechanics · Unit 13</div>
+  <h1>Critical State: Sands <span class="zh-sub">臨界狀態：砂土</span></h1>
   <p class="lede"><b>密砂和鬆砂不是兩種材料，而是同一條 CSL 兩側的兩個狀態。</b>砂土在一般應力下離 NCL 很遠，幾乎都是「過壓密」的。CSSM 換一把尺：用 \(v_\lambda = v + \lambda\ln p'\) 代替 \(p'/p'_e\)，Hvorslev 面就變成只跟 \(v_\lambda\) 有關的峰值應力比，再由 Taylor 的剪脹模型解釋這多出來的強度從哪裡來。</p>
   <div class="callout question"><div class="ct">這個單元要回答</div><p>只知道 Γ、λ、h、M 和剪前的 v、p′，能不能判斷砂會不會剪脹，並算出排水峰值強度和摩擦角（F-12）？</p></div>
 
-  <h3>讀完這個單元，你應該能夠</h3>
+  <h3>After this unit you should be able to <span class="zh-sub">讀完這個單元，你應該能夠</span></h3>
   <ol class="goals">
     <li>用 CSSM 的語言解釋密砂、鬆砂的排水與不排水試驗，說明為什麼兩者在等向壓縮下都算 OC</li>
     <li>說出正規化圖對砂土不好用的理由，算 \(v_\lambda\) 並和 Γ 比較，判斷乾側或濕側</li>
@@ -26,32 +26,32 @@
     <li>完整解 F-12：\(v_\lambda\)、Hvorslev 峰值 \(q_f\)、φ′、\(\phi'_{cv}\)、\(\phi'_d\)，並算密砂不排水的 \(p'_u/p'_0\)</li>
   </ol>
 
-  <h3>和前後單元的關係</h3>
+  <h3>How this unit connects <span class="zh-sub">和前後單元的關係</span></h3>
   <div class="grid2">
-    <a class="card" href="../units/u12.html"><h4>上一單元 · OC 黏土與 Hvorslev 面</h4><p>濕側、乾側、Hvorslev 面的 g 與完整狀態邊界。砂土直接套用，只是換成 \(v_\lambda\) 的寫法。</p></a>
-    <a class="card" href="../units/u14.html"><h4>下一單元 · 降伏、硬化與 Cam-clay</h4><p>Taylor 的能量式是 Cam-clay 流動法則的起點。下一單元用它推出 Roscoe 面的形狀與彈性牆。</p></a>
+    <a class="card" href="../units/u12.html"><h4>Previous unit · Critical State: OC Clays and the Hvorslev Surface <span class="zh-sub">上一單元 · OC 黏土與 Hvorslev 面</span></h4><p>濕側、乾側、Hvorslev 面的 g 與完整狀態邊界。砂土直接套用，只是換成 \(v_\lambda\) 的寫法。</p></a>
+    <a class="card" href="../units/u14.html"><h4>Next unit · Yielding, Hardening and Cam-clay <span class="zh-sub">下一單元 · 降伏、硬化與 Cam-clay</span></h4><p>Taylor 的能量式是 Cam-clay 流動法則的起點。下一單元用它推出 Roscoe 面的形狀與彈性牆。</p></a>
   </div>
   <div class="callout pitfall"><div class="ct">符號提醒</div>
     <p>本單元用 Cambridge 記號：\(p' = (\sigma'_1+2\sigma'_3)/3\)、\(q = \sigma'_1-\sigma'_3\)。<a href="u04.html">單元 4</a> 的砂土強度用 MIT 記號與 Mohr 圓；兩者算出的 φ′ 相同，換算見 13.6。</p>
   </div>
 </header>
 
-<section class="sec" id="s13-1" data-num="13.1" data-short="鬆砂與密砂" data-title="鬆砂像 NC 黏土，密砂像 OC 黏土">
-  <div class="sec-head"><span class="sec-num">13.1</span><h2>鬆砂像 NC 黏土，密砂像 OC 黏土</h2></div>
+<section class="sec" id="s13-1" data-num="13.1" data-short="Loose &amp; dense sand" data-title="Loose Sand Behaves Like NC Clay, Dense Sand Like OC Clay">
+  <div class="sec-head"><span class="sec-num">13.1</span><h2>Loose Sand Behaves Like NC Clay, Dense Sand Like OC Clay <span class="zh-sub">鬆砂像 NC 黏土，密砂像 OC 黏土</span></h2></div>
   <p class="src">出處：L8 講義 p.2–3（Fig. 12-1、12-2，Bishop &amp; Henkel 1962 Brasted sand）</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
     <p>同一種砂、同一個圍壓，只差在初始 v。剪起來會差多少？</p>
   </div>
 
-  <h3>排水試驗（σ′3 = 211 kPa）</h3>
+  <h3>Drained tests (σ′3 = 211 kPa) <span class="zh-sub">排水試驗（σ′3 = 211 kPa）</span></h3>
   <ul>
     <li><b>密砂 v = 1.64</b>：q′ 很快到明顯的峰值（約 700 多 kPa，\(\varepsilon_a \approx 5\%\)），之後軟化，25 % 時仍在下降；體積先微縮，接著持續膨脹到 \(\varepsilon_v\) 約 −5 % 以上。</li>
     <li><b>鬆砂 v = 1.84</b>：q′ 單調上升到約 500 kPa 的平台，沒有峰值；體積一路壓縮到約 +1.8 %。</li>
   </ul>
   <p>大應變時兩者強度接近，都走向同一個臨界狀態，差別只在怎麼走過去。這和<a href="u04.html">單元 4</a> 的剪脹（dilatancy）是同一件事。</p>
 
-  <h3>不排水試驗（p′0 = 73 kPa）</h3>
+  <h3>Undrained tests (p′0 = 73 kPa) <span class="zh-sub">不排水試驗（p′0 = 73 kPa）</span></h3>
   <ul>
     <li><b>中密砂 v = 1.75</b>：q′ 一路上升到約 1100 kPa（\(\varepsilon_a\) 超過 30 %），Δu 先略正、再一路變負到約 −450 至 −500 kPa。</li>
     <li><b>鬆砂 v = 1.84</b>：q′ 只到約 100 kPa；Δu 先升到約 +45 kPa 再慢慢降回。</li>
@@ -78,8 +78,8 @@
   </div>
 </section>
 
-<section class="sec" id="s13-2" data-num="13.2" data-short="砂土都是 OC" data-title="等向壓縮：鬆砂和密砂都是 OC">
-  <div class="sec-head"><span class="sec-num">13.2</span><h2>等向壓縮：鬆砂和密砂都是 OC</h2></div>
+<section class="sec" id="s13-2" data-num="13.2" data-short="Sands are all OC" data-title="Isotropic Compression: Loose and Dense Sands Are Both OC">
+  <div class="sec-head"><span class="sec-num">13.2</span><h2>Isotropic Compression: Loose and Dense Sands Are Both OC <span class="zh-sub">等向壓縮：鬆砂和密砂都是 OC</span></h2></div>
   <p class="src">出處：L8 講義 p.4（Fig. 12-3）、p.6（Fig. 12-7，Vesic &amp; Clough 1968 Chattahoochee River sand）</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -89,7 +89,7 @@
   <p>不是。Chattahoochee River sand 的等向壓縮（鬆 \(v_0 = 2.0\)、密 \(v_0 = 1.7\)）在 p′ 小於約 1 MPa 時幾乎水平，體積幾乎不變，像在膨脹線上；超過約 1 MPa 才開始明顯壓縮（顆粒破碎），到 10–100 MPa 才貼近一條直線，那才是砂土的 NCL。</p>
   <p>所以在一般工程應力（數十到數百 kPa）下，<b>鬆砂和密砂都在 NCL 左邊很遠，都是 OC</b>。密砂 v 較小、離 NCL 更遠，等效的過壓密比更大。「鬆砂 ≈ NC 黏土」只是近似：鬆砂其實是在 CSL 附近或濕側的 OC 土，行為才像 NC 黏土。</p>
 
-  <h3>密不密，要看離 CSL 多遠</h3>
+  <h3>Dense or loose depends on the distance from the CSL <span class="zh-sub">密不密，要看離 CSL 多遠</span></h3>
   <p>同一份資料的排水試驗：\(p'_0 = 98\) kPa 時，\(v_0\) 較小的試體有峰值、膨脹，\(v_0 = 2.05\) 的試體壓縮約 4 %。但 \(p'_0 = 6.21\times 10^4\) kPa、\(v_0 = 1.31\) 的試體雖然最密，卻<b>沒有峰值、壓縮約 10 %</b>，表現得像鬆砂。</p>
   <p>原因是 CSL 在 v–ln p′ 上往右下降：圍壓很高時，同一個 v 可能已經在 CSL 的濕側。這是<a href="u04.html">單元 4</a>「圍壓抑制剪脹」與 Bolton \(I_R = D_r(Q - \ln p') - R\) 的 CSSM 版本：判斷要同時看密度和應力水準，下一節的 \(v_\lambda\) 就是把兩者合成一個數。</p>
 
@@ -105,8 +105,8 @@
   </div>
 </section>
 
-<section class="sec" id="s13-3" data-num="13.3" data-short="vλ 與定 p′ 截面" data-title="正規化圖不好用：改用定 p′ 截面與 vλ">
-  <div class="sec-head"><span class="sec-num">13.3</span><h2>正規化圖不好用：改用定 p′ 截面與 vλ</h2></div>
+<section class="sec" id="s13-3" data-num="13.3" data-short="vλ &amp; constant-p′" data-title="The Normalized Plot Fails: Use a Constant-p′ Section and vλ">
+  <div class="sec-head"><span class="sec-num">13.3</span><h2>The Normalized Plot Fails: Use a Constant-p′ Section and vλ <span class="zh-sub">正規化圖不好用：改用定 p′ 截面與 vλ</span></h2></div>
   <p class="src">出處：L8 講義 p.7（Fig. 12-8）、p.8（Fig. 12-9、12-10）；考古 F-12(a)</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -119,7 +119,7 @@
     <li>一般應力下 \(p'/p'_e\) 非常小，所有點擠在原點附近。</li>
   </ul>
 
-  <h3>定 p′ 參考截面</h3>
+  <h3>The constant-p′ reference section <span class="zh-sub">定 p′ 參考截面</span></h3>
   <p>在 v–ln p′ 上，把任一點 (p′, v) 沿斜率 −λ 的線（平行 NCL 與 CSL）滑到 \(p' = 1\) kPa 的參考截面，讀到的 v 就是：</p>
   <div class="eqbox">\[ v_\lambda = v + \lambda\ln p' \]</div>
   <figure class="diagram">
@@ -179,8 +179,8 @@
   </div>
 </section>
 
-<section class="sec" id="s13-4" data-num="13.4" data-short="vλ 版 Hvorslev" data-title="Hvorslev 面在定 p′ 截面上">
-  <div class="sec-head"><span class="sec-num">13.4</span><h2>Hvorslev 面在定 p′ 截面上</h2></div>
+<section class="sec" id="s13-4" data-num="13.4" data-short="Hvorslev in vλ form" data-title="The Hvorslev Surface on a Constant-p′ Section">
+  <div class="sec-head"><span class="sec-num">13.4</span><h2>The Hvorslev Surface on a Constant-p′ Section <span class="zh-sub">Hvorslev 面在定 p′ 截面上</span></h2></div>
   <p class="src">出處：L8 講義 p.9（Hvorslev surface in constant p′ section）、p.10（Fig. 12-11，Stroud 1971）、p.11（Fig. 12-12、12-13）；考古 F-12(b)</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -241,10 +241,10 @@
     <figcaption>F-12 參數（Γ = 1.65、λ = 0.05、h = 0.6、M = 1.2）的定 p′ 截面。Hvorslev 面從臨界點往左上翹，到 q′/p′ = 3 被無拉力線截斷（vλ = 1.581）。F-12 的試體從 vλ = 1.615 垂直升到 Hvorslev 面得到峰值，之後剪脹、沿面滑到臨界點（虛線）。N 的位置與 Roscoe 面只是示意。</figcaption>
   </figure>
 
-  <h3>怎麼讀</h3>
+  <h3>How to read it <span class="zh-sub">怎麼讀</span></h3>
   <p>\(v_\lambda = \Gamma\) 時回到 \(q/p' = M\)。\(v_\lambda &lt; \Gamma\)（比臨界密）時指數項大於 1，\(q/p' &gt; M\)。講義那串箭頭：<b>\(v_\lambda\) 越小 → 越 OC 的砂 → 破壞時 q′/p′ 越高 → 摩擦角越大</b>。同一個 v，p′ 越大 \(v_\lambda\) 越大、越靠近 Γ，峰值應力比越接近 M：密度和應力水準被一個變數合併了。</p>
 
-  <h3>試驗證據</h3>
+  <h3>Test evidence <span class="zh-sub">試驗證據</span></h3>
   <ul>
     <li><b>Stroud（1971）單剪試驗</b>：Leighton Buzzard 密砂（起始 \(v_\lambda\) 約 1.53–1.61）先幾乎垂直上升到峰值 \(t'/s'\) 約 0.73–0.78，再往右下沿同一條包絡線接近臨界狀態。不同密度的峰值落在同一條線上：砂土也有唯一的 Hvorslev 面。</li>
     <li><b>Vesic &amp; Clough（1968）三軸</b>：密砂 φ′ 在 p′ = 100 kPa 約 44°，隨 p′ 增加遞減，到約 10 MPa 降到和鬆砂相同的約 32.5°。改畫在 \(q'/p'\)–\(v_\lambda\)（λ = 0.175）上，散在不同 p′ 的點排成一條下降帶，臨界端約 \(q'/p' \approx 1.32\)，換算 \(\phi'_{cs} = 32.8°\)，和鬆砂的 32.5° 一致（讀圖估值）。</li>
@@ -258,15 +258,15 @@
   </div>
 </section>
 
-<section class="sec" id="s13-5" data-num="13.5" data-short="Taylor 剪脹模型" data-title="Taylor 剪脹模型與 Hvorslev 面">
-  <div class="sec-head"><span class="sec-num">13.5</span><h2>Taylor 剪脹模型與 Hvorslev 面</h2></div>
+<section class="sec" id="s13-5" data-num="13.5" data-short="Taylor dilatancy" data-title="Taylor's Dilatancy Model and the Hvorslev Surface">
+  <div class="sec-head"><span class="sec-num">13.5</span><h2>Taylor's Dilatancy Model and the Hvorslev Surface <span class="zh-sub">Taylor 剪脹模型與 Hvorslev 面</span></h2></div>
   <p class="src">出處：L8 講義 p.12（Fig. 12-15、Taylor's model）、p.13（Fig. 12-17、12-18）、p.14（Fig. 12-19、12-20）</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
     <p>Hvorslev 面上 \(q/p' &gt; M\)。多出來的那一截強度，物理上是什麼？</p>
   </div>
 
-  <h3>鋸齒塊模型</h3>
+  <h3>Saw-tooth block model <span class="zh-sub">鋸齒塊模型</span></h3>
   <p>一塊底部有鋸齒的塊體放在傾角 α 的鋸齒面上，受垂直力 P、水平力 Q。要水平移動 δu，塊體必須沿齒面爬坡、同時上升 δv，所以 \(\tan\alpha = \delta v/\delta u\)。齒面本身只有摩擦係數 μ：</p>
   <div class="eqbox">\[ \frac{Q}{P} = \frac{\mu + \tan\alpha}{1 - \mu\tan\alpha} = \tan(\phi_\mu + \alpha),\qquad \mu = \tan\phi_\mu \]</div>
   <figure class="diagram">
@@ -296,7 +296,7 @@
   </figure>
   <p>不爬坡（α = 0）時 \(Q/P = \mu\)；爬得越陡，可承受的力比越高。換成土壤元素：\(Q/P \to \tau'/\sigma'\)，\(\delta v/\delta u \to -\delta\varepsilon_v/\delta\gamma\)（壓縮為正，膨脹時 \(\delta\varepsilon_v &lt; 0\)）。強度 = 純摩擦 + 剪脹，就是<a href="u04.html">單元 4</a> Rowe 的拆法。</p>
 
-  <h3>Taylor 模型：能量觀點</h3>
+  <h3>Taylor's model: an energy view <span class="zh-sub">Taylor 模型：能量觀點</span></h3>
   <p>外力對單位體積做的功是 \(p'\delta\varepsilon_v + q'\delta\varepsilon_s\)。Taylor 假設這些功全部被摩擦消散，消散量與剪應變成正比，等於 \(Mp'\delta\varepsilon_s\)：</p>
   <div class="eqbox">\[ p'\delta\varepsilon_v + q'\delta\varepsilon_s = Mp'\delta\varepsilon_s\quad\Longrightarrow\quad \frac{q'}{p'} = M - \frac{\delta\varepsilon_v}{\delta\varepsilon_s} \]</div>
   <figure class="diagram">
@@ -338,7 +338,7 @@
     <li>M 對應純摩擦，也就是 \(\phi'_{cs}\)。<b>Hvorslev 面上 \(q/p' - M\) 那一截，就是剪脹率 \(-\delta\varepsilon_v/\delta\varepsilon_s\)。</b></li>
   </ul>
 
-  <h3>Hvorslev 面上的加載增量</h3>
+  <h3>Load increments on the Hvorslev surface <span class="zh-sub">Hvorslev 面上的加載增量</span></h3>
   <p>密砂在 Hvorslev 面上再多剪一點（Fig. 12-19、12-20）：仍在剪脹，v 增加、\(v_\lambda\) 增加，狀態點沿面往右下滑向 (Γ, M)。在 q′–p′ 上，固定 v 的 Hvorslev 線因 v 變大而往下移，應力只能沿斜率 3 的排水路徑<b>往回退</b>，q 和 p′ 都減小。這就是峰值後的軟化，直到 \(v_\lambda = \Gamma\)。</p>
 
   <div class="quiz" data-num="0.605" data-tol="0.01">
@@ -349,15 +349,15 @@
   </div>
 </section>
 
-<section class="sec" id="s13-6" data-num="13.6" data-short="峰值與 φ′" data-title="峰值、臨界狀態與剪脹角：F-12">
-  <div class="sec-head"><span class="sec-num">13.6</span><h2>峰值、臨界狀態與剪脹角：F-12</h2></div>
+<section class="sec" id="s13-6" data-num="13.6" data-short="Peak &amp; φ′" data-title="Peak, Critical State and Dilation Angle: F-12">
+  <div class="sec-head"><span class="sec-num">13.6</span><h2>Peak, Critical State and Dilation Angle: F-12 <span class="zh-sub">峰值、臨界狀態與剪脹角：F-12</span></h2></div>
   <p class="src">出處：L8 講義 p.9；L3 講義（φ′ = φ′cv + φ′d）；考古 F-12（2020 Q16、2021 Q15、2019 彙編 Q18）</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
     <p>有了峰值應力比 \(q/p'\)，怎麼換成考卷要的 φ′、\(\phi'_{cv}\)、\(\phi'_d\)？</p>
   </div>
 
-  <h3>應力比與摩擦角</h3>
+  <h3>Stress ratio and friction angle <span class="zh-sub">應力比與摩擦角</span></h3>
   <p>三軸壓縮 \(\sigma'_2 = \sigma'_3\)，c′ = 0 時 \(\sigma'_1/\sigma'_3 = (1+\sin\phi')/(1-\sin\phi')\)。代入 Cambridge 的 p′、q 整理：</p>
   <div class="fcards">
     <div class="fcard"><div class="ft">由 φ′ 求應力比（題目 hint）</div>\[ \frac{q}{p'} = \frac{6\sin\phi'}{3-\sin\phi'} \]</div>
@@ -380,9 +380,9 @@
     <p>用 MIT 驗算：\(\sigma'_3 = 10\)、\(\sigma'_1 = 55.3\)，\(\sin\phi' = 45.3/65.3\)，φ′ = 43.9°。\(v_\lambda\) 若先四捨五入成 1.615：\(q/p' = 1.808\)、\(p'_f = 25.17\)、\(q_f = 45.5\)、φ′ = 44.0°，兩組都算對。</p>
   </div>
 
-  <h3>用互動元件改條件</h3>
+  <h3>Change the conditions with the widget <span class="zh-sub">用互動元件改條件</span></h3>
   <p>預設值就是 F-12。按「同一個 v，p′0 = 15」：\(v_\lambda\) 升到 1.635，峰值應力比降到 1.40、φ′ 只剩約 35°；p′0 = 50 時 \(v_\lambda = 1.696 &gt; \Gamma\)，跑到濕側，沒有峰值，φ′ = φ′cv。同一個密度、圍壓變大，剪脹就被壓下去：這就是 Fig. 12-12 的 φ′ 隨 p′ 遞減。切到「由 NCL 壓密再回脹算出」可以改用 \(v_0 = N - \lambda\ln p'_m + \kappa\ln(p'_m/p'_0)\)；F-12 沒給 N、κ，預設值是讓 v₀ ≈ 1.5 的示意值。</p>
-  <div id="w-u13-sand" data-title="砂土 CSSM：vλ、Hvorslev 峰值與摩擦角（F-12）"></div>
+  <div id="w-u13-sand" data-title="Sand CSSM: vλ, Hvorslev Peak and Friction Angles (F-12) · 砂土 CSSM"></div>
 
 
   <ul class="pitfalls">
@@ -400,8 +400,8 @@
   </div>
 </section>
 
-<section class="sec" id="s13-7" data-num="13.7" data-short="不排水路徑" data-title="不排水路徑：沿 q′/p′ = M 走到 CSL">
-  <div class="sec-head"><span class="sec-num">13.7</span><h2>不排水路徑：沿 q′/p′ = M 走到 CSL</h2></div>
+<section class="sec" id="s13-7" data-num="13.7" data-short="Undrained paths" data-title="Undrained Paths: Along q′/p′ = M to the CSL">
+  <div class="sec-head"><span class="sec-num">13.7</span><h2>Undrained Paths: Along q′/p′ = M to the CSL <span class="zh-sub">不排水路徑：沿 q′/p′ = M 走到 CSL</span></h2></div>
   <p class="src">出處：L8 講義 p.5（Fig. 12-5）、p.15（Fig. 12-21、12-22）、p.16（Fig. 12-23）；HW6 Q3</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -419,7 +419,7 @@
   <div class="eqbox">\[ \frac{p'_u}{p'_0} = \exp\!\left(\frac{\Gamma - v_{\lambda 0}}{\lambda}\right),\qquad q_u = Mp'_u \]</div>
   <p>密砂 \(v_{\lambda 0} &lt; \Gamma\)，\(p'_u &gt; p'_0\)，負孔隙水壓；\(v_{\lambda 0}\) 越小，p′ 放大越多。鬆砂（或 NC 黏土）\(v_{\lambda 0} &gt; \Gamma\)，\(p'_u &lt; p'_0\)，正孔隙水壓，極端時就是液化。這和<a href="u11.html#s11-3">單元 11.3</a> 的 \(p'_f = \exp[(\Gamma - v_0)/\lambda]\) 是同一條式子。</p>
 
-  <h3>路徑的形狀</h3>
+  <h3>Shape of the path <span class="zh-sub">路徑的形狀</span></h3>
   <p>Fig. 12-22：A 先垂直上升到 B（彈性段 p′ 不變，\(v_\lambda\) 不變），B 在 \(q'/p' = M\) 的水平線上；之後沿 \(q'/p' = M\) 水平往右走到 C (Γ, M)。為什麼沿 M 而不是沿 Hvorslev 面？Taylor 模型：不排水 \(\delta\varepsilon_v = 0\)，所以 \(q'/p' = M - 0 = M\)。p′ 持續增加使 \(v_\lambda\) 增加，直到 Γ。這也解釋了 Fig. 12-8 中「密砂不排水路徑不碰 Hvorslev 面」。</p>
   <figure class="diagram">
     <svg viewBox="0 0 680 262" width="680" role="img" aria-label="密砂不排水路徑：定 p′ 截面與 q–p′ 平面">
@@ -479,8 +479,8 @@
   </div>
 </section>
 
-<section class="sec" id="s13-8" data-num="13.8" data-short="綜合練習" data-title="綜合練習">
-  <div class="sec-head"><span class="sec-num">13.8</span><h2>綜合練習</h2></div>
+<section class="sec" id="s13-8" data-num="13.8" data-short="Review Problems" data-title="Review Problems">
+  <div class="sec-head"><span class="sec-num">13.8</span><h2>Review Problems <span class="zh-sub">綜合練習</span></h2></div>
   <p class="src">出處：期末考古 F-12；HW6</p>
 
   <div class="quiz" data-num="45.3" data-tol="0.01">
@@ -516,8 +516,8 @@
 
 </main>
 <div class="pager-wrap"><nav class="pager">
-  <a href="../units/u12.html"><span class="dir">← 單元 12</span>臨界狀態：OC 黏土與 Hvorslev 面</a>
-  <a class="next" href="../units/u14.html"><span class="dir">單元 14 →</span>降伏、硬化與 Cam-clay</a>
+  <a href="../units/u12.html"><span class="dir">← Unit 12</span>Critical State: OC Clays and the Hvorslev Surface</a>
+  <a class="next" href="../units/u14.html"><span class="dir">Unit 14 →</span>Yielding, Hardening and Cam-clay</a>
 </nav></div>
 <footer class="site">Intermediate Soil Mechanics · Personal Study Notes · From Prof. Jianye Ching 2026 Slides、Homework and Past Exams</footer>
 

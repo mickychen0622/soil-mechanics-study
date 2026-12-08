@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>14. 降伏、硬化與 Cam-clay · Intermediate Soil Mechanics</title>
+<title>14. Yielding, Hardening and Cam-clay · Intermediate Soil Mechanics</title>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -12,12 +12,12 @@
 <main>
 
 <header class="hero" id="top">
-  <div class="eyebrow">Part 5 臨界狀態土壤力學 · 單元 14 · Yielding, Hardening and Cam-clay</div>
-  <h1>降伏、硬化與 Cam-clay</h1>
+  <div class="eyebrow">Part 5 · Critical State Soil Mechanics · Unit 14</div>
+  <h1>Yielding, Hardening and Cam-clay <span class="zh-sub">降伏、硬化與 Cam-clay</span></h1>
   <p class="lede"><b>前三個單元只回答「土在哪裡破壞」，這個單元回答「破壞之前會變形多少」。</b>Cam-clay 用一面彈性牆、一條子彈頭形的降伏曲線，加上流動法則與硬化律，把 N、Γ、λ、κ、M 五個參數變成完整的應力–應變關係。期末考每年 20–30 分的計算題（F-8、F-13、F-14、F-15）都出在這裡。</p>
   <div class="callout question"><div class="ct">這個單元要回答</div><p>給一個 Δσv，試體會先彈性變形還是立刻降伏？降伏後的 δεv、δεs 和孔隙水壓各是多少？</p></div>
 
-  <h3>讀完這個單元，你應該能夠</h3>
+  <h3>After this unit you should be able to <span class="zh-sub">讀完這個單元，你應該能夠</span></h3>
   <ol class="goals">
     <li>說明彈性牆是什麼，寫出彈性牆方程式 \(v = v_\kappa - \kappa\ln p'\)，解釋不排水彈性段為什麼垂直</li>
     <li>用 \(K' = vp'/\kappa\) 和 \(\nu'\) 算彈性的 \(\delta\varepsilon_v\)、\(\delta\varepsilon_s\)（EX13-1、F-13 卸載）</li>
@@ -27,18 +27,18 @@
     <li>推出 K0-NCL 的 \(N_{K0}\)，算 K0 壓密試體的 \(s_u\)、\(u_f\)、\(v_f\)（F-15）；從 TC 試驗圖讀出 N、Γ、λ、M、κ（F-8）</li>
   </ol>
 
-  <h3>和前後單元的關係</h3>
+  <h3>How this unit connects <span class="zh-sub">和前後單元的關係</span></h3>
   <div class="grid2">
-    <a class="card" href="../units/u13.html"><h4>上一單元 · 臨界狀態：砂土</h4><p>Taylor 的能量式 \(p'\delta\varepsilon_v + q'\delta\varepsilon_s = Mp'\delta\varepsilon_s\) 在這裡套到塑性應變上，就是 Cam-clay 的流動法則。</p></a>
-    <a class="card" href="../units/u11.html"><h4>回顧 · 單元 11–12 的 Roscoe 面與 Hvorslev 面</h4><p>當時只知道狀態邊界面「存在」、形狀用示意。Cam-clay 把它寫成方程式，NC 試體不排水的終點和單元 11 完全一樣。</p></a>
+    <a class="card" href="../units/u13.html"><h4>Previous unit · Critical State: Sands <span class="zh-sub">上一單元 · 臨界狀態：砂土</span></h4><p>Taylor 的能量式 \(p'\delta\varepsilon_v + q'\delta\varepsilon_s = Mp'\delta\varepsilon_s\) 在這裡套到塑性應變上，就是 Cam-clay 的流動法則。</p></a>
+    <a class="card" href="../units/u11.html"><h4>Review · Roscoe and Hvorslev surfaces of Units 11–12 <span class="zh-sub">回顧 · 單元 11–12 的 Roscoe 面與 Hvorslev 面</span></h4><p>當時只知道狀態邊界面「存在」、形狀用示意。Cam-clay 把它寫成方程式，NC 試體不排水的終點和單元 11 完全一樣。</p></a>
   </div>
   <div class="callout pitfall"><div class="ct">符號提醒</div>
     <p>本單元沿用 Cambridge 記號：\(p' = (\sigma'_1+2\sigma'_3)/3\)、\(q' = q = \sigma'_1-\sigma'_3\)、\(v = 1+e\)。應變以<b>壓縮為正</b>：\(\delta\varepsilon_v = -\delta v/v\)；\(\delta\varepsilon_s\) 是與 q′ 功共軛的剪應變（三軸 \(\delta\varepsilon_s = \tfrac{2}{3}(\delta\varepsilon_1-\delta\varepsilon_3)\)）。三軸壓縮只加 \(\sigma_v\) 時 \(\Delta q = \Delta\sigma_v\)、\(\Delta p = \Delta\sigma_v/3\)。上標 e、p 分別代表彈性、塑性。</p>
   </div>
 </header>
 
-<section class="sec" id="s14-1" data-num="14.1" data-short="彈性與塑性" data-title="彈性與塑性：降伏、硬化、流動">
-  <div class="sec-head"><span class="sec-num">14.1</span><h2>彈性與塑性：降伏、硬化、流動</h2></div>
+<section class="sec" id="s14-1" data-num="14.1" data-short="Elastic &amp; plastic" data-title="Elasticity and Plasticity: Yielding, Hardening, Flow">
+  <div class="sec-head"><span class="sec-num">14.1</span><h2>Elasticity and Plasticity: Yielding, Hardening, Flow <span class="zh-sub">彈性與塑性：降伏、硬化、流動</span></h2></div>
   <p class="src">出處：L9 講義 p.2（Fig. 13-1、13-2）、p.6（Fig. 13-7、13-8）</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -79,7 +79,7 @@
 <figcaption>左：金屬。O → Y 彈性，Y 降伏後硬化；在 G 卸載回到 B，OB 是塑性應變，再加載的降伏點變成 G。右：黏土等向壓縮。D → B 沿膨脹線（彈性），B 碰到 NCL 降伏，B → C 彈性＋塑性；卸載到 E 後，C 是新的降伏點。D、E 同 p′，v<sub>D</sub> − v<sub>E</sub> 全是塑性。</figcaption>
 </figure>
 
-  <h3>塑性理論的三個要素</h3>
+  <h3>Three ingredients of plasticity theory <span class="zh-sub">塑性理論的三個要素</span></h3>
   <div class="fcards">
     <div class="fcard"><div class="ft">降伏（yielding）</div><p>應力在降伏曲線<b>內</b>只有彈性應變；碰到曲線才開始產生塑性應變。</p></div>
     <div class="fcard"><div class="ft">硬化（hardening）</div><p>降伏曲線隨塑性應變擴大。<b>硬化律</b>描述「擴大多少」。</p></div>
@@ -99,8 +99,8 @@
   </div>
 </section>
 
-<section class="sec" id="s14-2" data-num="14.2" data-short="彈性牆" data-title="彈性牆：膨脹線正上方的垂直牆">
-  <div class="sec-head"><span class="sec-num">14.2</span><h2>彈性牆：膨脹線正上方的垂直牆</h2></div>
+<section class="sec" id="s14-2" data-num="14.2" data-short="Elastic wall" data-title="The Elastic Wall: A Vertical Wall Above the Swelling Line">
+  <div class="sec-head"><span class="sec-num">14.2</span><h2>The Elastic Wall: A Vertical Wall Above the Swelling Line <span class="zh-sub">彈性牆：膨脹線正上方的垂直牆</span></h2></div>
   <p class="src">出處：L9 講義 p.3–4（Fig. 13-3 到 13-6）；考古 F-14(a)</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -139,7 +139,9 @@
 <figcaption>q′–p′–v 空間中的彈性牆（示意）。從 NCL 上的 B（p′<sub>m</sub>）卸載得到膨脹線，沿 q′ 方向立起的灰色曲面就是彈性牆；牆頂與狀態邊界面的交線是降伏曲線，頂點 X 在 CSL 上。不排水試體從 D 出發，v 與 p′ 都不變，沿牆面垂直升到 G 才降伏。</figcaption>
 </figure>
 
-  <h3>牆和兩種試驗平面的交線</h3>
+  <div class="wide"><div id="w-u14-wall3d" class="sbs3d" data-preset="wall" data-title="Elastic Wall and Yield Curve in p′–q–v Space · 彈性牆與降伏曲線（F-14）"></div></div>
+
+  <h3>Where the wall meets the two test planes <span class="zh-sub">牆和兩種試驗平面的交線</span></h3>
   <div class="tablewrap"><table class="data">
     <tr><th>試驗</th><th>交線</th><th>q′–p′ 上的有效應力路徑</th></tr>
     <tr><td>不排水（v 固定的水平面）</td><td>v 固定又在膨脹線上 → p′ 也固定 → <b>垂直線</b></td><td>p′ 不變，垂直上升到降伏曲線（D → G）</td></tr>
@@ -170,8 +172,8 @@
   </div>
 </section>
 
-<section class="sec" id="s14-3" data-num="14.3" data-short="彈性應變 K′ G′" data-title="彈性應變：K′、G′ 與 EX13-1">
-  <div class="sec-head"><span class="sec-num">14.3</span><h2>彈性應變：K′、G′ 與 EX13-1</h2></div>
+<section class="sec" id="s14-3" data-num="14.3" data-short="Elastic strains K′ G′" data-title="Elastic Strains: K′, G′ and EX 13-1">
+  <div class="sec-head"><span class="sec-num">14.3</span><h2>Elastic Strains: K′, G′ and EX 13-1 <span class="zh-sub">彈性應變：K′、G′ 與 EX13-1</span></h2></div>
   <p class="src">出處：L9 講義 p.5（EX13-1）；考古 F-13(b)、F-14</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -217,15 +219,15 @@
   </div>
 </section>
 
-<section class="sec" id="s14-4" data-num="14.4" data-short="流動與硬化" data-title="流動法則與硬化律">
-  <div class="sec-head"><span class="sec-num">14.4</span><h2>流動法則與硬化律</h2></div>
+<section class="sec" id="s14-4" data-num="14.4" data-short="Flow &amp; hardening" data-title="Flow Rule and Hardening Law">
+  <div class="sec-head"><span class="sec-num">14.4</span><h2>Flow Rule and Hardening Law <span class="zh-sub">流動法則與硬化律</span></h2></div>
   <p class="src">出處：L9 講義 p.7–9（Fig. 13-9 到 13-13）；L8 Taylor 能量式</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
     <p>降伏之後，塑性應變往哪個方向？是跟著應力增量走，還是只由目前的應力狀態決定？</p>
   </div>
 
-  <h3>流動法則：方向</h3>
+  <h3>Flow rule: the direction <span class="zh-sub">流動法則：方向</span></h3>
   <p>彈性應變跟著應力增量走；<b>塑性應變增量的方向只由目前的應力狀態決定</b>，和應力增量往哪裡無關。把塑性應變軸 \((\delta\varepsilon_v^p, \delta\varepsilon_s^p)\) 疊在 \((p', q')\) 軸上，塑性應變向量垂直於通過目前應力點的「塑性勢能曲線」。若塑性勢能曲線就是降伏曲線本身（關聯流動），就叫<b>正交條件（normality condition）</b>。</p>
   <p>Cam-clay 的流動法則來自 <a href="u13.html">單元 13</a> 的 Taylor 能量式，只是把應變換成塑性應變：</p>
   <div class="eqbox">\[ p'\delta\varepsilon_v^p + q'\delta\varepsilon_s^p = Mp'\delta\varepsilon_s^p \;\Rightarrow\; \frac{\delta\varepsilon_s^p}{\delta\varepsilon_v^p} = \frac{1}{M - q'/p'} \]</div>
@@ -261,7 +263,7 @@
   </div>
   <p>正交條件寫成式子：塑性應變向量和降伏曲線的切線 \((dp', dq')\) 垂直，\(\delta\varepsilon_v^p\,dp' + \delta\varepsilon_s^p\,dq' = 0\)，所以降伏曲線的斜率是 \(dq'/dp' = -(M - q'/p')\)。14.5 會把它積分出降伏曲線。</p>
 
-  <h3>硬化律：大小</h3>
+  <h3>Hardening law: the size <span class="zh-sub">硬化律：大小</span></h3>
   <p>流動法則只給方向，還需要知道降伏曲線擴大多少。用 14.1 右圖的 D → B → C → E：D、E 同 p′，彈性部分抵消，</p>
   <details class="derive"><summary>推導：塑性體積應變與降伏應力的關係</summary><div class="body">
     <ol class="steps">
@@ -295,8 +297,8 @@
   </div>
 </section>
 
-<section class="sec" id="s14-5" data-num="14.5" data-short="降伏曲線與 SBS" data-title="Cam-clay 降伏曲線與狀態邊界面">
-  <div class="sec-head"><span class="sec-num">14.5</span><h2>Cam-clay 降伏曲線與狀態邊界面</h2></div>
+<section class="sec" id="s14-5" data-num="14.5" data-short="Yield curve &amp; SBS" data-title="The Cam-clay Yield Curve and State Boundary Surface">
+  <div class="sec-head"><span class="sec-num">14.5</span><h2>The Cam-clay Yield Curve and State Boundary Surface <span class="zh-sub">Cam-clay 降伏曲線與狀態邊界面</span></h2></div>
   <p class="src">出處：L9 講義 p.10–11（Fig. 13-14、13-15）；考古 F-8</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -342,7 +344,7 @@
     <li>p′ 軸上的斜率是 −M，不是垂直，這是原始 Cam-clay 的特徵。</li>
   </ul>
 
-  <h3>把降伏曲線貼回 v：狀態邊界面</h3>
+  <h3>Putting the yield curve back on v: the state boundary surface <span class="zh-sub">把降伏曲線貼回 v：狀態邊界面</span></h3>
   <details class="derive"><summary>推導：由「同一面彈性牆」和「X 在 CSL 上」得到狀態邊界面</summary><div class="body">
     <ol class="steps">
       <li>降伏曲線上每一點都在同一面彈性牆上，包括頂點 X：\(v + \kappa\ln p' = v_X + \kappa\ln p'_X\)。</li>
@@ -355,11 +357,13 @@
   <p>這就是 Cam-clay 的<b>狀態邊界面</b>（Fig. 13-15）：一族沿 NCL 排列的降伏曲線疊成的曲面。代 q′ = 0 必須回到 NCL \(v = N - \lambda\ln p'\)，所以</p>
   <div class="eqbox">\[ N - \Gamma = \lambda - \kappa \]</div>
   <p>N、Γ、λ、κ 不是四個獨立參數。考題常常只給三個（N、Γ、λ），κ 要自己推；考古參數 3.25、3.1、0.2 推得 κ = 0.05。</p>
+
+  <div class="wide"><div id="w-u14-sbs3d" class="sbs3d" data-preset="cam" data-title="Cam-clay State Boundary Surface · Cam-clay 狀態邊界面"></div></div>
   <div class="callout pitfall"><div class="ct">易錯：HW6 的參數不滿足 Cam-clay</div>
     <p>HW6 用 N = 3.25、Γ = 3.16、λ = 0.2、κ = 0.04：\(N - \Gamma = 0.09 \ne \lambda - \kappa = 0.16\)。直接用 CSL 算的 NC 400 kPa CIUC 是 \(p'_f = 255.1\)，用 Cam-clay 的不排水路徑公式卻得 179.7。期末考的參數都滿足這個關係；作答時寫明 κ 由 \(N - \Gamma = \lambda - \kappa\) 求得。</p>
   </div>
 
-  <h3>從 TC 試驗圖讀 Cam-clay 參數 <span class="xtag">考古 F-8</span></h3>
+  <h3>Reading Cam-clay parameters from TC test plots <span class="zh-sub">從 TC 試驗圖讀 Cam-clay 參數</span> <span class="xtag">考古 F-8</span></h3>
   <p>考卷給兩張圖：左圖 q′–p′ 上的臨界狀態點（○ 不排水、△ 排水）與 CSL；右圖 v–p′（對數刻度 40–1000）上的 NCL 與 CSL。步驟：</p>
   <ol class="steps">
     <li><b>M</b>：左圖 CSL 過原點，取一個好讀的點算 q′/p′，例如 p′ = 100 時 q′ = 90 → M = 0.9。</li>
@@ -386,8 +390,8 @@
   </div>
 </section>
 
-<section class="sec" id="s14-6" data-num="14.6" data-short="邊界上的應變" data-title="狀態邊界上的應變：EX13-2 與 F-13">
-  <div class="sec-head"><span class="sec-num">14.6</span><h2>狀態邊界上的應變：EX13-2 與 F-13</h2></div>
+<section class="sec" id="s14-6" data-num="14.6" data-short="Strains on boundary" data-title="Strains on the State Boundary: EX 13-2 and F-13">
+  <div class="sec-head"><span class="sec-num">14.6</span><h2>Strains on the State Boundary: EX 13-2 and F-13 <span class="zh-sub">狀態邊界上的應變：EX13-2 與 F-13</span></h2></div>
   <p class="src">出處：L9 講義 p.12–13（Fig. 13-16、13-17，EX13-2）；考古 F-13</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -408,7 +412,7 @@
   </div>
   <p>方括號 \([(M-\eta)\delta p' + \delta q']\) 是應力增量在降伏曲線法向上的分量：正 → 加載（降伏、硬化），用上面的式子；零 → 沿降伏曲線走；負 → 卸載，只有彈性應變，用 14.3 的式子。</p>
 
-  <h3>不排水：路徑有封閉解</h3>
+  <h3>Undrained: the path has a closed form <span class="zh-sub">不排水：路徑有封閉解</span></h3>
   <p>v 固定為 \(v_0 = N - \lambda\ln p'_0\)，代進狀態邊界面（用 \(N = \Gamma + \lambda - \kappa\)）：</p>
   <div class="eqbox">\[ \frac{q'}{Mp'} + \frac{\lambda}{\lambda-\kappa}\ln\frac{p'}{p'_0} = 0,\qquad \frac{p'_f}{p'_0} = \exp\!\left(-\frac{\lambda-\kappa}{\lambda}\right) \]</div>
   <p>總體積不變，所以 \(\delta\varepsilon_v^p = -\delta\varepsilon_v^e = -\kappa\,\delta p'/(vp')\)：塑性壓縮被等量的彈性膨脹抵消，狀態換到另一面彈性牆、降伏曲線一路擴大（Fig. 13-17）。剪應變 \(\delta\varepsilon_s^p = -\kappa\,\delta p'/[vp'(M-\eta)]\)。</p>
@@ -428,7 +432,7 @@
     <p>終點 \(p'_f = 200e^{-0.75} = 94.47\)、\(s_u = 47.24\)、\(\Delta u_f = 137.0\)，和<a href="u11.html">單元 11</a> 用 CSL 直接算的結果一樣：參數滿足 \(N - \Gamma = \lambda - \kappa\) 時，\(e^{-(\lambda-\kappa)/\lambda} = e^{(\Gamma-N)/\lambda}\)。Cam-clay 多給了中間路徑的形狀與應變；接近 CSL 時剪應變趨近無限大。</p>
   </div>
 
-  <h3>F-13：NC 試體排水加卸載與不排水 <span class="xtag">考古 F-13</span></h3>
+  <h3>F-13: drained loading, unloading and undrained shear of an NC sample <span class="zh-sub">F-13：NC 試體排水加卸載與不排水</span> <span class="xtag">考古 F-13</span></h3>
   <p>N = 3.25、Γ = 3.1、λ = 0.2、ν′ = 0.3，M = 1（2021）或 0.9（2020）；κ = 0.05、\(v_0 = 2.1903\)。等向 NC 到 200 kPa。(a) CIDC 加 \(\Delta\sigma_v = 10\)；(b) 排水卸載 −10 回到壓密後的應力；(c) 另一試體 CIUC 加 \(\Delta\sigma_v = 10\)。</p>
   <div class="callout example"><div class="ct">詳解</div>
     <p><b>(a)</b> 排水：\(\delta q' = 10\)、\(\delta p' = 3.333\)，起點 η = 0。NC 試體在邊界面上，加載立刻降伏。</p>
@@ -465,8 +469,8 @@
   </div>
 </section>
 
-<section class="sec" id="s14-7" data-num="14.7" data-short="F-14 降伏計算" data-title="從彈性牆走到降伏：F-14">
-  <div class="sec-head"><span class="sec-num">14.7</span><h2>從彈性牆走到降伏：F-14</h2></div>
+<section class="sec" id="s14-7" data-num="14.7" data-short="F-14 yield" data-title="From the Elastic Wall to Yield: F-14">
+  <div class="sec-head"><span class="sec-num">14.7</span><h2>From the Elastic Wall to Yield: F-14 <span class="zh-sub">從彈性牆走到降伏：F-14</span></h2></div>
   <p class="src">出處：L9 講義 p.4–5、p.11–13；考古 F-14</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -492,12 +496,12 @@
       <tr><td colspan="3">2020 (b)：降伏後再加 \(\Delta\sigma_v = 5\)</td></tr>
       <tr><td>\(q'_1\)</td><td class="num">34.96</td><td class="num">31.96</td></tr>
       <tr><td>\(p'_1\)（取靠近的根）</td><td class="num">13.43</td><td class="num"><b>13.88</b></td></tr>
-      <tr><td>\(u_1 = 10 + q'_1/3 - p'_1\)</td><td class="num">8.22 kPa</td><td class="num"><b>6.78 kPa</b></td></tr>
+      <tr><td>\(u_1 = 10 + q'_1/3 - p'_1\)</td><td class="num">8.22 kPa</td><td class="num"><b>6.77 kPa</b></td></tr>
       <tr><td>\(\Delta\varepsilon_v\)</td><td class="num">0</td><td class="num"><b>0</b>（不排水）</td></tr>
       <tr><td>\(\delta\varepsilon_v^e = (\kappa/v)\ln(p'_1/10)\)（一階）</td><td class="num">0.0063（0.0073）</td><td class="num">0.0070（0.0083）</td></tr>
       <tr><td>\(\Delta\varepsilon_s = \delta\varepsilon_s^p\)（積分～一階）</td><td class="num">0.0035～0.0037</td><td class="num"><b>0.0044～0.0046</b></td></tr>
     </table></div>
-    <p>η > M：重壓密試體在<b>乾側</b>降伏。2020 (b) 解 \(31.96 = \tfrac{0.9p'}{0.15}(3.25 - 2.3401 - 0.2\ln p')\) 有兩個根 13.88 與 61.2，應力點從 (10, 26.96) 連續移動，只會走到近的 13.88。之後 p′ 增加、u 由 8.99 降到 6.78（乾側的膨脹趨勢；不捨入中間值是 6.774，計算器顯示 6.77）。\(\delta\varepsilon_v^p = -\delta\varepsilon_v^e &lt; 0\) 且 \(M - \eta &lt; 0\)，所以 \(\delta\varepsilon_s^p\) 為<b>正</b>。M = 1 那一欄的 (b) 是本站用同樣方法算的（2021 年沒考這小題）。</p>
+    <p>η > M：重壓密試體在<b>乾側</b>降伏。2020 (b) 解 \(31.96 = \tfrac{0.9p'}{0.15}(3.25 - 2.3401 - 0.2\ln p')\) 有兩個根 13.88 與 61.2，應力點從 (10, 26.96) 連續移動，只會走到近的 13.88。之後 p′ 增加、u 由 8.99 降到 6.77（乾側的膨脹趨勢；精算 6.774，詳解寫 6.78 是中間值捨入造成）。\(\delta\varepsilon_v^p = -\delta\varepsilon_v^e &lt; 0\) 且 \(M - \eta &lt; 0\)，所以 \(\delta\varepsilon_s^p\) 為<b>正</b>。M = 1 那一欄的 (b) 是本站用同樣方法算的（2021 年沒考這小題）。</p>
     <p>降伏<b>前</b>的彈性剪應變 \(\varepsilon_s^e = 0.0416\)（M = 0.9）是 14.3 算的，題目問「總應變」才要加。</p>
   </div>
   <div class="callout example"><div class="ct">變化題：彙編卷 Q24 寫成 CIDC</div>
@@ -510,7 +514,7 @@
     <li><b>降伏不是破壞</b>題目問降伏，不要把 v₀ 代進 CSL 求破壞；u<sub>y</sub> 也不能把 p′ 當成 q′<sub>y</sub> 算出負值。</li>
   </ul>
 
-  <div id="w-u14-cam" data-title="Cam-clay 計算器：彈性牆 → 降伏 → 再加載"></div>
+  <div id="w-u14-cam" data-title="Cam-clay Calculator: Elastic Wall → Yield → Further Loading · Cam-clay 計算器"></div>
 
   <p>預設是 F-14 的 2020 版本。考古按鈕可以切到 F-13：把 \(p'_0\) 設成 \(p'_m\) 就是 NC 試體，降伏所需 \(\Delta\sigma_v = 0\)，「再加 δσv」就是 F-13 的 10 kPa。把 N − Γ 改成不等於 λ − κ，會看到 NCL 上的點不在降伏曲線上。</p>
 
@@ -522,8 +526,8 @@
   </div>
 </section>
 
-<section class="sec" id="s14-8" data-num="14.8" data-short="K0-NCL F-15" data-title="K0 壓密的 NCL 與不排水強度：F-15">
-  <div class="sec-head"><span class="sec-num">14.8</span><h2>K0 壓密的 NCL 與不排水強度：F-15</h2></div>
+<section class="sec" id="s14-8" data-num="14.8" data-short="K0-NCL, F-15" data-title="K0-Consolidated NCL and Undrained Strength: F-15">
+  <div class="sec-head"><span class="sec-num">14.8</span><h2>K0-Consolidated NCL and Undrained Strength: F-15 <span class="zh-sub">K0 壓密的 NCL 與不排水強度：F-15</span></h2></div>
   <p class="src">出處：L9 講義 p.11（狀態邊界面）；<a href="u03.html">單元 3</a> 的 K0；考古 F-15</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -559,6 +563,8 @@
 </figure>
 
   <p>K0-NCL 與等向 NCL 平行，位在它<b>下方</b> \((\lambda-\kappa)\eta_0/M\)；CSL（η = M）是同一條式子代 η = M 的特例，所以又在更下方。三條線的順序 \(N &gt; N_{K0} &gt; \Gamma\)，等價寫法是 \(N_{K0} = \Gamma + (N-\Gamma)(M-\eta_0)/M\)。</p>
+
+  <div class="wide"><div id="w-u14-k03d" class="sbs3d" data-preset="k0" data-title="K0-NCL on the State Boundary Surface · K0-NCL 在狀態邊界面上（F-15）"></div></div>
 
   <div class="callout example"><div class="ct">詳解 <span class="xtag">考古 F-15</span></div>
     <p>K0 = 0.5：\(p' = \sigma'_v(1+2K_0)/3\)、\(q' = \sigma'_v(1-K_0)\)，\(\eta_0 = 1.5/2 = 0.75\)。</p>
@@ -606,8 +612,8 @@
   </div>
 </section>
 
-<section class="sec" id="s14-9" data-num="14.9" data-short="綜合練習" data-title="綜合練習">
-  <div class="sec-head"><span class="sec-num">14.9</span><h2>綜合練習</h2></div>
+<section class="sec" id="s14-9" data-num="14.9" data-short="Review Problems" data-title="Review Problems">
+  <div class="sec-head"><span class="sec-num">14.9</span><h2>Review Problems <span class="zh-sub">綜合練習</span></h2></div>
   <p class="src">出處：期末考古 F-13、F-14；ISM final cheat sheet 2024 的 Cam-clay 例題（κ = 0.05、N = 3.32、λ = 0.2、M = 1.02、ν′ = 0.25）</p>
 
   <div class="quiz" data-num="46.49" data-tol="0.015">
@@ -643,7 +649,7 @@
 
 </main>
 <div class="pager-wrap"><nav class="pager">
-  <a href="../units/u13.html"><span class="dir">← 單元 13</span>臨界狀態：砂土</a>
+  <a href="../units/u13.html"><span class="dir">← Unit 13</span>Critical State: Sands</a>
 </nav></div>
 <footer class="site">Intermediate Soil Mechanics · Personal Study Notes · From Prof. Jianye Ching 2026 Slides、Homework and Past Exams</footer>
 
@@ -652,5 +658,6 @@
 <script src="../assets/plot.js"></script>
 <script src="../assets/common.js"></script>
 <script src="../assets/widgets/camclay.js"></script>
+<script src="../assets/widgets/sbs3d.js"></script>
 </body>
 </html>

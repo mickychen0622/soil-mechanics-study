@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>7. 孔隙水壓參數與 UU／CU／CD · Intermediate Soil Mechanics</title>
+<title>7. Pore Pressure Parameters and UU / CU / CD Tests · Intermediate Soil Mechanics</title>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
-<body data-page="u07" data-root="../" data-title="7. 孔隙水壓參數">
+<body data-page="u07" data-root="../" data-title="7. Pore Pressure Parameters">
 
 <main>
 
 <header class="hero" id="top">
-  <div class="eyebrow">Part 4 不排水黏土 · 單元 7 · Pore Pressure Parameters and UU / CU / CD Tests</div>
-  <h1>孔隙水壓參數與 UU／CU／CD</h1>
+  <div class="eyebrow">Part 4 · Undrained Clays · Unit 7</div>
+  <h1>Pore Pressure Parameters and UU / CU / CD Tests <span class="zh-sub">孔隙水壓參數與 UU／CU／CD</span></h1>
   <p class="lede"><b>不排水加載時，總應力的增量有多少被水吃掉？</b>答案分兩部分：等向的部分由 B 決定，飽和黏土 B ≈ 1，幾乎全給水；剪應力的部分由 A 決定，NC 黏土剪到破壞時 A<sub>f</sub> ≈ 1，重度過壓密黏土 A<sub>f</sub> 會變負。把 A 畫進 p–q 圖，就是總應力路徑（TSP）和有效應力路徑（ESP）之間的水平距離。</p>
   <div class="callout question"><div class="ct">這個單元要回答</div><p>只知道剪前有效應力、φ′ 和 A<sub>f</sub>，能不能畫出 CU 試驗的 TSP 與 ESP，並算出 \(s_u\) 和破壞時的孔隙水壓？</p></div>
 
-  <h3>讀完這個單元，你應該能夠</h3>
+  <h3>After this unit you should be able to <span class="zh-sub">讀完這個單元，你應該能夠</span></h3>
   <ol class="goals">
     <li>用「骨架體積變化 = 孔隙流體體積變化」推導 C、B、D、A，說明 B 與 \(C_w/C_{c3}\) 的關係</li>
     <li>寫出 \(\Delta u = B[\Delta\sigma_3 + A(\Delta\sigma_1-\Delta\sigma_3)]\)，說出 B ≈ 1、初始 A ≈ 1/3、NC 黏土 \(A_f \approx 1\) 的由來（115 期中 Q12）</li>
@@ -26,18 +26,18 @@
     <li>說明 NC 與 OC 黏土 CU 試驗的應力–應變、孔隙水壓、ESP 差異，並算出 \(s_u\)、\(\Delta u_f\)（期中 B-8）</li>
   </ol>
 
-  <h3>和前後單元的關係</h3>
+  <h3>How this unit connects <span class="zh-sub">和前後單元的關係</span></h3>
   <div class="grid2">
-    <a class="card" href="../units/u06.html"><h4>上一單元 · 壓密、應力歷史與排水剪力</h4><p>排水剪動時 u = 0，ESP 就是 TSP。這個單元關掉排水閥，看孔隙水壓怎麼讓兩條路徑分開。</p></a>
-    <a class="card" href="../units/u08.html"><h4>下一單元 · Ladd 三原則與 φ = 0 概念</h4><p>不排水強度為什麼只看剪前狀態？UU 試驗的 Mohr 圓為什麼等大？完美取樣後的試體靠什麼站著？</p></a>
+    <a class="card" href="../units/u06.html"><h4>Previous unit · Consolidation, Stress History and Drained Shear <span class="zh-sub">上一單元 · 壓密、應力歷史與排水剪力</span></h4><p>排水剪動時 u = 0，ESP 就是 TSP。這個單元關掉排水閥，看孔隙水壓怎麼讓兩條路徑分開。</p></a>
+    <a class="card" href="../units/u08.html"><h4>Next unit · Ladd's Three Principles and the φ = 0 Concept <span class="zh-sub">下一單元 · Ladd 三原則與 φ = 0 概念</span></h4><p>不排水強度為什麼只看剪前狀態？UU 試驗的 Mohr 圓為什麼等大？完美取樣後的試體靠什麼站著？</p></a>
   </div>
   <div class="callout pitfall"><div class="ct">符號提醒</div>
     <p>單元 3–10 一律用 MIT／Lambe 記號：\(p = (\sigma_1+\sigma_3)/2\)、\(q = (\sigma_1-\sigma_3)/2\)、\(p' = p - u\)。Lambe 的圖把 p′ 寫成 \(\bar p\)。標準三軸壓縮（\(\sigma_3\) 固定）的 TSP 斜率是 <b>1</b>（45°），\(s_u = q_f\)。到了<a href="u11.html">單元 11</a> 改成 Cambridge 記號，TSP 斜率變 3、\(s_u = q_f/2\)。</p>
   </div>
 </header>
 
-<section class="sec" id="s7-1" data-num="7.1" data-short="超額孔隙水壓" data-title="超額孔隙水壓從哪裡來">
-  <div class="sec-head"><span class="sec-num">7.1</span><h2>超額孔隙水壓從哪裡來</h2></div>
+<section class="sec" id="s7-1" data-num="7.1" data-short="Excess pore pressure" data-title="Where Excess Pore Pressure Comes From">
+  <div class="sec-head"><span class="sec-num">7.1</span><h2>Where Excess Pore Pressure Comes From <span class="zh-sub">超額孔隙水壓從哪裡來</span></h2></div>
   <p class="src">出處：L5 講義 p.2–4（Lambe Fig. 26.1、26.2）；考古 期中 A-8</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -49,7 +49,7 @@
   <div class="eqbox">\[ u_e = u - u_{ss} \]</div>
   <p>\(u_{ss}\) 是靜水壓或穩態滲流的孔隙水壓，由邊界水位決定；只有 \(u_e\) 會隨時間消散，這個消散過程就是壓密。</p>
 
-  <h3>彈簧類比</h3>
+  <h3>Spring analogy <span class="zh-sub">彈簧類比</span></h3>
   <p>彈簧代表土壤骨架，筒裡的水代表孔隙流體，閥門代表排水邊界。閥門關閉時加荷，水幾乎不可壓縮，彈簧壓不下去，荷重幾乎全由水承擔，\(\Delta u \approx \Delta\sigma_1\)；打開閥門後水慢慢排出，荷重轉給彈簧，有效應力才增加。</p>
   <figure class="diagram">
     <svg viewBox="0 0 640 260" width="640" role="img" aria-label="彈簧類比與加載後 σ1、u 隨時間的變化">
@@ -104,8 +104,8 @@
   </div>
 </section>
 
-<section class="sec" id="s7-2" data-num="7.2" data-short="C 與 B" data-title="C 與 B：水和骨架誰比較硬">
-  <div class="sec-head"><span class="sec-num">7.2</span><h2>C 與 B：水和骨架誰比較硬</h2></div>
+<section class="sec" id="s7-2" data-num="7.2" data-short="C and B" data-title="C and B: Which Is Stiffer, Water or Skeleton">
+  <div class="sec-head"><span class="sec-num">7.2</span><h2>C and B: Which Is Stiffer, Water or Skeleton <span class="zh-sub">C 與 B：水和骨架誰比較硬</span></h2></div>
   <p class="src">出處：L5 講義 p.5–8（Lambe Eq. 26.1、26.2，Table 26.1、Values of parameter B）；115 期中 Q12(a)</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -163,8 +163,8 @@
   </div>
 </section>
 
-<section class="sec" id="s7-3" data-num="7.3" data-short="D 與 A" data-title="D 與 A：剪應力也會產生孔隙水壓">
-  <div class="sec-head"><span class="sec-num">7.3</span><h2>D 與 A：剪應力也會產生孔隙水壓</h2></div>
+<section class="sec" id="s7-3" data-num="7.3" data-short="D and A" data-title="D and A: Shear Stress Also Generates Pore Pressure">
+  <div class="sec-head"><span class="sec-num">7.3</span><h2>D and A: Shear Stress Also Generates Pore Pressure <span class="zh-sub">D 與 A：剪應力也會產生孔隙水壓</span></h2></div>
   <p class="src">出處：L5 講義 p.9–13（Lambe Eq. 26.3–26.5、Fig. 26.9）；115 期中 Q12(b)；期中 B-9</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -179,7 +179,7 @@
     <p>所有壓縮性相等且 \(C_w = 0\)：\(D = 1/(0+3) = 1/3\)。數字例：\(\Delta\sigma_1 = 3\)、側向 0 → \(\Delta u = 1\)，有效應力增量 \((2, -1, -1)\)，總和為 0。平均有效應力不變 → 彈性骨架體積不變 → 符合不排水。換句話說，平均總應力增量 \(\Delta\sigma_1/3\) 全由水承擔，偏差應力不產生孔隙水壓。<span class="xtag">期中 B-9</span> 完美取樣用 A = 1/3 的根據就在這裡。</p>
   </div>
 
-  <h3>三軸壓縮 = 等向 + 單軸</h3>
+  <h3>Triaxial compression = isotropic + uniaxial <span class="zh-sub">三軸壓縮 = 等向 + 單軸</span></h3>
   <p>三軸壓縮的增量拆成「等向 \(\Delta\sigma_3\)」加「單軸 \(\Delta\sigma_1-\Delta\sigma_3\)」，分別用 B 和 D，疊加：</p>
   <div class="fcards">
     <div class="fcard"><div class="ft">Lambe 寫法</div>\[ \Delta u = B\Delta\sigma_3 + D(\Delta\sigma_1-\Delta\sigma_3) \]</div>
@@ -212,7 +212,7 @@
     <figcaption>A = 1/(1 + x)，x = C<sub>s2</sub>/C<sub>c</sub>¹（Lambe Fig. 26.9 右下）。彈性等向 x = 2 → A = 1/3；側向幾乎不回彈 x → 0 → A → 1；剪動時骨架想膨脹（x &lt; −1）→ A &lt; 0。</figcaption>
   </figure>
 
-  <h3>四種加載一張表（Fig. 26.9，老師說最值得背）</h3>
+  <h3>Four loading cases in one table (Fig. 26.9, worth memorizing) <span class="zh-sub">四種加載一張表（Fig. 26.9，老師說最值得背）</span></h3>
   <div class="tablewrap"><table class="data">
     <tr><th>加載型態</th><th>參數</th><th>公式</th></tr>
     <tr><td>一維壓縮（側限）</td><td>C</td><td>\(1/(1+nC_w/C_{c1})\)</td></tr>
@@ -233,15 +233,15 @@
   </div>
 </section>
 
-<section class="sec" id="s7-4" data-num="7.4" data-short="p–q 圖讀 A" data-title="在 p–q 圖上讀 A：TSP、ESP 與 Δu">
-  <div class="sec-head"><span class="sec-num">7.4</span><h2>在 p–q 圖上讀 A：TSP、ESP 與 Δu</h2></div>
+<section class="sec" id="s7-4" data-num="7.4" data-short="Reading A on p–q" data-title="Reading A on the p–q Diagram: TSP, ESP and Δu">
+  <div class="sec-head"><span class="sec-num">7.4</span><h2>Reading A on the p–q Diagram: TSP, ESP and Δu <span class="zh-sub">在 p–q 圖上讀 A：TSP、ESP 與 Δu</span></h2></div>
   <p class="src">出處：L5 講義 p.14–15（Lambe Eq. 26.7–26.8、Fig. 26.10–26.13）；HW4 Q1、Q2；考古 期中 A-14、A-16</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
     <p>給你一條 ESP，不看任何數字，能不能判斷 A 是大於 ½、小於 ½，還是負的？</p>
   </div>
 
-  <h3>作圖法：三步驟</h3>
+  <h3>Construction in three steps <span class="zh-sub">作圖法：三步驟</span></h3>
   <ol class="steps">
     <li><b>畫 TSP。</b>由剪前總應力點出發。標準三軸壓縮加載（\(\sigma_3\) 固定、\(\sigma_1\) 增加）\(\Delta p = \Delta q\)，斜率 +1；壓縮卸載（\(\sigma_1\) 固定、\(\sigma_3\) 減少）斜率 −1。一般 \(\Delta\sigma_v = k\Delta\sigma_h\) 時斜率 \((k-1)/(k+1)\)。</li>
     <li><b>畫 ESP。</b>由剪前有效應力點出發，排水時 ESP = TSP；不排水時方向由 A 決定（下式）。</li>
@@ -288,7 +288,7 @@
   </table></div>
   <p>Lambe Fig. 26.10 的例子：某一高度上 UT（水平距離）與 TY（q 的增量）量得 \(A = UT/(2\,TY) = 0.60\)。</p>
 
-  <h3>A 不是常數</h3>
+  <h3>A is not a constant <span class="zh-sub">A 不是常數</span></h3>
   <p>Lambe Fig. 26.13 列出四個影響因素，<span class="xtag">期中 A-14</span> 曾考：</p>
   <ol>
     <li><b>應變</b>：同一條 ESP 的切線方向一路在變。NC 黏土小應變時約 1/3，越剪越大，破壞時 \(A_f\) 0.5–1。所以報告 A 要說是哪個應變，通常取破壞時的 \(A_f\)。</li>
@@ -310,18 +310,18 @@
   </div>
 </section>
 
-<section class="sec" id="s7-5" data-num="7.5" data-short="CD／UU／CU" data-title="CD、UU、CU：三種試驗的三個步驟">
-  <div class="sec-head"><span class="sec-num">7.5</span><h2>CD、UU、CU：三種試驗的三個步驟</h2></div>
+<section class="sec" id="s7-5" data-num="7.5" data-short="CD / UU / CU" data-title="CD, UU, CU: Three Stages of Three Tests">
+  <div class="sec-head"><span class="sec-num">7.5</span><h2>CD, UU, CU: Three Stages of Three Tests <span class="zh-sub">CD、UU、CU：三種試驗的三個步驟</span></h2></div>
   <p class="src">出處：L5 講義 p.16–19（Lambe Fig. 28.1–28.5）；115 期中 Q17；考古 期中 B-8、A-8</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
     <p>三軸試驗有兩個「關不關閥門」的選擇：壓密時、剪動時。這兩個選擇各自改變什麼？</p>
   </div>
 
-  <h3>先看壓密試驗</h3>
+  <h3>Start from the consolidation test <span class="zh-sub">先看壓密試驗</span></h3>
   <p>Lambe Fig. 28.1：試體在 K<sub>0</sub> 線上的 A 點，瞬間加 \(\Delta\sigma_v\)。C ≈ 1，增量全由水承擔，有效應力不變，所以水平總應力也同步增加 \(\Delta\sigma_h = \Delta\sigma_v\)，q 不變，扣掉靜水壓的總應力路徑從 A 水平右移到 C，水平距離就是 Δu。排水後它沿 C→B 回到 K<sub>0</sub> 線，而 ESP 一直沿 K<sub>0</sub> 線由 A 直接走到 B。Fig. 28.2 的結論是：<b>體積只由有效應力決定</b><span class="xtag">期中 A-8</span>。</p>
 
-  <h3>三軸試驗的三個步驟</h3>
+  <h3>Three stages of a triaxial test <span class="zh-sub">三軸試驗的三個步驟</span></h3>
   <p>三種試驗都從取樣開始：取出的試體總應力為 0，孔隙水保持負的殘餘孔隙水壓 \(u_r\)，有效應力 \(-u_r &gt; 0\)，試體才站得住。</p>
   <div class="tablewrap"><table class="data">
     <tr><th>步驟</th><th>CD（Fig. 28.3）</th><th>UU（Fig. 28.4）</th><th>CU（Fig. 28.5）</th></tr>
@@ -354,15 +354,15 @@
   </div>
 </section>
 
-<section class="sec" id="s7-6" data-num="7.6" data-short="NC 與 OC 的 CU" data-title="NC 與 OC 黏土的 CU 行為">
-  <div class="sec-head"><span class="sec-num">7.6</span><h2>NC 與 OC 黏土的 CU 行為</h2></div>
+<section class="sec" id="s7-6" data-num="7.6" data-short="CU of NC &amp; OC" data-title="CU Behaviour of NC and OC Clays">
+  <div class="sec-head"><span class="sec-num">7.6</span><h2>CU Behaviour of NC and OC Clays <span class="zh-sub">NC 與 OC 黏土的 CU 行為</span></h2></div>
   <p class="src">出處：L5 講義 p.20–23（Lambe Fig. 28.6–28.9、Ex. 28.1、28.2）；Ladd（1964）Eq. II-4b；115 期中 Q11、Q12(c)；考古 期中 A-14、B-8，期末 F-7</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
     <p>同一種 Weald clay，OCR = 12 的試體不排水剪動時，為什麼孔隙水壓會變負、而且強度一路上升沒有峰值？</p>
   </div>
 
-  <h3>應力–應變與孔隙水壓</h3>
+  <h3>Stress–strain and pore pressure <span class="zh-sub">應力–應變與孔隙水壓</span></h3>
   <p>Lambe Fig. 28.6 比較兩個 CU 試驗：(a) NC，壓密到 207 kPa；(b) 先壓到 827 kPa 再回脹到 69 kPa（OCR ≈ 12）。</p>
   <figure class="diagram">
     <svg viewBox="0 0 560 300" width="560" role="img" aria-label="NC 與 OC 黏土 CU 試驗的軸差應力與孔隙水壓對軸應變">
@@ -395,7 +395,7 @@
     <p>「重度 OC 黏土<b>不排水</b>三軸壓縮，(a) 超額孔隙水壓正或負？(b) 應力–應變曲線有明顯峰值嗎？」答案是 <b>negative、No</b>。有峰值的是<b>排水</b>剪的重度 OC 黏土（像密砂）；不排水時是應變硬化。2026 年卷面就在 (b) 寫 Yes 被扣 2 分。</p>
   </div>
 
-  <h3>有效應力路徑</h3>
+  <h3>Effective stress paths <span class="zh-sub">有效應力路徑</span></h3>
   <p>Lambe Fig. 28.7：NC 黏土從 p′<sub>0</sub> ≈ 110、407、830 kPa 出發的 ESP 都往左彎，終點落在 CD 試驗得到的同一條 K<sub>f</sub> 線上，而且三條形狀<b>幾何相似</b>，大小與 p′<sub>0</sub> 成比例，所以 \(s_u \propto p'_0\)。OC 黏土起點 p′<sub>0</sub> 小（OCR 大）的往右走，起點接近 p′<sub>m</sub> 的像 NC 一樣往左。</p>
   <figure class="diagram">
     <svg viewBox="0 0 640 260" width="640" role="img" aria-label="NC 與 OC 黏土 CU 試驗的 TSP 與 ESP">
@@ -448,7 +448,7 @@
     <p>NC 的 A 從小應變的 0.50 長到破壞的 0.89；\(q_f/p'_0 = 60/206.8 = 0.29\)，就是 NC 黏土的正規化不排水強度（Ladd 的 Simple Clay 也是 0.290）。OCR 12 的 \(q_f/p'_0 = 70.3/69 \approx 1.0\)，大很多。</p>
   </div>
 
-  <h3>A<sub>f</sub> 隨 OCR 遞減</h3>
+  <h3>A<sub>f</sub> decreases with OCR <span class="zh-sub">A<sub>f</sub> 隨 OCR 遞減</span></h3>
   <p>Weald clay 的 Fig. 28.9：OCR = 1 約 0.95，OCR ≈ 4 約 0，OCR ≈ 20 約 −0.3。Skempton 的典型範圍：</p>
   <div class="tablewrap"><table class="data">
     <tr><th>土壤</th><th class="num">A<sub>f</sub></th></tr>
@@ -460,7 +460,7 @@
   </table></div>
   <p><span class="xtag">115 期中 Q12</span> 的 (c) 答 \(A_f \approx 1\)。</p>
 
-  <h3>A<sub>f</sub> 固定時的 s<sub>u</sub> 公式</h3>
+  <h3>s<sub>u</sub> formula for a fixed A<sub>f</sub> <span class="zh-sub">A<sub>f</sub> 固定時的 s<sub>u</sub> 公式</span></h3>
   <p>考題把 ESP 理想化成直線（整段用 \(A_f\)）。等向壓密 \(\sigma'_c\)、K<sub>f</sub> 線 \(q = p'\tan\alpha\)、\(\tan\alpha = \sin\phi'\)：</p>
   <div class="eqbox">\[ \frac{s_u}{\sigma'_c} = \frac{\sin\phi'}{1+(2A_f-1)\sin\phi'} \]</div>
   <details class="derive"><summary>推導</summary><div class="body">
@@ -480,7 +480,7 @@
     <p>F-7 是 K<sub>0</sub> 壓密（\(\sigma'_{v0} = 100\)、\(K_0 = 0.5\)）後的 CK<sub>0</sub>UC，\(A_f = 1\)。起點 (75, 25) 不在 p 軸上，ESP 一樣斜率 −1：\(25 + x/2 = 0.5(75 - x/2)\)，\(x = 16.67\)，<b>\(s_u = 33.33\) kPa</b>。異向壓密與 TC／TE 的差別在 <a href="../units/u09.html">單元 9</a>。下面元件按「F-7」可以重現。</p>
   </div>
 
-  <div id="w-u07-cu" data-title="CU 試驗的 TSP 與 ESP：求不排水強度與破壞孔隙水壓"></div>
+  <div id="w-u07-cu" data-title="TSP and ESP in a CU Test: Undrained Strength and Pore Pressure at Failure · CU 試驗的 TSP 與 ESP"></div>
 
   <p>元件裡 A<sub>f</sub> 固定，所以 ESP 畫成直線；把應力路徑切成「卸載」，ESP 不變、TSP 改成斜率 −1，\(s_u\) 一樣，只有 \(u_f\) 變了，這就是<a href="u08.html">單元 8</a> 的原則 II。把 A<sub>f</sub> 拉到 −0.5、φ′ = 30°，ESP 與 K<sub>f</sub> 平行，算不出破壞點；實際上重度 OC 黏土會先孔蝕或沿著破壞線往上爬。</p>
 
@@ -492,8 +492,8 @@
   </div>
 </section>
 
-<section class="sec" id="s7-7" data-num="7.7" data-short="綜合練習" data-title="綜合練習">
-  <div class="sec-head"><span class="sec-num">7.7</span><h2>綜合練習</h2></div>
+<section class="sec" id="s7-7" data-num="7.7" data-short="Review Problems" data-title="Review Problems">
+  <div class="sec-head"><span class="sec-num">7.7</span><h2>Review Problems <span class="zh-sub">綜合練習</span></h2></div>
   <p class="src">出處：115 期中 Q11、Q12；期中 B-8；期末 F-7；Lambe Ex. 28.2</p>
 
   <div class="quiz" data-answer="0">
@@ -538,8 +538,8 @@
 
 </main>
 <div class="pager-wrap"><nav class="pager">
-  <a href="../units/u06.html"><span class="dir">← 單元 6</span>壓密、應力歷史與排水剪力</a>
-  <a class="next" href="../units/u08.html"><span class="dir">單元 8 →</span>Ladd 三原則與 φ = 0 概念</a>
+  <a href="../units/u06.html"><span class="dir">← Unit 6</span>Consolidation, Stress History and Drained Shear</a>
+  <a class="next" href="../units/u08.html"><span class="dir">Unit 8 →</span>Ladd's Three Principles and the φ = 0 Concept</a>
 </nav></div>
 <footer class="site">Intermediate Soil Mechanics · Personal Study Notes · From Prof. Jianye Ching 2026 Slides、Homework and Past Exams</footer>
 

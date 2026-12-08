@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2. 現地試驗：SPT 與 CPT · Intermediate Soil Mechanics</title>
+<title>2. In-situ Tests: SPT and CPT · Intermediate Soil Mechanics</title>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
-<body data-page="u02" data-root="../" data-title="2. SPT 與 CPT">
+<body data-page="u02" data-root="../" data-title="2. SPT and CPT">
 
 <main>
 
 <header class="hero" id="top">
-  <div class="eyebrow">Part 1 土壤性質與現地試驗 · 單元 2 · In-situ Tests: SPT and CPT</div>
-  <h1>現地試驗：SPT 與 CPT</h1>
+  <div class="eyebrow">Part 1 · Soil Properties and In-situ Testing · Unit 2</div>
+  <h1>In-situ Tests: SPT and CPT <span class="zh-sub">現地試驗：SPT 與 CPT</span></h1>
   <p class="lede"><b>砂幾乎取不到不擾動試體，所以砂的強度多半是「打」出來、「壓」出來的。</b>SPT 用落錘把取樣器打進土裡數打擊數，CPT 用油壓把錐頭等速壓進土裡量阻抗。兩者量到的都只是指數，要先修正、正規化，再套經驗式，才會變成 \(D_r\)、\(\phi'\)、OCR、\(s_u\)。</p>
   <div class="callout question"><div class="ct">這個單元要回答</div><p>同一層均勻的砂，越深 N 值越大。這代表砂越深越密嗎？要怎麼修正，才能拿 N 去估 \(\phi'\)？黏土又該用哪一個 N？</p></div>
 
-  <h3>讀完這個單元，你應該能夠</h3>
+  <h3>After this unit you should be able to <span class="zh-sub">讀完這個單元，你應該能夠</span></h3>
   <ol class="goals">
     <li>說明 SPT 的打擊程序與誤差來源，以及 CPT／CPTu 量的三個量 \(q_c\)、\(f_s\)、\(u_2\)</li>
     <li>把量測 N 修正成 \(N_{60}\) 與 \((N_1)_{60}\)，判斷砂的 \(\phi'\)、\(D_r\) 與黏土的 \(s_u\)、OCR 各該對應哪一個</li>
@@ -27,15 +27,15 @@
     <li>比較 SPT 與 CPT 的優缺點</li>
   </ol>
 
-  <h3>和前後單元的關係</h3>
+  <h3>How this unit connects <span class="zh-sub">和前後單元的關係</span></h3>
   <div class="grid2">
-    <a class="card" href="../units/u01.html"><h4>上一單元 · 土壤組成與指數性質</h4><p>\(D_r\)、LI、OCR 的定義與直覺都在單元 1。這個單元處理實務上怎麼從現地量測把它們估出來。</p></a>
-    <a class="card" href="../units/u03.html"><h4>下一單元 · 應力狀態、K0 與應力路徑</h4><p>現地試驗給出 \(\phi'\) 與 OCR；下一單元用它們算 \(K_0\) 與現地水平應力，並開始畫應力路徑。</p></a>
+    <a class="card" href="../units/u01.html"><h4>Previous unit · Soil Composition and Index Properties <span class="zh-sub">上一單元 · 土壤組成與指數性質</span></h4><p>\(D_r\)、LI、OCR 的定義與直覺都在單元 1。這個單元處理實務上怎麼從現地量測把它們估出來。</p></a>
+    <a class="card" href="../units/u03.html"><h4>Next unit · Stress States, K0 and Stress Paths <span class="zh-sub">下一單元 · 應力狀態、K0 與應力路徑</span></h4><p>現地試驗給出 \(\phi'\) 與 OCR；下一單元用它們算 \(K_0\) 與現地水平應力，並開始畫應力路徑。</p></a>
   </div>
 </header>
 
-<section class="sec" id="s2-1" data-num="2.1" data-short="SPT 設備" data-title="為什麼需要現地試驗：SPT 的程序與誤差">
-  <div class="sec-head"><span class="sec-num">2.1</span><h2>為什麼需要現地試驗：SPT 的程序與誤差</h2></div>
+<section class="sec" id="s2-1" data-num="2.1" data-short="SPT procedure" data-title="Why In-situ Testing: SPT Procedure and Errors">
+  <div class="sec-head"><span class="sec-num">2.1</span><h2>Why In-situ Testing: SPT Procedure and Errors <span class="zh-sub">為什麼需要現地試驗：SPT 的程序與誤差</span></h2></div>
   <p class="src">出處：L2 講義 p.1–3（Kulhawy &amp; Mayne SPM Ch.2–3、Table A-1）；期中 A-10</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -44,7 +44,7 @@
 
   <p>實驗室試驗要先取樣。砂幾乎取不到不擾動試體，黏土取樣也免不了擾動與應力解除。現地試驗（in-situ tests）直接在原位置量土的反應，快、便宜，還能得到沿深度的剖面。代價是：它量到的只是指數（N 值、\(q_c\)），不是設計參數，必須透過經驗相關式換算，而這些相關式都有不小的散佈。</p>
 
-  <h3>標準貫入試驗 SPT</h3>
+  <h3>Standard Penetration Test (SPT) <span class="zh-sub">標準貫入試驗 SPT</span></h3>
   <ul>
     <li>劈管取樣器（split-spoon sampler）外徑 51 mm、內徑 34.9 mm，可以對半剖開取出擾動土樣。</li>
     <li>63.5 kg（140 lb）落錘自 760 mm（30 in）自由落下，把取樣器打入 450 mm，分三段各 150 mm。</li>
@@ -53,7 +53,7 @@
     <li>SPT 是衝擊式（dynamic）貫入；CPT 是等速靜壓（static），這是兩者重複性差別的根源。</li>
   </ul>
 
-  <h3>誤差的方向</h3>
+  <h3>Which way the errors go <span class="zh-sub">誤差的方向</span></h3>
   <p>SPT 的最大缺點是「不同人、不同機器打出不同的 N」。Table A-1 的重點是誤差的方向：</p>
   <div class="tablewrap"><table class="data">
     <tr><th>誤差來源</th><th>機制</th><th>N 的變化</th></tr>
@@ -77,8 +77,8 @@
   </div>
 </section>
 
-<section class="sec" id="s2-2" data-num="2.2" data-short="SPT 修正" data-title="SPT 修正：N60 與 (N1)60">
-  <div class="sec-head"><span class="sec-num">2.2</span><h2>SPT 修正：N60 與 (N1)60</h2></div>
+<section class="sec" id="s2-2" data-num="2.2" data-short="SPT corrections" data-title="SPT Corrections: N60 and (N1)60">
+  <div class="sec-head"><span class="sec-num">2.2</span><h2>SPT Corrections: N60 and (N1)60 <span class="zh-sub">SPT 修正：N60 與 (N1)60</span></h2></div>
   <p class="src">出處：L2 講義 p.9–10（Table 2-10，Skempton 1986）；期中 A-9、B-1；115 期中 Q5</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -99,7 +99,7 @@
   </table></div>
   <p>同學筆記：\(C_{ER}\) 標「最重要」，\(C_B\)、\(C_S\)、\(C_R\) 一般條件下都是 1。覆土修正 \(C_N\) 淺處大於 1、深處小於 1，實務上限約 1.7–2。</p>
 
-  <h3>考古 B-1 與互動計算器</h3>
+  <h3>Past exam B-1 and interactive calculator <span class="zh-sub">考古 B-1 與互動計算器</span></h3>
   <div class="callout example"><div class="ct">例：期中 B-1（2019–2021，z = 10 m、ER = 78 %、N = 20）<span class="xtag">期中 B-1</span></div>
     <p>題目：日本某場址的砂，地下水位在地表，\(\gamma_{sat} = 20\) kN/m³，\(\phi' \approx \sqrt{15.4(N_1)_{60}} + 20°\)。</p>
     <div class="tablewrap"><table class="data">
@@ -127,7 +127,7 @@
   </div>
 
   <p>預設是 115 期中 Q5。按「考古 B-1」各年份的按鈕，stats 會重現上表的答案；拉深度 z 可以看到同一個 N 在越深處對應越小的 \((N_1)_{60}\) 與 \(\phi'\)。</p>
-  <div id="w-u02-spt" data-title="SPT 修正：N → N60 → (N1)60 → Dr、φ′"></div>
+  <div id="w-u02-spt" data-title="SPT Corrections: N → N60 → (N1)60 → Dr, φ′ · SPT 修正"></div>
 
   <div class="quiz" data-num="35.33" data-tol="0.005">
     <div class="qh">小測驗（期中 B-1，2025）</div>
@@ -137,15 +137,15 @@
   </div>
 </section>
 
-<section class="sec" id="s2-3" data-num="2.3" data-short="SPT 估參數" data-title="由 SPT 估 Dr、φ′：該用哪一個 N？">
-  <div class="sec-head"><span class="sec-num">2.3</span><h2>由 SPT 估 Dr、φ′：該用哪一個 N？</h2></div>
+<section class="sec" id="s2-3" data-num="2.3" data-short="Parameters from SPT" data-title="Estimating Dr and φ′ from SPT: Which N to Use?">
+  <div class="sec-head"><span class="sec-num">2.3</span><h2>Estimating Dr and φ′ from SPT: Which N to Use? <span class="zh-sub">由 SPT 估 Dr、φ′：該用哪一個 N？</span></h2></div>
   <p class="src">出處：L2 講義 p.9、13、15、17（Mayne et al. 2002、Hatanaka &amp; Uchida 1996、SPM Fig. 3-18、Hara et al.）；期中 A-9、C-1；115 期中 Q4</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
     <p>「Sand with higher SPT N has higher friction angle.」這句話對嗎？（2019、2022、2024 判斷題）</p>
   </div>
 
-  <h3>四條相關式</h3>
+  <h3>Four correlations <span class="zh-sub">四條相關式</span></h3>
   <div class="fcards">
     <div class="fcard"><div class="ft">砂 \(D_r\)（Terzaghi &amp; Peck）</div>\[ D_r(\%) = 100\sqrt{\frac{(N_1)_{60}}{60}} \]</div>
     <div class="fcard"><div class="ft">砂 \(\phi'\)（Hatanaka &amp; Uchida）</div>\[ \phi' = \sqrt{15.4\,(N_1)_{60}} + 20° \]</div>
@@ -154,7 +154,7 @@
   </div>
   <p>\(\phi'\) 式來自日本以地盤凍結法取得的高品質砂樣，\((N_1)_{60}\) = 5–40 對應 \(\phi'\) ≈ 28°–45°，<b>只適用於砂</b>。黏土的兩條被老師標成 bad idea：OCR 式的標準差 3.82（OCR 本身多在 1–10），裂隙黏土明顯偏離；\(s_u\) 式各作者的斜率差到 5 倍以上，\(s_u\) 的定義（UC、UU、vane）也不同。</p>
 
-  <h3>為什麼砂要正規化、黏土的 \(s_u\) 不用</h3>
+  <h3>Why sands are normalized but clay \(s_u\) is not <span class="zh-sub">為什麼砂要正規化、黏土的 \(s_u\) 不用</span></h3>
   <p>同一層均勻的砂，越深 \(\sigma'_{v0}\) 越大，貫入阻抗越大，但 \(\phi'\) 和 \(D_r\) 並沒有變（\(\phi'\) 甚至略降）。砂的強度 \(\tau_f = \sigma'\tan\phi'\)，所以「阻抗／有效應力」才對應 \(\tan\phi'\)：要用 \((N_1)_{60}\)。黏土的 \(s_u\) 本身就隨深度增加（NC 黏土 \(s_u \propto \sigma'_{v0}\)），未正規化的 \(N_{60}\) 正好跟著它走。OCR 卻是比值，對應正規化後的 N。</p>
   <figure class="diagram">
     <svg viewBox="0 0 620 275" width="620" role="img" aria-label="均勻砂與 NC 黏土的 N 值、強度隨深度變化">
@@ -214,8 +214,8 @@
   </div>
 </section>
 
-<section class="sec" id="s2-4" data-num="2.4" data-short="CPT 與 qt" data-title="CPT 與 CPTu：qt 修正">
-  <div class="sec-head"><span class="sec-num">2.4</span><h2>CPT 與 CPTu：qt 修正</h2></div>
+<section class="sec" id="s2-4" data-num="2.4" data-short="CPT and qt" data-title="CPT and CPTu: Correcting to qt">
+  <div class="sec-head"><span class="sec-num">2.4</span><h2>CPT and CPTu: Correcting to qt <span class="zh-sub">CPT 與 CPTu：qt 修正</span></h2></div>
   <p class="src">出處：L2 講義 p.4–7（Fig. B-1 到 B-7、Mayne et al. 孔壓資料、Fig. 2-30）；期中 A-10、B-2</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -260,7 +260,7 @@
     <figcaption>淨面積比 a 是荷重元軸心面積與錐底面積之比，約 0.55–0.9，由標定求得。灰色是軸心，淺色是接縫裡的水。</figcaption>
   </figure>
 
-  <h3>砂和黏土的訊號長得不一樣</h3>
+  <h3>Sands and clays leave different signatures <span class="zh-sub">砂和黏土的訊號長得不一樣</span></h3>
   <div class="tablewrap"><table class="data">
     <tr><th></th><th>\(q_c\)</th><th>\(R_f\)</th><th>\(u_2\)</th><th>\(q_t\) 修正量</th></tr>
     <tr><td>砂</td><td>大</td><td>小（約 &lt; 1 %）</td><td>≈ 靜水壓 \(u_0\)（排水快）</td><td>很小</td></tr>
@@ -295,8 +295,8 @@
   </div>
 </section>
 
-<section class="sec" id="s2-5" data-num="2.5" data-short="Ic 分類" data-title="Robertson 分類：Qtn、Fr 與 Ic">
-  <div class="sec-head"><span class="sec-num">2.5</span><h2>Robertson 分類：Qtn、Fr 與 Ic</h2></div>
+<section class="sec" id="s2-5" data-num="2.5" data-short="Ic classification" data-title="Robertson Classification: Qtn, Fr and Ic">
+  <div class="sec-head"><span class="sec-num">2.5</span><h2>Robertson Classification: Qtn, Fr and Ic <span class="zh-sub">Robertson 分類：Qtn、Fr 與 Ic</span></h2></div>
   <p class="src">出處：L2 講義 p.8–9（Robertson 1990 SBT 圖、同學筆記 Q<sub>tn</sub> 與 φ′）；Robertson CPT 判釋指南；HW1 Q2；期中 C-2</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -313,7 +313,7 @@
   <p>在 \(\log F_r\)–\(\log Q_{tn}\) 圖上，各區的邊界近似一組同心圓，圓心在 \((\log F_r, \log Q_{tn}) = (-1.22, 3.47)\)。到圓心的距離就是行為類型指數：</p>
   <div class="eqbox">\[ I_c = \sqrt{(3.47 - \log Q_{tn})^2 + (\log F_r + 1.22)^2} \]</div>
 
-  <h3>Ic 分區</h3>
+  <h3>Ic zones <span class="zh-sub">Ic 分區</span></h3>
   <p>\(I_c\) 越大越偏黏土。HW1 與考試用 \(I_c = 2.6\) 分 sand-like 與 clay-like。圖上沒畫的兩區：區 1（左下，\(Q_{tn}\)、\(F_r\) 都低）是敏感細粒土，重模後套筒摩擦特別低；區 8、9（右上）是極硬的過壓密或膠結土。</p>
   <figure class="diagram">
     <svg viewBox="0 0 640 200" width="640" role="img" aria-label="Ic 分區">
@@ -358,7 +358,7 @@
     <figcaption>色塊是 clay-like 一側。HW1 的兩個代表深度都貼著邊界，分類對 n 的迭代很敏感。</figcaption>
   </figure>
 
-  <h3>為什麼要迭代</h3>
+  <h3>Why iteration is needed <span class="zh-sub">為什麼要迭代</span></h3>
   <p>\(Q_{tn}\) 需要 n，n 由 \(I_c\) 決定，\(I_c\) 又需要 \(Q_{tn}\)。Robertson（2009）建議：</p>
   <div class="eqbox">\[ n = 0.381\,I_c + 0.05\,\frac{\sigma'_{v0}}{p_a} - 0.15 \le 1 \]</div>
   <ol class="steps">
@@ -368,7 +368,7 @@
     <li>\(I_c &lt; 2.6\)：sand-like，\(\phi' = 17.6° + 11.0\log Q_{tn}\)；\(I_c &gt; 2.6\)：clay-like，\(s_u = (q_t - \sigma_{v0})/N_{kt}\)。</li>
   </ol>
 
-  <h3>例：HW1 z = 2.00 m 與互動計算器</h3>
+  <h3>Example: HW1 at z = 2.00 m with the calculator <span class="zh-sub">例：HW1 z = 2.00 m 與互動計算器</span></h3>
   <div class="callout example"><div class="ct">例：HW1 Q2 z = 2.00 m（期中 C-2；\(\gamma_{sat} = 20\)、\(\gamma_w = 9.81\)、a = 0.7）</div>
     <p>\(q_t = 1246.6\) kPa；\(\sigma_{v0} = 40.0\)、\(u_0 = 19.6\)、\(\sigma'_{v0} = 20.4\) kPa；\(F_r = 60.71/1206.6 \times 100 = 5.03\) %；\(p_a/\sigma'_{v0} = 4.97\)。</p>
     <div class="tablewrap"><table class="data">
@@ -386,7 +386,7 @@
   </div>
 
   <p>計算器預設就是這個例子。紅線是 \(I_c = 2.6\)；灰點是每一輪迭代的 \(Q_{tn}\)，可以看到它從 n = 1 的起點跳過邊界、再收斂回來。</p>
-  <div id="w-u02-cpt" data-title="CPTu 判釋：qc → qt → Qtn–Ic 迭代 → φ′ 或 su"></div>
+  <div id="w-u02-cpt" data-title="CPTu Interpretation: qc → qt → Qtn–Ic Iteration → φ′ or su · CPTu 判釋"></div>
 
 
   <div class="quiz" data-num="5.03" data-tol="0.01">
@@ -407,8 +407,8 @@
   </div>
 </section>
 
-<section class="sec" id="s2-6" data-num="2.6" data-short="CPT 估參數" data-title="由 CPT 估參數，以及 SPT 與 CPT 的比較">
-  <div class="sec-head"><span class="sec-num">2.6</span><h2>由 CPT 估參數，以及 SPT 與 CPT 的比較</h2></div>
+<section class="sec" id="s2-6" data-num="2.6" data-short="Parameters from CPT" data-title="Parameters from CPT, and SPT versus CPT">
+  <div class="sec-head"><span class="sec-num">2.6</span><h2>Parameters from CPT, and SPT versus CPT <span class="zh-sub">由 CPT 估參數，以及 SPT 與 CPT 的比較</span></h2></div>
   <p class="src">出處：L2 講義 p.6、11–12、14、16、18（標定槽、Kulhawy &amp; Mayne、Mayne σ′<sub>p</sub> 資料庫、Djoenaidi N<sub>k</sub>）；期中 A-10、C-2；115 期中 Q6</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -419,7 +419,7 @@
   <div class="eqbox">\[ s_u = \frac{q_t - \sigma_{v0}}{N_{kt}},\qquad N_{kt} \approx 10\text{–}20 \]</div>
   <p>錐頭因子 \(N_{kt}\) 的文獻範圍從 4.5 到 75，常見集中在 10–20：差異來自 \(s_u\) 的參考試驗（三軸壓縮、伸張、十字片、UU 各不相同）、用 \(q_c\) 還是 \(q_t\)、OCR、靈敏度等。初估取 14–15，HW1 用 16，最好以當地十字片或實驗室試驗校正。</p>
 
-  <h3>CPT 相關式一覽</h3>
+  <h3>CPT correlations at a glance <span class="zh-sub">CPT 相關式一覽</span></h3>
   <div class="tablewrap"><table class="data">
     <tr><th>估計</th><th>相關式</th><th>備註</th></tr>
     <tr><td>砂 \(\phi'\)</td><td>\(\phi'_{tc} = 17.6° + 11.0\log q_{c1}\)，\(q_{c1} = \dfrac{q_c/p_a}{(\sigma'_{v0}/p_a)^{0.5}}\)</td><td>633 筆、S.D. 2.8°；HW1 以 \(Q_{tn}\) 代入</td></tr>
@@ -434,7 +434,7 @@
     <p>淨阻抗 750 kPa。\(s_u = 750/15 = 50\) kPa（\(N_{kt} = 15\)）；\(\sigma'_p \approx 750/3 = 250\) kPa，OCR ≈ 250/80 = 3.1（用 0.32 式得 3.0）。砂的例：\(q_{c1} = 100\) → \(\phi'_{tc} = 39.6°\)、\(D_r = 68\) %。</p>
   </div>
 
-  <h3>SPT 與 CPT 比較</h3>
+  <h3>SPT versus CPT <span class="zh-sub">SPT 與 CPT 比較</span></h3>
   <div class="tablewrap"><table class="data">
     <tr><th></th><th>SPT</th><th>CPT／CPTu</th></tr>
     <tr><td>貫入方式</td><td>落錘衝擊（dynamic）</td><td>油壓等速 20 mm/s（static）</td></tr>
@@ -469,8 +469,8 @@
   </div>
 </section>
 
-<section class="sec" id="s2-7" data-num="2.7" data-short="綜合練習" data-title="綜合練習">
-  <div class="sec-head"><span class="sec-num">2.7</span><h2>綜合練習</h2></div>
+<section class="sec" id="s2-7" data-num="2.7" data-short="Review Problems" data-title="Review Problems">
+  <div class="sec-head"><span class="sec-num">2.7</span><h2>Review Problems <span class="zh-sub">綜合練習</span></h2></div>
   <p class="src">出處：期中 A-9、B-1、C-2；115 期中 Q4、Q5</p>
 
   <div class="quiz" data-num="40.58" data-tol="0.005">
@@ -505,8 +505,8 @@
 
 </main>
 <div class="pager-wrap"><nav class="pager">
-  <a href="../units/u01.html"><span class="dir">← 單元 1</span>土壤組成與指數性質</a>
-  <a class="next" href="../units/u03.html"><span class="dir">單元 3 →</span>應力狀態、K0 與應力路徑</a>
+  <a href="../units/u01.html"><span class="dir">← Unit 1</span>Soil Composition and Index Properties</a>
+  <a class="next" href="../units/u03.html"><span class="dir">Unit 3 →</span>Stress States, K0 and Stress Paths</a>
 </nav></div>
 <footer class="site">Intermediate Soil Mechanics · Personal Study Notes · From Prof. Jianye Ching 2026 Slides、Homework and Past Exams</footer>
 

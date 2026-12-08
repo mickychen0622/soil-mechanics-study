@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>6. 壓密、應力歷史與排水剪力 · Intermediate Soil Mechanics</title>
+<title>6. Consolidation, Stress History and Drained Shear · Intermediate Soil Mechanics</title>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
-<body data-page="u06" data-root="../" data-title="6. 壓密與排水剪力">
+<body data-page="u06" data-root="../" data-title="6. Consolidation &amp; Drained Shear">
 
 <main>
 
 <header class="hero" id="top">
-  <div class="eyebrow">Part 3 黏土與有效應力 · 單元 6 · Consolidation, Stress History and Drained Shear</div>
-  <h1>壓密、應力歷史與排水剪力</h1>
+  <div class="eyebrow">Part 3 · Clays and Effective Stress · Unit 6</div>
+  <h1>Consolidation, Stress History and Drained Shear <span class="zh-sub">壓密、應力歷史與排水剪力</span></h1>
   <p class="lede"><b>黏土會記得它受過的最大有效應力。</b>這個記憶叫預壓密應力 \(\sigma'_p\)，它決定壓縮時走哪一條線、剪動時會縮還是會脹。正常壓密（NC）黏土像鬆砂，重度過壓密（OC）黏土像密砂：原理和砂一樣，只是黏土的壓縮性大一個數量級。</p>
   <div class="callout question"><div class="ct">這個單元要回答</div><p>怎麼從壓密曲線讀出 \(\sigma'_p\) 與 OCR？只給兩組 CD 試驗的破壞應力，怎麼求 \(\phi'\)，再推到其他排水應力路徑、DSS 與 CIUE 的強度？</p></div>
 
-  <h3>讀完這個單元，你應該能夠</h3>
+  <h3>After this unit you should be able to <span class="zh-sub">讀完這個單元，你應該能夠</span></h3>
   <ol class="goals">
     <li>畫出 e–log σ′ 曲線，標出 \(C_r\)、\(C_c\)、\(C_s\)、\(\sigma'_p\)，用 Casagrande 法求 \(\sigma'_p\)</li>
     <li>說出過壓密的四種成因，並由 \(\sigma'_p\) 隨深度的型態判斷成因</li>
@@ -27,18 +27,18 @@
     <li>計算完美取樣後的 \(\sigma'_{ps}\) 與孔蝕（115 Q16），以及排水 DSS 的 \(\tau_f\)</li>
   </ol>
 
-  <h3>和前後單元的關係</h3>
+  <h3>How this unit connects <span class="zh-sub">和前後單元的關係</span></h3>
   <div class="grid2">
-    <a class="card" href="../units/u05.html"><h4>上一單元 · 有效應力、毛細與滲流</h4><p>上一單元說明 \(\sigma'\) 從哪裡來。這個單元看黏土骨架怎麼被 \(\sigma'\) 壓縮、怎麼被剪壞，全程排水、\(\Delta u = 0\)。</p></a>
-    <a class="card" href="../units/u07.html"><h4>下一單元 · 孔隙水壓參數與 UU／CU／CD</h4><p>不排水時體積不能變，想縮或想脹的趨勢變成正或負的超額孔隙水壓。用 Skempton 的 A、B 把這件事量化。</p></a>
+    <a class="card" href="../units/u05.html"><h4>Previous unit · Effective Stress, Capillarity and Seepage <span class="zh-sub">上一單元 · 有效應力、毛細與滲流</span></h4><p>上一單元說明 \(\sigma'\) 從哪裡來。這個單元看黏土骨架怎麼被 \(\sigma'\) 壓縮、怎麼被剪壞，全程排水、\(\Delta u = 0\)。</p></a>
+    <a class="card" href="../units/u07.html"><h4>Next unit · Pore Pressure Parameters and UU / CU / CD Tests <span class="zh-sub">下一單元 · 孔隙水壓參數與 UU／CU／CD</span></h4><p>不排水時體積不能變，想縮或想脹的趨勢變成正或負的超額孔隙水壓。用 Skempton 的 A、B 把這件事量化。</p></a>
   </div>
   <div class="callout pitfall"><div class="ct">符號提醒</div>
     <p>本單元沿用 Lambe／MIT 記號：\(p' = (\sigma'_1+\sigma'_3)/2\)、\(q = (\sigma_1-\sigma_3)/2\)。這時 \(K_f\) 線斜率 \(\tan\alpha' = \sin\phi'\)，標準三軸壓縮的路徑是 45°。到<a href="u11.html">單元 11</a> 改用 Cambridge 記號（\(q = \sigma'_1-\sigma'_3\)、\(M = 6\sin\phi'/(3-\sin\phi')\)），斜率和數字都會變。</p>
   </div>
 </header>
 
-<section class="sec" id="s6-1" data-num="6.1" data-short="e–log σ′" data-title="單向壓縮與 e–log σ′ 曲線">
-  <div class="sec-head"><span class="sec-num">6.1</span><h2>單向壓縮與 e–log σ′ 曲線</h2></div>
+<section class="sec" id="s6-1" data-num="6.1" data-short="e–log σ′" data-title="One-Dimensional Compression and the e–log σ′ Curve">
+  <div class="sec-head"><span class="sec-num">6.1</span><h2>One-Dimensional Compression and the e–log σ′ Curve <span class="zh-sub">單向壓縮與 e–log σ′ 曲線</span></h2></div>
   <p class="src">出處：L4 講義 p.11–15、28–30（Lambe Fig. 20.3、20.4、Table 22.1；Kulhawy &amp; Mayne Fig. 6-4）；期中 A-2、A-6、A-11</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -54,7 +54,7 @@
   </table></div>
   <p><span class="xtag">期中 A-2</span> 黏土有塑性與凝聚性，是因為片狀顆粒（platelet）與吸附的雙電層水；所以「水」對黏土影響大，「粒徑分布」對砂影響大。礦物活性越高壓縮性越大：蒙脫石（montmorillonite）≫ 高嶺石（kaolinite）≫ Ottawa sand。</p>
 
-  <h3>壓密曲線的各段</h3>
+  <h3>Segments of the compression curve <span class="zh-sub">壓密曲線的各段</span></h3>
   <p>壓密儀（oedometer）側向不變形，\(\sigma'_{vc} = P/A\)，\(\varepsilon_v = \Delta e/(1+e_0)\)。黏土在算術座標上越壓越硬，改畫成 e–log σ′ 後，初次加載段變成直線：</p>
   <ul>
     <li><b>再壓縮段</b>（\(\sigma' &lt; \sigma'_p\)）：平緩、略下凹，斜率 \(C_r\)，以彈性應變為主。</li>
@@ -88,7 +88,7 @@
 
   <div class="eqbox">\[ C_c = -\frac{\Delta e}{\Delta\log\sigma'_v}\ (\text{VCL}),\qquad C_r,\ C_s = -\frac{\Delta e}{\Delta\log\sigma'_v}\ (\text{unload–reload}),\qquad \lambda = \frac{C_c}{2.303},\ \kappa = \frac{C_s}{2.303} \]</div>
 
-  <h3>經驗式與典型值</h3>
+  <h3>Empirical equations and typical values <span class="zh-sub">經驗式與典型值</span></h3>
   <div class="tablewrap"><table class="data">
     <tr><th>經驗式</th><th>適用</th><th>例</th></tr>
     <tr><td>\(C_c = 0.009(w_L - 10)\)</td><td>不擾動土（Terzaghi &amp; Peck），S<sub>t</sub> &lt; 4 的 NC 黏土</td><td>\(w_L = 50\) → 0.36</td></tr>
@@ -106,15 +106,15 @@
   </div>
 </section>
 
-<section class="sec" id="s6-2" data-num="6.2" data-short="σ′p 與 OCR" data-title="預壓密應力 σ′p、OCR 與成因">
-  <div class="sec-head"><span class="sec-num">6.2</span><h2>預壓密應力 σ′p、OCR 與成因</h2></div>
+<section class="sec" id="s6-2" data-num="6.2" data-short="σ′p &amp; OCR" data-title="Preconsolidation Stress σ′p, OCR and Their Causes">
+  <div class="sec-head"><span class="sec-num">6.2</span><h2>Preconsolidation Stress σ′p, OCR and Their Causes <span class="zh-sub">預壓密應力 σ′p、OCR 與成因</span></h2></div>
   <p class="src">出處：L4 講義 p.15、17–27（Casagrande 1936；Kulhawy &amp; Mayne 相關式；NAVFAC DM-7）；期中 A-6、A-7、A-14；115 期中 Q2、Q4、Q8</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
     <p>黏土的「記憶」記的是什麼？要怎麼從一條圓滑的壓密曲線把它讀出來？</p>
   </div>
 
-  <h3>Casagrande 圖解法</h3>
+  <h3>Casagrande construction <span class="zh-sub">Casagrande 圖解法</span></h3>
   <p>\(\sigma'_p\) 是土受過的最大垂直有效應力（同學筆記：「黏土有記憶，可以記得最近的 yield stress」）。Casagrande (1936) 的作法：</p>
   <ol>
     <li>在曲線上找曲率最大（半徑最小）的點 T。</li>
@@ -151,7 +151,7 @@
 
   <div class="eqbox">\[ \text{OCR} = \frac{\sigma'_p}{\sigma'_{v0}},\qquad \text{OCR} = 1:\ \text{NC},\qquad \text{OCR} &gt; 1:\ \text{OC} \]</div>
 
-  <h3>過壓密的四種機制</h3>
+  <h3>Four mechanisms of overconsolidation <span class="zh-sub">過壓密的四種機制</span></h3>
   <div class="tablewrap"><table class="data">
     <tr><th>機制</th><th>例子</th><th>\(\sigma'_p\) 隨深度的型態</th></tr>
     <tr><td>A 力學性（mechanical）</td><td>上覆土侵蝕、冰河消退、地下水位先降後升</td><td>\(\sigma'_p - \sigma'_{v0}\) 為常數 → OCR 近地表很大、往下趨近 1</td></tr>
@@ -162,7 +162,7 @@
   <p>機制 C 的大小：二次壓縮 \(\Delta e_s = C_{\alpha e}\log(t/t_p)\) 要等於沿 VCL 的 \(C_c\log(\sigma'_p/\sigma'_{v0})\)，所以 \(\sigma'_p/\sigma'_{v0} = (t/t_p)^{C_{\alpha e}/C_c}\)。\(C_{\alpha e}/C_c \approx 0.04\)、\(t/t_p = 10^4\) 時 OCR ≈ 1.45。</p>
   <p><span class="xtag">期中 A-14</span> 「列出兩（三）種造成 OC 的機制」出過三次：覆土移除（侵蝕、開挖）、地下水位上升、乾縮、老化、膠結都可以。注意「地下水位下降」本身是加載，要等水位回升後才處於 OC。</p>
 
-  <h3>沒有壓密試驗時怎麼估</h3>
+  <h3>Estimating without a consolidation test <span class="zh-sub">沒有壓密試驗時怎麼估</span></h3>
   <div class="tablewrap"><table class="data">
     <tr><th>來源</th><th>\(\sigma'_p\)</th><th>OCR</th><th>\(r^2\)</th></tr>
     <tr><td>SPT</td><td>\(0.47\,N p_a\)</td><td>\(0.58\,N p_a/\sigma'_{v0}\)</td><td>0.70／0.66</td></tr>
@@ -172,7 +172,7 @@
   </table></div>
   <p>裂隙黏土（fissured clay）都落在趨勢線上方，不能用。<span class="xtag">115 期中 Q4</span> 「\(N_{60}\) 較大的黏土 OCR 一定較大嗎？」答 No：\(\sigma'_p\) 對應未正規化的 \(N_{60}\)，OCR 對應正規化的 \(Np_a/\sigma'_{v0}\)；深處的 NC 黏土 \(N_{60}\) 也大，但 OCR 仍是 1。</p>
 
-  <h3>LI、OCR 與 K0</h3>
+  <h3>LI, OCR and K0 <span class="zh-sub">LI、OCR 與 K0</span></h3>
   <p><span class="xtag">期中 A-6</span><span class="xtag">期中 A-7</span><span class="xtag">115 期中 Q2</span> LI 高表示含水量接近液限、沒被壓過：<b>OCR 低、強度低、壓縮性高、K0 低</b>（2020 年問 LI 較小，答案全部反過來）。兩場址比較時，\(w_n\) 在 PL 與 LL 之間的場址 OCR 高、\(s_u\) 高；\(w_n \ge LL\) 的場址是 sensitive clay。K0 隨 OCR 增加：</p>
   <div class="eqbox">\[ K_0 = (1 - \sin\phi')\,\text{OCR}^{\sin\phi'}\qquad(\text{Mayne \&amp; Kulhawy}) \]</div>
   <p><span class="xtag">115 期中 Q8</span> \(\phi' = 30°\)、OCR = 9：\(K_0 = 0.5 \times 9^{0.5} = 1.5\)，重度 OC 黏土 \(\sigma'_h &gt; \sigma'_v\)。</p>
@@ -195,8 +195,8 @@
   </div>
 </section>
 
-<section class="sec" id="s6-3" data-num="6.3" data-short="NC 與 OC 的 CD" data-title="NC 與 OC 黏土的排水剪">
-  <div class="sec-head"><span class="sec-num">6.3</span><h2>NC 與 OC 黏土的排水剪</h2></div>
+<section class="sec" id="s6-3" data-num="6.3" data-short="CD of NC &amp; OC" data-title="Drained Shear of NC and OC Clays">
+  <div class="sec-head"><span class="sec-num">6.3</span><h2>Drained Shear of NC and OC Clays <span class="zh-sub">NC 與 OC 黏土的排水剪</span></h2></div>
   <p class="src">出處：L4 講義 p.32–34、39、41（Lambe Fig. 20.10、21.12、21.14、21.7；Henkel Weald clay）；期中 A-14；115 期中 Q11</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -213,7 +213,7 @@
   </table></div>
   <p>OC 試體的 \(q/\sigma'_c\) 大，有一部分只是因為分母 34.5 很小，絕對強度未必較大。</p>
 
-  <h3>兩條曲線長什麼樣子</h3>
+  <h3>What the two curves look like <span class="zh-sub">兩條曲線長什麼樣子</span></h3>
   <p>左圖是正規化的剪應力，右圖是體積應變。NC 的兩條曲線都單調變化；OC 的剪應力先過尖峰再下降，體積先縮一點再一路膨脹。尖峰出現時試體正在膨脹得最快，這和密砂的應力–剪脹關係一樣（<a href="u04.html">單元 4</a>）。</p>
   <figure class="diagram">
     <svg viewBox="0 0 640 280" width="640" role="img" aria-label="NC 與 OC 黏土排水三軸的應力應變與體積變化">
@@ -251,7 +251,7 @@
     <figcaption>依 Lambe Fig. 20.10（Henkel 1956 Weald clay）重繪的示意。左：OC 約 10 % 應變達尖峰後軟化，NC 單調上升；右：NC 壓縮約 5 %，OC 先微縮再膨脹約 3 %。</figcaption>
   </figure>
 
-  <h3>尖峰強度與極限強度</h3>
+  <h3>Peak and ultimate strength <span class="zh-sub">尖峰強度與極限強度</span></h3>
   <p>在固定有效正向應力下剪到大位移（Lambe Fig. 21.12）：OC 有高尖峰、NC 尖峰較低，兩者最後降到<b>同一個極限強度</b>，含水量也趨向同一值（NC 減少、OC 增加）。這是臨界狀態的雛形：大應變下強度與孔隙比只由有效應力決定，與應力歷史無關。</p>
   <ul>
     <li>OC 的尖峰包絡線有截距 \(c'\)，來自剪脹，不是真正的膠結；NC 尖峰與極限包絡線都通過原點。</li>
@@ -276,8 +276,8 @@
   </div>
 </section>
 
-<section class="sec" id="s6-4" data-num="6.4" data-short="Kf 線與 α′、φ′" data-title="CD 試驗與 Kf 線：求 α′、φ′ 與破壞點">
-  <div class="sec-head"><span class="sec-num">6.4</span><h2>CD 試驗與 Kf 線：求 α′、φ′ 與破壞點</h2></div>
+<section class="sec" id="s6-4" data-num="6.4" data-short="Kf-line, α′, φ′" data-title="CD Tests and the Kf-line: Finding α′, φ′ and the Failure Point">
+  <div class="sec-head"><span class="sec-num">6.4</span><h2>CD Tests and the Kf-line: Finding α′, φ′ and the Failure Point <span class="zh-sub">CD 試驗與 Kf 線：求 α′、φ′ 與破壞點</span></h2></div>
   <p class="src">出處：L4 講義 p.35、40（Lambe Fig. 21.1、21.5）；HW3 Q3（Lambe 21.1）；期中 B-8、B-4；115 期中 Q17、Q18</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -288,7 +288,7 @@
   <div class="eqbox">\[ q_f = a + p'_f\tan\alpha',\qquad \sin\phi' = \tan\alpha',\qquad c' = \frac{a}{\cos\phi'} \]</div>
   <p>NC 黏土 \(a = 0\)（過原點）。OC 黏土（Lambe Fig. 21.5，\(\sigma'_p = 827\)）在低應力區的破壞點落在 NC 線上方，用直線擬合會得到截距 \(a &gt; 0\)；這個 \(c'\) 是過壓密造成的，換一個 \(\sigma'_p\) 就不一樣。</p>
 
-  <h3>排水應力路徑的斜率</h3>
+  <h3>Slope of the drained stress path <span class="zh-sub">排水應力路徑的斜率</span></h3>
   <p>排水試驗 \(\Delta u = 0\)，ESP 就是 TSP（若有背壓 \(u_0\)，TSP 平移 \(u_0\) 且平行）。軸對稱加載 \(\Delta\sigma'_1 = k\,\Delta\sigma'_3\)：</p>
   <div class="eqbox">\[ \frac{\Delta q}{\Delta p'} = \frac{k-1}{k+1}\qquad k\to\infty:\ 1\ (45°);\quad k = 5:\ \tfrac{2}{3};\quad k = 3:\ \tfrac{1}{2} \]</div>
   <p>由 \((p'_0, 0)\) 出發、斜率 s 的路徑與 \(q = p'\tan\alpha'\) 的交點：\(q_f = p'_0 s\tan\alpha'/(s - \tan\alpha')\)。HW3 Lambe 21.1（\(\sigma'_c = 345\)、\(\tan\alpha' = 0.364\)）：s = 1 得 \(q_f = 197.5\)、\(p'_f = 542.5\)；s = 1/2 得 \(q_f = 461.7\)、\(p'_f = 1268.4\)。s 接近 \(\tan\alpha'\) 時交點對讀圖誤差非常敏感。</p>
@@ -305,7 +305,7 @@
     </table></div>
   </div>
 
-  <h3>今年考題：115 期中 Q17（10 分）</h3>
+  <h3>This year: 2026 Midterm Q17 (10 points) <span class="zh-sub">今年考題：115 期中 Q17（10 分）</span></h3>
   <p>NC 黏土等向壓密到 \(\sigma'_{v0} = \sigma'_{h0} = 100\) kPa，\(c' = 0\)、\(\phi' = 30°\)，排水軸對稱加載。(a) \(\Delta\sigma'_v = 5\Delta s\)、\(\Delta\sigma'_h = \Delta s\)，求破壞時 Δs、\(\sigma'_v\)、\(\sigma'_h\)；(b) 畫 ESP 與 \(K_f\) 線；(c) 另一試體 \(\Delta\sigma'_v = 3\Delta s\)、\(\Delta\sigma'_h = \Delta s\)，會不會破壞？</p>
   <p><b>(a)</b> 破壞時 \(\sigma'_1 = 3\sigma'_3\)：\(100 + 5\Delta s = 3(100 + \Delta s)\) → <b>Δs = 100 kPa</b>，\(\sigma'_v = 600\)、\(\sigma'_h = 200\)。p′–q 驗算：路徑斜率 2/3，\(q = \tfrac23(p' - 100)\) 與 \(q = 0.5p'\) 交於 (400, 200)。</p>
   <p><b>(c)</b> \(\Delta p' = 2\Delta s\)、\(\Delta q = \Delta s\)，ESP 是 \(q = 0.5(p' - 100)\)，和 \(K_f\) 線 \(q = 0.5p'\) <b>平行</b>，永遠在它下方 50 kPa，任何有限的 Δs 都不會破壞。也可以看主應力比 \((100 + 3\Delta s)/(100 + \Delta s) &lt; 3\)，只在 Δs → ∞ 時趨近 3。</p>
@@ -356,8 +356,8 @@
   </div>
 </section>
 
-<section class="sec" id="s6-5" data-num="6.5" data-short="正規化與唯一性" data-title="正規化行為與 w–p′–q 唯一關係">
-  <div class="sec-head"><span class="sec-num">6.5</span><h2>正規化行為與 w–p′–q 唯一關係</h2></div>
+<section class="sec" id="s6-5" data-num="6.5" data-short="Normalization" data-title="Normalized Behaviour and the Unique w–p′–q Relation">
+  <div class="sec-head"><span class="sec-num">6.5</span><h2>Normalized Behaviour and the Unique w–p′–q Relation <span class="zh-sub">正規化行為與 w–p′–q 唯一關係</span></h2></div>
   <p class="src">出處：L4 講義 p.35–38、41（Lambe Fig. 21.1–21.4、21.7；Kenney 1959）；HW3 Q3–Q5；期中 B-10、B-11；115 期中 Q18</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -368,7 +368,7 @@
   <div class="eqbox">\[ \frac{q_f}{\sigma'_c} = \frac{\tan\alpha'}{1 - \tan\alpha'} = \frac{0.364}{0.636} = 0.572 \approx 0.6 \]</div>
   <p>它是 SHANSEP（<a href="u10.html">單元 10</a>）\(s_u/\sigma'_{v0} = S\cdot\text{OCR}^m\) 的理論基礎。Kenney (1959)：NC 土的 \(\sin\phi'\) 隨 PI 增加而下降，PI ≈ 6–10 時約 0.6（φ′ ≈ 37°），PI ≈ 100 時約 0.35（φ′ ≈ 20°），散佈約 ±0.1。</p>
 
-  <h3>含水量、有效應力、強度三者唯一</h3>
+  <h3>Water content, effective stress and strength are uniquely linked <span class="zh-sub">含水量、有效應力、強度三者唯一</span></h3>
   <p>Lambe Fig. 21.3 把 NC Weald clay 的 \(w_0\)–\(p'_0\)（壓密）、\(w_f\)–\(p'_f\)、\(w_f\)–\(q_f\)（破壞）畫在半對數圖上，是三條平行直線。期中考古採用的讀圖式：</p>
   <div class="fcards">
     <div class="fcard"><div class="ft">壓密（NCL）</div>\[ w_0 = 41.05 - 7.77\log p'_0 \]</div>
@@ -383,7 +383,7 @@
     <p>(b)(d) 是不排水（CU），由 \(w_0 = w_f\) 反推，放在<a href="u07.html">單元 7</a>。批改卷 (a) 把 \(q_f\) 抄成 324.86，應為 342.86。</p>
   </div>
 
-  <h3>不同應力路徑，同一條破壞線</h3>
+  <h3>Different stress paths, one failure line <span class="zh-sub">不同應力路徑，同一條破壞線</span></h3>
   <p>從同一個 NC 狀態出發（講義 p.38）：L（loading，45°，\(p'\) 增）、定 \(p'\)（垂直）、U（unloading，往左上，\(p'\) 減）三條路徑都停在<b>同一條</b> \(\alpha'\) 線上，有效強度參數與路徑無關；但破壞時的 \(p'_f\) 不同，強度 L &gt; 定 \(p'\) &gt; U。L 排水壓縮、含水量下降；U 卸載、略吸水。堤防加載對應 L，開挖側向卸載對應 U。例：\(\sigma'_c = 200\) 的 NC Weald clay，CD loading 得 (314.5, 114.5)，CD unloading（\(q = 200 - p'\)）得 (146.6, 53.4)。</p>
 
   <div class="quiz" data-num="286.2" data-tol="0.01">
@@ -404,15 +404,15 @@
   </div>
 </section>
 
-<section class="sec" id="s6-6" data-num="6.6" data-short="取樣擾動" data-title="取樣擾動與完美取樣">
-  <div class="sec-head"><span class="sec-num">6.6</span><h2>取樣擾動與完美取樣</h2></div>
+<section class="sec" id="s6-6" data-num="6.6" data-short="Sampling disturbance" data-title="Sampling Disturbance and Perfect Sampling">
+  <div class="sec-head"><span class="sec-num">6.6</span><h2>Sampling Disturbance and Perfect Sampling <span class="zh-sub">取樣擾動與完美取樣</span></h2></div>
   <p class="src">出處：L4 講義 p.16（Schmertmann 重建法）；概念卡「取樣擾動與完美取樣」；期中 B-9；115 期中 Q10、Q16</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
     <p>18 m 深的黏土被取出來放在桌上，總應力是 0。它的有效應力也是 0 嗎？</p>
   </div>
 
-  <h3>擾動對壓密曲線的影響</h3>
+  <h3>Effect of disturbance on the compression curve <span class="zh-sub">擾動對壓密曲線的影響</span></h3>
   <p>取樣解除了現地應力，有效應力由 \(\sigma'_{v0}\) 降到殘餘的 \(\sigma'_s = -u_c\)（靠負孔隙水壓維持）；擾動越嚴重，\(\sigma'_s\) 越小、結構破壞越多。室內曲線因此變圓、轉折不清楚：</p>
   <ul>
     <li>\(\sigma'_p\) 被低估 → OCR 被低估；\(C_c\) 被低估；再壓縮段的應變被高估。</li>
@@ -420,7 +420,7 @@
     <li>現地 VCL 右側是禁區：沒有土比 NC 更 NC。</li>
   </ul>
 
-  <h3>完美取樣</h3>
+  <h3>Perfect sampling <span class="zh-sub">完美取樣</span></h3>
   <p>假想只把總應力「不排水地」卸到 0，結構與含水量不變。飽和 B = 1，卸載時骨架近似彈性，A = 1/3（A、B 的意義見<a href="u07.html">單元 7</a>）：</p>
   <div class="eqbox">\[ \Delta u = \Delta\sigma_3 + A(\Delta\sigma_1 - \Delta\sigma_3),\qquad \sigma'_{ps} = -u_r = \sigma'_{v0}\left[K_0 + A(1-K_0)\right] \]</div>
   <p>A = 1/3 代表平均有效應力 \((\sigma'_v + 2\sigma'_h)/3\) 不變；K0 = 0.5 時 \(\sigma'_{ps} = \tfrac23\sigma'_{v0}\)。若算出 \(u_r &lt; -101.3\) kPa，孔隙水汽化（孔蝕 cavitation），\(\sigma'_{ps}\) 上限為 101.3 kPa。</p>
@@ -459,8 +459,8 @@
   </div>
 </section>
 
-<section class="sec" id="s6-7" data-num="6.7" data-short="DSS 與 CIUE" data-title="排水 DSS、CIUE 與 CU（B-8 延伸）">
-  <div class="sec-head"><span class="sec-num">6.7</span><h2>排水 DSS、CIUE 與 CU（B-8 延伸）</h2></div>
+<section class="sec" id="s6-7" data-num="6.7" data-short="DSS &amp; CIUE" data-title="Drained DSS, CIUE and CU (B-8 Extension)">
+  <div class="sec-head"><span class="sec-num">6.7</span><h2>Drained DSS, CIUE and CU (B-8 Extension) <span class="zh-sub">排水 DSS、CIUE 與 CU（B-8 延伸）</span></h2></div>
   <p class="src">出處：期中 B-8（2019–2025）；L3 直剪與直接單剪；L4 講義 p.38</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -469,11 +469,11 @@
 
   <p>可以，因為有效強度參數與應力路徑無關。B-8 的 DSS 小題七年都用同一組初始應力：\(\sigma'_v = 100\)、\(\sigma'_h = 50\)。</p>
 
-  <h3>排水 DSS</h3>
+  <h3>Drained DSS <span class="zh-sub">排水 DSS</span></h3>
   <p>排水 DSS 的 \(\sigma'_v\)、\(\sigma'_h\) 都不變，只在水平面上加剪應力 τ。Mohr 圓的圓心固定在 \(p' = 75\)，半徑 \(R = \sqrt{25^2 + \tau^2}\) 慢慢變大，直到和包絡線相切：</p>
   <div class="eqbox">\[ p'_f = \frac{\sigma'_v + \sigma'_h}{2},\qquad q_f = R = p'_f\sin\phi',\qquad \tau_f = \sqrt{R^2 - q_0^2},\quad q_0 = \frac{\sigma'_v - \sigma'_h}{2} \]</div>
 
-  <h3>φ′ = 30° 的 Mohr 圓</h3>
+  <h3>Mohr circle for φ′ = 30° <span class="zh-sub">φ′ = 30° 的 Mohr 圓</span></h3>
   <p>φ′ = 30°：\(R = 75 \times 0.5 = 37.5\)，\(\tau_f = \sqrt{37.5^2 - 25^2} = 27.95\) kPa。φ′ = 24.32°（120／240）：\(R = 30.88\)，\(\tau_f = 18.13\) kPa。p′–q 平面上 DSS 是 \(p' = 75\) 的鉛直線，由 q = 25 走到 \(q_f\)。</p>
   <figure class="diagram">
     <svg viewBox="0 0 560 320" width="560" role="img" aria-label="排水 DSS 的初始與破壞 Mohr 圓">
@@ -509,7 +509,7 @@
     <p>① DSS 的 \(p'_f\) 一定是 75（圓心不動），\(q_f\) 是半徑 R，不是 τf。2025 批改卷寫 \(q_f = 13.98\)、\(p'_f = 27.95\) 被打叉。② 水平面不是破壞面：τf/σ′v = 0.28，只動員 15.6°；破壞面上的 τ = 32.48 不是題目要的。③ 破壞時主應力方向旋轉 24.1°。</p>
   </div>
 
-  <h3>CU 與 CIUE（A<sub>f</sub> = 1）</h3>
+  <h3>CU and CIUE (A<sub>f</sub> = 1) <span class="zh-sub">CU 與 CIUE（A<sub>f</sub> = 1）</span></h3>
   <p>B-8 也問不排水，假設 \(A_f = 1\)（推導在<a href="u07.html">單元 7</a>）。由等向 \(p'_0 = 100\) 開始：</p>
   <ul>
     <li><b>CIUC</b>：\(\Delta u = \Delta\sigma_1\)，\(\sigma'_1\) 維持 100，ESP 斜率 −1：\(s_u = p'_0\tan\alpha'/(1 + \tan\alpha')\)。φ′ = 30° 得 33.33，\(u_f = 66.67\)；φ′ = 24.32° 得 29.17，\(u_f = 58.33\)。</li>
@@ -534,8 +534,8 @@
   </div>
 </section>
 
-<section class="sec" id="s6-8" data-num="6.8" data-short="綜合練習" data-title="綜合練習">
-  <div class="sec-head"><span class="sec-num">6.8</span><h2>綜合練習</h2></div>
+<section class="sec" id="s6-8" data-num="6.8" data-short="Review Problems" data-title="Review Problems">
+  <div class="sec-head"><span class="sec-num">6.8</span><h2>Review Problems <span class="zh-sub">綜合練習</span></h2></div>
   <p class="src">出處：期中 B-8、B-9、B-10、A-14；115 期中 Q16、Q17、Q18</p>
 
   <div class="quiz" data-num="29.17" data-tol="0.01">
@@ -570,8 +570,8 @@
 
 </main>
 <div class="pager-wrap"><nav class="pager">
-  <a href="../units/u05.html"><span class="dir">← 單元 5</span>有效應力、毛細與滲流</a>
-  <a class="next" href="../units/u07.html"><span class="dir">單元 7 →</span>孔隙水壓參數與 UU／CU／CD</a>
+  <a href="../units/u05.html"><span class="dir">← Unit 5</span>Effective Stress, Capillarity and Seepage</a>
+  <a class="next" href="../units/u07.html"><span class="dir">Unit 7 →</span>Pore Pressure Parameters and UU / CU / CD Tests</a>
 </nav></div>
 <footer class="site">Intermediate Soil Mechanics · Personal Study Notes · From Prof. Jianye Ching 2026 Slides、Homework and Past Exams</footer>
 

@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>9. su 的三個複雜因素 · Intermediate Soil Mechanics</title>
+<title>9. Three Complications of Undrained Strength · Intermediate Soil Mechanics</title>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
-<body data-page="u09" data-root="../" data-title="9. su 的複雜性">
+<body data-page="u09" data-root="../" data-title="9. Complications of su">
 
 <main>
 
 <header class="hero" id="top">
-  <div class="eyebrow">Part 4 不排水黏土 · 單元 9 · Three Complications of Undrained Strength</div>
-  <h1>su 的三個複雜因素</h1>
+  <div class="eyebrow">Part 4 · Undrained Clays · Unit 9</div>
+  <h1>Three Complications of Undrained Strength <span class="zh-sub">su 的三個複雜因素</span></h1>
   <p class="lede"><b>同一塊黏土、同樣的含水量和壓密應力，量到的 s<sub>u</sub> 可以差兩倍。</b>原則 II 說 s<sub>u</sub> 只由剪前狀態決定，但實際上還要看三件事：往哪個方向剪（異向性）、剪多快（應變速率）、試體被取樣弄壞了多少（擾動）。期末考前七題有一半在考這三件事。</p>
   <div class="callout question"><div class="ct">這個單元要回答</div><p>路堤、擋土牆、樁身的設計 s<sub>u</sub> 各要用哪一種試驗的強度？為什麼 TE 的強度只有 TC 的一半？室內試驗量到的 s<sub>u</sub> 為什麼幾乎都比現地高？</p></div>
 
-  <h3>讀完這個單元，你應該能夠</h3>
+  <h3>After this unit you should be able to <span class="zh-sub">讀完這個單元，你應該能夠</span></h3>
   <ol class="goals">
     <li>定義 δ 角與 b 值，指出路堤滑動面上 C、D、E 三區分別對應 PSC／TC、DSS、PSE／TE</li>
     <li>從 K<sub>0</sub> 起點與 A<sub>f</sub> 推導 \(q_f(C)/\sigma'_{vc}\) 與 \(q_f(E)/\sigma'_{vc}\)，並算出 F-7 的 \(s_u = 33.33\) kPa</li>
@@ -27,18 +27,18 @@
     <li>說明取樣擾動的應力路徑，以及 UUC 靠「誤差互相抵消」才堪用的原因</li>
   </ol>
 
-  <h3>和前後單元的關係</h3>
+  <h3>How this unit connects <span class="zh-sub">和前後單元的關係</span></h3>
   <div class="grid2">
-    <a class="card" href="../units/u08.html"><h4>上一單元 · Ladd 三原則與 φ = 0 概念</h4><p>原則 II：s<sub>u</sub> 只由剪前的 w、σ′<sub>c</sub>、OCR 決定。這個單元說明它在哪三個地方只是近似。</p></a>
-    <a class="card" href="../units/u10.html"><h4>下一單元 · 估計設計 su 與 SHANSEP</h4><p>知道 s<sub>u</sub> 會被這三件事扭曲之後，下一步是選試驗方法：CIUC、Recompression、Field vane、CPT、SHANSEP 各怎麼處理它們。</p></a>
+    <a class="card" href="../units/u08.html"><h4>Previous unit · Ladd's Three Principles and the φ = 0 Concept <span class="zh-sub">上一單元 · Ladd 三原則與 φ = 0 概念</span></h4><p>原則 II：s<sub>u</sub> 只由剪前的 w、σ′<sub>c</sub>、OCR 決定。這個單元說明它在哪三個地方只是近似。</p></a>
+    <a class="card" href="../units/u10.html"><h4>Next unit · Estimating Design su and SHANSEP <span class="zh-sub">下一單元 · 估計設計 su 與 SHANSEP</span></h4><p>知道 s<sub>u</sub> 會被這三件事扭曲之後，下一步是選試驗方法：CIUC、Recompression、Field vane、CPT、SHANSEP 各怎麼處理它們。</p></a>
   </div>
   <div class="callout pitfall"><div class="ct">符號提醒</div>
     <p>這個單元仍用 MIT 記號：\(p' = (\sigma'_1+\sigma'_3)/2\)、\(q = (\sigma_1-\sigma_3)/2\)，所以三軸試驗的 \(s_u = q_f\)。K<sub>0</sub> 壓密的試體常寫成 \(q = (\sigma'_v - \sigma'_h)/2\)：壓縮時 q &gt; 0、伸張時 q &lt; 0。到<a href="u11.html">單元 11</a> 才換成 Cambridge 記號（q 不除以 2）。</p>
   </div>
 </header>
 
-<section class="sec" id="s9-1" data-num="9.1" data-short="原則 II 只是近似" data-title="原則 II 只是近似">
-  <div class="sec-head"><span class="sec-num">9.1</span><h2>原則 II 只是近似</h2></div>
+<section class="sec" id="s9-1" data-num="9.1" data-short="Principle II Is Only an Approximation" data-title="Principle II Is Only an Approximation">
+  <div class="sec-head"><span class="sec-num">9.1</span><h2>Principle II Is Only an Approximation <span class="zh-sub">原則 II 只是近似</span></h2></div>
   <p class="src">出處：L6 講義 p.2–3；Ladd &amp; Foott (1974) 的四項發現</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -73,8 +73,8 @@
   </div>
 </section>
 
-<section class="sec" id="s9-2" data-num="9.2" data-short="δ 角、b 值與路堤" data-title="δ 角、b 值與路堤下的三種剪法">
-  <div class="sec-head"><span class="sec-num">9.2</span><h2>δ 角、b 值與路堤下的三種剪法</h2></div>
+<section class="sec" id="s9-2" data-num="9.2" data-short="δ, b &amp; embankments" data-title="The δ Angle, the b Value and Three Modes of Shear Beneath an Embankment">
+  <div class="sec-head"><span class="sec-num">9.2</span><h2>The δ Angle, the b Value and Three Modes of Shear Beneath an Embankment <span class="zh-sub">δ 角、b 值與路堤下的三種剪法</span></h2></div>
   <p class="src">出處：L6 講義 p.4、p.8–9；Ladd &amp; Foott (1974) Table 1、Fig. 1；考古 <span class="xtag">考古 F-1</span></p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -116,7 +116,7 @@
     <figcaption>路堤下的滑動面（改繪自 L6 p.4）。黑色箭頭是破壞時 σ<sub>1f</sub> 的方向：C 鉛直、D 約 45°、E 水平。路堤很長，現地是平面應變，所以理想試驗是 PSC、DSS、PSE；實驗室常用 TC、TE 代替。</figcaption>
   </figure>
 
-  <h3>用三軸代替平面應變：b 值的效應</h3>
+  <h3>Triaxial instead of plane strain: the effect of b <span class="zh-sub">用三軸代替平面應變：b 值的效應</span></h3>
   <p>平面應變儀器少，實務上 C 用 TC、E 用 TE 代替。講義 p.4 給了代價：</p>
   <div class="tablewrap"><table class="data">
     <tr><th>元素</th><th>應該做</th><th>常用</th><th>b 值</th><th>差多少</th></tr>
@@ -126,7 +126,7 @@
   </table></div>
   <p>所以同一類剪法裡，平面應變比三軸高：PSC &gt; TC、PSE &gt; TE。用三軸代替平面應變是偏保守的。</p>
 
-  <h3>實測數字</h3>
+  <h3>Measured values <span class="zh-sub">實測數字</span></h3>
   <p>K<sub>0</sub> 壓密 NC 黏土的 CK<sub>0</sub>U 試驗（Ladd 1991，L6 p.8）：s<sub>u</sub>/σ′<sub>vc</sub> 約為 TC 0.32（幾乎不隨 PI 變）、DSS 0.22–0.27、TE 0.16–0.26（PI 越高越大）。低塑性土的異向性最大，TE 只剩 TC 的一半。Ladd &amp; Foott 的 Boston Blue Clay（NC）：</p>
   <div class="tablewrap"><table class="data">
     <tr><th>試驗</th><th class="num">s<sub>u</sub>/σ′<sub>vc</sub></th><th class="num">破壞應變 γ<sub>f</sub> (%)</th><th class="num">s<sub>u</sub>/s<sub>u</sub>(TC)</th></tr>
@@ -151,8 +151,8 @@
   </div>
 </section>
 
-<section class="sec" id="s9-3" data-num="9.3" data-short="qf(C)、qf(E) 推導" data-title="K0 壓密的誘發異向性：qf(C) 與 qf(E) 的推導">
-  <div class="sec-head"><span class="sec-num">9.3</span><h2>K<sub>0</sub> 壓密的誘發異向性：q<sub>f</sub>(C) 與 q<sub>f</sub>(E) 的推導</h2></div>
+<section class="sec" id="s9-3" data-num="9.3" data-short="Deriving qf(C), qf(E)" data-title="Induced Anisotropy from K0 Consolidation: Deriving qf(C) and qf(E)">
+  <div class="sec-head"><span class="sec-num">9.3</span><h2>Induced Anisotropy from K<sub>0</sub> Consolidation: Deriving q<sub>f</sub>(C) and q<sub>f</sub>(E) <span class="zh-sub">K<sub>0</sub> 壓密的誘發異向性：q<sub>f</sub>(C) 與 q<sub>f</sub>(E) 的推導</span></h2></div>
   <p class="src">出處：L6 講義 p.5–7；HW5 Q1；考古 <span class="xtag">考古 F-7</span><span class="xtag">考古 F-1</span></p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -192,7 +192,7 @@
     <figcaption>K<sub>0</sub> = 0.5、φ′ = 30°、A<sub>f</sub> = 1（F-7、HW5 Q1）。藍線是壓縮 ESP，紅線是伸張 ESP，灰色虛線是扣掉 u<sub>0</sub> 的總應力路徑（TSP），兩者的水平距離就是 Δu。伸張要走的 Δq（0.417）是壓縮（0.083）的五倍。</figcaption>
   </figure>
 
-  <h3>壓縮：q<sub>f</sub>(C) 的推導（L6 p.6）</h3>
+  <h3>Compression: deriving q<sub>f</sub>(C) (L6 p.6) <span class="zh-sub">壓縮：q<sub>f</sub>(C) 的推導（L6 p.6）</span></h3>
   <p>推導時取 σ<sub>h</sub> 不變、只加 σ<sub>v</sub>（CK<sub>0</sub>UC），總應力路徑是 45° 線：Δp = Δq。B = 1 時剪動引起的孔隙水壓用 A<sub>f</sub> 定義：</p>
   <div class="eqbox">\[ A_f=\frac{\Delta u-\Delta\sigma_h}{\Delta\sigma_v-\Delta\sigma_h}=\frac{\Delta u_L}{2\Delta q_f}\quad\Rightarrow\quad \Delta u_L = A_f(2\Delta q_f) \]</div>
   <details class="derive" open><summary>推導：q<sub>f</sub>(C)/σ′<sub>vc</sub></summary><div class="body">
@@ -205,7 +205,7 @@
     </ol>
   </div></details>
 
-  <h3>伸張：q<sub>f</sub>(E) 的推導（L6 p.7）</h3>
+  <h3>Extension: deriving q<sub>f</sub>(E) (L6 p.7) <span class="zh-sub">伸張：q<sub>f</sub>(E) 的推導（L6 p.7）</span></h3>
   <p>伸張取 σ<sub>v</sub> 不變、加 σ<sub>h</sub>（CK<sub>0</sub>UE），此時 σ<sub>h</sub> 變成 σ<sub>1</sub>，A<sub>f</sub> 以 Δσ<sub>3</sub> = Δσ<sub>v</sub> 定義。q<sub>f</sub> 取大小（q 實際為負），Δp<sub>f</sub> = Δq<sub>f</sub> 仍成立。</p>
   <details class="derive" open><summary>推導：q<sub>f</sub>(E)/σ′<sub>vc</sub></summary><div class="body">
     <ol class="steps">
@@ -237,9 +237,9 @@
     <p>① K<sub>f</sub> 線用 sin φ′，不是 tan φ′。② 這題用 MIT 記號，s<sub>u</sub> = q<sub>f</sub>，不要再除以 2。③ Δu = A<sub>f</sub>Δσ<sub>v</sub>，而 Δp = Δσ<sub>v</sub>/2，所以 A<sub>f</sub> = 1 時 ESP 往左上走。④ DSS 的 s<sub>u</sub> 是水平面剪應力 τ<sub>hf</sub>，不是破壞圓半徑（29.59），不能套 q<sub>f</sub>(C)、q<sub>f</sub>(E) 公式。⑤ Cheat Sheet 2024 的 29.71 是 φ′ = 25° 的另一年版本，不是這題。</p>
   </div>
 
-  <h3>自己改參數</h3>
+  <h3>Change the parameters yourself <span class="zh-sub">自己改參數</span></h3>
   <p>下面的計算器可以改 K<sub>0</sub>、φ′ 和三種 A<sub>f</sub>，同時算出 TC、TE、DSS 三個強度比與路堤平均。預設值就是 F-7 與 HW5 Q1。</p>
-  <div id="w-u09-aniso" data-title="K₀ 壓密 NC 黏土的 CK₀UC、CK₀UE、CK₀UDSS 強度"></div>
+  <div id="w-u09-aniso" data-title="CK₀UC, CK₀UE and CK₀UDSS Strengths of K₀-Consolidated NC Clay · K₀ 壓密 NC 黏土的強度"></div>
 
   <div class="quiz" data-num="34.62" data-tol="0.01">
     <div class="qh">小測驗</div>
@@ -249,15 +249,15 @@
   </div>
 </section>
 
-<section class="sec" id="s9-4" data-num="9.4" data-short="TE ≪ TC 與排序" data-title="為什麼 su(TE) 遠小於 su(TC)，以及五種強度的排序">
-  <div class="sec-head"><span class="sec-num">9.4</span><h2>為什麼 s<sub>u</sub>(TE) 遠小於 s<sub>u</sub>(TC)，以及五種強度的排序</h2></div>
+<section class="sec" id="s9-4" data-num="9.4" data-short="TE ≪ TC &amp; ranking" data-title="Why su(TE) Is Much Smaller than su(TC), and the Ranking of Five Strengths">
+  <div class="sec-head"><span class="sec-num">9.4</span><h2>Why s<sub>u</sub>(TE) Is Much Smaller than s<sub>u</sub>(TC), and the Ranking of Five Strengths <span class="zh-sub">為什麼 s<sub>u</sub>(TE) 遠小於 s<sub>u</sub>(TC)，以及五種強度的排序</span></h2></div>
   <p class="src">出處：L6 講義 p.4–8；考古 <span class="xtag">考古 F-1</span>（2020 Q1、Q4；2021 Q3；彙編 Q4、Q15）</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
     <p>考卷問「Explain why s<sub>u</sub>(TE) is significantly less than s<sub>u</sub>(TC)?」配 3–4 分。要寫哪幾個關鍵字才拿得到全部分數？</p>
   </div>
 
-  <h3>標準答案：TE ≪ TC</h3>
+  <h3>Model answer: TE ≪ TC <span class="zh-sub">標準答案：TE ≪ TC</span></h3>
   <div class="callout example"><div class="ct">可直接寫在考卷上</div>
     <p>① K<sub>0</sub> 壓密（K<sub>0</sub> &lt; 1）後試體已帶有正的初始剪應力 q<sub>0</sub> = σ′<sub>vc</sub>(1 − K<sub>0</sub>)/2。TC 與 q<sub>0</sub> 同方向，只要很小的 Δq 就破壞；TE 要先把 q<sub>0</sub> 抵消再反向剪，Δq 大得多。</p>
     <p>② NC 黏土 A<sub>f</sub> &gt; 0，Δq 越大累積的正孔隙水壓越多，TE 的有效應力路徑往左下走得遠，破壞時 p′<sub>f</sub> 很小，所以 s<sub>u</sub> = p′<sub>f</sub> sin φ′ 很小。由 L6 推導 \(q_f(E)/q_f(C) = [1-A_f(1-K_0)]/[K_0+A_f(1-K_0)]\)，K<sub>0</sub> = 0.5、A<sub>f</sub> = 1 時只有 0.5。</p>
@@ -265,7 +265,7 @@
     <p><i>English:</i> K<sub>0</sub>-consolidation leaves an initial shear stress q<sub>0</sub> in the compression direction. In TE the stress path must first remove q<sub>0</sub> and then reverse, so Δq<sub>f</sub> is much larger; with positive A<sub>f</sub> this generates large excess pore pressure, p′<sub>f</sub> becomes small, and so s<sub>u</sub> is small. Rotation of σ<sub>1</sub> by 90° (δ = 90°, b = 1) further reduces it.</p>
   </div>
 
-  <h3>排序：PSC &gt; TC &gt; DSS &gt; PSE &gt; TE</h3>
+  <h3>Ranking: PSC &gt; TC &gt; DSS &gt; PSE &gt; TE <span class="zh-sub">排序：PSC &gt; TC &gt; DSS &gt; PSE &gt; TE</span></h3>
   <p>兩條規則就夠：</p>
   <ul class="pitfalls">
     <li><b>主應力旋轉</b>壓縮類 &gt; 單剪 &gt; 伸張類（δ 從 0° 到 45° 到 90°）。</li>
@@ -295,8 +295,8 @@
   </div>
 </section>
 
-<section class="sec" id="s9-5" data-num="9.5" data-short="路堤、擋土牆、樁身" data-title="設計 su 的組合：路堤、擋土牆、樁身">
-  <div class="sec-head"><span class="sec-num">9.5</span><h2>設計 s<sub>u</sub> 的組合：路堤、擋土牆、樁身</h2></div>
+<section class="sec" id="s9-5" data-num="9.5" data-short="Embankment, wall, pile" data-title="Combining Design su: Embankments, Retaining Walls and Piles">
+  <div class="sec-head"><span class="sec-num">9.5</span><h2>Combining Design s<sub>u</sub>: Embankments, Retaining Walls and Piles <span class="zh-sub">設計 s<sub>u</sub> 的組合：路堤、擋土牆、樁身</span></h2></div>
   <p class="src">出處：L6 講義 p.4、p.9、p.26；Kulhawy &amp; Mayne (1990) Fig. 4-6；HW5 Q1(d)；考古 <span class="xtag">考古 F-1</span>（2020 Q2、Q3；2021 Q1、Q2）</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -307,7 +307,7 @@
   <div class="eqbox">\[ C_R = 1 + 0.1\log\frac{\dot\varepsilon_{field}}{\dot\varepsilon_{lab}} = 1 + 0.1\log\frac{t_{f,lab}}{t_{f,field}} \;(&lt; 1) \]</div>
   <p>現地破壞比室內慢，所以 C<sub>R</sub> &lt; 1（推導見 9.6）。</p>
 
-  <h3>標準答案</h3>
+  <h3>Model answer <span class="zh-sub">標準答案</span></h3>
   <div class="tablewrap"><table class="data">
     <tr><th>結構物</th><th>破壞面經過</th><th>設計 s<sub>u</sub>（可直接寫在考卷上）</th></tr>
     <tr><td>路堤（embankment）</td><td>堤頂下壓縮 C、底部單剪 D、坡趾伸張 E；長條 → 平面應變</td><td>\(\dfrac{s_u(\text{PSC})+s_u(\text{DSS})+s_u(\text{PSE})}{3}\times\left[1+0.1\log\dfrac{\dot\varepsilon_{field}}{\dot\varepsilon_{lab}}\right]\)；實務近似 \([s_u(\text{TC})+s_u(\text{DSS})+s_u(\text{TE})]/3\)，或 L6 p.9 的 \(\tfrac12[s_u(C)+s_u(E)]\approx s_u(\text{DSS})\)</td></tr>
@@ -315,7 +315,7 @@
     <tr><td>樁身摩擦（pile shaft）</td><td>樁周垂直面上沿樁軸方向的剪動，主應力約轉 45°</td><td>\(s_u(\text{DSS})\times C_R\)</td></tr>
   </table></div>
 
-  <h3>擋土牆和樁身的剪法</h3>
+  <h3>Shear modes for retaining walls and piles <span class="zh-sub">擋土牆和樁身的剪法</span></h3>
   <p>擋土牆的破壞面和路堤一樣分三段：牆後主動楔被往下壓（σ<sub>1</sub> 鉛直），牆底近水平段是單剪，牆前被動區被往上推（σ<sub>1</sub> 水平）。樁身則完全不同：剪動面是樁周的垂直面，剪應力沿樁軸方向。</p>
   <figure class="diagram">
     <svg viewBox="0 0 660 260" width="660" role="img" aria-label="擋土牆的破壞面三段與樁身的垂直面單剪">
@@ -371,8 +371,8 @@
   </div>
 </section>
 
-<section class="sec" id="s9-6" data-num="9.6" data-short="應變速率" data-title="應變速率：破壞時間與 10 % 法則">
-  <div class="sec-head"><span class="sec-num">9.6</span><h2>應變速率：破壞時間與 10 % 法則</h2></div>
+<section class="sec" id="s9-6" data-num="9.6" data-short="Strain rate" data-title="Strain Rate: Time to Failure and the 10 % Rule">
+  <div class="sec-head"><span class="sec-num">9.6</span><h2>Strain Rate: Time to Failure and the 10 % Rule <span class="zh-sub">應變速率：破壞時間與 10 % 法則</span></h2></div>
   <p class="src">出處：L6 講義 p.10–12（Soil Property Manual Fig. 4-46）；HW5 Q1(d)；考古 <span class="xtag">考古 F-2</span>（2020 Q5、Q6；2021 Q4、Q5）</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -383,7 +383,7 @@
   <div class="eqbox">\[ \lambda = \frac{\Delta s_u/s_{u0}}{\Delta\log t_f} \]</div>
   <p>這個 λ 是速率係數，和臨界狀態的壓縮參數 λ 無關。曲線在快的一端最陡：極快剪動 λ ≈ 15–20 %，分鐘到小時約 10 %，小時到週約 5 %。</p>
 
-  <h3>四種典型破壞時間</h3>
+  <h3>Four typical times to failure <span class="zh-sub">四種典型破壞時間</span></h3>
   <div class="tablewrap"><table class="data">
     <tr><th></th><th>試驗</th><th>t<sub>f</sub></th><th class="num">λ（到下一級）</th><th class="num">量測 s<sub>u</sub>／設計 s<sub>u</sub></th></tr>
     <tr><td>①</td><td>CPT；室內 torvane、fall cone、pocket penetrometer</td><td>秒（5 s）</td><td class="num">15–20 %</td><td class="num">×1.6</td></tr>
@@ -393,11 +393,11 @@
   </table></div>
   <p>倍數怎麼來（L6 p.11）：5 hr → 2 wk 的 Δlog t<sub>f</sub> = log(336/5) = 1.83，0.05 × 1.83 ≈ 9 %；5 min → 5 hr 的 Δlog t<sub>f</sub> = log 60 = 1.78，0.10 × 1.78 = 18 %；累乘 1.09 × 1.18 = 1.29 ≈ ×1.3；再乘 5 s → 5 min 的 27–36 % 得 ×1.6。結論：<b>CPT、FV 和室內 UU 類試驗只因速率就會高估設計 s<sub>u</sub> 30–60 %</b>。</p>
 
-  <h3>速率排序（標準答案）</h3>
+  <h3>Rate ranking (model answer) <span class="zh-sub">速率排序（標準答案）</span></h3>
   <div class="eqbox">\[ \text{CPT} &gt; \text{FV} &gt; \text{UU} &gt; \text{UC} &gt; \text{CU} &gt; \text{field failure} \]</div>
   <p>2021 Q4 與彙編 Q5 是 6 格；2020 Q5 只有 5 格，可把 FV、UU 合寫一格（CPT &gt; FV、UU &gt; UC &gt; CU &gt; field），因為兩者同屬分鐘級。這個順序是考古詳解的標準寫法。</p>
 
-  <h3>10 % 法則與速率修正</h3>
+  <h3>The 10 % rule and rate correction <span class="zh-sub">10 % 法則與速率修正</span></h3>
   <p>Soil Property Manual 彙整 26 種黏土、209 筆資料（r² = 0.802），以 CU 標準速率 1 %/hr 為基準：</p>
   <div class="fcards">
     <div class="fcard"><div class="ft">速率關係式（ε̇ 以 %/hr 計）</div>\[ \frac{s_u}{s_u(\dot\varepsilon = 1\%/\text{hr})} = 1.00 + 0.10\log\dot\varepsilon \]</div>
@@ -422,8 +422,8 @@
   </div>
 </section>
 
-<section class="sec" id="s9-7" data-num="9.7" data-short="取樣擾動與 UUC" data-title="取樣擾動與 UUC 的抵消誤差">
-  <div class="sec-head"><span class="sec-num">9.7</span><h2>取樣擾動與 UUC 的抵消誤差</h2></div>
+<section class="sec" id="s9-7" data-num="9.7" data-short="Disturbance &amp; UUC" data-title="Sampling Disturbance and the Compensating Errors of UUC">
+  <div class="sec-head"><span class="sec-num">9.7</span><h2>Sampling Disturbance and the Compensating Errors of UUC <span class="zh-sub">取樣擾動與 UUC 的抵消誤差</span></h2></div>
   <p class="src">出處：L6 講義 p.13–15；Chen &amp; Kulhawy (1993)；期中 <span class="xtag">期中 B-9</span></p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -473,7 +473,7 @@
     <figcaption>改繪自 L6 p.13 下圖（示意，NC 低 OCR 土）。① 現地慢剪壓縮；② 完美試體、標準速率 UUC；③ 小擾動；④ 大擾動；⑤ CIUC 等向再壓密到 σ′<sub>v0</sub>。破壞點沿 K<sub>f</sub>(C) 由高到低是 ⑤ &gt; ② &gt; ① &gt; ③ &gt; s<sub>u</sub>(Ave) &gt; ④。</figcaption>
   </figure>
 
-  <h3>五種情境（L6 p.14）</h3>
+  <h3>Five scenarios (L6 p.14) <span class="zh-sub">五種情境（L6 p.14）</span></h3>
   <div class="tablewrap"><table class="data">
     <tr><th></th><th>情境</th><th>結果</th><th>原因</th></tr>
     <tr><td>①</td><td>現地、慢速、壓縮</td><td>s<sub>u</sub>(C) &gt; s<sub>u</sub>(Ave)</td><td>沒擾動、速率也對，但只是壓縮強度（異向性）</td></tr>
@@ -483,7 +483,7 @@
     <tr><td>⑤</td><td>CIUC 等向再壓密到 σ′<sub>v0</sub></td><td>最高、不安全</td><td>體積大減 w<sub>f</sub> ≪ w<sub>N</sub>，又只量壓縮（<a href="u10.html">單元 10</a>）</td></tr>
   </table></div>
 
-  <h3>結論：UUC 靠運氣</h3>
+  <h3>Conclusion: UUC relies on luck <span class="zh-sub">結論：UUC 靠運氣</span></h3>
   <div class="eqbox">\[ +\Delta s_u(\text{a}) = -\Delta s_u(\text{b})\quad(\text{depending on luck}) \]</div>
   <p>(a) 讓 s<sub>u</sub> 偏高：忽略異向性（UUC 是壓縮，s<sub>u</sub>(C) &gt; s<sub>u</sub>(Ave)）、剪太快（t<sub>f</sub> ≪ 現地）。(b) 讓 s<sub>u</sub> 偏低：擾動使 σ′<sub>s</sub> 下降。兩者剛好相等時 UUC 給出「正確」的設計值，但擾動程度無法控制：取樣品質好反而高估（不安全），品質差則過度保守。擾動通常隨深度變嚴重，UU 剖面還會給出錯誤的深度趨勢。</p>
   <p>Chen &amp; Kulhawy (1993) 的資料庫印證了擾動的量級：NC 黏土 s<sub>u</sub>(UU)/s<sub>u</sub>(CIUC) 平均只有 0.61，UC 只有 0.51；重度過壓密才接近 1.0，因為 OC 黏土剪動時 ESP 往右、對擾動較不敏感。</p>
@@ -501,8 +501,8 @@
   </div>
 </section>
 
-<section class="sec" id="s9-8" data-num="9.8" data-short="綜合練習" data-title="綜合練習">
-  <div class="sec-head"><span class="sec-num">9.8</span><h2>綜合練習</h2></div>
+<section class="sec" id="s9-8" data-num="9.8" data-short="Review Problems" data-title="Review Problems">
+  <div class="sec-head"><span class="sec-num">9.8</span><h2>Review Problems <span class="zh-sub">綜合練習</span></h2></div>
   <p class="src">出處：期末考古 F-1、F-2、F-7；HW5 Q1</p>
 
   <div class="quiz" data-num="33.33" data-tol="0.005">
@@ -538,8 +538,8 @@
 
 </main>
 <div class="pager-wrap"><nav class="pager">
-  <a href="../units/u08.html"><span class="dir">← 單元 8</span>Ladd 三原則與 φ = 0 概念</a>
-  <a class="next" href="../units/u10.html"><span class="dir">單元 10 →</span>估計設計 su 與 SHANSEP</a>
+  <a href="../units/u08.html"><span class="dir">← Unit 8</span>Ladd's Three Principles and the φ = 0 Concept</a>
+  <a class="next" href="../units/u10.html"><span class="dir">Unit 10 →</span>Estimating Design su and SHANSEP</a>
 </nav></div>
 <footer class="site">Intermediate Soil Mechanics · Personal Study Notes · From Prof. Jianye Ching 2026 Slides、Homework and Past Exams</footer>
 

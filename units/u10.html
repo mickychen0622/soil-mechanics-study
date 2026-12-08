@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>10. 估計設計 su 與 SHANSEP · Intermediate Soil Mechanics</title>
+<title>10. Estimating Design su and SHANSEP · Intermediate Soil Mechanics</title>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
-<body data-page="u10" data-root="../" data-title="10. 設計 su 與 SHANSEP">
+<body data-page="u10" data-root="../" data-title="10. Design su &amp; SHANSEP">
 
 <main>
 
 <header class="hero" id="top">
-  <div class="eyebrow">Part 4 不排水黏土 · 單元 10 · Estimating Design su and SHANSEP</div>
-  <h1>估計設計 su 與 SHANSEP</h1>
+  <div class="eyebrow">Part 4 · Undrained Clays · Unit 10</div>
+  <h1>Estimating Design su and SHANSEP <span class="zh-sub">估計設計 su 與 SHANSEP</span></h1>
   <p class="lede"><b>每一種量 s<sub>u</sub> 的方法都會被異向性、速率、擾動扭曲，差別只在偏向哪一邊、偏多少。</b>這個單元把 CIUC、Recompression、Field vane、CPT、SPT、SHANSEP 逐一放到這三個因素前檢驗，最後整理成講義的建議做法。期末考 F-3 到 F-6 全部出自這裡。</p>
   <div class="callout question"><div class="ct">這個單元要回答</div><p>手上有一張 CK<sub>0</sub>UC 表格和一個現地 OCR，怎麼在考場十分鐘內求出 S、m 和 s<sub>u</sub>？CIUC、Recompression 為什麼不保守？Field vane 的強度要乘多少？</p></div>
 
-  <h3>讀完這個單元，你應該能夠</h3>
+  <h3>After this unit you should be able to <span class="zh-sub">讀完這個單元，你應該能夠</span></h3>
   <ol class="goals">
     <li>寫出 CIUC（σ′<sub>c</sub> = σ′<sub>v0</sub>）不保守的三個理由，以及 Recompression 對 NC 黏土不保守的原因</li>
     <li>由 PI 讀 Bjerrum μ，算出 F-4 的設計 s<sub>u</sub></li>
@@ -27,18 +27,18 @@
     <li>依工程規模選擇試驗，並用 Soil Property Manual 的修正係數估 s<sub>u</sub>/σ′<sub>v0</sub></li>
   </ol>
 
-  <h3>和前後單元的關係</h3>
+  <h3>How this unit connects <span class="zh-sub">和前後單元的關係</span></h3>
   <div class="grid2">
-    <a class="card" href="../units/u09.html"><h4>上一單元 · su 的三個複雜因素</h4><p>異向性、應變速率、取樣擾動，以及 UUC 靠誤差互相抵消的結論。這個單元逐一檢查各種試驗怎麼面對它們。</p></a>
-    <a class="card" href="../units/u11.html"><h4>下一單元 · 臨界狀態：NC 黏土</h4><p>SHANSEP 說 \(s_u/\sigma'_{v0} = S\cdot\mathrm{OCR}^m\)。臨界狀態理論會從 N、Γ、λ、M 推出 S，從 κ/λ 推出 m。</p></a>
+    <a class="card" href="../units/u09.html"><h4>Previous unit · Three Complications of Undrained Strength <span class="zh-sub">上一單元 · su 的三個複雜因素</span></h4><p>異向性、應變速率、取樣擾動，以及 UUC 靠誤差互相抵消的結論。這個單元逐一檢查各種試驗怎麼面對它們。</p></a>
+    <a class="card" href="../units/u11.html"><h4>Next unit · Critical State: NC Clays <span class="zh-sub">下一單元 · 臨界狀態：NC 黏土</span></h4><p>SHANSEP 說 \(s_u/\sigma'_{v0} = S\cdot\mathrm{OCR}^m\)。臨界狀態理論會從 N、Γ、λ、M 推出 S，從 κ/λ 推出 m。</p></a>
   </div>
   <div class="callout pitfall"><div class="ct">符號提醒</div>
     <p>這個單元仍用 MIT 記號（\(s_u = q_f = (\sigma_1-\sigma_3)_f/2\)）。唯一的例外是 10.7 Soil Property Manual 的基準式 \(0.5M(0.5)^\Lambda\)，裡面的 M 是 Cambridge 記號下 CSL 的斜率，<a href="u11.html">單元 11</a> 會正式介紹。</p>
   </div>
 </header>
 
-<section class="sec" id="s10-1" data-num="10.1" data-short="CIUC 為何不保守" data-title="傳統 CIUC 為什麼不保守">
-  <div class="sec-head"><span class="sec-num">10.1</span><h2>傳統 CIUC 為什麼不保守</h2></div>
+<section class="sec" id="s10-1" data-num="10.1" data-short="Why CIUC is unsafe" data-title="Why Conventional CIUC Is Unconservative">
+  <div class="sec-head"><span class="sec-num">10.1</span><h2>Why Conventional CIUC Is Unconservative <span class="zh-sub">傳統 CIUC 為什麼不保守</span></h2></div>
   <p class="src">出處：L6 講義 p.16、p.10–12；Kulhawy &amp; Mayne (1990) Table 4-9；考古 <span class="xtag">考古 F-3</span>（2021 Q6、彙編 Q7）</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -48,7 +48,7 @@
   <p>傳統 CIUC 把試體<b>等向</b>壓密到 σ′<sub>c</sub> = σ′<sub>v0</sub>，再以 0.5–1 %/hr 做不排水壓縮。問題出在「等向」：現地 K<sub>0</sub> &lt; 1，σ′<sub>h0</sub> &lt; σ′<sub>v0</sub>，等向壓密等於把水平有效應力也加到 σ′<sub>v0</sub>，平均有效應力超過現地值。擾動過的試體沿比現地更軟的曲線壓縮，體積大幅減少（除非現地 K<sub>0</sub> ≥ 1）。</p>
   <p>依原則 III，含水量越低強度越高。試體剪動時的含水量 w<sub>f</sub> 遠小於現地 w<sub>N</sub>，所以強度偏高。這個誤差和異向性、速率的誤差<b>方向相同</b>，沒有任何東西抵消它。</p>
 
-  <h3>標準答案：三個理由</h3>
+  <h3>Model answer: three reasons <span class="zh-sub">標準答案：三個理由</span></h3>
   <div class="callout example"><div class="ct">可直接寫在考卷上（2021 Q6：Why is s<sub>u</sub>(CIUC) with σ′<sub>c</sub> = σ′<sub>v0</sub> unconservative for the design of an embankment? List 3 reasons.）</div>
     <ol>
       <li><b>體積大幅減少</b>：現地 K<sub>0</sub> &lt; 1，等向再壓密到 σ′<sub>v0</sub> 使平均有效應力大於現地值，擾動試體明顯壓縮 → w<sub>f</sub> ≪ w<sub>N</sub> → s<sub>u</sub> too high.（Isotropic reconsolidation to σ′<sub>v0</sub> causes significant volume decrease, w<sub>f</sub> ≪ w<sub>N</sub>.）</li>
@@ -58,7 +58,7 @@
     <p>補充第四點：等向壓密的初始應力不對，試體沒有現地的初始剪應力 q<sub>0</sub>（應該用 K<sub>0</sub> 壓密）。前兩點是講義 p.16 原文，第三點出自 p.10–12。</p>
   </div>
 
-  <h3>有多高？</h3>
+  <h3>How much too high? <span class="zh-sub">有多高？</span></h3>
   <p>Soil Property Manual 以 CIUC 為基準列出各試驗的修正係數（10.7）。φ̄<sub>tc</sub> = 30° 時 CK<sub>0</sub>UC 的 a<sub>TEST</sub> = 0.848，也就是 CIUC 比 CK<sub>0</sub>UC 高約 18 %；DSS 只有 CIUC 的 0.58 倍。Chen &amp; Kulhawy (1993) 的資料庫也顯示 NC 黏土 s<sub>u</sub>(UU)/s<sub>u</sub>(CIUC) 平均只有 0.61。</p>
   <p>只有<b>高 OCR、K<sub>0</sub> ≈ 1</b> 的土層，等向再壓密才不會過度壓縮，CIUC 可以用，但仍必須把 q<sub>f</sub>(C) 折減以考慮異向性（L6 p.32）。</p>
 
@@ -75,8 +75,8 @@
   </div>
 </section>
 
-<section class="sec" id="s10-2" data-num="10.2" data-short="Recompression" data-title="Recompression CK0U：做對三件事，卻栽在 OCR = 1">
-  <div class="sec-head"><span class="sec-num">10.2</span><h2>Recompression CK<sub>0</sub>U：做對三件事，卻栽在 OCR = 1</h2></div>
+<section class="sec" id="s10-2" data-num="10.2" data-short="Recompression" data-title="Recompression CK0U: Three Things Right, Undone at OCR = 1">
+  <div class="sec-head"><span class="sec-num">10.2</span><h2>Recompression CK<sub>0</sub>U: Three Things Right, Undone at OCR = 1 <span class="zh-sub">Recompression CK<sub>0</sub>U：做對三件事，卻栽在 OCR = 1</span></h2></div>
   <p class="src">出處：L6 講義 p.17、p.27；Ladd &amp; Foott (1974) Fig. 6；考古 <span class="xtag">考古 F-3</span>（2020 Q7；2021 Q7；彙編 Q8、Q9）</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -119,7 +119,7 @@
     <figcaption>NC 黏土（改繪自 Ladd &amp; Foott 1974 Fig. 6、L6 p.16–17）。取樣後 e 不變、有效應力降到 σ′<sub>s</sub>（1 → 2）。Recompression 壓回 σ′<sub>v0</sub> 停在 R，比現地 1 多壓縮一段 Δe；等向 CIUC 更多。SHANSEP 壓到原始壓縮線上的 3，再卸載到 4，OCR 已知。</figcaption>
   </figure>
 
-  <h3>標準答案</h3>
+  <h3>Model answer <span class="zh-sub">標準答案</span></h3>
   <div class="callout example"><div class="ct">Why is the recompression method of determining s<sub>u</sub> of a NC clay unconservative?（2021 Q7；2020 Q7 沒寫 NC，答案相同）</div>
     <p>NC 黏土 σ′<sub>v0</sub> = σ′<sub>p</sub>。擾動試體再壓密回 σ′<sub>v0</sub> 時，會沿比現地更軟的再壓縮曲線產生明顯的體積減少 → 剪動時含水量 w<sub>f</sub> &lt; w<sub>N</sub> → 量到的 s<sub>u</sub> 太高。所以 Recompression is UNSAFE for in situ OCR = 1。（Reconsolidating a disturbed NC specimen to σ′<sub>v0</sub> = σ′<sub>p</sub> causes a significant decrease in volume, w<sub>f</sub> &lt; w<sub>N</sub>, so s<sub>u</sub> is too high.）</p>
     <p>OC 黏土的 σ′<sub>v0</sub> &lt; σ′<sub>p</sub>，再壓密還在再壓縮段，體積變化小，Recompression 可以用。</p>
@@ -149,15 +149,15 @@
   </div>
 </section>
 
-<section class="sec" id="s10-3" data-num="10.3" data-short="Field vane 與 μ" data-title="Field vane 與 Bjerrum 修正 μ">
-  <div class="sec-head"><span class="sec-num">10.3</span><h2>Field vane 與 Bjerrum 修正 μ</h2></div>
+<section class="sec" id="s10-3" data-num="10.3" data-short="Field vane &amp; μ" data-title="Field Vane and the Bjerrum Correction μ">
+  <div class="sec-head"><span class="sec-num">10.3</span><h2>Field Vane and the Bjerrum Correction μ <span class="zh-sub">Field vane 與 Bjerrum 修正 μ</span></h2></div>
   <p class="src">出處：L6 講義 p.18–19、p.31；Ladd &amp; Foott (1974) 案例；考古 <span class="xtag">考古 F-4</span>（2020 Q9；2021 Q8；彙編 Q10）</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
     <p>十字片剪在原位剪土，幾乎沒有取樣擾動。為什麼它量到的 s<sub>u</sub> 還要打折才能設計？</p>
   </div>
 
-  <h3>由扭矩算 s<sub>u</sub></h3>
+  <h3>s<sub>u</sub> from the measured torque <span class="zh-sub">由扭矩算 s<sub>u</sub></span></h3>
   <p>葉片旋轉剪出直徑 d、高 h 的圓柱，假設側面與上下端面的 s<sub>u</sub> 相同。側面面積 πdh、力臂 d/2；每個端面由環帶 2πr dr、力臂 r 積分：</p>
   <div class="fcards">
     <div class="fcard"><div class="ft">柱側 + 兩端面</div>\[ T = \frac{\pi d^2 h}{2}s_u + 2\cdot\frac{\pi d^3}{12}s_u \]</div>
@@ -170,7 +170,7 @@
     <li><b>破壞模式特殊 → 難以解讀</b>在鉛直圓柱面上旋轉剪切，和任何實際破壞都不同（有人認為接近 DSS）。</li>
   </ul>
 
-  <h3>Bjerrum 修正</h3>
+  <h3>Bjerrum correction <span class="zh-sub">Bjerrum 修正</span></h3>
   <p>Bjerrum 由路堤破壞案例反算的現地強度和 FV 比較，得到修正係數：</p>
   <div class="eqbox">\[ s_u(\text{design}) = \mu\cdot s_u(\text{FV}),\qquad \text{PI} = \text{LL} - \text{PL} \]</div>
   <p>μ 隨 PI 增加而下降：PI 20 ≈ 1.0、PI 40 ≈ 0.85、PI 100 ≈ 0.6（讀圖約值）。塑性越高，FV 剪太快造成的高估越多。μ 同時修正了速率與破壞模式（異向性），所以<b>不要再乘一次速率修正</b>。</p>
@@ -226,8 +226,8 @@
   </div>
 </section>
 
-<section class="sec" id="s10-4" data-num="10.4" data-short="CPT 與 SPT-N" data-title="CPT 估 su，與 SPT-N 這個 bad idea">
-  <div class="sec-head"><span class="sec-num">10.4</span><h2>CPT 估 s<sub>u</sub>，與 SPT-N 這個 bad idea</h2></div>
+<section class="sec" id="s10-4" data-num="10.4" data-short="CPT &amp; SPT-N" data-title="su from CPT, and Why SPT-N Is a Bad Idea">
+  <div class="sec-head"><span class="sec-num">10.4</span><h2>s<sub>u</sub> from CPT, and Why SPT-N Is a Bad Idea <span class="zh-sub">CPT 估 s<sub>u</sub>，與 SPT-N 這個 bad idea</span></h2></div>
   <p class="src">出處：L6 講義 p.20–21、p.29–30；Kulhawy &amp; Mayne (1990) Fig. 4-50、4-52、4-53；<a href="u02.html">單元 2</a></p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -239,7 +239,7 @@
   <p>q<sub>t</sub> 是孔隙水壓修正後的錐尖阻抗（a 是淨面積比，<a href="u02.html">單元 2</a>）。q<sub>t</sub> − σ<sub>v0</sub> 是淨錐尖阻抗，類比基礎承載力 \(q_{ult}-\sigma_{v0} = N_c s_u\)，N<sub>kt</sub> 相當於錐頭的承載力因數。</p>
   <p>文獻的 N<sub>k</sub> 從 4.5 到 75 都有（Fig. 4-53），因為校正用的參考 s<sub>u</sub>（UU、CIUC、FV）不同，土的塑性、OCR、靈敏度也不同，早期還常用沒修正的 q<sub>c</sub>。例：q<sub>t</sub> − σ<sub>v0</sub> = 700 kPa，N<sub>kt</sub> = 14 給 50 kPa；N<sub>kt</sub> 取 9–19 就是 37–78 kPa。所以 CPT 最好用場址的 FV 或 CK<sub>0</sub>U 結果做場址專屬校正。</p>
 
-  <h3>SPT-N：bad idea</h3>
+  <h3>SPT-N: a bad idea</h3>
   <p>日本 25 個黏土場址（Hara et al.）回歸出 \(s_u/p_a = 0.29N^{0.72}\)（r² = 0.865）：N = 10 給 1.52p<sub>a</sub> ≈ 154 kPa。Kulhawy &amp; Mayne 另一條常用式 \(s_u/p_a \approx 0.06N\) 在 N = 10 只給 61 kPa，同一個 N 差 2.5 倍。原因：</p>
   <ul class="pitfalls">
     <li>SPT 是動態、極快速的貫入，會產生超額孔隙水壓，和不排水靜態剪動是兩回事。</li>
@@ -247,7 +247,7 @@
     <li>軟黏土的 N 常只有 0–2，解析度不夠。</li>
   </ul>
 
-  <h3>現地試驗的角色：先抓空間變異</h3>
+  <h3>The role of in-situ tests: capturing spatial variability first <span class="zh-sub">現地試驗的角色：先抓空間變異</span></h3>
   <p>講義的建議做法分兩個目的：先掌握 s<sub>u</sub> 怎麼隨深度、位置變化，再估數值。前者要用現地試驗，因為它幾乎不受取樣擾動影響；室內 UU 的擾動通常越深越嚴重，會畫出「s<sub>u</sub> 不隨深度增加」的錯誤趨勢。優先順序（L6 p.30）：</p>
   <div class="tablewrap"><table class="data">
     <tr><th>優先</th><th>試驗</th><th>適用</th></tr>
@@ -264,8 +264,8 @@
   </div>
 </section>
 
-<section class="sec" id="s10-5" data-num="10.5" data-short="SHANSEP 求 S、m" data-title="SHANSEP：正規化參數與求 S、m">
-  <div class="sec-head"><span class="sec-num">10.5</span><h2>SHANSEP：正規化參數與求 S、m</h2></div>
+<section class="sec" id="s10-5" data-num="10.5" data-short="SHANSEP S and m" data-title="SHANSEP: Normalized Parameters and Finding S and m">
+  <div class="sec-head"><span class="sec-num">10.5</span><h2>SHANSEP: Normalized Parameters and Finding S and m <span class="zh-sub">SHANSEP：正規化參數與求 S、m</span></h2></div>
   <p class="src">出處：L6 講義 p.22–24；Ladd &amp; Foott (1974)；HW5 Q2；考古 <span class="xtag">考古 F-6</span>（2020 Q8；2021 Q10；彙編 Q12）、<span class="xtag">考古 F-5</span></p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -279,7 +279,7 @@
   </div>
   <p>S 是 OCR = 1 的 s<sub>u</sub>/σ′<sub>v0</sub>（依剪法不同：S<sub>c</sub> &gt; S<sub>d</sub> &gt; S<sub>e</sub>），m 是斜率，一般約 0.8。因為 σ′<sub>v0</sub>·OCR = σ′<sub>p</sub>，也可寫成 \(s_u = S\,(\sigma'_{v0})^{1-m}(\sigma'_{p})^{m}\)：s<sub>u</sub> 主要由 σ′<sub>p</sub> 控制。</p>
 
-  <h3>室內程序（L6 p.23）</h3>
+  <h3>Laboratory procedure (L6 p.23) <span class="zh-sub">室內程序（L6 p.23）</span></h3>
   <ol class="steps">
     <li>以一維壓密試驗求取樣深度的 σ′<sub>p</sub>。</li>
     <li>同一土樣的試體以 K<sub>0</sub> 條件壓密到 <b>1.5、2.5、4.0 倍 σ′<sub>p</sub></b>（實驗室最大壓密應力 σ′<sub>vm</sub>），進入正常壓密段，抹掉擾動與結構。</li>
@@ -288,7 +288,7 @@
     <li>不排水剪動，畫 s<sub>u</sub>/σ′<sub>vc</sub>–OCR 雙對數圖求 S、m，並和既有資料比對。</li>
   </ol>
 
-  <h3>完整例題：考古 F-6</h3>
+  <h3>Full example: past exam F-6 <span class="zh-sub">完整例題：考古 F-6</span></h3>
   <div class="callout example"><div class="ct">Given the following table for CK<sub>0</sub>UC (SHANSEP) tests</div>
     <div class="tablewrap"><table class="data">
       <tr><th>Boring</th><th class="num">σ′<sub>v0</sub> (kN/m²)</th><th class="num">σ′<sub>vm</sub> (kN/m²)</th><th class="num">s<sub>u</sub> (kN/m²)</th><th class="num">OCR</th><th class="num">s<sub>u</sub>/σ′<sub>v0</sub></th><th class="num">x = log OCR</th><th class="num">y = log(s<sub>u</sub>/σ′<sub>v0</sub>)</th></tr>
@@ -314,7 +314,7 @@
     <li><b>S 只用一個 NC 點</b>S 要用三個 NC 試驗（平均或迴歸）；佳榮只用 RS-3 得 S = 0.333、再用 OCR = 2 一點求 m = 0.848，答案偏高 5–7 %。</li>
     <li><b>問法換了答案就答反</b>2020 問 highly sensitive 答 No，2021 問 applicable 答 Yes，理由相同。Cheat Sheet 2024 的 S = 0.33、m = 0.80 是 HW 的另一組資料，不是這張表。</li>
   </ul>
-  <div id="w-u10-shansep" data-title="SHANSEP 迴歸：由 CK₀U 表求 S、m 與現地 su"></div>
+  <div id="w-u10-shansep" data-title="SHANSEP Regression: S, m and In-situ su from a CK₀U Table · SHANSEP 迴歸"></div>
   <p>上面的元件內建 F-6 的六列資料，可以直接改數字、刪列、加列，看 S、m 怎麼變；切到 L6 p.24 的 psi 表格可以重現 HW5 Q2 的 S = 0.322、m = 0.821。</p>
 
   <div class="quiz" data-num="79.3" data-tol="0.02">
@@ -325,15 +325,15 @@
   </div>
 </section>
 
-<section class="sec" id="s10-6" data-num="10.6" data-short="SHANSEP 觀念題" data-title="SHANSEP 的三步驟、消除擾動與優缺點">
-  <div class="sec-head"><span class="sec-num">10.6</span><h2>SHANSEP 的三步驟、消除擾動與優缺點</h2></div>
+<section class="sec" id="s10-6" data-num="10.6" data-short="SHANSEP concepts" data-title="SHANSEP: Three Steps, Removing Disturbance, Pros and Cons">
+  <div class="sec-head"><span class="sec-num">10.6</span><h2>SHANSEP: Three Steps, Removing Disturbance, Pros and Cons <span class="zh-sub">SHANSEP 的三步驟、消除擾動與優缺點</span></h2></div>
   <p class="src">出處：L6 講義 p.25–28；Ladd &amp; Foott (1974)；考古 <span class="xtag">考古 F-5</span>（2020 Q10、Q11；2021 Q9、Q11；彙編 Q11、Q13）、<span class="xtag">考古 F-6</span>（a 小題）</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
     <p>「How does SHANSEP eliminate sampling disturbance?」和「Write down the three main steps for SHANSEP.」這兩題每年都考，配分加起來 6–9 %。標準答案要寫到什麼程度？</p>
   </div>
 
-  <h3>三步驟（L6 p.25）</h3>
+  <h3>Three steps (L6 p.25) <span class="zh-sub">三步驟（L6 p.25）</span></h3>
   <p>SHANSEP 的終點是一條 s<sub>u</sub>–深度剖面，三步驟對應下圖三張小圖：</p>
   <div class="eqbox">\[ s_u(z) = S\,\sigma'_{v0}(z)\left[\mathrm{OCR}(z)\right]^{m} \]</div>
 
@@ -394,13 +394,13 @@
     <p>在室內把試體以 <b>K<sub>0</sub></b> 條件壓密到<b>遠大於現地 σ′<sub>p</sub></b>（1.5、2.5、4 倍）的 σ′<sub>vm</sub>，讓試體回到原始壓縮線、成為 NC，取樣擾動造成的結構破壞被新的應力歷史覆蓋；再卸載到已知 OCR = σ′<sub>vm</sub>/σ′<sub>vc</sub> 後剪動。量的是正規化強度 s<sub>u</sub>/σ′<sub>vc</sub>，它只取決於 OCR，與試體的擾動程度無關。（Consolidate specimens well beyond σ′<sub>p</sub> into the NC range so that the effects of disturbance are erased, then unload to known OCRs; the normalized strength depends only on OCR.）</p>
   </div>
 
-  <h3>何時不適用：正規化檢查</h3>
+  <h3>When it does not apply: the normalization check <span class="zh-sub">何時不適用：正規化檢查</span></h3>
   <p>F-6(a) 的判斷依據就是 L6 p.23 第 3 步：壓到 1.5、2.5、4 倍 σ′<sub>p</sub> 的 NC 試體，s<sub>u</sub>/σ′<sub>vm</sub> 必須是常數（至少較高兩個）。不是常數代表土壤沒有正規化行為，典型是<b>高靈敏、膠結、結構性強的黏土</b>：壓過 σ′<sub>p</sub> 時骨架崩解（skeleton collapse），實驗室的 NC 土已不是現地的土。這類土改用 Recompression。Ladd &amp; Foott 也指出乾燥硬殼頂部 OCR 難定，SHANSEP 不適用。</p>
 
-  <h3>優缺點</h3>
+  <h3>Pros and cons <span class="zh-sub">優缺點</span></h3>
   <div class="grid2">
-    <div class="card"><h4>優點（L6 p.28）</h4><p>① 對擾動較不敏感；② 逼工程師評估應力歷史；③ s<sub>u</sub> 估計較可靠；④ 能預測 σ′<sub>vc</sub> 改變後（分階段填築）的 s<sub>u</sub>；⑤ NSP 可沿用到相似黏土。</p></div>
-    <div class="card"><h4>缺點（L6 p.27）</h4><p>① 需要可靠的 σ′<sub>p</sub> 與 OCR 剖面；② 需要大量不同 OCR、加載模式、σ′<sub>vm</sub> 的 CK<sub>0</sub>U 試驗；③ 不適用於高靈敏黏土（壓到 σ′<sub>vm</sub> 骨架崩解），敏感黏土用 Recompression。</p></div>
+    <div class="card"><h4>Advantages (L6 p.28) <span class="zh-sub">優點（L6 p.28）</span></h4><p>① 對擾動較不敏感；② 逼工程師評估應力歷史；③ s<sub>u</sub> 估計較可靠；④ 能預測 σ′<sub>vc</sub> 改變後（分階段填築）的 s<sub>u</sub>；⑤ NSP 可沿用到相似黏土。</p></div>
+    <div class="card"><h4>Disadvantages (L6 p.27) <span class="zh-sub">缺點（L6 p.27）</span></h4><p>① 需要可靠的 σ′<sub>p</sub> 與 OCR 剖面；② 需要大量不同 OCR、加載模式、σ′<sub>vm</sub> 的 CK<sub>0</sub>U 試驗；③ 不適用於高靈敏黏土（壓到 σ′<sub>vm</sub> 骨架崩解），敏感黏土用 Recompression。</p></div>
   </div>
   <p>缺點 ① 有多嚴重：s<sub>u</sub> ∝ σ′<sub>p</sub><sup>m</sup>，m ≈ 0.8。取樣擾動常讓 Casagrande 法求出的 σ′<sub>p</sub> 偏低，若低估 20 %，s<sub>u</sub> 就低估 \(1-0.8^{0.8} = 16\%\)。</p>
 
@@ -417,15 +417,15 @@
   </div>
 </section>
 
-<section class="sec" id="s10-7" data-num="10.7" data-short="建議做法與修正係數" data-title="建議做法與 Soil Property Manual 的修正係數">
-  <div class="sec-head"><span class="sec-num">10.7</span><h2>建議做法與 Soil Property Manual 的修正係數</h2></div>
+<section class="sec" id="s10-7" data-num="10.7" data-short="Recommended practice" data-title="Recommended Practice and Soil Property Manual Correction Factors">
+  <div class="sec-head"><span class="sec-num">10.7</span><h2>Recommended Practice and Soil Property Manual Correction Factors <span class="zh-sub">建議做法與 Soil Property Manual 的修正係數</span></h2></div>
   <p class="src">出處：L6 講義 p.29–34；Kulhawy &amp; Mayne (1990) Table 4-9</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
     <p>一座小農路的填土和一條高速公路的長路堤，s<sub>u</sub> 的估計方法應該一樣嗎？</p>
   </div>
 
-  <h3>依工程規模</h3>
+  <h3>By project size <span class="zh-sub">依工程規模</span></h3>
   <div class="tablewrap"><table class="data">
     <tr><th>工程</th><th>建議（L6 p.32–33）</th></tr>
     <tr><td>小型工程（場址小，安全係數容許 ±25 % 誤差）</td><td>① 首選 μ·s<sub>u</sub>(FV)，除非土中有貝殼、砂；② 其次 CPT：(q<sub>t</sub> − σ<sub>v0</sub>)/N<sub>k</sub>、N<sub>k</sub> = 14 ± 5，較不可靠；③ UUC（加 torvane、pocket penetrometer、fall cone 等指數試驗）可和 FV、CPT 比對或單獨使用；④ 高 OCR、K<sub>0</sub> ≈ 1 可用 CIUC，但必須折減 q<sub>f</sub>(C)；⑤ 全部用 SHANSEP 式 \(S\cdot\mathrm{OCR}^m\)（相似黏土的既有 S、m）複核。</td></tr>
@@ -433,7 +433,7 @@
   </table></div>
   <p>SHANSEP 的試驗速率也有規定（L6 p.26）：三軸 ε̇<sub>a</sub> = 0.5–1 %/hr、DSS γ̇ = 5 %/hr；高塑性、有機土速率敏感，可在 DSS 中途改變 γ̇。</p>
 
-  <h3>Soil Property Manual 的修正係數法</h3>
+  <h3>Soil Property Manual correction-factor method <span class="zh-sub">Soil Property Manual 的修正係數法</span></h3>
   <p>Kulhawy &amp; Mayne 以等向壓密 NC 黏土的 CIUC 強度為基準，乘三個係數一次處理異向性、速率、應力歷史：</p>
   <div class="eqbox">\[ \frac{s_u}{\sigma'_{v0}} = a_{TEST}\,a_{RATE}\,a_{OCR}\left(\frac{s_u}{\sigma'_{v0}}\right)_{CIUC},\qquad \left(\frac{s_u}{\sigma'_{v0}}\right)_{CIUC} = 0.5M(0.5)^{\Lambda}\approx 0.3 \]</div>
   <p>基準值來自修正 Cam-clay：\(M = 6\sin\phi'/(3-\sin\phi')\)（Cambridge 記號），Λ = 1 − κ/λ ≈ 0.7–0.8。a<sub>RATE</sub> = 1 + 0.1 log ε̇（ε̇ 以 %/hr 計，就是<a href="u09.html">單元 9</a> 的速率式）；a<sub>OCR</sub> = OCR<sup>Λ</sup>，Λ = 0.72（壓縮）、0.78（單剪）、0.82（伸張），形式和 SHANSEP 的 OCR<sup>m</sup> 相同。</p>
@@ -456,8 +456,8 @@
   </div>
 </section>
 
-<section class="sec" id="s10-8" data-num="10.8" data-short="綜合練習" data-title="綜合練習">
-  <div class="sec-head"><span class="sec-num">10.8</span><h2>綜合練習</h2></div>
+<section class="sec" id="s10-8" data-num="10.8" data-short="Review Problems" data-title="Review Problems">
+  <div class="sec-head"><span class="sec-num">10.8</span><h2>Review Problems <span class="zh-sub">綜合練習</span></h2></div>
   <p class="src">出處：期末考古 F-3、F-4、F-5、F-6</p>
 
   <div class="quiz" data-num="56.6" data-tol="0.015">
@@ -493,8 +493,8 @@
 
 </main>
 <div class="pager-wrap"><nav class="pager">
-  <a href="../units/u09.html"><span class="dir">← 單元 9</span>su 的三個複雜因素</a>
-  <a class="next" href="../units/u11.html"><span class="dir">單元 11 →</span>臨界狀態：NC 黏土</a>
+  <a href="../units/u09.html"><span class="dir">← Unit 9</span>Three Complications of Undrained Strength</a>
+  <a class="next" href="../units/u11.html"><span class="dir">Unit 11 →</span>Critical State: NC Clays</a>
 </nav></div>
 <footer class="site">Intermediate Soil Mechanics · Personal Study Notes · From Prof. Jianye Ching 2026 Slides、Homework and Past Exams</footer>
 

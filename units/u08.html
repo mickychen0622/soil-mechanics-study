@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>8. Ladd 三原則與 φ = 0 概念 · Intermediate Soil Mechanics</title>
+<title>8. Ladd's Three Principles and the φ = 0 Concept · Intermediate Soil Mechanics</title>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
-<body data-page="u08" data-root="../" data-title="8. 三原則與 φ = 0">
+<body data-page="u08" data-root="../" data-title="8. Three Principles &amp; φ = 0">
 
 <main>
 
 <header class="hero" id="top">
-  <div class="eyebrow">Part 4 不排水黏土 · 單元 8 · Ladd's Three Principles and the φ = 0 Concept</div>
-  <h1>Ladd 三原則與 φ = 0 概念</h1>
+  <div class="eyebrow">Part 4 · Undrained Clays · Unit 8</div>
+  <h1>Ladd's Three Principles and the φ = 0 Concept <span class="zh-sub">Ladd 三原則與 φ = 0 概念</span></h1>
   <p class="lede"><b>排水強度看你怎麼剪，不排水強度只看剪前的含水量。</b>Ladd 把 Weald clay 的大量三軸試驗整理成三個原則：破壞線唯一、不排水行為只由起點決定、破壞時應力與含水量一一對應。從這三句話可以直接推出 φ = 0 概念：飽和黏土 UU 試驗加多大的圍壓，Mohr 圓都一樣大。</p>
   <div class="callout question"><div class="ct">這個單元要回答</div><p>為什麼同一個試體排水剪的強度可以是 124 也可以是 55 kPa，不排水剪卻永遠是 60 kPa？這件事在什麼情況下會失效？</p></div>
 
-  <h3>讀完這個單元，你應該能夠</h3>
+  <h3>After this unit you should be able to <span class="zh-sub">讀完這個單元，你應該能夠</span></h3>
   <ol class="goals">
     <li>說出原則 I、II、III 的內容、前提（同一黏土、同一應力歷史）與彼此的推導關係</li>
     <li>用 p′–q 圖與 w–log 應力圖求排水與不排水的 \(p'_f\)、\(q_f\)、\(w_f\)、\(u_f\)（期中 B-10、B-11、115 期中 Q18）</li>
@@ -26,18 +26,18 @@
     <li>說明三原則如何在單元 9–11 變成 su 的複雜因素、SHANSEP 與 CSSM 的幾何</li>
   </ol>
 
-  <h3>和前後單元的關係</h3>
+  <h3>How this unit connects <span class="zh-sub">和前後單元的關係</span></h3>
   <div class="grid2">
-    <a class="card" href="../units/u07.html"><h4>上一單元 · 孔隙水壓參數與 UU／CU／CD</h4><p>A、B 參數、TSP 與 ESP 的作圖法。這個單元拿它來比較排水與不排水、加載與卸載。</p></a>
-    <a class="card" href="../units/u09.html"><h4>下一單元 · su 的三個複雜因素</h4><p>原則 II 只是近似：異向性、應變速率、取樣擾動會讓同一起點的 su 差到兩倍。</p></a>
+    <a class="card" href="../units/u07.html"><h4>Previous unit · Pore Pressure Parameters and UU / CU / CD Tests <span class="zh-sub">上一單元 · 孔隙水壓參數與 UU／CU／CD</span></h4><p>A、B 參數、TSP 與 ESP 的作圖法。這個單元拿它來比較排水與不排水、加載與卸載。</p></a>
+    <a class="card" href="../units/u09.html"><h4>Next unit · Three Complications of Undrained Strength <span class="zh-sub">下一單元 · su 的三個複雜因素</span></h4><p>原則 II 只是近似：異向性、應變速率、取樣擾動會讓同一起點的 su 差到兩倍。</p></a>
   </div>
   <div class="callout pitfall"><div class="ct">符號提醒</div>
     <p>本單元沿用 MIT／Lambe 記號：\(p' = (\sigma'_1+\sigma'_3)/2\)、\(q = (\sigma_1-\sigma_3)/2\)，K<sub>f</sub> 線 \(q = p'\tan\alpha\)、\(\tan\alpha = \sin\phi'\)，\(s_u = q_f\)。Lambe 的圖把 p′ 寫成 \(\bar p\)。<a href="u11.html">單元 11</a> 換成 Cambridge 記號後，K<sub>f</sub> 線變成 \(q = Mp'\)、\(s_u = q_f/2\)。</p>
   </div>
 </header>
 
-<section class="sec" id="s8-1" data-num="8.1" data-short="三原則總覽" data-title="三原則：同一黏土、同一應力歷史">
-  <div class="sec-head"><span class="sec-num">8.1</span><h2>三原則：同一黏土、同一應力歷史</h2></div>
+<section class="sec" id="s8-1" data-num="8.1" data-short="Three principles" data-title="Three Principles: Same Clay, Same Stress History">
+  <div class="sec-head"><span class="sec-num">8.1</span><h2>Three Principles: Same Clay, Same Stress History <span class="zh-sub">三原則：同一黏土、同一應力歷史</span></h2></div>
   <p class="src">出處：L5 講義 p.24；Ladd（1964）R64-17 第 I 章</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -52,7 +52,7 @@
     <tr><td>III</td><td>破壞時 \(q_f\)–\(w_f\)、\(p'_f\)–\(w_f\) 關係唯一</td><td>加載方式、排水條件</td><td>CSL 在 v–ln p′ 的投影</td></tr>
   </table></div>
 
-  <h3>三者的邏輯</h3>
+  <h3>How the three fit together <span class="zh-sub">三者的邏輯</span></h3>
   <p>不排水 → 含水量不變，\(w_f = w_0\) → 由原則 III，\(w_f\) 唯一決定 \(p'_f\)、\(q_f\) → 這就是原則 II。原則 I 再保證所有破壞點（排水或不排水）都落在同一條線上。換句話說，飽和黏土的強度問題只有兩個獨立變數：<b>剪前狀態</b>和<b>排不排水</b>。</p>
 
   <div class="callout intuition"><div class="ct">Ladd 的 Simple Clay</div>
@@ -71,8 +71,8 @@
   </div>
 </section>
 
-<section class="sec" id="s8-2" data-num="8.2" data-short="原則 I" data-title="原則 I：破壞線唯一">
-  <div class="sec-head"><span class="sec-num">8.2</span><h2>原則 I：破壞線唯一</h2></div>
+<section class="sec" id="s8-2" data-num="8.2" data-short="Principle I" data-title="Principle I: A Unique Failure Line">
+  <div class="sec-head"><span class="sec-num">8.2</span><h2>Principle I: A Unique Failure Line <span class="zh-sub">原則 I：破壞線唯一</span></h2></div>
   <p class="src">出處：L5 講義 p.25–27（Lambe Fig. 28.7、28.8、Ex. 28.3、28.4）；Ladd（1964）II.A；考古 期中 B-8、B-10、B-11</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -115,7 +115,7 @@
     <tr><td>排水卸載（\(\sigma_3\) 減少）</td><td class="num">152</td><td class="num">55</td><td class="num">23.2</td></tr>
   </table></div>
 
-  <h3>兩個結論</h3>
+  <h3>Two conclusions <span class="zh-sub">兩個結論</span></h3>
   <ol>
     <li><b>有效應力破壞線唯一</b>：CD 得到的 K<sub>f</sub> 線就是 CU 的破壞線。所以可以用較快的 CU（量孔隙水壓）取代要剪好幾天的 CD 來求 φ′。換算：\(\tan\alpha = \sin\phi'\)、截距 \(a = c'\cos\phi'\)。<span class="xtag">期中 B-8</span> 就是先用 CD 表求 K<sub>f</sub>，再拿去判斷 CU、CIUE 的破壞。</li>
     <li><b>沒有「唯一的」排水強度</b>：排水強度取決於剪動時怎麼加應力（124 vs 55 kPa）。Ladd 的 Simple Clay 在 \(\sigma'_c = 8\) kg/cm² 時，加載、卸載、p 不變三條排水路徑的 \(q_f\) 是 5.15、2.25、3.13 kg/cm²，都在同一條線上。</li>
@@ -133,15 +133,15 @@
   </div>
 </section>
 
-<section class="sec" id="s8-3" data-num="8.3" data-short="原則 II、III" data-title="原則 II 與 III：含水量決定不排水強度">
-  <div class="sec-head"><span class="sec-num">8.3</span><h2>原則 II 與 III：含水量決定不排水強度</h2></div>
+<section class="sec" id="s8-3" data-num="8.3" data-short="Principles II, III" data-title="Principles II and III: Water Content Controls Undrained Strength">
+  <div class="sec-head"><span class="sec-num">8.3</span><h2>Principles II and III: Water Content Controls Undrained Strength <span class="zh-sub">原則 II 與 III：含水量決定不排水強度</span></h2></div>
   <p class="src">出處：L5 講義 p.28–30（Lambe Ex. 28.3–28.6、Fig. 28.10、28.11）；Ladd（1964）II.B–D；HW4 Q3、Q4；考古 期中 B-10、B-11、A-14</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
     <p>為什麼不排水試驗只要知道剪前的含水量，就能讀出強度，不管 \(\sigma_1\) 是加還是 \(\sigma_3\) 是減？</p>
   </div>
 
-  <h3>原則 III：三條平行線</h3>
+  <h3>Principle III: three parallel lines <span class="zh-sub">原則 III：三條平行線</span></h3>
   <p>Lambe Fig. 28.10 把 NC Weald clay 的含水量畫在半對數圖上，得到三條近乎平行的直線：\(w_0\)–\(p'_0\)（壓密線）、\(w_f\)–\(p'_f\)、\(w_f\)–\(q_f\)。排水（實心點）和不排水（空心點）的資料落在同一組線上，這就是原則 III。不排水時 w 不變，在這張圖上就是<b>水平移動</b>：</p>
   <figure class="diagram">
     <svg viewBox="0 0 580 262" width="580" role="img" aria-label="w 對 log 應力的三條平行線與不排水、排水路徑">
@@ -177,16 +177,16 @@
 
   <p>所以原則 II 是原則 III 的結果：不排水剪 w 不變，而破壞點只由 w 決定，總應力怎麼加都一樣。用 CSSM 的語言，\(w_f\)–\(p'_f\) 線就是臨界狀態線（CSL）在 e–log p′ 面的投影，與 NCL 平行（<a href="u11.html">單元 11</a>）。</p>
 
-  <h3>查圖求強度的兩條流程</h3>
+  <h3>Two chart-reading routes to strength <span class="zh-sub">查圖求強度的兩條流程</span></h3>
   <div class="grid2">
-    <div class="card"><h4>排水</h4><p>p′–q 圖：由 \((\sigma'_c, 0)\) 畫 ESP（加載 +1、卸載 −1）交 K<sub>f</sub> → \(p'_f\)、\(q_f\) → 到 w–log 圖由 \(q_f\)（或 \(p'_f\)）讀 \(w_f\)。</p></div>
-    <div class="card"><h4>不排水</h4><p>w–log 圖：由 \(\sigma'_c\) 讀 \(w_0\)（NC 用壓密線、OC 用回脹線）→ \(w_f = w_0\) 水平讀 \(p'_f\)、\(q_f\) → p′–q 圖畫 TSP，\(u_f = p_f - p'_f\)。</p></div>
+    <div class="card"><h4>Drained <span class="zh-sub">排水</span></h4><p>p′–q 圖：由 \((\sigma'_c, 0)\) 畫 ESP（加載 +1、卸載 −1）交 K<sub>f</sub> → \(p'_f\)、\(q_f\) → 到 w–log 圖由 \(q_f\)（或 \(p'_f\)）讀 \(w_f\)。</p></div>
+    <div class="card"><h4>Undrained <span class="zh-sub">不排水</span></h4><p>w–log 圖：由 \(\sigma'_c\) 讀 \(w_0\)（NC 用壓密線、OC 用回脹線）→ \(w_f = w_0\) 水平讀 \(p'_f\)、\(q_f\) → p′–q 圖畫 TSP，\(u_f = p_f - p'_f\)。</p></div>
   </div>
 
-  <h3>加載與卸載：只差在 TSP</h3>
+  <h3>Loading versus unloading: only the TSP differs <span class="zh-sub">加載與卸載：只差在 TSP</span></h3>
   <p>CU 加載與 CU 卸載的有效應力破壞點相同，只有 TSP 不同：加載 \(p_f = \sigma'_c + q_f\)，卸載 \(p_f = \sigma'_c - q_f\)（背壓 0）。<span class="xtag">期中 B-10</span> 2025 年 \(\sigma'_c = 700\)：\(p'_f \approx 550\)、\(q_f \approx 200\)。加載 \(u_f = 900 - 550 = 350\) kPa，卸載 \(u_f = 500 - 550 = -50\) kPa。兩者的 \(A_f\) 卻一樣：卸載 \(\Delta\sigma_3 = -400\)、\(\Delta\sigma_1 = 0\)，\(A_f = (-50+400)/400 = 0.875 = 350/400\)。</p>
 
-  <h3>OC 黏土：不排水反而比較強</h3>
+  <h3>OC clay: stronger when undrained <span class="zh-sub">OC 黏土：不排水反而比較強</span></h3>
   <p>Ex. 28.5、28.6：同一 Weald clay 壓到 827 再回脹到 207 kPa（OCR = 4）。</p>
   <div class="tablewrap"><table class="data">
     <tr><th>剪動方式</th><th class="num">p′<sub>f</sub></th><th class="num">w<sub>f</sub> (%)</th><th class="num">q<sub>f</sub></th></tr>
@@ -204,8 +204,8 @@
   </div>
 </section>
 
-<section class="sec" id="s8-4" data-num="8.4" data-short="例：期中 Q18" data-title="例題：115 期中 Q18（NC 與 OC Weald clay 讀圖）">
-  <div class="sec-head"><span class="sec-num">8.4</span><h2>例題：115 期中 Q18（NC 與 OC Weald clay 讀圖）</h2></div>
+<section class="sec" id="s8-4" data-num="8.4" data-short="Example: Q18" data-title="Example: 2026 Midterm Q18 (Reading NC and OC Weald Clay Plots)">
+  <div class="sec-head"><span class="sec-num">8.4</span><h2>Example: 2026 Midterm Q18 (Reading NC and OC Weald Clay Plots) <span class="zh-sub">例題：115 期中 Q18（NC 與 OC Weald clay 讀圖）</span></h2></div>
   <p class="src">出處：115 期中 Q18（12 分）；期中 B-10、B-11；期中考 公式與讀圖值（Lambe Fig. 21.1、21.3、21.5、21.7）</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -225,16 +225,16 @@
     </table></div>
   </div>
 
-  <h3>(a) NC，CD</h3>
+  <h3>(a) NC, CD</h3>
   <p>ESP 斜率 +1：\(q = p' - 600\)，交 \(q = (4/11)p'\)：\(p'_f = 600 \times 11/7 = \)<b>942.9 kPa</b>，\(q_f = \)<b>342.9 kPa</b>。\(w_f = 36.84 - 7.77\log 342.9 = \)<b>17.1%</b>（用 \(p'_f\) 線驗算 \(40.05 - 7.70\log 942.9 = 17.1\%\)）。</p>
 
-  <h3>(b) NC，CU，反求 σ′<sub>c</sub></h3>
+  <h3>(b) NC, CU: back-calculating σ′<sub>c</sub> <span class="zh-sub">(b) NC，CU，反求 σ′<sub>c</sub></span></h3>
   <p>倒著走不排水流程：\(q_f = 200\) → \(w_f = 36.84 - 7.77\log 200 = 18.96\%\) → 不排水 \(w_0 = w_f\) → \(\log\sigma'_c = (41.05-18.96)/7.77\)，<b>\(\sigma'_c \approx 696 \approx 700\) kPa</b>。\(p'_f = 200/0.364 = 550\) kPa。TSP 由 (700, 0) 斜率 +1：\(p_f = 900\)，<b>\(u_f = 900 - 550 = 350\) kPa</b>，\(A_f = 350/400 = 0.875\)。這就是 B-10 2025 年 \(\sigma'_c = 700\) 的反向問法。</p>
 
-  <h3>(c) OC（OCR = 3.3），CD</h3>
+  <h3>(c) OC (OCR = 3.3), CD</h3>
   <p>OCR 不大但應力低，用 OC 線：\(p' - 250 = 5.9 + 0.365p'\)，<b>\(p'_f = 403\)、\(q_f = 153\) kPa</b>。\(w_f = 30.48 - 4.83\log 153 = \)<b>19.9%</b>。用 NC 線會得到 393、143、20.1%，讀圖差 5% 以內都給分。</p>
 
-  <h3>(d) OC，CU</h3>
+  <h3>(d) OC, CU</h3>
   <p>回脹線在 218 與 529 之間對數內插：<b>\(w_0 \approx 19.6\%\)</b>。不排水 \(w_f = w_0\)，水平交 OC 破壞線得 <b>\(p'_f \approx 445\) kPa</b>（考古讀值；數位化線約 425）。\(q_f = 5.9 + 0.365 \times 445 \approx \)<b>168 kPa</b>。TSP 由 (250, 0) 斜率 +1：\(p_f = 418\)，<b>\(u_f = 418 - 445 \approx -27\) kPa</b>，\(A_f \approx -27/336 = -0.08\)。OCR ≈ 3.3 時 \(A_f\) 略小於 0，與 Fig. 28.9（OCR ≈ 4 時 \(A_f \approx 0\)）一致。</p>
 
   <div class="tablewrap"><table class="data">
@@ -257,8 +257,8 @@
   </div>
 </section>
 
-<section class="sec" id="s8-5" data-num="8.5" data-short="φ = 0 概念" data-title="φ = 0 概念：UU 的 Mohr 圓為什麼等大">
-  <div class="sec-head"><span class="sec-num">8.5</span><h2>φ = 0 概念：UU 的 Mohr 圓為什麼等大</h2></div>
+<section class="sec" id="s8-5" data-num="8.5" data-short="φ = 0 concept" data-title="The φ = 0 Concept: Why UU Mohr Circles Are the Same Size">
+  <div class="sec-head"><span class="sec-num">8.5</span><h2>The φ = 0 Concept: Why UU Mohr Circles Are the Same Size <span class="zh-sub">φ = 0 概念：UU 的 Mohr 圓為什麼等大</span></h2></div>
   <p class="src">出處：L5 講義 p.18、31–33（Lambe Fig. 28.4、28.17、29.3、29.4）；Ladd（1964）II.D；HW4 Q5（Lambe 28.4）；考古 期中 B-9、A-14</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -299,10 +299,10 @@
     <p>φ′ 仍然存在，φ<sub>u</sub> = 0 只是不排水條件下用總應力表達的結果。\(s_u\) 也不是材料常數：它隨 \(\sigma'_c\)、OCR、剪動模式、應變速率改變。φ = 0 分析用在短期穩定，例如軟黏土上的填土、快速開挖，承載力 \(q_{ult} = 5.14s_u + q\)。</p>
   </div>
 
-  <h3>兩種不適用的情況</h3>
+  <h3>Two cases where it fails <span class="zh-sub">兩種不適用的情況</span></h3>
   <div class="grid2">
-    <div class="card"><h4>部分飽和土（Fig. 28.17）</h4><p>B &lt; 1，圍壓有 \((1-B)\sigma_c\) 讓有效應力增加，Mohr 圓隨圍壓變大，包絡線往上彎。圍壓大到把空氣壓縮或溶進水裡（S → 100%）後，才轉成水平。壓實填土、乾裂表層要特別注意，試驗室用背壓飽和與 B-check 處理。</p></div>
-    <div class="card"><h4>孔蝕 cavitation（Fig. 29.3、29.4）</h4><p>剪脹性土（密砂、重度 OC 黏土）的孔隙水壓一路下降，絕對壓力降到約 0（相對大氣壓約 −1 atm ≈ −100 kPa）時水汽化，u 不能再降，試體開始膨脹。之後強度受有效應力限制，低圍壓的圓比較小，看起來像有 φ。</p></div>
+    <div class="card"><h4>Partially saturated soil (Fig. 28.17) <span class="zh-sub">部分飽和土（Fig. 28.17）</span></h4><p>B &lt; 1，圍壓有 \((1-B)\sigma_c\) 讓有效應力增加，Mohr 圓隨圍壓變大，包絡線往上彎。圍壓大到把空氣壓縮或溶進水裡（S → 100%）後，才轉成水平。壓實填土、乾裂表層要特別注意，試驗室用背壓飽和與 B-check 處理。</p></div>
+    <div class="card"><h4>Cavitation (Fig. 29.3, 29.4) <span class="zh-sub">孔蝕 cavitation（Fig. 29.3、29.4）</span></h4><p>剪脹性土（密砂、重度 OC 黏土）的孔隙水壓一路下降，絕對壓力降到約 0（相對大氣壓約 −1 atm ≈ −100 kPa）時水汽化，u 不能再降，試體開始膨脹。之後強度受有效應力限制，低圍壓的圓比較小，看起來像有 φ。</p></div>
   </div>
   <p>Whitman &amp; Healy（1962）密砂不排水三軸：圍壓 276、初始孔隙水壓 241 kPa，軸差應力約 4% 應變升到約 1100 kPa，同時 u 降到約 −100 kPa 後持平。Bishop &amp; Eldin（1950）飽和砂 UU：鬆砂（n ≈ 45%）各圍壓圓等大；密砂（n = 43.3%）低圍壓看似 c = 63.3 kPa、φ = 32°，圍壓夠高時才變回等大圓（c = 427 kPa）。重度 OC 黏土的負孔隙水壓也有同樣下限，孔蝕之後應變硬化停止<span class="xtag">期中 A-14</span>。</p>
 
@@ -318,8 +318,8 @@
   </div>
 </section>
 
-<section class="sec" id="s8-6" data-num="8.6" data-short="完美取樣" data-title="完美取樣、UC 與 UU">
-  <div class="sec-head"><span class="sec-num">8.6</span><h2>完美取樣、UC 與 UU</h2></div>
+<section class="sec" id="s8-6" data-num="8.6" data-short="Perfect sampling" data-title="Perfect Sampling, UC and UU">
+  <div class="sec-head"><span class="sec-num">8.6</span><h2>Perfect Sampling, UC and UU <span class="zh-sub">完美取樣、UC 與 UU</span></h2></div>
   <p class="src">出處：L5 講義 p.10、18、33；L4 §3.6；Chen &amp; Kulhawy（1993）；HW4 Q6（Lambe 29.1）；115 期中 Q10、Q16；考古 期中 B-9</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -338,7 +338,7 @@
   <div class="eqbox">\[ \sigma'_{ps} = \sigma'_{v0}\left[K_0 + A(1-K_0)\right] \;\xrightarrow{A = 1/3}\; \frac{\sigma'_{v0}+2\sigma'_{h0}}{3} \]</div>
   <p>A = 1/3 時 \(\sigma'_{ps}\) 等於現地的三維平均有效應力：彈性、飽和、不排水，平均有效應力不變。K<sub>0</sub> = 0.5 時 \(\sigma'_{ps} = \tfrac23\sigma'_{v0}\)。若算出 \(u_r &lt; -101.3\) kPa，水會汽化，\(\sigma'_{ps}\) 上限約 101.3 kPa。K<sub>0</sub> = 0.5 時門檻是 \(\sigma'_{v0} &gt; 152\) kPa（γ′ ≈ 10 時約 15 m）。</p>
 
-  <h3>例題：115 期中 Q16（14 分）</h3>
+  <h3>Example: 2026 Midterm Q16 (14 points) <span class="zh-sub">例題：115 期中 Q16（14 分）</span></h3>
   <p><span class="xtag">115 期中 Q16</span> <b>題目</b>：飽和 NC 黏土在 18 m 深，地下水位在地表，γ<sub>sat</sub> = 20 kN/m³，K<sub>0</sub> = 0.50，c′ = 0、φ′ = 30°，B = 1，γ<sub>w</sub> = 10。完美取樣（總應力等比例卸到 0，不排水，A = 1/3）。之後不排水加等向圍壓 90 kPa，再於圍壓固定下軸向壓縮到破壞，\(A_f = 1\)。(a) 現地 \(\sigma'_{v0}\)、\(\sigma'_{h0}\) 與取樣後的殘餘孔隙水壓（要寫過程）；(b) 加圍壓後的 u 與有效主應力；(c) 破壞時的 u 與 \(s_u\)；(d) 畫四個狀態的 TSP、ESP 並標座標。</p>
 
   <div class="callout example"><div class="ct">(a) 現地應力與取樣</div>
@@ -354,7 +354,7 @@
     <p>\(\Delta\sigma_{1f} = 2q_f = 67.53\)，<b>\(u_f = -11.3 + 67.53 = 56.23\) kPa</b>。驗算：\(p_f = 90 + 33.77 = 123.77\)，\(u_f = 123.77 - 67.53 = 56.23\)；\(\sigma'_{1f}/\sigma'_{3f} = 101.3/33.77 = 3 = \tan^2 60°\)。</p>
   </div>
 
-  <h3>(d) 四個狀態</h3>
+  <h3>(d) The four states <span class="zh-sub">(d) 四個狀態</span></h3>
   <p>現地狀態 ① 的 \(p = (360+270)/2 = 315\)、\(q = 45\)、\(p' = (180+90)/2 = 135\)。座標（kPa）：</p>
   <div class="tablewrap"><table class="data">
     <tr><th>狀態</th><th>TSP (p, q)</th><th>ESP (p′, q)</th><th class="num">u</th></tr>
@@ -404,7 +404,7 @@
     <p>2026 年卷面的剪動 TSP 從 (101.3, 0) 出發，得到 \(u_f = 67.54\) kPa。題目圍壓是 90 kPa，<b>TSP 必須從 (90, 0) 出發</b>，\(u_f = 56.23\) kPa。這題沒被扣分，但自己作答要用 56.23。另外，不考慮孔蝕的答案是 \(s_u = 40\)、\(u_f = 50\) kPa；2022 年以後都要求判斷孔蝕，所以用 33.77。</p>
   </div>
 
-  <h3>UC 就是 σ<sub>c</sub> = 0 的 UU</h3>
+  <h3>UC is a UU with σ<sub>c</sub> = 0 <span class="zh-sub">UC 就是 σ<sub>c</sub> = 0 的 UU</span></h3>
   <p>UC（無圍壓壓縮）跳過加圍壓，TSP 從原點出發，ESP 和 UU 完全相同，\(s_u\) 一樣是 33.77 kPa；只是 \(u_f = -101.3 + 67.53 = -33.77\) kPa，試體整個過程都靠吸力撐著：側向 \(\sigma'_3 = 0 - u\)。試體不完全飽和、有裂縫，或剪太慢讓水進來，吸力消失，UC 強度就偏低。HW4 Q6（Lambe 29.1）也是這種情況：UC 試體在 J 點的孔隙水壓約 −15.9 kPa，仍是負的。</p>
   <div class="tablewrap"><table class="data">
     <tr><th>期中 B-9 各年</th><th>z、γ<sub>sat</sub>（γ<sub>w</sub> = 9.81）</th><th class="num">σ′<sub>v0</sub></th><th class="num">u<sub>r</sub></th><th>孔蝕</th><th class="num">s<sub>u</sub>（A<sub>f</sub> = 1）</th></tr>
@@ -414,7 +414,7 @@
   </table></div>
   <p><span class="xtag">期中 B-9</span> 一行背誦版：\(u_r = -\tfrac23\sigma'_{v0}\) → 取 \(\max(u_r, -101.3)\) → \(p'_0 = -u\) → \(s_u = p'_0/3\)（φ′ = 30°、\(A_f = 1\)）→ \(u_f = u_\text{剪前} + 2s_u\)。</p>
 
-  <h3>真實取樣：擾動讓 UU 偏低</h3>
+  <h3>Real sampling: disturbance makes UU low <span class="zh-sub">真實取樣：擾動讓 UU 偏低</span></h3>
   <p>實際取樣還有鑽孔、貫入、推出、修整，剪前有效應力 \(\sigma'_s\) 比 \(\sigma'_{ps}\) 更小（Ladd &amp; Lambe 1963：NC 黏土 \(\sigma'_s/\sigma'_{ps}\) = 0.11–0.43），UU、UC 的 \(s_u\) 跟著偏低。Chen &amp; Kulhawy（1993）整理 22 種黏土：</p>
   <div class="tablewrap"><table class="data">
     <tr><th>應力歷史</th><th class="num">s<sub>u</sub>(UU)/s<sub>u</sub>(CIUC) 平均</th><th class="num">s<sub>u</sub>(UC)/s<sub>u</sub>(CIUC) 平均</th></tr>
@@ -433,8 +433,8 @@
   </div>
 </section>
 
-<section class="sec" id="s8-7" data-num="8.7" data-short="接到單元 9–11" data-title="三原則之後：單元 9–11 怎麼接">
-  <div class="sec-head"><span class="sec-num">8.7</span><h2>三原則之後：單元 9–11 怎麼接</h2></div>
+<section class="sec" id="s8-7" data-num="8.7" data-short="Leading to Units 9–11" data-title="After the Three Principles: How Units 9–11 Follow">
+  <div class="sec-head"><span class="sec-num">8.7</span><h2>After the Three Principles: How Units 9–11 Follow <span class="zh-sub">三原則之後：單元 9–11 怎麼接</span></h2></div>
   <p class="src">出處：L6 講義 §1.2–1.3；L7 講義 §1.3；Ladd（1964）VI</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -466,8 +466,8 @@
   </div>
 </section>
 
-<section class="sec" id="s8-8" data-num="8.8" data-short="綜合練習" data-title="綜合練習">
-  <div class="sec-head"><span class="sec-num">8.8</span><h2>綜合練習</h2></div>
+<section class="sec" id="s8-8" data-num="8.8" data-short="Review Problems" data-title="Review Problems">
+  <div class="sec-head"><span class="sec-num">8.8</span><h2>Review Problems <span class="zh-sub">綜合練習</span></h2></div>
   <p class="src">出處：115 期中 Q10、Q16；期中 B-9、B-11；HW4 Q5</p>
 
   <div class="quiz" data-num="56.23" data-tol="0.01">
@@ -512,8 +512,8 @@
 
 </main>
 <div class="pager-wrap"><nav class="pager">
-  <a href="../units/u07.html"><span class="dir">← 單元 7</span>孔隙水壓參數與 UU／CU／CD</a>
-  <a class="next" href="../units/u09.html"><span class="dir">單元 9 →</span>su 的三個複雜因素</a>
+  <a href="../units/u07.html"><span class="dir">← Unit 7</span>Pore Pressure Parameters and UU / CU / CD Tests</a>
+  <a class="next" href="../units/u09.html"><span class="dir">Unit 9 →</span>Three Complications of Undrained Strength</a>
 </nav></div>
 <footer class="site">Intermediate Soil Mechanics · Personal Study Notes · From Prof. Jianye Ching 2026 Slides、Homework and Past Exams</footer>
 

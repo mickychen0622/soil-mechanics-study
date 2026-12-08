@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>4. 砂土強度：摩擦、鎖合與剪脹 · Intermediate Soil Mechanics</title>
+<title>4. Strength of Sands: Friction, Interlocking and Dilatancy · Intermediate Soil Mechanics</title>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
-<body data-page="u04" data-root="../" data-title="4. 砂土強度">
+<body data-page="u04" data-root="../" data-title="4. Sand Strength">
 
 <main>
 
 <header class="hero" id="top">
-  <div class="eyebrow">Part 2 應力與砂土強度 · 單元 4 · Strength of Sands: Friction, Interlocking and Dilatancy</div>
-  <h1>砂土強度：摩擦、鎖合與剪脹</h1>
+  <div class="eyebrow">Part 2 · Stress and Sand Strength · Unit 4</div>
+  <h1>Strength of Sands: Friction, Interlocking and Dilatancy <span class="zh-sub">砂土強度：摩擦、鎖合與剪脹</span></h1>
   <p class="lede"><b>乾砂沒有凝聚力，但緊密砂的峰值摩擦角可以比疏鬆砂高十度。</b>多出來的強度來自顆粒互鎖：剪動時顆粒必須爬過彼此，體積膨脹（剪脹），把圍壓往外推要額外做功。這個單元把 \(\phi'\) 拆成顆粒摩擦、干涉、剪脹三層，說明密度與圍壓怎麼控制剪脹，最後用 Bolton 式把它算出來。</p>
   <div class="callout question"><div class="ct">這個單元要回答</div><p>已知砂的 \(e_{min}\)、\(e_{max}\)、\(e_0\)、\(\phi'_{cv}\) 和圍壓，峰值 \(\phi'\) 是多少？圍壓加倍時會少多少？</p></div>
 
-  <h3>讀完這個單元，你應該能夠</h3>
+  <h3>After this unit you should be able to <span class="zh-sub">讀完這個單元，你應該能夠</span></h3>
   <ol class="goals">
     <li>標出高壓側限壓縮曲線上的 locking、crushing、further locking，說出降伏應力小的三種砂</li>
     <li>描述緊密砂與疏鬆砂的應力–應變與體積變化，算出 \(\phi'_{cv}\)、\(\phi'_{peak}\) 與剪脹分量</li>
@@ -27,18 +27,18 @@
     <li>比較顆粒形狀、級配、\(D_r\)、中間主應力對 \(\phi'\) 的影響</li>
   </ol>
 
-  <h3>和前後單元的關係</h3>
+  <h3>How this unit connects <span class="zh-sub">和前後單元的關係</span></h3>
   <div class="grid2">
-    <a class="card" href="../units/u03.html"><h4>上一單元 · 應力狀態、K0 與應力路徑</h4><p>路徑怎麼走到 Kf 線、TE 為什麼比 TC 大。這個單元解釋 Kf 線的斜率 \(\sin\phi'\) 本身從哪裡來。</p></a>
-    <a class="card" href="../units/u05.html"><h4>下一單元 · 有效應力、毛細與滲流</h4><p>這兩個單元都是乾砂，總應力就是有效應力。下一單元加入水：\(\sigma' = \sigma - u\)，毛細與滲流怎麼改變 \(\sigma'\)。</p></a>
+    <a class="card" href="../units/u03.html"><h4>Previous unit · Stress States, K0 and Stress Paths <span class="zh-sub">上一單元 · 應力狀態、K0 與應力路徑</span></h4><p>路徑怎麼走到 Kf 線、TE 為什麼比 TC 大。這個單元解釋 Kf 線的斜率 \(\sin\phi'\) 本身從哪裡來。</p></a>
+    <a class="card" href="../units/u05.html"><h4>Next unit · Effective Stress, Capillarity and Seepage <span class="zh-sub">下一單元 · 有效應力、毛細與滲流</span></h4><p>這兩個單元都是乾砂，總應力就是有效應力。下一單元加入水：\(\sigma' = \sigma - u\)，毛細與滲流怎麼改變 \(\sigma'\)。</p></a>
   </div>
   <div class="callout pitfall"><div class="ct">符號提醒</div>
     <p>本單元的 Mohr-Coulomb 與 p–q 圖仍用 MIT 記號。<b>Bolton 式例外</b>：它的 \(p'_f\) 是破壞時的三維平均有效應力 \((\sigma'_1+\sigma'_2+\sigma'_3)/3\)，三軸壓縮時是 \((\sigma'_{1f}+2\sigma'_3)/3\)，不是 \((\sigma'_1+\sigma'_3)/2\)。</p>
   </div>
 </header>
 
-<section class="sec" id="s4-1" data-num="4.1" data-short="鎖合與破碎" data-title="壓縮：鎖合與破碎">
-  <div class="sec-head"><span class="sec-num">4.1</span><h2>壓縮：鎖合與破碎</h2></div>
+<section class="sec" id="s4-1" data-num="4.1" data-short="Interlocking &amp; crushing" data-title="Compression: Interlocking and Crushing">
+  <div class="sec-head"><span class="sec-num">4.1</span><h2>Compression: Interlocking and Crushing <span class="zh-sub">壓縮：鎖合與破碎</span></h2></div>
   <p class="src">出處：L3 講義 p.21–25（Lambe Fig. 10.2–10.6）；期中 A-11、A-4</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -74,7 +74,7 @@
     <figcaption>乾砂高壓一維壓縮的 S 形曲線（A-11 考卷附圖同型）。藍色段是 locking，紅色段是 yielding 與 crushing。外觀像黏土在 \(\sigma'_p\) 的轉折，但機制是顆粒破碎，不是應力歷史。</figcaption>
   </figure>
 
-  <h3>誰比較早破碎</h3>
+  <h3>Which sand crushes first <span class="zh-sub">誰比較早破碎</span></h3>
   <p>降伏應力小的是 <b>large particles、loose sands、angular particles</b>：大顆粒每個接觸點的力 \(\propto \sigma d^2\)；疏鬆砂接觸點少、力集中；角狀顆粒尖角處應力集中。長石、鈣質砂等較軟的礦物也較易碎。一般工程應力只有數百 kPa，遠低於石英砂的破碎應力（數 MPa 以上），所以平常只看到 locking 階段，砂的壓縮量很小。例外是樁底、高堆石壩與鈣質砂。</p>
   <p>卸載–再加載時（Fig. 10.5、10.6）：留下永久應變；回彈來自顆粒儲存的彈性能；再加載比較硬；卸載與再加載不重合，形成遲滯迴圈，這是土壤阻尼的來源。</p>
 
@@ -94,8 +94,8 @@
   </div>
 </section>
 
-<section class="sec" id="s4-2" data-num="4.2" data-short="剪脹與密度" data-title="剪切：剪脹、密度與臨界狀態">
-  <div class="sec-head"><span class="sec-num">4.2</span><h2>剪切：剪脹、密度與臨界狀態</h2></div>
+<section class="sec" id="s4-2" data-num="4.2" data-short="Dilatancy &amp; density" data-title="Shearing: Dilatancy, Density and the Critical State">
+  <div class="sec-head"><span class="sec-num">4.2</span><h2>Shearing: Dilatancy, Density and the Critical State <span class="zh-sub">剪切：剪脹、密度與臨界狀態</span></h2></div>
   <p class="src">出處：L3 講義 p.26–27、32（Lambe Fig. 10.13、10.16、10.18）；HW2 Lambe 11.2；期中 B-5、115 Q14</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -165,8 +165,8 @@
   </div>
 </section>
 
-<section class="sec" id="s4-3" data-num="4.3" data-short="強度的組成" data-title="強度的組成：φμ、φcv 與 φd">
-  <div class="sec-head"><span class="sec-num">4.3</span><h2>強度的組成：φμ、φcv 與 φd</h2></div>
+<section class="sec" id="s4-3" data-num="4.3" data-short="Strength components" data-title="Components of Strength: φμ, φcv and φd">
+  <div class="sec-head"><span class="sec-num">4.3</span><h2>Components of Strength: φμ, φcv and φd <span class="zh-sub">強度的組成：φμ、φcv 與 φd</span></h2></div>
   <p class="src">出處：L3 講義 p.28–31、42（Lambe Fig. 10.17、Table 11.1；MIT 筆記 Rowe’s view）；HW2 Q2；期中 A-12、115 Q7</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -219,7 +219,7 @@
   </table></div>
   <p><span class="xtag">期中 A-12</span> 七年都考，就是這張表的各種填空，另外常問「Peak friction angle = ____ angle + ____ angle」（critical state + dilation）以及「\(\phi'\) 隨 \(D_r\) 增加而 increases、隨有效應力增加而 decreases」。HW2 Q2(h) 多問一格：同 \(D_r\)、圍壓較低的砂，臨界狀態孔隙比較大（CSL 上 p′ 小對應 e 大）。</p>
 
-  <h3>依用途選哪一個 φ（Lambe Table 11.1）</h3>
+  <h3>Which φ to use for which purpose (Lambe Table 11.1) <span class="zh-sub">依用途選哪一個 φ（Lambe Table 11.1）</span></h3>
   <div class="tablewrap"><table class="data">
     <tr><th>問題</th><th>用</th></tr>
     <tr><td>小應變下的土體強度（一般基礎、擋土牆）</td><td>峰值 \(\phi'_p\)（隨成分、\(e_0\)、圍壓變）</td></tr>
@@ -240,8 +240,8 @@
   </div>
 </section>
 
-<section class="sec" id="s4-4" data-num="4.4" data-short="Rowe 應力–剪脹" data-title="Rowe 應力–剪脹理論">
-  <div class="sec-head"><span class="sec-num">4.4</span><h2>Rowe 應力–剪脹理論</h2></div>
+<section class="sec" id="s4-4" data-num="4.4" data-short="Rowe stress–dilatancy" data-title="Rowe's Stress–Dilatancy Theory">
+  <div class="sec-head"><span class="sec-num">4.4</span><h2>Rowe's Stress–Dilatancy Theory <span class="zh-sub">Rowe 應力–剪脹理論</span></h2></div>
   <p class="src">出處：L3 講義 p.26、30–31（Lambe Fig. 10.13；MIT 筆記 Rowe’s view；Rowe 1962）；L3 講義 p.37（Bolton 的剪脹率關係）</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -270,8 +270,8 @@
   </div>
 </section>
 
-<section class="sec" id="s4-5" data-num="4.5" data-short="圍壓的影響" data-title="圍壓的影響：剪脹被壓制、包絡線變彎">
-  <div class="sec-head"><span class="sec-num">4.5</span><h2>圍壓的影響：剪脹被壓制、包絡線變彎</h2></div>
+<section class="sec" id="s4-5" data-num="4.5" data-short="Confining pressure" data-title="Effect of Confining Pressure: Suppressed Dilatancy and a Curved Envelope">
+  <div class="sec-head"><span class="sec-num">4.5</span><h2>Effect of Confining Pressure: Suppressed Dilatancy and a Curved Envelope <span class="zh-sub">圍壓的影響：剪脹被壓制、包絡線變彎</span></h2></div>
   <p class="src">出處：L3 講義 p.29、33–36（MIT 筆記圍壓效應；Kulhawy &amp; Mayne Fig. 4-9；Skinner Ham River sand；高圍壓包絡線 Fig. 17）；期中 A-12、115 Q7</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -287,7 +287,7 @@
   </ol>
   <p>結論是：<b>提高圍壓與降低 \(D_r\) 的效果相同</b>。反過來，疏鬆砂在很低的圍壓下也會剪脹、出現 strain softening（2023 Q12、2024 Q13；2023 有人答「增加圍壓」被扣 3 分）。</p>
 
-  <h3>割線摩擦角</h3>
+  <h3>Secant friction angle <span class="zh-sub">割線摩擦角</span></h3>
   <p>剪脹分量隨應力減少，所以緊密砂的包絡線向下彎。與其擬合出假的 c，不如用通過原點的割線：\(\tau = \sigma'\tan\phi'_{sec}\)。疏鬆砂沒有剪脹，包絡線就是 \(\phi'_{cv}\) 的直線。</p>
   <figure class="diagram">
     <svg viewBox="0 0 660 270" width="660" role="img" aria-label="緊密砂的彎曲包絡線與割線摩擦角隨應力遞減">
@@ -329,8 +329,8 @@
   </div>
 </section>
 
-<section class="sec" id="s4-6" data-num="4.6" data-short="Bolton 疊代" data-title="Bolton 剪脹指數與疊代">
-  <div class="sec-head"><span class="sec-num">4.6</span><h2>Bolton 剪脹指數與疊代</h2></div>
+<section class="sec" id="s4-6" data-num="4.6" data-short="Bolton iteration" data-title="Bolton's Dilatancy Index and Iteration">
+  <div class="sec-head"><span class="sec-num">4.6</span><h2>Bolton's Dilatancy Index and Iteration <span class="zh-sub">Bolton 剪脹指數與疊代</span></h2></div>
   <p class="src">出處：L3 講義 p.37、44（Bolton 1986；Kulhawy &amp; Mayne Fig. 4-10）；HW2 Q3；期中 B-6、C-5、115 Q13</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -347,7 +347,7 @@
     <li><b>\(\phi'_{cv}\) 依礦物</b>石英砂 33°，長石砂 40°。</li>
   </ul>
 
-  <h3>疊代步驟</h3>
+  <h3>Iteration steps <span class="zh-sub">疊代步驟</span></h3>
   <ol class="steps">
     <li>由 \(e_{min}\)、\(e_{max}\)、\(e_0\) 算 \(D_r = (e_{max}-e_0)/(e_{max}-e_{min})\)。</li>
     <li>先猜 \(\phi' = \phi'_{cv}\)（峰值不會小於它）。</li>
@@ -370,11 +370,11 @@
     <p>第 3 輪已收斂，\(\phi' \approx 37.7°\)。卷面這題 6 分全對。和 B-6 比：\(D_r\) 稍低、圍壓加倍，剪脹分量從 6.7° 降到 4.7°。</p>
   </div>
 
-  <div class="wide"><div id="w-u04-bolton" data-title="Bolton 疊代計算器：每一輪的 Kp、σ′1f、p′f、IR、φ′d"></div></div>
+  <div class="wide"><div id="w-u04-bolton" data-title="Bolton Iteration Calculator: Kp, σ′1f, p′f, IR, φ′d per Round · Bolton 疊代計算器"></div></div>
 
   <p>預設就是 Q13（\(D_r\) 由孔隙比算出 0.64），前兩列對應考卷表格。按「B-6」看 \(D_r = 0.7\)、\(\sigma'_3 = 100\) 的版本（40.12° → 39.69° → 39.72°）；按 C-5 的兩個按鈕可以看到 1000 kPa 時 \(\phi'_d\) 只剩 1.46°，10000 kPa 時 \(I_R &lt; 0\)。</p>
 
-  <h3>其他考過的版本</h3>
+  <h3>Other versions that have been examined <span class="zh-sub">其他考過的版本</span></h3>
   <div class="tablewrap"><table class="data">
     <tr><th>題目</th><th>條件</th><th>答案</th></tr>
     <tr><td>B-6（2020–2023）<span class="xtag">期中 B-6</span></td><td>\(D_r = 0.7\)、\(\sigma'_3 = 100\)、\(\phi'_{cv} = 33°\)</td><td>40.12° → 39.69° → 39.72°</td></tr>
@@ -395,15 +395,15 @@
   </div>
 </section>
 
-<section class="sec" id="s4-7" data-num="4.7" data-short="其他因素與 TC／PS" data-title="其他影響因素與 TC／PS 摩擦角比較">
-  <div class="sec-head"><span class="sec-num">4.7</span><h2>其他影響因素與 TC／PS 摩擦角比較</h2></div>
+<section class="sec" id="s4-7" data-num="4.7" data-short="Other factors, TC/PS" data-title="Other Factors, and TC versus Plane-Strain Friction Angles">
+  <div class="sec-head"><span class="sec-num">4.7</span><h2>Other Factors, and TC versus Plane-Strain Friction Angles <span class="zh-sub">其他影響因素與 TC／PS 摩擦角比較</span></h2></div>
   <p class="src">出處：L3 講義 p.37–41、43（Bolton 1986；Cornforth 1961；Kulhawy &amp; Mayne Table 4-2；Lambe Table 11.2、11.3）；期中 A-4、A-13</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
     <p>同一個緊密砂，三軸壓縮量到 \(\phi' = 38°\)。設計條形基礎時直接用 38°，是偏保守還是偏危險？</p>
   </div>
 
-  <h3>顆粒形狀、級配與密度</h3>
+  <h3>Particle shape, gradation and density <span class="zh-sub">顆粒形狀、級配與密度</span></h3>
   <p>Lambe Table 11.2（Sowers &amp; Sowers）的峰值摩擦角：</p>
   <div class="tablewrap"><table class="data">
     <tr><th>形狀與級配</th><th class="num">疏鬆</th><th class="num">緊密</th></tr>
@@ -414,7 +414,7 @@
   </table></div>
   <p>同級配時角狀比圓形高 5°–6°（互鎖強、不易滾動）；同形狀時級配良好比均勻高 3°–4°（小顆粒填孔隙、配位數高）；同一列裡緊密比疏鬆高 6°–8°，<b>密度影響最大</b>。Hough Table 11.3 也是同樣趨勢：粉土 → 均勻砂 → 級配良好砂 → 砂礫，\(\phi'\) 逐級增加；砂堆的休止角約等於 \(\phi'_{cv}\)。這就是 A-4 各種版本的答案：形狀不規則、\(D_r\) 大、\(C_u\) 大、\(D_{50}\) 大 → 強度 higher。</p>
 
-  <h3>平面應變比三軸高多少</h3>
+  <h3>How much higher plane strain is than triaxial <span class="zh-sub">平面應變比三軸高多少</span></h3>
   <p>Cornforth（1961）的 Brasted 砂：平面應變的 \(\phi'\) 一律高於三軸壓縮，緊密時差 4°–5°，疏鬆（孔隙率約 43–44 %）時兩者趨近約 33°。差別隨密度消失，表示中間主應力主要放大的是<b>剪脹分量</b>，對 \(\phi'_{cv}\) 影響很小。這正是 Bolton 式的結構：兩種試驗共用同一個 \(\phi'_{cv}\)，剪脹係數 PS 用 5、TC 用 3。</p>
   <div class="tablewrap"><table class="data">
     <tr><th>例子</th><th class="num">TC</th><th class="num">PS</th></tr>
@@ -440,8 +440,8 @@
   </div>
 </section>
 
-<section class="sec" id="s4-8" data-num="4.8" data-short="綜合練習" data-title="綜合練習">
-  <div class="sec-head"><span class="sec-num">4.8</span><h2>綜合練習</h2></div>
+<section class="sec" id="s4-8" data-num="4.8" data-short="Review Problems" data-title="Review Problems">
+  <div class="sec-head"><span class="sec-num">4.8</span><h2>Review Problems <span class="zh-sub">綜合練習</span></h2></div>
   <p class="src">出處：期中考古 A-12、B-5、B-6、115 Q13、Q14；HW2 Q2</p>
 
   <div class="quiz" data-num="38.89" data-tol="0.003">
@@ -477,8 +477,8 @@
 
 </main>
 <div class="pager-wrap"><nav class="pager">
-  <a href="../units/u03.html"><span class="dir">← 單元 3</span>應力狀態、K0 與應力路徑</a>
-  <a class="next" href="../units/u05.html"><span class="dir">單元 5 →</span>有效應力、毛細與滲流</a>
+  <a href="../units/u03.html"><span class="dir">← Unit 3</span>Stress States, K0 and Stress Paths</a>
+  <a class="next" href="../units/u05.html"><span class="dir">Unit 5 →</span>Effective Stress, Capillarity and Seepage</a>
 </nav></div>
 <footer class="site">Intermediate Soil Mechanics · Personal Study Notes · From Prof. Jianye Ching 2026 Slides、Homework and Past Exams</footer>
 
