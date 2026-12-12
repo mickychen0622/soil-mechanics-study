@@ -107,6 +107,7 @@ document.addEventListener('sd:ready', () => {
     { k: 'nu', label: 'ν′', type: 'number', value: 0.3, step: 0.01 }
   ], draw);
   const base = { N: 3.25, G: 3.1, lam: 0.2, kap: 0.05, nu: 0.3 };
+  const hw7 = { N: 3.32, G: 3.17, lam: 0.2, kap: 0.05, nu: 0.25, M: 1.02, pm: 300, p0: 250, ds: 10 };
   SD.buttons(body, '考古', [
     { label: 'F-14 2020（M = 0.9，再加 5）', on: () => ctl.set(Object.assign({}, base, { test: 'U', pm: 200, p0: 10, ds: 5, M: 0.9 })) },
     { label: 'F-14 2021（M = 1）', on: () => ctl.set(Object.assign({}, base, { test: 'U', pm: 200, p0: 10, ds: 5, M: 1 })) },
@@ -114,7 +115,9 @@ document.addEventListener('sd:ready', () => {
     { label: 'F-13a CIDC（M = 0.9）', on: () => ctl.set(Object.assign({}, base, { test: 'D', pm: 200, p0: 200, ds: 10, M: 0.9 })) },
     { label: 'F-13c CIUC（M = 1）', on: () => ctl.set(Object.assign({}, base, { test: 'U', pm: 200, p0: 200, ds: 10, M: 1 })) },
     { label: 'F-13c CIUC（M = 0.9）', on: () => ctl.set(Object.assign({}, base, { test: 'U', pm: 200, p0: 200, ds: 10, M: 0.9 })) },
-    { label: '彙編 Q24 CIDC 版（M = 1）', on: () => ctl.set(Object.assign({}, base, { test: 'D', pm: 200, p0: 10, ds: 0, M: 1 })) }
+    { label: '彙編 Q24 CIDC 版（M = 1）', on: () => ctl.set(Object.assign({}, base, { test: 'D', pm: 200, p0: 10, ds: 0, M: 1 })) },
+    { label: 'HW7 Q1 CIUC（期末重點）', on: () => ctl.set(Object.assign({}, hw7, { test: 'U' })) },
+    { label: 'HW7 Q2 CIDC（期末重點）', on: () => ctl.set(Object.assign({}, hw7, { test: 'D' })) }
   ]);
   const row = SD.div(body, 'plot-row');
   const pq = new Plot(row, { w: 440, h: 340, xlim: [0, 220], ylim: [0, 120], xlabel: 'p′ (kPa)', ylabel: 'q′ (kPa)' });

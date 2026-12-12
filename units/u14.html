@@ -16,6 +16,7 @@
   <h1>Yielding, Hardening and Cam-clay <span class="zh-sub">降伏、硬化與 Cam-clay</span></h1>
   <p class="lede"><b>前三個單元只回答「土在哪裡破壞」，這個單元回答「破壞之前會變形多少」。</b>Cam-clay 用一面彈性牆、一條子彈頭形的降伏曲線，加上流動法則與硬化律，把 N、Γ、λ、κ、M 五個參數變成完整的應力–應變關係。期末考每年 20–30 分的計算題（F-8、F-13、F-14、F-15）都出在這裡。</p>
   <div class="callout question"><div class="ct">這個單元要回答</div><p>給一個 Δσv，試體會先彈性變形還是立刻降伏？降伏後的 δεv、δεs 和孔隙水壓各是多少？</p></div>
+  <div class="callout link"><div class="ct">期末考重點：HW7</div><p>HW7 把這個單元的公式全部用一次：NC 到 300 kPa、回脹到 250 kPa 的試體，分別做 CIUC 與 CIDC，求降伏點與降伏前後的 \(\varepsilon_s^e, \varepsilon_s^p, \varepsilon_v^e, \varepsilon_v^p\)。讀完 14.3–14.7 後，到 <a href="#hw7-u14">14.7 的 HW7 例題</a> 自己算一次，再對 <a href="../final.html#hw7">期末考整理的 HW7 詳解</a>。</p></div>
 
   <h3>After this unit you should be able to <span class="zh-sub">讀完這個單元，你應該能夠</span></h3>
   <ol class="goals">
@@ -23,7 +24,7 @@
     <li>用 \(K' = vp'/\kappa\) 和 \(\nu'\) 算彈性的 \(\delta\varepsilon_v\)、\(\delta\varepsilon_s\)（EX13-1、F-13 卸載）</li>
     <li>說明降伏、硬化、流動三要素，寫出 Cam-clay 的流動法則與硬化律</li>
     <li>推導降伏曲線 \(q'/(Mp') + \ln(p'/p'_X) = 1\) 與狀態邊界面，並由它得到 \(N - \Gamma = \lambda - \kappa\)</li>
-    <li>算 NC 試體排水、不排水加載的應變增量與 \(\Delta u\)（F-13），以及 OC 試體降伏所需的 \(\Delta\sigma_v\) 與 \(u\)（F-14）</li>
+    <li>算 NC 試體排水、不排水加載的應變增量與 \(\Delta u\)（F-13），以及 OC 試體降伏所需的 \(\Delta\sigma_v\) 與 \(u\)（F-14）；把兩者串起來，算同一面彈性牆 CIUC、CIDC 降伏前後的應變（HW7，期末考重點）</li>
     <li>推出 K0-NCL 的 \(N_{K0}\)，算 K0 壓密試體的 \(s_u\)、\(u_f\)、\(v_f\)（F-15）；從 TC 試驗圖讀出 N、Γ、λ、M、κ（F-8）</li>
   </ol>
 
@@ -516,6 +517,15 @@
 
   <div id="w-u14-cam" data-title="Cam-clay Calculator: Elastic Wall → Yield → Further Loading · Cam-clay 計算器"></div>
 
+  <div class="callout example" id="hw7-u14"><div class="ct">HW7（期末考重點）：同一面彈性牆，CIUC 與 CIDC</div>
+    <p>κ = 0.05、N = 3.32、λ = 0.2、M = 1.02、ν′ = 0.25；NC 到 300 kPa、回脹到 250 kPa。題目沒給 Γ，用 \(\Gamma = N - \lambda + \kappa = 3.17\)；\(v_0 = 2.1884\)，彈性牆 \(v = 2.4644 - 0.05\ln p'\)，這面牆的降伏曲線是 \(q = Mp'\ln(300/p')\)。</p>
+    <ul>
+      <li><b>CIUC</b>：p′ 不變，\(q_y = 1.02 \times 250\ln 1.2 = 46.49\) kPa；降伏前 \(\varepsilon_v^e = 0\)、\(\varepsilon_s^e = 0.00236\)。再加 10：v 不變，邊界面解出 \(p'_1 = 241.31\)、\(u = 27.53\) kPa；\(\delta\varepsilon_v^e = -0.000795 = -\delta\varepsilon_v^p\)，\(\delta\varepsilon_s^p = 0.000795/(1.02 - 0.186) = 0.000953\)。</li>
+      <li><b>CIDC</b>：\(3(p' - 250) = 1.02p'\ln(300/p')\) ⇒ \(p'_y = 262.05\)、\(q_y = 36.15\) kPa；降伏前 \(\varepsilon_v^e = 0.00110\)、\(\varepsilon_s^e = 0.00184\)。再加 10：\(\delta\varepsilon_v^e = 0.000291\)、\(\delta\varepsilon_v^p = 0.00332\)、\(\delta\varepsilon_s^p = 0.00377\)，\(v = 2.178\)。</li>
+    </ul>
+    <p>上面的計算器按「HW7」按鈕可以重現（計算器的 CIUC 應變與 CIDC 降伏前應變是沿路徑積分值，和一步增量差 2–5 %）。完整英文作答與官方解答比較在 <a href="../final.html#hw7">期末考整理 HW7</a>。</p>
+  </div>
+
   <p>預設是 F-14 的 2020 版本。考古按鈕可以切到 F-13：把 \(p'_0\) 設成 \(p'_m\) 就是 NC 試體，降伏所需 \(\Delta\sigma_v = 0\)，「再加 δσv」就是 F-13 的 10 kPa。把 N − Γ 改成不等於 λ − κ，會看到 NCL 上的點不在降伏曲線上。</p>
 
   <div class="quiz" data-num="46.05" data-tol="0.01">
@@ -614,13 +624,13 @@
 
 <section class="sec" id="s14-9" data-num="14.9" data-short="Review Problems" data-title="Review Problems">
   <div class="sec-head"><span class="sec-num">14.9</span><h2>Review Problems <span class="zh-sub">綜合練習</span></h2></div>
-  <p class="src">出處：期末考古 F-13、F-14；ISM final cheat sheet 2024 的 Cam-clay 例題（κ = 0.05、N = 3.32、λ = 0.2、M = 1.02、ν′ = 0.25）</p>
+  <p class="src">出處：期末考古 F-13、F-14；HW7（期末考重點，κ = 0.05、N = 3.32、λ = 0.2、M = 1.02、ν′ = 0.25，官方解答與 ISM final cheat sheet 2024 同題）</p>
 
   <div class="quiz" data-num="46.49" data-tol="0.015">
     <div class="qh">綜合題 1</div>
     <div class="qq">Cam-clay 土 κ = 0.05、N = 3.32、λ = 0.2、M = 1.02、ν′ = 0.25。等向 NC 到 300 kPa 後回脹到 250 kPa，再做 CIUC。降伏所需的 \(\Delta\sigma_v\) 是多少 kPa？</div>
     <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="Δσv (kPa)"><button class="btn">檢查</button></div>
-    <div class="fb">\(\Gamma = 3.17\)；\(v_0 = 3.32 - 0.2\ln 300 + 0.05\ln 1.2 = 2.1884\)；\(q'_y = \tfrac{1.02 \times 250}{0.15}(3.32 - 2.1884 - 0.2\ln 250) = 46.49\) kPa。Cheat sheet 把 v₀ 捨入成 2.188，得 47.10：λ 小時 v 差 0.0004 就讓 q′y 差 1 %，<b>v 要留四位小數</b>。降伏前 \(\varepsilon_s^e = 0.00236\)。</div>
+    <div class="fb">\(\Gamma = 3.17\)；\(v_0 = 3.32 - 0.2\ln 300 + 0.05\ln 1.2 = 2.1884\)；\(q'_y = \tfrac{1.02 \times 250}{0.15}(3.32 - 2.1884 - 0.2\ln 250) = 46.49\) kPa。官方解答與 cheat sheet 把 v₀ 捨入成 2.188，得 47.10：λ 小時 v 差 0.0004 就讓 q′y 差 1 %，<b>v 要留四位小數</b>。降伏前 \(\varepsilon_s^e = 0.00236\)。</div>
   </div>
   <div class="quiz" data-num="27.53" data-tol="0.01">
     <div class="qh">綜合題 2</div>
@@ -628,8 +638,20 @@
     <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="u (kPa)"><button class="btn">檢查</button></div>
     <div class="fb">\(q'_1 = 56.49\)；v 不變，解 \(56.49 = \tfrac{1.02p'}{0.15}(3.32 - 2.1884 - 0.2\ln p')\) 取靠近 250 的根 \(p'_1 = 241.31\)（濕側，p′ 減小）。\(u = 250 + 56.49/3 - 241.31 = 27.53\) kPa（v₀ 用 2.188 得 27.75）。\(\delta\varepsilon_v^p = -\delta\varepsilon_v^e \approx 0.0008\)，\(\delta\varepsilon_s^p \approx 0.0010\)。可以用上面的計算器驗算：p′m = 300、p′0 = 250、N = 3.32、Γ = 3.17、M = 1.02、ν′ = 0.25。</div>
   </div>
-  <div class="quiz" data-answer="1">
+  <div class="quiz" data-num="36.15" data-tol="0.015">
     <div class="qh">綜合題 3</div>
+    <div class="qq">同一個試體（300 → 250 kPa）改做 CIDC（排水，\(q = 3(p' - 250)\)）。降伏所需的 \(\Delta\sigma_v\) 是多少 kPa？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="Δσv (kPa)"><button class="btn">檢查</button></div>
+    <div class="fb">彈性牆代入邊界面得這面牆的降伏曲線 \(q = Mp'\ln(300/p')\)；和路徑聯立 \(3(p' - 250) = 1.02p'\ln(300/p')\)，迭代得 \(p'_y = 262.05\)，\(q_y = \Delta\sigma_v = 36.15\) kPa，比 CIUC 的 46.49 小：排水時 p′ 跟著增加，路徑斜著碰到降伏曲線。降伏前 \(\varepsilon_v^e = 0.05 \times 12.05/(2.1884 \times 250) = 0.00110\)。</div>
+  </div>
+  <div class="quiz" data-num="0.00377" data-tol="0.03">
+    <div class="qh">綜合題 4</div>
+    <div class="qq">接上題，降伏後再加 \(\Delta\sigma_v = 10\) kPa（排水）。塑性剪應變 \(\delta\varepsilon_s^p\) 是多少？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="δεs^p"><button class="btn">檢查</button></div>
+    <div class="fb">\(\eta_y = 36.15/262.05 = 0.138\)，\(v_y = 2.1860\)。\(\delta\varepsilon_v^p = \tfrac{0.15}{1.02 \times 2.1860 \times 262.05}[(1.02 - 0.138)(3.333) + 10] = 0.00332\)，\(\delta\varepsilon_s^p = 0.00332/0.882 = 0.00377\)。v 直接代邊界面得 2.178。</div>
+  </div>
+  <div class="quiz" data-answer="1">
+    <div class="qh">綜合題 5</div>
     <div class="qq">F-13：NC 200 kPa 的試體排水加 \(\Delta\sigma_v = 10\)，再排水卸載 −10 回到 (p′, q′) = (200, 0)。v 最後是多少？</div>
     <div class="opts">
       <button class="opt">2.1903：應力回到原點，狀態也回到原點</button>

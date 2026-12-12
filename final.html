@@ -48,6 +48,7 @@
   <h1>Final Exam Review <span class="zh-sub">期末考整理</span></h1>
   <p class="lede"><b>期末考是同一個題庫重複出。</b>2020 與 2021 的問答題幾乎逐題相同，計算題用的都是同一組黏土參數（N = 3.25、Γ = 3.1、λ = 0.2），只換 M、h 或 κ。這一頁把三年的考題歸成 15 個題型（F-1 到 F-15），每一型都附題目、可以直接寫上考卷的答案、詳解，以及學長姐版本的常見錯誤。</p>
   <div class="callout question"><div class="ct">怎麼用這一頁</div><p>先看 <a href="#overview">題型矩陣</a> 知道哪些年年考。問答題（F-1 到 F-7）把答案背熟；計算題（F-8 到 F-15）先遮住詳解自己算一次，再對答案。公式都整理在 <a href="final-formulas.html">期末考觀念公式整理</a>。</p></div>
+  <div class="callout link"><div class="ct">期末考重點：HW7（Cam-clay）</div><p>同一面彈性牆（NC 300 → 回脹 250 kPa）分別做 CIUC 與 CIDC：求降伏所需 Δσ<sub>y</sub>、降伏前的彈性應變，再加 10 kPa 後的 ε<sub>s</sub><sup>e</sup>、ε<sub>s</sub><sup>p</sup>、ε<sub>v</sub><sup>e</sup>、ε<sub>v</sub><sup>p</sup> 與 u、v。<a href="#hw7">看 HW7 詳解 →</a></p></div>
   <div class="grid2">
     <a class="card" href="final-formulas.html"><h4>Final Exam Formula Sheet <span class="zh-sub">期末考觀念公式整理</span></h4><p>可搜尋的公式表，加上觀念題標準答案。考前一晚看這一頁。</p></a>
     <a class="card" href="units/u09.html"><h4>Learn from scratch: Units 9 to 14 <span class="zh-sub">從頭學：單元 9 到 14</span></h4><p>期末考範圍是 L5–L9，也就是網站的單元 7–14；問答題集中在單元 9、10，計算題集中在 11–14。</p></a>
@@ -74,6 +75,7 @@
     <tr><td><a href="#f12">F-12</a></td><td>砂土 vλ、Hvorslev 峰值與 φ′</td><td class="y">Q18</td><td class="y">Q16</td><td class="y">Q15</td><td><a href="units/u13.html">13</a></td></tr>
     <tr><td><a href="#f13">F-13</a></td><td>Cam-clay 應變增量：NC 排水加卸載與不排水</td><td class="y">Q23</td><td class="y">Q17</td><td class="y">Q18</td><td><a href="units/u14.html">14</a></td></tr>
     <tr><td><a href="#f14">F-14</a></td><td>Cam-clay 彈性牆與降伏</td><td class="y">Q24–25</td><td class="y">Q18</td><td class="y">Q19</td><td><a href="units/u14.html">14</a></td></tr>
+    <tr><td><a href="#hw7"><b>HW7</b></a></td><td><b>期末考重點</b>：Cam-clay 同一面彈性牆的 CIUC／CIDC，降伏點與降伏前後的 ε<sub>s</sub><sup>e</sup>、ε<sub>s</sub><sup>p</sup>、ε<sub>v</sub><sup>e</sup>、ε<sub>v</sub><sup>p</sup></td><td class="y" colspan="3">作業（2019–2026 同一題）</td><td><a href="units/u14.html">14</a></td></tr>
     <tr><td><a href="#f15">F-15</a></td><td>K0 壓密 NCL（N<sub>K0</sub>）與不排水強度</td><td class="y">Q26–27</td><td class="y">Q19</td><td class="y">Q20</td><td><a href="units/u14.html">14</a></td></tr>
   </table></div>
 
@@ -652,9 +654,9 @@
   </div>
 </section>
 
-<section class="sec" id="s-cam" data-num="6" data-short="Cam-clay" data-title="Cam-clay (F-8, F-13, F-14, F-15)">
+<section class="sec" id="s-cam" data-num="6" data-short="Cam-clay" data-title="Cam-clay (F-8, F-13, F-14, HW7, F-15)">
   <div class="sec-head"><span class="sec-num">6</span><h2>Cam-clay</h2></div>
-  <p class="src">講義 L9；單元 <a href="units/u14.html">14</a>。四題合計每年約 30 分。</p>
+  <p class="src">講義 L9；單元 <a href="units/u14.html">14</a>。四題合計每年約 30 分。<b>HW7 是期末考重點</b>，題型同 F-13、F-14，放在 F-14 後面（<a href="#hw7">直接跳到 HW7</a>）。</p>
 
   <div class="fq" id="f8">
     <h3><span class="code">F-8</span>Reading Cam-clay Parameters from Plots <span class="zh-sub">Cam-clay 參數讀圖</span></h3>
@@ -831,6 +833,70 @@
       <p>題目問的是降伏，不是破壞，不要把 v<sub>0</sub> 代進 CSL。2020 b 有兩個根，取 61.2 是錯的：應力點從 p′ = 10 連續移動，不可能跳到濕側。彙編卷 Q24 誤植成 CIDC，原題是 CIUC。</p>
     </div>
     <p class="go">先讀：<a href="units/u14.html">單元 14</a><a href="final-formulas.html#g-elastic">公式：彈性牆</a></p>
+  </div>
+
+  <div class="fq" id="hw7">
+    <h3><span class="code">HW7</span>Cam-clay Yield and Strains: CIUC vs CIDC <span class="zh-sub">期末考重點：Cam-clay 降伏前後的應變</span></h3>
+    <p class="yr">HW7（2019、2023、2024、2025、2026 都是同一題，不用交，<b>期末考重點</b>）。官方解答：2019／2023／2024 HW7 sol（內容相同）；ISM final cheat sheet 2024 也抄了這題。公式和 <a href="#f13">F-13</a>、<a href="#f14">F-14</a> 完全相同。</p>
+    <div class="callout question"><div class="ct">題目</div>
+      <p>Assume the Cam Clay model is correct. κ = 0.05, N = 3.32, λ = 0.2, M = 1.02, Poisson ratio = 0.25. A sample is isotropically normally consolidated to p′<sub>c,m</sub> = 300 kN/m² and swelled to p′<sub>c</sub> = 250 kN/m².</p>
+      <p><b>1.</b> It is then subjected to additional vertical loading (undrained) of Δσ, i.e., a CIUC test. a. Find the level Δσ<sub>y</sub> at which the stress state touches the yield boundary; compute ε<sub>s</sub><sup>e</sup> and ε<sub>v</sub><sup>e</sup> right before it. b. Compute ε<sub>s</sub><sup>e</sup>, ε<sub>s</sub><sup>p</sup>, ε<sub>v</sub><sup>e</sup>, ε<sub>v</sub><sup>p</sup> and pore pressure u at Δσ = Δσ<sub>y</sub> + 10.</p>
+      <p><b>2.</b> Same as 1, but drained (CIDC). a. Same as 1a. b. Compute ε<sub>s</sub><sup>e</sup>, ε<sub>s</sub><sup>p</sup>, ε<sub>v</sub><sup>e</sup>, ε<sub>v</sub><sup>p</sup> and specific volume v at Δσ = Δσ<sub>y</sub> + 10.</p>
+    </div>
+    <div class="ans-box"><div class="ct">答案（Γ = 3.17，v<sub>0</sub> = 2.1884，ε 由剪動開始累計，壓縮為正）</div>
+      <div class="tablewrap"><table class="data">
+        <tr><th>量</th><th>1 CIUC</th><th>2 CIDC</th></tr>
+        <tr><td>降伏點 (p′<sub>y</sub>, q<sub>y</sub>)</td><td>(250, <b>46.49</b>)，Δσ<sub>y</sub> = <b>46.49 kPa</b>，u<sub>y</sub> = 15.50</td><td>(<b>262.05</b>, <b>36.15</b>)，Δσ<sub>y</sub> = <b>36.15 kPa</b>，v<sub>y</sub> = 2.1860</td></tr>
+        <tr><td>a：降伏前 ε<sub>v</sub><sup>e</sup>、ε<sub>s</sub><sup>e</sup></td><td><b>0</b>、<b>0.00236</b></td><td><b>0.00110</b>、<b>0.00184</b></td></tr>
+        <tr><td>b：再加 10 後的狀態</td><td>p′ = 241.31，<b>u = 27.53 kPa</b></td><td>p′ = 265.38，<b>v = 2.1782</b>（≈ 2.178）</td></tr>
+        <tr><td>b：ε<sub>s</sub><sup>e</sup>、ε<sub>s</sub><sup>p</sup></td><td><b>0.00236</b>、<b>0.000953</b></td><td><b>0.00184</b>、<b>0.00377</b></td></tr>
+        <tr><td>b：ε<sub>v</sub><sup>e</sup>、ε<sub>v</sub><sup>p</sup></td><td><b>−0.000795</b>、<b>0.000795</b>（ε<sub>v</sub> = 0）</td><td><b>0.00139</b>（0.00110 + 0.000291）、<b>0.00332</b></td></tr>
+      </table></div>
+      <p>官方解答把 v<sub>0</sub> 捨入成 2.188、v<sub>κ</sub> 捨入成 2.464，得 47.10／241.29／27.75 與 262.25／36.75；應變只差第三位有效數字。</p>
+    </div>
+    <figure class="mpl"><img src="figs/final/hw7_paths.svg" alt="HW7 CIUC and CIDC stress paths from the same elastic wall" style="width:16cm"><figcaption>(a) CIUC: the undrained elastic path is vertical at p′ = 250 and yields at Y (250, 46.49); 10 kPa more moves it along the state boundary surface (v = 2.1884) to point 1 (241.31, 56.49), and further loading would reach the critical state (135.4, 138.1). (b) CIDC: the slope-3 path meets the yield curve q = Mp′ ln(300/p′) at Y (262.05, 36.15); 10 kPa more reaches point 1 (265.38, 46.15) on an expanded yield curve. 同一面彈性牆，不排水在 p′ = 250 正上方降伏，排水則斜著走、較早降伏。</figcaption></figure>
+    <figure class="mpl"><img src="figs/final/hw7_strain.svg" alt="HW7 model stress-strain curves" style="width:16cm"><figcaption>Model curves from the same equations (Cam-clay, no elastic shear strain after yield). The kink in (a) is the yield point: before it the soil is elastic and stiff (G′ ≈ 6565 kPa); after it plastic strains dominate. (b) In CIUC the pore pressure keeps rising toward u<sub>f</sub> = 160.6 kPa because the lightly overconsolidated sample (wet side) wants to contract. (c) In CIDC the sample compresses about 9.9 % by the critical state. 曲線上的點是 Y 與第 1 點，也就是 HW7 問的兩個狀態。</figcaption></figure>
+    <details class="exam-en" open><summary>Exam Answer (English) <span class="zh-sub">英文作答範本</span></summary><div class="ee">
+      <p><b>Given:</b> Cam-clay, κ = 0.05, N = 3.32, λ = 0.2, M = 1.02, ν′ = 0.25; isotropically NC to p′m = 300 kPa, swelled to p′0 = 250 kPa (u = 0). Cambridge notation p′ = (σ′1 + 2σ′3)/3, q = σ′1 − σ′3; strains positive in compression.</p>
+      <p>Γ from the Cam-clay relation N − Γ = λ − κ: Γ = 3.32 − 0.15 = 3.17.</p>
+      \[ \begin{aligned} v_{NCL}(300) &= 3.32 - 0.2\ln 300 = 2.1792,\qquad v_0 = 2.1792 + 0.05\ln\frac{300}{250} = 2.1884 \\ \text{elastic wall: } v &= v_\kappa - \kappa\ln p',\qquad v_\kappa = v_0 + 0.05\ln 250 = 2.4644 \\ \text{SBS: } q &= \frac{Mp'}{\lambda-\kappa}\left(N - v - \lambda\ln p'\right)\quad(\Gamma + \lambda - \kappa = N) \end{aligned} \]
+
+      <p class="part">1a. CIUC: yield point and elastic strains before yield</p>
+      <p>Inside the wall the soil is elastic; undrained means δε<sub>v</sub> = κδp′/(vp′) = 0, so p′ stays at 250 kPa and the ESP rises vertically until it meets the state boundary surface (v = v0):</p>
+      \[ \begin{aligned} q_y &= \frac{1.02(250)}{0.15}\left(3.32 - 2.1884 - 0.2\ln 250\right) = 1700(0.02735) = 46.49\ \text{kPa} \\ &= Mp'_0\ln\frac{p'_m}{p'_0} = 1.02(250)\ln 1.2 = 46.49\ \text{kPa} \\ \Delta\sigma_y &= \Delta q = 46.49\ \text{kPa},\qquad u_y = \frac{q_y}{3} = 15.50\ \text{kPa} \\ \varepsilon_v^e &= \frac{\kappa\,\Delta p'}{vp'} = 0 \\ \varepsilon_s^e &= \frac{2\kappa(1+\nu')}{9vp'(1-2\nu')}\,q_y = \frac{2(0.05)(1.25)(46.49)}{9(2.1884)(250)(0.5)} = 0.00236 \end{aligned} \]
+      <p class="ans"><b>Answer 1a:</b> \( \boxed{\Delta\sigma_y = 46.49\ \text{kPa}},\ \boxed{\varepsilon_v^e = 0},\ \boxed{\varepsilon_s^e = 0.00236} \)</p>
+
+      <p class="part">1b. CIUC at Δσ = Δσ<sub>y</sub> + 10</p>
+      <p>After yielding the state moves on the SBS with v = v0 (undrained). With q1 = 56.49 kPa:</p>
+      \[ \begin{aligned} 56.49 &= \frac{1.02\,p'}{0.15}\left(3.32 - 2.1884 - 0.2\ln p'\right)\ \Rightarrow\ p'_1 = 241.31\ \text{kPa}\quad(\text{nearer root; } 13.64\ \text{rejected}) \\ p_1 &= 250 + \frac{56.49}{3} = 268.83\ \text{kPa},\qquad u = p_1 - p'_1 = 27.53\ \text{kPa} \\ \delta\varepsilon_v^e &= \frac{\kappa\,\Delta p'}{vp'_y} = \frac{0.05(-8.69)}{2.1884(250)} = -0.000795,\qquad \delta\varepsilon_v^p = -\delta\varepsilon_v^e = 0.000795 \\ \delta\varepsilon_s^p &= \frac{\delta\varepsilon_v^p}{M - \eta_y} = \frac{0.000795}{1.02 - 46.49/250} = \frac{0.000795}{0.834} = 0.000953 \end{aligned} \]
+      <p>Cam-clay assumes δε<sub>s</sub><sup>e</sup> = 0 during yield, so ε<sub>s</sub><sup>e</sup> stays at its pre-yield value. η = 0.19 &lt; M: the sample is on the wet side, so plastic compression is balanced by elastic swelling (p′ decreases, u increases).</p>
+      <p class="ans"><b>Answer 1b:</b> \( \boxed{\varepsilon_s^e = 0.00236,\ \varepsilon_s^p = 0.000953,\ \varepsilon_v^e = -0.000795,\ \varepsilon_v^p = 0.000795,\ u = 27.53\ \text{kPa}} \)</p>
+
+      <p class="part">2a. CIDC: yield point and elastic strains before yield</p>
+      <p>Drained: u = 0, ESP = TSP with q = 3(p′ − 250). The yield point lies on the elastic wall, on the path and on the SBS. Substituting the wall into the SBS gives the yield curve of this wall:</p>
+      \[ \begin{aligned} q &= \frac{Mp'}{0.15}\left(3.32 - 2.4644 - 0.15\ln p'\right) = Mp'\ln\frac{300}{p'} \\ 3(p' - 250) &= 1.02\,p'\ln\frac{300}{p'}\ \Rightarrow\ p'_y = 262.05\ \text{kPa} \ (\text{iteration}) \\ q_y &= 3(262.05 - 250) = 36.15\ \text{kPa} = \Delta\sigma_y,\qquad v_y = 2.4644 - 0.05\ln 262.05 = 2.1860 \\ \varepsilon_v^e &= \frac{\kappa\,\Delta p'}{v_0p'_0} = \frac{0.05(12.05)}{2.1884(250)} = 0.00110 \\ \varepsilon_s^e &= \frac{2\kappa(1+\nu')\,\Delta q}{9v_0p'_0(1-2\nu')} = \frac{2(0.05)(1.25)(36.15)}{9(2.1884)(250)(0.5)} = 0.00184 \end{aligned} \]
+      <p class="ans"><b>Answer 2a:</b> \( \boxed{\Delta\sigma_y = 36.15\ \text{kPa}},\ \boxed{\varepsilon_v^e = 0.00110},\ \boxed{\varepsilon_s^e = 0.00184} \)</p>
+
+      <p class="part">2b. CIDC at Δσ = Δσ<sub>y</sub> + 10</p>
+      \[ \begin{aligned} \Delta q &= 10,\quad \Delta p' = 3.333,\quad p'_1 = 265.38\ \text{kPa},\quad \eta_y = \frac{36.15}{262.05} = 0.1380 \\ \delta\varepsilon_v^e &= \frac{\kappa\,\Delta p'}{v_yp'_y} = \frac{0.05(3.333)}{2.1860(262.05)} = 0.000291 \\ \delta\varepsilon_v^p &= \frac{\lambda-\kappa}{Mv_yp'_y}\left[(M-\eta_y)\Delta p' + \Delta q\right] = \frac{0.15}{1.02(2.1860)(262.05)}\left[0.882(3.333) + 10\right] = 0.00332 \\ \delta\varepsilon_s^p &= \frac{\delta\varepsilon_v^p}{M - \eta_y} = \frac{0.00332}{0.882} = 0.00377,\qquad \delta\varepsilon_s^e = 0 \\ v_1 &= N - \lambda\ln p'_1 - \frac{(\lambda-\kappa)\,q_1}{Mp'_1} = 3.32 - 0.2\ln 265.38 - \frac{0.15(46.15)}{1.02(265.38)} = 2.1782 \end{aligned} \]
+      <p class="ans"><b>Answer 2b:</b> \( \boxed{\varepsilon_s^e = 0.00184,\ \varepsilon_s^p = 0.00377,\ \varepsilon_v^e = 0.00110 + 0.000291 = 0.00139,\ \varepsilon_v^p = 0.00332,\ v = 2.178} \)</p>
+    </div></details>
+    <details class="derive"><summary>詳解與版本比較</summary><div class="body">
+      <p><b>降伏點的捷徑。</b>回脹後的彈性牆對應一條降伏曲線，它通過 NCL 上的點 (300, 0)：\(q = Mp'\ln(300/p')\)。不排水時 p′ = 250 直接代入得 \(q_y = 1.02 \times 250 \ln 1.2 = 46.49\)；排水時和 \(q = 3(p' - 250)\) 聯立。這樣不必經過 v<sub>0</sub>，也就不會有捨入誤差。</p>
+      <p><b>四捨五入陷阱。</b>用邊界面算 q<sub>y</sub> 時，括號 \(3.32 - v_0 - 0.2\ln 250 = 0.02735\) 是兩個大數相減的小差值。v<sub>0</sub> 寫成 2.188（少 0.0004）就變成 0.02775，q<sub>y</sub> = 47.10（+1.3 %），這就是官方解答與 cheat sheet 的數字。v 至少留四位小數。</p>
+      <p><b>一步增量與積分。</b>題目把再加的 10 kPa 當成一個增量，η 用降伏點的值，這是講義與官方解答的作法。沿路徑積分：CIUC ε<sub>s</sub><sup>p</sup> = 0.000999、ε<sub>v</sub><sup>e</sup> = −0.000809；CIDC 降伏前 ε<sub>v</sub><sup>e</sup> = 0.00108、ε<sub>s</sub><sup>e</sup> = 0.00179，降伏後 ε<sub>s</sub><sup>p</sup> = 0.00381。差 2–5 %，考試照一步增量寫即可。</p>
+      <div class="tablewrap"><table class="data">
+        <tr><th>版本</th><th>1：Δσ<sub>y</sub></th><th>1：p′<sub>1</sub>、u</th><th>1：ε<sub>s</sub><sup>p</sup></th><th>2：p′<sub>y</sub>、Δσ<sub>y</sub></th><th>2：ε<sub>v</sub><sup>p</sup>、ε<sub>s</sub><sup>p</sup></th><th>2：v<sub>1</sub></th></tr>
+        <tr><td>本整理（不捨入，一步增量）</td><td>46.49</td><td>241.31、27.53</td><td>0.000953</td><td>262.05、36.15</td><td>0.00332、0.00377</td><td>2.1782</td></tr>
+        <tr><td>官方解答 2019／2023／2024</td><td>47.10</td><td>241.29、27.75</td><td>0.000958</td><td>262.25、36.75</td><td>0.00332、0.00377</td><td>2.178</td></tr>
+        <tr><td>Cheat sheet 2024</td><td>47.10</td><td>241.29、27.75</td><td>0.000958</td><td>262.25、36.75</td><td>0.00332、0.00377</td><td>2.178</td></tr>
+      </table></div>
+      <p><b>和 F-14 對照。</b>F-14 回脹到 p′ = 10（R = 20），降伏點 η<sub>y</sub> = 2.7 &gt; M 在乾側，再加載 p′ 增加、u 下降；HW7 只回脹到 250（R = 1.2），η<sub>y</sub> = 0.19 &lt; M 在濕側，再加載 p′ 減少、u 上升。兩題合起來就是「濕側收縮、乾側膨脹」在不排水下的表現。</p>
+    </div></details>
+    <div class="callout pitfall"><div class="ct">易錯</div>
+      <p>① 題目不給 Γ，要用 Γ = N − λ + κ = 3.17。② CIUC 降伏前 ε<sub>v</sub><sup>e</sup> = 0（p′ 不變），CIDC 降伏前 ε<sub>v</sub><sup>e</sup> ≠ 0（p′ 沿路徑增加）。③ CIUC 再加載的方程式有兩個根，取靠近 250 的 241.31。④ 降伏後 δε<sub>s</sub><sup>e</sup> = 0 是 Cam-clay 的假設，ν′ 只用在降伏前的 ε<sub>s</sub><sup>e</sup>。⑤ CIUC 的 ε<sub>v</sub><sup>e</sup> 是負值（p′ 減小、彈性膨脹），和 ε<sub>v</sub><sup>p</sup> 等值反號。⑥ CIDC 的 δε<sub>v</sub><sup>p</sup> 用 v<sub>y</sub>、p′<sub>y</sub>、η<sub>y</sub>（增量起點）。</p>
+    </div>
+    <p class="go">先讀：<a href="units/u14.html#s14-7">單元 14.7 與 Cam-clay 計算器（有 HW7 按鈕）</a><a href="final-formulas.html#g-camclay">公式：Cam-clay</a><a href="#f13">F-13</a><a href="#f14">F-14</a></p>
   </div>
 
   <div class="fq" id="f15">
