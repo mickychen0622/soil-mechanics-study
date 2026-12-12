@@ -16,6 +16,7 @@
   <h1>Critical State: NC Clays <span class="zh-sub">臨界狀態：NC 黏土</span></h1>
   <p class="lede"><b>同一種黏土，排水剪和不排水剪的強度可以差兩倍。</b>臨界狀態土壤力學（CSSM）用 q′–p′–v 三維空間裡的兩條線和一個曲面，把這兩種結果放進同一個模型：破壞一定落在臨界狀態線（CSL）上，排水與否只決定怎麼走到那裡。</p>
   <div class="callout question"><div class="ct">這個單元要回答</div><p>只知道 N、Γ、λ、M 四個參數，能不能算出任何 NC 試體的排水與不排水強度？</p></div>
+  <div class="callout link"><div class="ct">期末考範圍作業：HW6 Q1、Q2</div><p>HW6 用 Γ = 3.16、M = 0.94（不是考古題的 3.1）：正規化平面 CSL 點 (0.638, 0.599)；NC 400 kPa 的 CIUC 得 q<sub>f</sub> = 239.7、u<sub>f</sub> = 224.9 kPa（見 <a href="#hw6-u11">11.3 的例題</a>）。完整英文作答在 <a href="../final.html#hw6">期末考整理 HW6</a>。</p></div>
 
   <h3>After this unit you should be able to <span class="zh-sub">讀完這個單元，你應該能夠</span></h3>
   <ol class="goals">
@@ -166,6 +167,18 @@
       <tr><td>\(\Delta u_f\)、\(A_f\)</td><td>\(231.49 - 94.47\)；\(\Delta u_f/q_f\)</td><td class="num">137.0 kPa；1.45</td></tr>
     </table></div>
     <p>\(s_u/p'_0 = 0.236\)，等於 \(\tfrac{M}{2}e^{-0.75}\)。這就是 SHANSEP 的 S（F-11）：NC 黏土的 \(s_u/\sigma'\) 是常數，數值只由土壤參數決定。</p>
+  </div>
+
+  <div class="callout example" id="hw6-u11"><div class="ct">HW6 Q2：NC 黏土 p′0 = 400 kPa 做 CIUC（N = 3.25、Γ = 3.16、λ = 0.2、M = 0.94）</div>
+    <div class="tablewrap"><table class="data">
+      <tr><th>量</th><th>計算</th><th class="num">結果</th></tr>
+      <tr><td>\(v_0\)</td><td>\(3.25 - 0.2\ln 400\)</td><td class="num">2.0517</td></tr>
+      <tr><td>\(p'_f\)</td><td>\(\exp[(3.16 - 2.0517)/0.2]\)，也就是 \(e^{-0.45} \times 400\)</td><td class="num">255.05 kPa</td></tr>
+      <tr><td>\(q_f\)、\(s_u\)</td><td>\(0.94 \times 255.05\)；\(q_f/2\)</td><td class="num">239.75；119.9 kPa</td></tr>
+      <tr><td>\(p_f\)</td><td>\(400 + 239.75/3\)</td><td class="num">479.92 kPa</td></tr>
+      <tr><td>\(\Delta u_f\)、\(A_f\)</td><td>\(479.92 - 255.05\)；\(\Delta u_f/q_f\)</td><td class="num">224.86 kPa；0.94</td></tr>
+    </table></div>
+    <p>正規化座標：\(p'_f/p'_e = e^{(\Gamma - N)/\lambda} = 0.638\)、\(q_f/p'_e = 0.599\)，這就是 HW6 Q1 的 CSL 點。官方解答用 0.638、0.6 得 255.2、240、224.8。完整作答與 OC 試體（Q3、Q4）在 <a href="../final.html#hw6">期末考整理 HW6</a>。</p>
   </div>
 
   <details class="derive"><summary>推導：為什麼 NC 黏土的 su/p′0 與 p′0 無關</summary><div class="body">
