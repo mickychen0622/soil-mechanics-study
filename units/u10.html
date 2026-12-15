@@ -289,6 +289,8 @@
     <li>不排水剪動，畫 s<sub>u</sub>/σ′<sub>vc</sub>–OCR 雙對數圖求 S、m，並和既有資料比對。</li>
   </ol>
 
+  <p>照這個程序至少要 <b>7 個試體</b>：1 個做一維壓密求 σ′<sub>p</sub>，3 個壓到 1.5、2.5、4.0 倍 σ′<sub>p</sub> 在 OCR = 1 剪動，3 個卸載到不同 OCR（例如 2、4、6 或 8）再剪。這只是一個深度、一種剪法；TC、DSS、TE 都做，剪力試體就要乘三，這就是講義說 SHANSEP 的缺點「requires many CK<sub>0</sub>U tests」。</p>
+
   <h3>Full example: past exam F-6 <span class="zh-sub">完整例題：考古 F-6</span></h3>
   <div class="callout example"><div class="ct">Given the following table for CK<sub>0</sub>UC (SHANSEP) tests</div>
     <div class="tablewrap"><table class="data">
@@ -403,6 +405,8 @@
     <div class="card"><h4>Advantages (L6 p.28) <span class="zh-sub">優點（L6 p.28）</span></h4><p>① 對擾動較不敏感；② 逼工程師評估應力歷史；③ s<sub>u</sub> 估計較可靠；④ 能預測 σ′<sub>vc</sub> 改變後（分階段填築）的 s<sub>u</sub>；⑤ NSP 可沿用到相似黏土。</p></div>
     <div class="card"><h4>Disadvantages (L6 p.27) <span class="zh-sub">缺點（L6 p.27）</span></h4><p>① 需要可靠的 σ′<sub>p</sub> 與 OCR 剖面；② 需要大量不同 OCR、加載模式、σ′<sub>vm</sub> 的 CK<sub>0</sub>U 試驗；③ 不適用於高靈敏黏土（壓到 σ′<sub>vm</sub> 骨架崩解），敏感黏土用 Recompression。</p></div>
   </div>
+  <p><b>敏感黏土的兩難</b>：高靈敏黏土多半接近 OCR = 1，而 Recompression 在 OCR = 1 時偏不安全（<a href="#s10-2">10.2</a>）。但 SHANSEP 會把骨架壓垮，所以只能用 Recompression，並在報告中註明 s<sub>u</sub> 可能偏高。</p>
+  <p><b>深層也可能是 OC</b>：課堂以台北為例。深處黏土緊鄰礫石層，早年抽地下水時礫石層透水性高、水壓先降，旁邊的黏土排水壓密；水位回升後 σ′<sub>v0</sub> 變小，σ′<sub>p</sub> 卻留著，OCR &gt; 1。所以 OCR 剖面要靠壓密試驗，不能假設深層一定是 NC。</p>
   <p>缺點 ① 有多嚴重：s<sub>u</sub> ∝ σ′<sub>p</sub><sup>m</sup>，m ≈ 0.8。取樣擾動常讓 Casagrande 法求出的 σ′<sub>p</sub> 偏低，若低估 20 %，s<sub>u</sub> 就低估 \(1-0.8^{0.8} = 16\%\)。</p>
 
   <div class="quiz" data-answer="2">

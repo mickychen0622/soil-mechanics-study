@@ -198,7 +198,7 @@
   <p>K′ 與 p′ 成正比，所以越深的土越硬。增量大時 K′ 變化不能忽略，要積分：\(\varepsilon_v^e = (\kappa/v)\ln(p'_2/p'_1)\)，不能用 \(\Delta p'/K'_0\)。</p>
 
   <div class="callout example"><div class="ct">例（EX13-1 的作法，用考古參數）：κ = 0.05、ν′ = 0.3</div>
-    <p>投影片只標了 EX13-1，沒有題目數據；以下用期末考的參數走一次同樣的步驟。</p>
+    <p>課堂版 EX 13-1 的題目數據在下一個方塊；這裡先用期末考的參數走一次同樣的步驟。</p>
     <div class="tablewrap"><table class="data">
       <tr><th>情形</th><th>計算</th><th class="num">結果</th></tr>
       <tr><td>NC 200 kPa 時的 K′、G′（v = 2.1903）</td><td>\(K' = 2.1903 \times 200/0.05\)；\(G' = K' \times 1.2/2.6\)</td><td class="num">8761；4044 kPa</td></tr>
@@ -207,6 +207,18 @@
       <tr><td>F-14 降伏前的不排水彈性段（p′ = 10、v = 2.3401）</td><td>\(\delta\varepsilon_v^e = 0\)（p′ 不變）；\(\varepsilon_s^e = \dfrac{2(0.05)(1.3)\,q'_y}{9(2.3401)(10)(0.4)}\)</td><td class="num">0.0416（M = 0.9）<br>0.0462（M = 1）</td></tr>
     </table></div>
     <p>F-13(b) 卸載是在新的彈性牆內，只有彈性應變，M = 1 和 M = 0.9 的答案相同（起點 v 差 0.0008，影響在第四位以後）。卸載後 v 只回彈 \(0.05\ln(203.33/200)\)，回到 2.1803（M = 1）或 2.1795（M = 0.9），<b>回不到 2.1903</b>。</p>
+  </div>
+  <div class="callout example" id="ex13-1"><div class="ct">課堂 EX 13-1：κ = 0.05、ν′ = 0.25，同樣的總應力變化，排水與不排水</div>
+    <p>試體 NC 到 1000 kPa、回脹到 p′ = 60 kPa（v = 2.08、u = 0）。兩個相同的試體都把 σ<sub>a</sub> 由 60 加到 65、σ<sub>r</sub> 由 60 減到 55 kPa，A 排水、B 不排水。求 \(\delta\varepsilon_v\)、\(\delta\varepsilon_s\) 與 u。</p>
+    <p>重度 OC，應力變化很小，兩個試體都還在彈性牆上。總應力 \(p = (65 + 55 + 55)/3 = 58.33\)，\(\delta q' = 10\) kPa。</p>
+    <div class="tablewrap"><table class="data">
+      <tr><th>量</th><th class="num">A：排水</th><th class="num">B：不排水</th></tr>
+      <tr><td>\(\delta p'\)</td><td class="num">−1.67 kPa</td><td class="num">0（彈性且 \(\delta v = 0\)）</td></tr>
+      <tr><td>\(\delta\varepsilon_v = \kappa\,\delta p'/(vp')\)</td><td class="num">−0.067 %</td><td class="num">0</td></tr>
+      <tr><td>\(\delta\varepsilon_s = \dfrac{2(0.05)(1.25)}{9(2.08)(60)(0.5)}(10)\)</td><td class="num">0.223 %</td><td class="num">0.223 %</td></tr>
+      <tr><td>\(u = p - p'\)</td><td class="num">0</td><td class="num">58.33 − 60 = <b>−1.67 kPa</b></td></tr>
+    </table></div>
+    <p>兩個試體的 \(\delta\varepsilon_s\) 一樣，因為它只看 \(\delta q'\)。不排水彈性時 p′ 不變，u 的變化就等於總應力 p 的變化，這和 Skempton 的 A = 1/3 是同一件事。</p>
   </div>
   <div class="callout pitfall"><div class="ct">易錯 <span class="xtag">考古 F-13</span></div>
     <p>① 2021 年有兩份學長姐答案把 \(\delta\varepsilon_v^e\) 算成 \(3.805\times10^{-3}\)：\(0.05 \times 3.333/(2.19 \times 200) = 3.80\times10^{-4}\)，差了 10 倍，後面的塑性應變全部跟著錯。② 卸載的 \(\delta\varepsilon_s\) 是<b>負值</b>（\(\delta q' = -10\)）。③ 題目給了 Poisson ratio，卸載就要算彈性剪應變，寫 0 是錯的。④ 公式裡的 ν′ 是 Poisson 比，v 是比體積，別混用。</p>
@@ -433,6 +445,22 @@
     <p>終點 \(p'_f = 200e^{-0.75} = 94.47\)、\(s_u = 47.24\)、\(\Delta u_f = 137.0\)，和<a href="u11.html">單元 11</a> 用 CSL 直接算的結果一樣：參數滿足 \(N - \Gamma = \lambda - \kappa\) 時，\(e^{-(\lambda-\kappa)/\lambda} = e^{(\Gamma-N)/\lambda}\)。Cam-clay 多給了中間路徑的形狀與應變；接近 CSL 時剪應變趨近無限大。</p>
   </div>
 
+  <div class="callout example" id="ex13-2"><div class="ct">課堂 EX 13-2：NC 200 kPa，再加 Δσ<sub>a</sub> = 20 kPa</div>
+    <p>M = 1.02、Γ = 3.17、N = 3.32、λ = 0.2、κ = 0.05，\(v_0 = 3.32 - 0.2\ln 200 = 2.2603\)。NC 試體已在降伏面上，一加載就有塑性應變。總應力 \(\delta p = 6.67\)、\(\delta q = 20\) kPa，起點 η = 0。</p>
+    <p><b>排水（CIDC）</b>：\(\delta p' = 6.67\)。</p>
+    \[ \delta v = -0.2\,\frac{6.67}{200} - \frac{0.15 \times 20}{1.02 \times 200} = -0.02137 \]
+    <p><b>不排水（CIUC）</b>：v 不變，解 \(2.2603 = 3.32 - 0.2\ln p' - \dfrac{0.15 \times 20}{1.02\,p'}\)，得 \(p' = 184.69\) kPa，\(\delta p' = -15.31\)。</p>
+    <div class="tablewrap"><table class="data">
+      <tr><th>量</th><th class="num">CIDC</th><th class="num">CIUC</th></tr>
+      <tr><td>\(\delta\varepsilon_v\)</td><td class="num">0.946 %</td><td class="num">0</td></tr>
+      <tr><td>\(\delta\varepsilon_v^e = \kappa\,\delta p'/(vp')\)</td><td class="num">0.074 %</td><td class="num">−0.169 %</td></tr>
+      <tr><td>\(\delta\varepsilon_v^p\)</td><td class="num">0.872 %</td><td class="num">0.169 %</td></tr>
+      <tr><td>\(\delta\varepsilon_s = \delta\varepsilon_v^p/(M - 0)\)</td><td class="num"><b>0.855 %</b></td><td class="num"><b>0.166 %</b></td></tr>
+      <tr><td>u</td><td class="num">0</td><td class="num">206.67 − 184.69 = <b>21.97 kPa</b></td></tr>
+    </table></div>
+    <p>不排水的 A = 21.97/20 = 1.10，遠大於 1/3：<b>A = 1/3 只能用在彈性段</b>，NC 試體一加載就降伏，u 要由狀態邊界面解出的 p′ 求。</p>
+  </div>
+
   <h3>F-13: drained loading, unloading and undrained shear of an NC sample <span class="zh-sub">F-13：NC 試體排水加卸載與不排水</span> <span class="xtag">考古 F-13</span></h3>
   <p>N = 3.25、Γ = 3.1、λ = 0.2、ν′ = 0.3，M = 1（2021）或 0.9（2020）；κ = 0.05、\(v_0 = 2.1903\)。等向 NC 到 200 kPa。(a) CIDC 加 \(\Delta\sigma_v = 10\)；(b) 排水卸載 −10 回到壓密後的應力；(c) 另一試體 CIUC 加 \(\Delta\sigma_v = 10\)。</p>
   <div class="callout example"><div class="ct">詳解</div>
@@ -526,7 +554,30 @@
     <p>上面的計算器按「HW7」按鈕可以重現（計算器的 CIUC 應變與 CIDC 降伏前應變是沿路徑積分值，和一步增量差 2–5 %）。完整英文作答與官方解答比較在 <a href="../final.html#hw7">期末考整理 HW7</a>。</p>
   </div>
 
+  <div class="callout example" id="bonus-l9"><div class="ct">課堂 Bonus 題：OC 試體做 CIDC，加多少 Δq 才降伏？</div>
+    <p>參數同 EX 13-2。試體 NC 到 200 kPa（\(v_0 = 2.2603\)），回脹到 \(p'_1\)，再做 CIDC，求降伏時的 Δq。</p>
+    <ol class="steps">
+      <li>膨脹線：\(v_\kappa = 2.2603 + 0.05\ln 200 = 2.5253\)，\(v_1 = 2.5253 - 0.05\ln p'_1\)。</li>
+      <li>排水路徑：\(q_y = \Delta q\)，\(p'_y = p'_1 + \Delta q/3\)。</li>
+      <li>降伏點在狀態邊界面上：\(v_y = \Gamma + \lambda - \kappa - \lambda\ln p'_y - \dfrac{(\lambda-\kappa)\,q_y}{Mp'_y}\)。考試可以假設 \(v_y \approx v_1\)，式子就只剩 Δq 一個未知數。</li>
+      <li>不做假設也可以：把 \(v_y = v_\kappa - \kappa\ln p'_y\) 代入，化簡成這面彈性牆的降伏曲線 \(q_y = Mp'_y\ln(200/p'_y)\)，和 \(q_y = 3(p'_y - p'_1)\) 聯立。</li>
+    </ol>
+    <div class="tablewrap"><table class="data">
+      <tr><th>回脹到 \(p'_1\)</th><th class="num">\(v_1\)</th><th class="num">精確 Δq（第 4 步）</th><th class="num">假設 \(v_y \approx v_1\)</th><th class="num">v 捨入成 2.26</th></tr>
+      <tr><td>180 kPa</td><td class="num">2.2656</td><td class="num"><b>14.78 kPa</b></td><td class="num">13.59（−8 %）</td><td class="num">18.25（+23 %）</td></tr>
+      <tr><td>100 kPa</td><td class="num">2.2950</td><td class="num"><b>62.16 kPa</b></td><td class="num">56.21（−10 %）</td><td class="num">78.94（+27 %）</td></tr>
+    </table></div>
+    <p>假設 \(v_y \approx v_1\) 的誤差約 10 %，比較麻煩的是捨入：\(v_1\) 和 \(v_0\) 都寫成 2.26，回脹的影響就不見了。<b>v 留四位小數</b>，時間夠就用第 4 步，計算量一樣。</p>
+  </div>
+
   <p>預設是 F-14 的 2020 版本。考古按鈕可以切到 F-13：把 \(p'_0\) 設成 \(p'_m\) 就是 NC 試體，降伏所需 \(\Delta\sigma_v = 0\)，「再加 δσv」就是 F-13 的 10 kPa。把 N − Γ 改成不等於 λ − κ，會看到 NCL 上的點不在降伏曲線上。</p>
+
+  <div class="quiz" data-num="70.70" data-tol="0.01">
+    <div class="qh">小測驗（課堂 Bonus 題改成不排水）</div>
+    <div class="qq">M = 1.02，試體 NC 到 200 kPa、回脹到 100 kPa 後做 CIUC。降伏所需的 \(\Delta\sigma_v\) 是多少 kPa？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="Δσv (kPa)"><button class="btn">檢查</button></div>
+    <div class="fb">不排水彈性段 p′ 不變，\(p'_y = 100\)，\(q_y = Mp'_y\ln(200/p'_y) = 1.02 \times 100\ln 2 = 70.70\) kPa。這裡 v 真的沒變，不需要近似。</div>
+  </div>
 
   <div class="quiz" data-num="46.05" data-tol="0.01">
     <div class="qh">小測驗</div>

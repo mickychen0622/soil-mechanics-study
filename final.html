@@ -49,6 +49,7 @@
   <p class="lede"><b>期末考是同一個題庫重複出。</b>2020 與 2021 的問答題幾乎逐題相同，計算題用的都是同一組黏土參數（N = 3.25、Γ = 3.1、λ = 0.2），只換 M、h 或 κ。這一頁把三年的考題歸成 15 個題型（F-1 到 F-15），每一型都附題目、可以直接寫上考卷的答案、詳解，以及學長姐版本的常見錯誤。</p>
   <div class="callout question"><div class="ct">怎麼用這一頁</div><p>先看 <a href="#overview">題型矩陣</a> 知道哪些年年考。問答題（F-1 到 F-7）把答案背熟；計算題（F-8 到 F-15）先遮住詳解自己算一次，再對答案。公式都整理在 <a href="final-formulas.html">期末考觀念公式整理</a>。</p></div>
   <div class="callout link"><div class="ct">期末考重點：HW7（Cam-clay）</div><p>同一面彈性牆（NC 300 → 回脹 250 kPa）分別做 CIUC 與 CIDC：求降伏所需 Δσ<sub>y</sub>、降伏前的彈性應變，再加 10 kPa 後的 ε<sub>s</sub><sup>e</sup>、ε<sub>s</sub><sup>p</sup>、ε<sub>v</sub><sup>e</sup>、ε<sub>v</sub><sup>p</sup> 與 u、v。<a href="#hw7">看 HW7 詳解 →</a></p></div>
+  <div class="callout link"><div class="ct">2026 課堂考試提示</div><p>上課時點名可能考的推導與例題，加上「一定要抄到 cheat sheet」的式子，整理自同學課堂筆記 L5–L9。<a href="#hints">看課堂提示 →</a></p></div>
   <div class="callout link"><div class="ct">期末考範圍作業：HW5、HW6</div><p><a href="#hw5">HW5</a>：CK<sub>0</sub>UC／UE／DSS 的 s<sub>u</sub>、路堤平均強度加速率修正、SHANSEP 建 s<sub>u</sub>–深度（對應 F-1、F-2、F-6、F-7）。<a href="#hw6">HW6</a>：正規化平面的 NCL、CSL 座標，NC／OC 黏土的 CIUC 與 OC 的 CIDC 峰值（對應 F-9、F-10、F-11）。兩題都有答案表、英文作答範本與官方解答比較。</p></div>
   <div class="grid2">
     <a class="card" href="final-formulas.html"><h4>Final Exam Formula Sheet <span class="zh-sub">期末考觀念公式整理</span></h4><p>可搜尋的公式表，加上觀念題標準答案。考前一晚看這一頁。</p></a>
@@ -90,6 +91,43 @@
     <li><b>計算題同一組黏土</b>：N = 3.25、Γ = 3.1、λ = 0.2，M 在 0.9 與 1 之間換；κ 有時不給，要自己用 N − Γ = λ − κ 推出 0.05。</li>
     <li><b>「2019」考卷其實是彙編卷</b>：<code>1081/ISM_Final_2019.pdf</code> 有 27 題、沒有配分，內容是 2020 與 2021 合併，部分已預填答案。只有 Q19（給 h、不給 κ 的 SHANSEP 題）沒出現在 2020、2021。</li>
   </ul>
+  <h3 id="hints">In-class exam hints, 2026 <span class="zh-sub">2026 課堂考試提示（整理自同學課堂筆記 L5–L9）</span></h3>
+  <p>前兩列是上課明講可能考的題目，在 2020、2021 考卷沒有單獨出過，最容易漏準備；第三列是課堂加題，筆記註明了考試可用的假設。</p>
+  <div class="tablewrap"><table class="data">
+    <tr><th>課堂提示</th><th>要會什麼</th><th>哪裡練</th></tr>
+    <tr><td><b>推導 q<sub>f</sub>(C)、q<sub>f</sub>(E)</b><br>「期末考叫你推導不要驚訝」（L6）</td><td>從 K<sub>0</sub> 應力點、A<sub>f</sub>、K<sub>f</sub> 線推到 CK<sub>0</sub>UC 與 CK<sub>0</sub>UE 的 s<sub>u</sub>/σ′<sub>vc</sub>，不能只背結果</td><td><a href="#hint-derive">下方英文作答</a>、<a href="units/u09.html#s9-3">9.3</a></td></tr>
+    <tr><td><b>EX 11-1</b><br>「考出來不要怪我」（L7）</td><td>兩個 OC 試體在同一個 p′ 排水破壞，為什麼 v 小的 q 比較大；用 Hvorslev 面寫出兩個 q</td><td><a href="#hint-ex111">下方英文作答</a>、<a href="units/u12.html#s12-3">12.3</a></td></tr>
+    <tr><td><b>Bonus：OC 試體 CIDC 求降伏 Δq</b><br>考試可以假設 v<sub>y</sub> ≈ v<sub>1</sub>（L9）</td><td>膨脹線求 v<sub>1</sub>，排水路徑和降伏面聯立</td><td><a href="units/u14.html#bonus-l9">14.7</a>、<a href="#hw7">HW7 Q2</a></td></tr>
+    <tr><td><b>Cam-clay 三條式子必抄</b>（L9）</td><td>\( q' = \frac{Mp'}{\lambda-\kappa}(\Gamma+\lambda-\kappa-v-\lambda\ln p') \)；\( N-\Gamma = \lambda-\kappa \)；\( v = \Gamma+\lambda-\kappa-\lambda\ln p' - \frac{(\lambda-\kappa)q'}{Mp'} \)</td><td><a href="final-formulas.html#g-camclay">公式：Cam-clay</a></td></tr>
+    <tr><td>課堂例題 EX 13-1、EX 13-2</td><td>彈性牆內與狀態邊界上，各做一次排水、不排水的應變</td><td><a href="units/u14.html#ex13-1">14.3</a>、<a href="units/u14.html#ex13-2">14.6</a></td></tr>
+    <tr><td>EX 10-1、10-2、11-2、11-3（「注意計算」）</td><td>NC 與 OC 試體的 CIUC、CIDC 終點，以及 u<sub>f</sub>、ε<sub>v</sub></td><td><a href="#hw6">HW6</a>、<a href="units/u11.html#s11-3">11.3</a>、<a href="units/u12.html#s12-5">12.5</a>、<a href="units/u12.html#s12-6">12.6</a></td></tr>
+    <tr><td>筆記標示「skip」</td><td>L6 的 Recommended practice：spatial variability；L7 的 Fig. 11-19、11-21。複習順位放最後，不代表保證不考</td><td><a href="units/u10.html#s10-7">10.7</a></td></tr>
+  </table></div>
+
+  <details class="exam-en" id="hint-derive"><summary>Exam Answer (English): derive q<sub>f</sub>(C) and q<sub>f</sub>(E) <span class="zh-sub">推導題英文作答</span></summary><div class="ee">
+    <p><b>Assumptions:</b> saturated NC clay, c′ = 0, K<sub>0</sub>-consolidated to σ′<sub>vc</sub>. MIT notation, p = (σ<sub>v</sub> + σ<sub>h</sub>)/2 and q = (σ<sub>v</sub> − σ<sub>h</sub>)/2. Below, q<sub>f</sub> is the magnitude at failure, so s<sub>u</sub> = q<sub>f</sub>.</p>
+    <p class="part">(a) Initial state and failure line (both tests).</p>
+    \[ p'_0 = \frac{\sigma'_{vc}}{2}(1+K_0),\qquad q_0 = \frac{\sigma'_{vc}}{2}(1-K_0),\qquad q_f = p'_f\sin\phi',\qquad \Delta u_f = A_f(2\Delta q_f) \]
+    <p class="part">(b) Compression, CK<sub>0</sub>UC (σ<sub>h</sub> constant, σ<sub>v</sub> increases, Δp<sub>f</sub> = Δq<sub>f</sub>).</p>
+    \[ \begin{aligned} \Delta q_f &= q_f - q_0 \\ p'_f &= p'_0 + \Delta p_f - \Delta u_f = p'_0 + (1-2A_f)(q_f - q_0) \\ &= \sigma'_{vc}\left[K_0 + A_f(1-K_0)\right] - (2A_f-1)\,q_f \end{aligned} \]
+    <p>Substitute into q<sub>f</sub> = p′<sub>f</sub> sin φ′ and collect q<sub>f</sub>:</p>
+    \[ \boxed{\frac{q_f(C)}{\sigma'_{vc}} = \frac{[K_0 + A_f(1-K_0)]\sin\phi'}{1+(2A_f-1)\sin\phi'}} \]
+    <p class="part">(c) Extension, CK<sub>0</sub>UE (σ<sub>v</sub> constant, σ<sub>h</sub> increases, Δp<sub>f</sub> = Δq<sub>f</sub>).</p>
+    <p>The shear stress must first drop from q<sub>0</sub> to zero and then reverse, so the change is larger:</p>
+    \[ \begin{aligned} \Delta q_f &= q_f + q_0 \\ p'_f &= p'_0 + (1-2A_f)(q_f + q_0) = \sigma'_{vc}\left[1 - A_f(1-K_0)\right] - (2A_f-1)\,q_f \end{aligned} \]
+    \[ \boxed{\frac{q_f(E)}{\sigma'_{vc}} = \frac{[1 - A_f(1-K_0)]\sin\phi'}{1+(2A_f-1)\sin\phi'}} \]
+    <p class="ans"><b>Check:</b> A<sub>f</sub> = 1, φ′ = 30°, K<sub>0</sub> = 0.5 give q<sub>f</sub>(C)/σ′<sub>vc</sub> = 1/3 and q<sub>f</sub>(E)/σ′<sub>vc</sub> = 1/6. Extension needs a larger Δq<sub>f</sub>, generates more pore pressure and reaches a smaller p′<sub>f</sub>, so s<sub>u</sub>(E) &lt; s<sub>u</sub>(C).</p>
+  </div></details>
+
+  <details class="exam-en" id="hint-ex111"><summary>Exam Answer (English): EX 11-1 <span class="zh-sub">兩個 OC 試體在同一個 p′ 破壞</span></summary><div class="ee">
+    <p><b>Question type:</b> two overconsolidated specimens fail in drained tests at the same p′ but with different specific volumes, v<sub>1</sub> &gt; v<sub>2</sub>. Compare q′<sub>1</sub> and q′<sub>2</sub>.</p>
+    <p>Peak states of overconsolidated clay lie on the Hvorslev surface:</p>
+    \[ \frac{q'}{p'_e} = g + h\frac{p'}{p'_e},\quad p'_e = \exp\!\left(\frac{N-v}{\lambda}\right) \;\Rightarrow\; q' = (M-h)\exp\!\left(\frac{\Gamma-v}{\lambda}\right) + hp' \]
+    <p>At a constant v this is a straight line of slope h in the q′–p′ plane; its intercept (M − h)exp[(Γ − v)/λ] increases as v decreases. For the same p′:</p>
+    \[ q'_2 - q'_1 = (M-h)\left[\exp\!\left(\frac{\Gamma-v_2}{\lambda}\right) - \exp\!\left(\frac{\Gamma-v_1}{\lambda}\right)\right] \gt 0 \]
+    <p class="ans"><b>Answer:</b> q′<sub>2</sub> &gt; q′<sub>1</sub>. The denser specimen (smaller v) is stronger although p′ at failure is the same, so the peak strength of overconsolidated clay depends on both p′ and v, not on p′ alone.</p>
+  </div></details>
+
   <div class="callout pitfall"><div class="ct">五個有爭議或常錯的地方</div>
     <p>① su 排序是 PSC &gt; TC，不是 TC &gt; PSC（<a href="#f1">F-1</a>）。② N<sub>K0</sub> 用狀態邊界面推，答案 3.1375，不是 3.189（<a href="#f15">F-15</a>）。③ Cam-clay 彈性體積應變 0.000380，不是 0.0038（<a href="#f13">F-13</a>）。④ 正規化平面的 CSL 點永遠是 (0.472, 0.472)（<a href="#f10">F-10</a>）。⑤ 2020 Q18b 的方程式有兩個根，要取靠近的 p′ = 13.88（<a href="#f14">F-14</a>）。</p>
   </div>
@@ -1122,6 +1160,7 @@
     <li><b>計算題（約 60 分）練熟五條式子</b>：CSL 求不排水破壞、排水平面、膨脹線求 v<sub>0</sub>、Hvorslev 面、Cam-clay 狀態邊界面。F-10、F-13、F-14、F-15 都是這五條的組合。</li>
     <li><b>κ 沒給就推</b>：N − Γ = λ − κ；考古參數 κ = 0.05。</li>
     <li><b>M 有兩個版本</b>：0.9 和 1 的答案都算過一次。φ′ 給 30° 時 M = 1.2。</li>
+    <li><b>推導題也要練</b>：q<sub>f</sub>(C)、q<sub>f</sub>(E) 與 EX 11-1 是 2026 課堂點名的題目，見<a href="#hints">課堂考試提示</a>。</li>
     <li><b>記號切換</b>：F-7 用 MIT（su = q<sub>f</sub>），F-8 之後用 Cambridge（su = q<sub>f</sub>/2）。</li>
   </ol>
   <div class="callout link"><div class="ct">下一步</div>
