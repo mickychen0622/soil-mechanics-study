@@ -24,7 +24,7 @@
     <li>判斷試體在 CSL 的濕側或乾側，說出兩側在排水與不排水試驗的行為差異</li>
     <li>從「Hvorslev 面必須通過 CSL」推出 \(g = (M-h)e^{(\Gamma-N)/\lambda}\)，並在 q–p′ 平面上寫出固定 v 的 Hvorslev 線</li>
     <li>畫出正規化平面上的完整狀態邊界 O–A–B–C，標出各點座標</li>
-    <li>完整解 F-9、F-10、F-11：不排水的 \(s_u\)、\(u_f\)、碰到 Hvorslev 面的 q，以及 SHANSEP 的 S、m</li>
+    <li>完整解 F-10、F-11：不排水的 \(s_u\)、\(u_f\)、碰到 Hvorslev 面的 q，以及 SHANSEP 的 S、m</li>
   </ol>
 
   <h3>How this unit connects <span class="zh-sub">和前後單元的關係</span></h3>
@@ -55,7 +55,7 @@
 
   <details class="derive"><summary>推導：p′0/p′e 只跟 Rp 有關</summary><div class="body">
     <ol class="steps">
-      <li>\(p'_e = \exp[(N - v_0)/\lambda]\)（<a href="u11.html#s11-5">單元 11.5</a> 的定義）。</li>
+      <li>\(p'_e = \exp[(N - v_0)/\lambda]\)（<a href="u11.html#s11-6">單元 11.6</a> 的定義）。</li>
       <li>代入 \(v_0\)：\((N - v_0)/\lambda = \ln p'_m - (\kappa/\lambda)\ln R_p\)，所以 \(p'_e = p'_m R_p^{-\kappa/\lambda}\)。</li>
       <li>\(p'_0 = p'_m/R_p\)，相除得 \(p'_0/p'_e = R_p^{-1}\cdot R_p^{\kappa/\lambda} = R_p^{-(1-\kappa/\lambda)}\)。\(p'_m\) 消掉了：同一個 \(R_p\) 的試體在正規化平面上起點相同。</li>
     </ol>
@@ -74,9 +74,14 @@
 
   <p>Loudon（1967）的高嶺土資料可以反過來讀 κ/λ：\(R_p = 2.2\) 的起點約在 0.6、1.5 約 0.75、1.2 約 0.87，相當於 \(1 - \kappa/\lambda \approx 0.65\)（讀圖估計）。</p>
 
-  <div class="callout pitfall"><div class="ct">題目沒給 κ 怎麼辦</div>
-    <p>2021 年的 F-10 只給 N、Γ、λ、h、M。這時用 Cam-clay 的關係 \(N - \Gamma = \lambda - \kappa\)，得 \(\kappa = 0.2 - 0.15 = 0.05\)。這個關係從哪裡來，見 <a href="#s12-7">12.7</a>。</p>
+  <h3>κ from N − Γ <span class="zh-sub">從 N − Γ 推 κ</span></h3>
+  <p>2021 年的 F-10、彙編 Q19 的 F-11、F-14 都沒給 κ。這時用原始 Cam-clay 的關係補上：</p>
+  <div class="fcards">
+    <div class="fcard"><div class="ft">Cam-clay 的參數關係</div>\[ N - \Gamma = \lambda - \kappa\quad\Rightarrow\quad \kappa = \lambda - (N - \Gamma) \]</div>
+    <div class="fcard"><div class="ft">考古參數</div>\[ \kappa = 0.2 - 0.15 = 0.05 \]</div>
   </div>
+  <p>來源：原始 Cam-clay 的 Roscoe 面是 \(q = \dfrac{Mp'}{\lambda-\kappa}\,(\Gamma + \lambda - \kappa - v - \lambda\ln p')\)（推導在<a href="u14.html#s14-5">單元 14.5</a>）。令 \(q = 0\) 得 \(v = (\Gamma + \lambda - \kappa) - \lambda\ln p'\)，這必須就是 NCL \(v = N - \lambda\ln p'\)，所以 \(N = \Gamma + \lambda - \kappa\)。題目有給 κ 就用給的（HW6 直接指定 κ = 0.2λ，不滿足這個關係）。</p>
+
 
   <div class="quiz" data-num="0.354" data-tol="0.01">
     <div class="qh">小測驗</div>
@@ -376,9 +381,9 @@
   </div>
 </section>
 
-<section class="sec" id="s12-6" data-num="12.6" data-short="OC drained" data-title="Drained Tests at Different OCR: EX 11-3 and F-9">
-  <div class="sec-head"><span class="sec-num">12.6</span><h2>Drained Tests at Different OCR: EX 11-3 and F-9 <span class="zh-sub">不同 OCR 的排水試驗：EX 11-3 與 F-9</span></h2></div>
-  <p class="src">出處：L7 講義 p.25–27（Fig. 11-17 到 11-23）、p.28（EX 11-3，Fig. 11-25）；考古 F-9；HW6 Q4</p>
+<section class="sec" id="s12-6" data-num="12.6" data-short="OC drained" data-title="Drained Tests at Different OCR: EX 11-3">
+  <div class="sec-head"><span class="sec-num">12.6</span><h2>Drained Tests at Different OCR: EX 11-3 <span class="zh-sub">不同 OCR 的排水試驗：EX 11-3</span></h2></div>
+  <p class="src">出處：L7 講義 p.25–27（Fig. 11-17 到 11-23）、p.28（EX 11-3，Fig. 11-25）；HW6 Q4（NC 試體的 F-9 完整解在<a href="u11.html#s11-6">單元 11.6</a>）</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
     <p>排水試驗的路徑在 q–p′ 上永遠是斜率 3 的直線。濕側和乾側的差別要從哪裡看出來？</p>
@@ -394,17 +399,6 @@
   <p>D（NC，濕側）與 E（OC，乾側）初始 v 相同。D → F 沿斜率 3 到 CSL，v 減少。E → H 先到 Hvorslev 面的尖峰 H（之前體積變化很小），再 H → G 膨脹回到 CSL，\(v_G &gt; v_E\)。排水臨界狀態的公式和 NC 完全一樣（<a href="u11.html#s11-4">單元 11.4</a>）：</p>
   <div class="eqbox">\[ p'_f = \frac{3p'_0}{3-M},\qquad v_f = \Gamma - \lambda\ln p'_f;\qquad \text{peak: } 3(p'-p'_0) = (M-h)\,p'_{cs}(v_0) + hp' \]</div>
   <p>尖峰那一式假設尖峰前 \(v \approx v_0\)（HW6 Q4 題目允許的假設）。</p>
-
-  <div class="callout example"><div class="ct">F-9 完整解（2021 Q13、2019 彙編 Q16）<span class="xtag">考古 F-9</span></div>
-    <p>N = 3.25、Γ = 3.1、λ = 0.2、h = 0.6、M = 1，等向 NC 到 200 kPa，CIDC。</p>
-    <div class="tablewrap"><table class="data">
-      <tr><th>小題</th><th>計算</th><th class="num">答案</th></tr>
-      <tr><td>a. p′–q 路徑</td><td>\(q = 3(p'-200)\) 與 \(q = p'\) 聯立</td><td class="num">(200, 0) → (300, 300)</td></tr>
-      <tr><td>b. 正規化平面</td><td>起點在 NCL：\(p'_e = p'_0\)；終點 \(p'_{e,f} = \exp[(3.25-1.959)/0.2] = 635.1\)</td><td class="num">NCL (1, 0)；CSL (0.472, 0.472)</td></tr>
-      <tr><td>c. 破壞時 v</td><td>\(v_f = 3.1 - 0.2\ln 300\)</td><td class="num"><b>1.959</b></td></tr>
-    </table></div>
-    <p>剪前 \(v_0 = 2.1903\)，\(\Delta v = -0.231\)：濕側，壓縮。正規化路徑沿 Roscoe 面從 (1, 0) 彎到 (0.472, 0.472)，和不排水的 NC 路徑重合。h = 0.6 是給下一題（F-10）用的，NC 用不到。</p>
-  </div>
 
   <div class="callout example"><div class="ct">對照：同一黏土 200 → 10 改做 CIDC（自算延伸，乾側）</div>
     <p>\(v_0 = 2.3401\)、\(p'_{cs}(v_0) = 44.67\)。尖峰：\(3(p'-10) = 17.87 + 0.6p'\Rightarrow p' = 47.87/2.4 = 19.95\)，\(q = 29.84\) kPa，\(q/p' = 1.50 &gt; M\)。臨界狀態：\(p'_f = 30/2 = 15\)，\(q_f = 15\) kPa，\(v_f = 3.1 - 0.2\ln 15 = 2.5584\)，\(\Delta v = +0.218\)（\(\varepsilon_v \approx -9.3\%\)，膨脹）。尖峰強度是臨界強度的 2 倍。HW6 Q4（400 → 40）同理：尖峰 (72.80, 98.39)，臨界 (58.25, 54.76)，\(v_f = 2.347\)。</p>
@@ -422,8 +416,8 @@
   </div>
 </section>
 
-<section class="sec" id="s12-7" data-num="12.7" data-short="Link to SHANSEP" data-title="Link to SHANSEP: S, m and κ from N − Γ">
-  <div class="sec-head"><span class="sec-num">12.7</span><h2>Link to SHANSEP: S, m and κ from N − Γ <span class="zh-sub">與 SHANSEP 的連結：S、m 與從 N − Γ 推 κ</span></h2></div>
+<section class="sec" id="s12-7" data-num="12.7" data-short="Link to SHANSEP" data-title="Link to SHANSEP: S and m">
+  <div class="sec-head"><span class="sec-num">12.7</span><h2>Link to SHANSEP: S and m <span class="zh-sub">與 SHANSEP 的連結：S 與 m</span></h2></div>
   <p class="src">出處：L7 講義 p.29（Connection to SHANSEP，投影片只有標題，推導依本課公式）；考古 F-11、F-10（2021）</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
@@ -449,13 +443,7 @@
     <p>學長姐答案的 m 在 0.743–0.754 之間，都是四捨五入造成；用公式最乾淨。</p>
   </div>
 
-  <h3>κ from N − Γ <span class="zh-sub">從 N − Γ 推 κ</span></h3>
-  <p>2021 年的 F-10、彙編 Q19 的 F-11 都沒給 κ。這時用原始 Cam-clay 的關係：</p>
-  <div class="fcards">
-    <div class="fcard"><div class="ft">Cam-clay 的參數關係</div>\[ N - \Gamma = \lambda - \kappa\quad\Rightarrow\quad \kappa = \lambda - (N - \Gamma) \]</div>
-    <div class="fcard"><div class="ft">考古參數</div>\[ \kappa = 0.2 - 0.15 = 0.05,\qquad m = 1 - \frac{0.05}{0.2} = 0.75 \]</div>
-  </div>
-  <p>來源：原始 Cam-clay 的 Roscoe 面是 \(q = \dfrac{Mp'}{\lambda-\kappa}\,(\Gamma + \lambda - \kappa - v - \lambda\ln p')\)（<a href="u14.html">單元 14</a>）。令 \(q = 0\) 得 \(v = (\Gamma + \lambda - \kappa) - \lambda\ln p'\)，這必須就是 NCL \(v = N - \lambda\ln p'\)，所以 \(N = \Gamma + \lambda - \kappa\)。換個說法：\(m = 1 - \kappa/\lambda = (N-\Gamma)/\lambda\)，不必先算 κ。</p>
+  <p>題目沒給 κ 時，用 12.1 的 \(\kappa = \lambda - (N - \Gamma)\)；或直接寫 \(m = 1 - \kappa/\lambda = (N-\Gamma)/\lambda\)，不必先算 κ。考古參數：\(m = 0.15/0.2 = 0.75\)。</p>
 
   <div class="callout pitfall"><div class="ct">易錯</div>
     <p>① 題目有給 κ 就用給的。HW6 的 N − Γ = 0.09，但 λ − κ = 0.16，兩者不相等，因為 HW6 直接指定 κ = 0.2λ。② 這裡的 S、m 是<b>等向壓密 CIUC</b>、以 \(p'_0\) 正規化；SHANSEP 用 \(K_0\) 壓密、以 \(\sigma'_{v0}\) 正規化，量級可比、數值不直接相同（K0 版見 <a href="u14.html">單元 14</a> 與 F-15）。③ 何博 2020 的 m = 0.35 是錯的。</p>

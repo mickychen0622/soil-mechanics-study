@@ -22,8 +22,8 @@
     <li>用 CSSM 的語言解釋密砂、鬆砂的排水與不排水試驗，說明為什麼兩者在等向壓縮下都算 OC</li>
     <li>說出正規化圖對砂土不好用的理由，算 \(v_\lambda\) 並和 Γ 比較，判斷乾側或濕側</li>
     <li>從 \(q/p'_e = g + hp'/p'_e\) 推出 \(q/p' = h + (M-h)\exp[(\Gamma - v_\lambda)/\lambda]\)</li>
-    <li>用 Taylor 模型 \(q'/p' = M - \delta\varepsilon_v/\delta\varepsilon_s\) 解釋峰值、臨界狀態與 Hvorslev 面的關係</li>
     <li>完整解 F-12：\(v_\lambda\)、Hvorslev 峰值 \(q_f\)、φ′、\(\phi'_{cv}\)、\(\phi'_d\)，並算密砂不排水的 \(p'_u/p'_0\)</li>
+    <li>用 Taylor 模型 \(q'/p' = M - \delta\varepsilon_v/\delta\varepsilon_s\) 解釋峰值、臨界狀態與 Hvorslev 面的關係</li>
   </ol>
 
   <h3>How this unit connects <span class="zh-sub">和前後單元的關係</span></h3>
@@ -32,7 +32,7 @@
     <a class="card" href="../units/u14.html"><h4>Next unit · Yielding, Hardening and Cam-clay <span class="zh-sub">下一單元 · 降伏、硬化與 Cam-clay</span></h4><p>Taylor 的能量式是 Cam-clay 流動法則的起點。下一單元用它推出 Roscoe 面的形狀與彈性牆。</p></a>
   </div>
   <div class="callout pitfall"><div class="ct">符號提醒</div>
-    <p>本單元用 Cambridge 記號：\(p' = (\sigma'_1+2\sigma'_3)/3\)、\(q = \sigma'_1-\sigma'_3\)。<a href="u04.html">單元 4</a> 的砂土強度用 MIT 記號與 Mohr 圓；兩者算出的 φ′ 相同，換算見 13.6。</p>
+    <p>本單元用 Cambridge 記號：\(p' = (\sigma'_1+2\sigma'_3)/3\)、\(q = \sigma'_1-\sigma'_3\)。<a href="u04.html">單元 4</a> 的砂土強度用 MIT 記號與 Mohr 圓；兩者算出的 φ′ 相同，換算見 13.5。</p>
   </div>
 </header>
 
@@ -258,13 +258,68 @@
   </div>
 </section>
 
-<section class="sec" id="s13-5" data-num="13.5" data-short="Taylor dilatancy" data-title="Taylor's Dilatancy Model and the Hvorslev Surface">
-  <div class="sec-head"><span class="sec-num">13.5</span><h2>Taylor's Dilatancy Model and the Hvorslev Surface <span class="zh-sub">Taylor 剪脹模型與 Hvorslev 面</span></h2></div>
+<section class="sec" id="s13-5" data-num="13.5" data-short="Peak &amp; φ′" data-title="Peak, Critical State and Dilation Angle: F-12">
+  <div class="sec-head"><span class="sec-num">13.5</span><h2>Peak, Critical State and Dilation Angle: F-12 <span class="zh-sub">峰值、臨界狀態與剪脹角：F-12</span></h2></div>
+  <p class="src">出處：L8 講義 p.9；L3 講義（φ′ = φ′cv + φ′d）；考古 F-12（2020 Q16、2021 Q15、2019 彙編 Q18）</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>有了峰值應力比 \(q/p'\)，怎麼換成考卷要的 φ′、\(\phi'_{cv}\)、\(\phi'_d\)？</p>
+  </div>
+
+  <p>13.3 的 \(v_\lambda\) 與 13.4 的 Hvorslev 式已經足夠解 F-12。這一節先把整題算完；峰值為什麼高於 M，留到 13.6 用 Taylor 模型解釋。</p>
+
+  <h3>Stress ratio and friction angle <span class="zh-sub">應力比與摩擦角</span></h3>
+  <p>三軸壓縮 \(\sigma'_2 = \sigma'_3\)，c′ = 0 時 \(\sigma'_1/\sigma'_3 = (1+\sin\phi')/(1-\sin\phi')\)。代入 Cambridge 的 p′、q 整理：</p>
+  <div class="fcards">
+    <div class="fcard"><div class="ft">由 φ′ 求應力比（題目 hint）</div>\[ \frac{q}{p'} = \frac{6\sin\phi'}{3-\sin\phi'} \]</div>
+    <div class="fcard"><div class="ft">反過來求 φ′</div>\[ \sin\phi' = \frac{3\,(q/p')}{6 + q/p'} \]</div>
+  </div>
+  <p>臨界狀態代 \(q/p' = M\) 得 \(\phi'_{cv}\)（constant volume，等於 \(\phi'_{cs}\)）。剪脹分量 \(\phi'_d = \phi'_{peak} - \phi'_{cv}\)，這是 L3 的 \(\phi' = \phi'_{cv} + \phi'_d\) 分解。</p>
+
+  <div class="callout example"><div class="ct">F-12 完整解<span class="xtag">考古 F-12</span></div>
+    <p>Γ = 1.65、λ = 0.05、h = 0.6、M = 1.2。等向 NC 到 100 kPa，回脹到 10 kPa（回脹後 v = 1.5），CIDC。假設碰到 Hvorslev 面之前 \(v_\lambda\) 大致不變。</p>
+    <div class="tablewrap"><table class="data">
+      <tr><th>小題</th><th>計算</th><th class="num">答案</th></tr>
+      <tr><td>a. \(v_\lambda\)、乾濕側</td><td>\(1.5 + 0.05\ln 10\)，和 Γ = 1.65 比較</td><td class="num"><b>1.6151</b>，乾側（dilatant）</td></tr>
+      <tr><td>b1. 峰值應力比</td><td>\(0.6 + 0.6\,e^{(1.65-1.6151)/0.05} = 0.6 + 0.6(2.009)\)</td><td class="num">1.805</td></tr>
+      <tr><td>b2. 與排水路徑聯立</td><td>\(p' = 10 + q/3\)，\(q = 1.805p'\)：\(p'_f = 30/(3 - 1.805)\)</td><td class="num">25.11 kPa</td></tr>
+      <tr><td>b3. 峰值強度</td><td>\(q_f = 1.805\times 25.11\)</td><td class="num"><b>45.3 kPa</b></td></tr>
+      <tr><td>c1. 峰值摩擦角</td><td>\(\sin\phi' = 3(1.805)/7.805 = 0.694\)</td><td class="num"><b>43.9° ≈ 44°</b></td></tr>
+      <tr><td>c2. 臨界狀態摩擦角</td><td>\(\sin\phi'_{cv} = 3(1.2)/7.2 = 0.5\)</td><td class="num"><b>30°</b></td></tr>
+      <tr><td>c3. 剪脹角</td><td>\(\phi'_d = 43.9 - 30\)</td><td class="num"><b>≈ 14°</b></td></tr>
+    </table></div>
+    <p>用 MIT 驗算：\(\sigma'_3 = 10\)、\(\sigma'_1 = 55.3\)，\(\sin\phi' = 45.3/65.3\)，φ′ = 43.9°。\(v_\lambda\) 若先四捨五入成 1.615：\(q/p' = 1.808\)、\(p'_f = 25.17\)、\(q_f = 45.5\)、φ′ = 44.0°，兩組都算對。</p>
+  </div>
+
+  <h3>Change the conditions with the widget <span class="zh-sub">用互動元件改條件</span></h3>
+  <p>預設值就是 F-12。按「同一個 v，p′0 = 15」：\(v_\lambda\) 升到 1.635，峰值應力比降到 1.40、φ′ 只剩約 35°；p′0 = 50 時 \(v_\lambda = 1.696 &gt; \Gamma\)，跑到濕側，沒有峰值，φ′ = φ′cv。同一個密度、圍壓變大，剪脹就被壓下去：這就是 Fig. 12-12 的 φ′ 隨 p′ 遞減。切到「由 NCL 壓密再回脹算出」可以改用 \(v_0 = N - \lambda\ln p'_m + \kappa\ln(p'_m/p'_0)\)；F-12 沒給 N、κ，預設值是讓 v₀ ≈ 1.5 的示意值。</p>
+  <div id="w-u13-sand" data-title="Sand CSSM: vλ, Hvorslev Peak and Friction Angles (F-12) · 砂土 CSSM"></div>
+
+
+  <ul class="pitfalls">
+    <li><b>不能用 \(p'_e\) 的寫法</b>：F-12 沒給 N，一定要用 \(v_\lambda\) 版的 Hvorslev 式。</li>
+    <li><b>用 sin，不是 tan</b>：何博 2020 用 tan 的關係換 φ′，得到 33.46°。</li>
+    <li><b>\(\phi'_d\) 是摩擦角的剪脹分量</b>，不等於剪脹角 ψ 本身（Bolton：\(\phi'_{max} - \phi'_{cv} \approx 0.8\psi_{max}\)，見<a href="u04.html">單元 4</a>）。考題寫 dilation angle，照 \(\phi' - \phi'_{cv}\) 答即可。</li>
+    <li><b>「vλ 大致不變」是題目的假設</b>：碰到 Hvorslev 面前是彈性段，v 變化很小。嚴格說 \(v_\lambda\) 含 \(\lambda\ln p'\)，p′ 從 10 增到 25 也會讓它變動；考試照題目假設做。</li>
+  </ul>
+
+  <div class="quiz" data-num="43.93" data-tol="0.01">
+    <div class="qh">小測驗</div>
+    <div class="qq">F-12 的峰值應力比 \(q/p' = 1.805\)。峰值摩擦角 φ′ 是幾度？</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="φ′ (°)"><button class="btn">檢查</button></div>
+    <div class="fb">\(\sin\phi' = 5.415/7.805 = 0.6938\)，\(\phi' = 43.9°\)。若取 1.808 得 44.0°，同樣正確。</div>
+  </div>
+</section>
+
+<section class="sec" id="s13-6" data-num="13.6" data-short="Taylor dilatancy" data-title="Taylor's Dilatancy Model and the Hvorslev Surface">
+  <div class="sec-head"><span class="sec-num">13.6</span><h2>Taylor's Dilatancy Model and the Hvorslev Surface <span class="zh-sub">Taylor 剪脹模型與 Hvorslev 面</span></h2></div>
   <p class="src">出處：L8 講義 p.12（Fig. 12-15、Taylor's model）、p.13（Fig. 12-17、12-18）、p.14（Fig. 12-19、12-20）</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
     <p>Hvorslev 面上 \(q/p' &gt; M\)。多出來的那一截強度，物理上是什麼？</p>
   </div>
+
+  <p>13.5 算出 F-12 的峰值應力比 1.805，比 M = 1.2 多了約 0.6。這一節回答那 0.6 是什麼。答案（Taylor 能量式）會直接用在 13.7 的不排水路徑，也是單元 14 Cam-clay 流動法則的起點。</p>
 
   <h3>Saw-tooth block model <span class="zh-sub">鋸齒塊模型</span></h3>
   <p>一塊底部有鋸齒的塊體放在傾角 α 的鋸齒面上，受垂直力 P、水平力 Q。要水平移動 δu，塊體必須沿齒面爬坡、同時上升 δv，所以 \(\tan\alpha = \delta v/\delta u\)。齒面本身只有摩擦係數 μ：</p>
@@ -346,57 +401,6 @@
     <div class="qq">F-12 的砂（M = 1.2）在峰值時 \(q/p' = 1.805\)。依 Taylor 模型，峰值時的剪脹率 \(-\delta\varepsilon_v/\delta\varepsilon_s\) 是多少？</div>
     <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="−δεv/δεs"><button class="btn">檢查</button></div>
     <div class="fb">\(-\delta\varepsilon_v/\delta\varepsilon_s = q/p' - M = 1.805 - 1.2 = 0.605\)。每 1 % 剪應變，體積膨脹約 0.6 %。</div>
-  </div>
-</section>
-
-<section class="sec" id="s13-6" data-num="13.6" data-short="Peak &amp; φ′" data-title="Peak, Critical State and Dilation Angle: F-12">
-  <div class="sec-head"><span class="sec-num">13.6</span><h2>Peak, Critical State and Dilation Angle: F-12 <span class="zh-sub">峰值、臨界狀態與剪脹角：F-12</span></h2></div>
-  <p class="src">出處：L8 講義 p.9；L3 講義（φ′ = φ′cv + φ′d）；考古 F-12（2020 Q16、2021 Q15、2019 彙編 Q18）</p>
-
-  <div class="callout question"><div class="ct">開場問題</div>
-    <p>有了峰值應力比 \(q/p'\)，怎麼換成考卷要的 φ′、\(\phi'_{cv}\)、\(\phi'_d\)？</p>
-  </div>
-
-  <h3>Stress ratio and friction angle <span class="zh-sub">應力比與摩擦角</span></h3>
-  <p>三軸壓縮 \(\sigma'_2 = \sigma'_3\)，c′ = 0 時 \(\sigma'_1/\sigma'_3 = (1+\sin\phi')/(1-\sin\phi')\)。代入 Cambridge 的 p′、q 整理：</p>
-  <div class="fcards">
-    <div class="fcard"><div class="ft">由 φ′ 求應力比（題目 hint）</div>\[ \frac{q}{p'} = \frac{6\sin\phi'}{3-\sin\phi'} \]</div>
-    <div class="fcard"><div class="ft">反過來求 φ′</div>\[ \sin\phi' = \frac{3\,(q/p')}{6 + q/p'} \]</div>
-  </div>
-  <p>臨界狀態代 \(q/p' = M\) 得 \(\phi'_{cv}\)（constant volume，等於 \(\phi'_{cs}\)）。剪脹分量 \(\phi'_d = \phi'_{peak} - \phi'_{cv}\)，這是 L3 的 \(\phi' = \phi'_{cv} + \phi'_d\) 分解。</p>
-
-  <div class="callout example"><div class="ct">F-12 完整解<span class="xtag">考古 F-12</span></div>
-    <p>Γ = 1.65、λ = 0.05、h = 0.6、M = 1.2。等向 NC 到 100 kPa，回脹到 10 kPa（回脹後 v = 1.5），CIDC。假設碰到 Hvorslev 面之前 \(v_\lambda\) 大致不變。</p>
-    <div class="tablewrap"><table class="data">
-      <tr><th>小題</th><th>計算</th><th class="num">答案</th></tr>
-      <tr><td>a. \(v_\lambda\)、乾濕側</td><td>\(1.5 + 0.05\ln 10\)，和 Γ = 1.65 比較</td><td class="num"><b>1.6151</b>，乾側（dilatant）</td></tr>
-      <tr><td>b1. 峰值應力比</td><td>\(0.6 + 0.6\,e^{(1.65-1.6151)/0.05} = 0.6 + 0.6(2.009)\)</td><td class="num">1.805</td></tr>
-      <tr><td>b2. 與排水路徑聯立</td><td>\(p' = 10 + q/3\)，\(q = 1.805p'\)：\(p'_f = 30/(3 - 1.805)\)</td><td class="num">25.11 kPa</td></tr>
-      <tr><td>b3. 峰值強度</td><td>\(q_f = 1.805\times 25.11\)</td><td class="num"><b>45.3 kPa</b></td></tr>
-      <tr><td>c1. 峰值摩擦角</td><td>\(\sin\phi' = 3(1.805)/7.805 = 0.694\)</td><td class="num"><b>43.9° ≈ 44°</b></td></tr>
-      <tr><td>c2. 臨界狀態摩擦角</td><td>\(\sin\phi'_{cv} = 3(1.2)/7.2 = 0.5\)</td><td class="num"><b>30°</b></td></tr>
-      <tr><td>c3. 剪脹角</td><td>\(\phi'_d = 43.9 - 30\)</td><td class="num"><b>≈ 14°</b></td></tr>
-    </table></div>
-    <p>用 MIT 驗算：\(\sigma'_3 = 10\)、\(\sigma'_1 = 55.3\)，\(\sin\phi' = 45.3/65.3\)，φ′ = 43.9°。\(v_\lambda\) 若先四捨五入成 1.615：\(q/p' = 1.808\)、\(p'_f = 25.17\)、\(q_f = 45.5\)、φ′ = 44.0°，兩組都算對。</p>
-  </div>
-
-  <h3>Change the conditions with the widget <span class="zh-sub">用互動元件改條件</span></h3>
-  <p>預設值就是 F-12。按「同一個 v，p′0 = 15」：\(v_\lambda\) 升到 1.635，峰值應力比降到 1.40、φ′ 只剩約 35°；p′0 = 50 時 \(v_\lambda = 1.696 &gt; \Gamma\)，跑到濕側，沒有峰值，φ′ = φ′cv。同一個密度、圍壓變大，剪脹就被壓下去：這就是 Fig. 12-12 的 φ′ 隨 p′ 遞減。切到「由 NCL 壓密再回脹算出」可以改用 \(v_0 = N - \lambda\ln p'_m + \kappa\ln(p'_m/p'_0)\)；F-12 沒給 N、κ，預設值是讓 v₀ ≈ 1.5 的示意值。</p>
-  <div id="w-u13-sand" data-title="Sand CSSM: vλ, Hvorslev Peak and Friction Angles (F-12) · 砂土 CSSM"></div>
-
-
-  <ul class="pitfalls">
-    <li><b>不能用 \(p'_e\) 的寫法</b>：F-12 沒給 N，一定要用 \(v_\lambda\) 版的 Hvorslev 式。</li>
-    <li><b>用 sin，不是 tan</b>：何博 2020 用 tan 的關係換 φ′，得到 33.46°。</li>
-    <li><b>\(\phi'_d\) 是摩擦角的剪脹分量</b>，不等於剪脹角 ψ 本身（Bolton：\(\phi'_{max} - \phi'_{cv} \approx 0.8\psi_{max}\)，見<a href="u04.html">單元 4</a>）。考題寫 dilation angle，照 \(\phi' - \phi'_{cv}\) 答即可。</li>
-    <li><b>「vλ 大致不變」是題目的假設</b>：碰到 Hvorslev 面前是彈性段，v 變化很小。嚴格說 \(v_\lambda\) 含 \(\lambda\ln p'\)，p′ 從 10 增到 25 也會讓它變動；考試照題目假設做。</li>
-  </ul>
-
-  <div class="quiz" data-num="43.93" data-tol="0.01">
-    <div class="qh">小測驗</div>
-    <div class="qq">F-12 的峰值應力比 \(q/p' = 1.805\)。峰值摩擦角 φ′ 是幾度？</div>
-    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="φ′ (°)"><button class="btn">檢查</button></div>
-    <div class="fb">\(\sin\phi' = 5.415/7.805 = 0.6938\)，\(\phi' = 43.9°\)。若取 1.808 得 44.0°，同樣正確。</div>
   </div>
 </section>
 

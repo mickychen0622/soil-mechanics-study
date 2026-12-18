@@ -38,7 +38,7 @@
   --font-display: "SF Pro Display", "SF Pro Icons", -apple-system, BlinkMacSystemFont, "Inter Variable", "Helvetica Neue", "PingFang TC", "Microsoft JhengHei UI", "Microsoft JhengHei", sans-serif;
   --font-mono: "SF Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
   --wrap: 1200px;           /* ?批捆甈?鈭??”?潦?? */
-  --measure: 860px;         /* ?扳?畾菔??憭批祝摨佗?銝剜?瘥?蝝?50 摮? */
+  --measure: none;         /* ?扳?畾菔??憭批祝摨佗?銝剜?瘥?蝝?50 摮? */
   --gutter: max(22px, calc((100% - var(--wrap)) / 2));
   color-scheme: light;
 }
@@ -122,7 +122,7 @@ section.sec > p, section.sec > ol, section.sec > ul:not(.pitfalls) { max-width: 
 /* ---------- 蝡? ---------- */
 header.hero { padding-top: 84px; padding-bottom: 88px; text-align: center; background: var(--bg); --tile: var(--band); }
 .eyebrow { font-family: var(--font-display); font-size: 17px; font-weight: 600; color: var(--orange); letter-spacing: .02em; }
-.lede { font-family: var(--font-display); font-size: clamp(19px, 2.3vw, 26px); font-weight: 500; line-height: 1.45; color: var(--muted); max-width: 760px; margin: 18px auto 0; letter-spacing: -.005em; }
+.lede { font-family: var(--font-display); font-size: clamp(19px, 2.3vw, 26px); font-weight: 500; line-height: 1.45; color: var(--muted); max-width: 1100px; margin: 18px auto 0; letter-spacing: -.005em; }
 .lede b { color: var(--ink); font-weight: 600; }
 header.hero h3 { margin-top: 80px; margin-bottom: 22px; }
 header.hero .grid2, header.hero .callout { text-align: left; }
@@ -321,7 +321,7 @@ footer.site { text-align: center; color: var(--muted); font-size: 12px; padding:
   .globalnav-inner { gap: 12px; padding: 0 16px; }
   .globalnav .gn-links { gap: 12px; }
 }
-.chip-links { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 14px auto 0; max-width: 860px; }
+.chip-links { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 14px auto 0; max-width: 1100px; }
 .chip-link { background: var(--tile); color: var(--ink); border-radius: 980px; padding: 7px 16px; font-size: 14.5px; }
 .chip-link:hover { background: var(--chip); text-decoration: none; }
 .hw-others { font-size: 14px; color: var(--muted); margin-top: 22px; }
@@ -391,3 +391,26 @@ h2 .zh-sub { display: block; font-size: .5em; line-height: 1.35; margin-top: .3e
 h3 .zh-sub, h4 .zh-sub { font-size: .76em; margin-left: .3em; }
 .card h4 .zh-sub { display: block; margin: 2px 0 0; font-size: 14px; }
 .sn-item small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 400; margin-top: 1px; }
+
+/* ---------- 2026-12-19 側欄可收合：收起後滑鼠移到左緣自動彈出、移開縮回 ---------- */
+.sn-pin { font-size: 17px; line-height: 1; }
+.sn-top .sn-btns { display: flex; gap: 2px; }
+.sn-rail { display: none; }
+@media (min-width: 1000px) {
+  body.has-side { transition: padding-left .25s ease; }
+  .sidenav { transition: transform .25s ease, box-shadow .25s ease; }
+  body.sn-noanim, body.sn-noanim .sidenav { transition: none !important; }
+  body.sn-collapsed.has-side { padding-left: 0; }
+  body.sn-collapsed .sidenav { transform: translateX(-100%); }
+  body.sn-collapsed.sn-peek .sidenav { transform: none; box-shadow: 0 0 40px rgba(0,0,0,.22); }
+  body.sn-collapsed .sn-rail { display: block; position: fixed; top: 0; left: 0; bottom: 0; width: 14px; z-index: 79; }
+  .sn-rail .sn-handle { position: absolute; top: 12px; left: 8px; width: 36px; height: 36px; border: 0; border-radius: 10px; cursor: pointer;
+    background: color-mix(in srgb, var(--band) 86%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 1px 6px rgba(0,0,0,.14); color: var(--ink); font-size: 17px; }
+  .sn-rail .sn-handle:hover { background: var(--chip); }
+}
+@media (max-width: 999.98px) { .sn-pin { display: none; } }
+
+/* Part 5 路線圖（單元 11 開頭） */
+header.hero .roadmap, header.hero .roadmap-note { text-align: left; }
+header.hero .roadmap-note { color: var(--muted); font-size: 15px; }

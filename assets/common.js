@@ -53,7 +53,7 @@
     const side = document.createElement('aside');
     side.className = 'sidenav';
     side.innerHTML = `<div class="sn-top"><a class="brand" href="${root}index.html">${SITE.title}</a>
-        <button class="icon-btn" id="themeBtn" title="切換深淺色">◐</button></div>
+        <span class="sn-btns"><button class="icon-btn" id="themeBtn" title="切換深淺色">◐</button><button class="icon-btn sn-pin" title="收起側欄">«</button></span></div>
       <nav class="sn-scroll">
         <a class="sn-item sn-home${page === 'home' ? ' cur' : ''}" href="${root}index.html"><b>⌂</b><span>Home · Learning Path<small>首頁 · 學習路線</small></span></a>
         <div class="sn-stage">Exam Reviews · 考試整理</div>${exams}
@@ -66,13 +66,45 @@
     document.body.prepend(scrim);
     document.body.prepend(mbar);
     document.body.prepend(side);
+    const rail = document.createElement('div');
+    rail.className = 'sn-rail';
+    rail.innerHTML = '<button class="sn-handle" title="展開並固定側欄">☰</button>';
+    document.body.prepend(rail);
     document.body.classList.add('has-side');
+
+    // 寬螢幕可收合：收起後滑鼠移到左緣（或 ☰）就彈出，移開縮回；按 « 收起、按 ☰ 或 » 固定
+    const body = document.body, pin = side.querySelector('.sn-pin');
+    let peekTimer = 0;
+    const setPeek = (v, delay) => {
+      clearTimeout(peekTimer);
+      peekTimer = setTimeout(() => body.classList.toggle('sn-peek', v), delay);
+    };
+    const syncPin = () => {
+      const c = body.classList.contains('sn-collapsed');
+      pin.textContent = c ? '»' : '«';
+      pin.title = c ? '固定側欄' : '收起側欄（滑鼠移到左緣會自動彈出）';
+    };
+    const setCollapsed = v => {
+      body.classList.toggle('sn-collapsed', v);
+      body.classList.remove('sn-peek');
+      try { localStorage.setItem('ism-side', v ? 'collapsed' : 'open'); } catch (e) { }
+      syncPin();
+    };
+    syncPin();
+    pin.addEventListener('click', () => setCollapsed(!body.classList.contains('sn-collapsed')));
+    rail.querySelector('.sn-handle').addEventListener('click', () => setCollapsed(false));
+    rail.addEventListener('mouseenter', () => setPeek(true, 80));
+    rail.addEventListener('mouseleave', e => { if (!side.contains(e.relatedTarget)) setPeek(false, 300); });
+    side.addEventListener('mouseenter', () => { if (body.classList.contains('sn-peek')) clearTimeout(peekTimer); });
+    side.addEventListener('mouseleave', () => { if (body.classList.contains('sn-collapsed')) setPeek(false, 300); });
+    side.addEventListener('click', e => { if (e.target.closest('a[href^="#"]') && body.classList.contains('sn-collapsed')) setPeek(false, 0); });
+    requestAnimationFrame(() => requestAnimationFrame(() => body.classList.remove('sn-noanim')));
 
     const setOpen = v => document.body.classList.toggle('sn-open', v);
     mbar.querySelector('.sn-toggle').addEventListener('click', () => setOpen(!document.body.classList.contains('sn-open')));
     scrim.addEventListener('click', () => setOpen(false));
     side.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { setOpen(false); document.body.classList.remove('sn-peek'); } });
     side.querySelector('#themeBtn').addEventListener('click', () => {
       let cur = null;
       try { cur = localStorage.getItem('ism-theme'); } catch (e) { }
@@ -336,6 +368,9 @@
   window.SITE = SITE;
   // 在各頁元件程式執行前先排好並排區塊（common.js 位於 </main> 之後，此時內容已解析）
   if (document.querySelector('main')) pairBlocks();
+  // 側欄收合狀態先套上，避免載入時閃一下
+  document.body.classList.add('sn-noanim');
+  try { if (localStorage.getItem('ism-side') === 'collapsed') document.body.classList.add('sn-collapsed'); } catch (e) { }
 
   /* ---------- 啟動 ---------- */
   document.addEventListener('DOMContentLoaded', () => {

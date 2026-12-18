@@ -24,7 +24,7 @@
     <li>寫出 NCL、CSL 的方程式，說明 N、Γ、λ、M 的意義</li>
     <li>用「不排水平面」算 NC 試體的 \(p'_f\)、\(q_f\)、\(s_u\)、\(\Delta u_f\)（EX 10-1）</li>
     <li>用「排水平面」算排水試驗的 \(p'_f\)、\(q_f\)、\(v_f\)（EX 10-2）</li>
-    <li>說明 Roscoe 面與等效壓力 \(p'_e\)，畫出 \(p'/p'_e\)–\(q/p'_e\) 正規化平面上 NCL 與 CSL 的座標</li>
+    <li>說明 Roscoe 面為什麼是狀態邊界；用等效壓力 \(p'_e\) 畫出 \(p'/p'_e\)–\(q/p'_e\) 正規化平面上 NCL 與 CSL 的座標，完整解 F-9</li>
   </ol>
 
   <h3>How this unit connects <span class="zh-sub">和前後單元的關係</span></h3>
@@ -32,6 +32,16 @@
     <a class="card" href="../units/u10.html"><h4>Previous unit · Estimating Design su and SHANSEP <span class="zh-sub">上一單元 · 估計設計 su 與 SHANSEP</span></h4><p>SHANSEP 說 \(s_u/\sigma'_{v0}\) 只跟 OCR 有關。這個單元先處理 OCR = 1 的情形，解釋這個比值從哪裡來。</p></a>
     <a class="card" href="../units/u12.html"><h4>Next unit · Critical State: OC Clays and the Hvorslev Surface <span class="zh-sub">下一單元 · OC 黏土與 Hvorslev 面</span></h4><p>把 NC 的結果推到回脹過的試體：尖峰強度、負孔隙水壓，以及 SHANSEP 的 S 和 m 怎麼從 CSSM 推出來。</p></a>
   </div>
+  <h3>Part 5 roadmap <span class="zh-sub">Part 5 路線圖</span></h3>
+  <div class="tablewrap roadmap"><table class="data">
+    <tr><th>單元</th><th>在模型裡加上什麼</th><th>新參數</th><th>回答的問題</th><th>考古</th></tr>
+    <tr><td><b>11</b> NC 黏土</td><td>NCL、CSL → 不排水／排水平面 → Roscoe 面 → \(p'_e\) 與正規化平面</td><td>N、Γ、λ、M</td><td>NC 試體破壞在哪一點</td><td>F-9、F-11 的 S</td></tr>
+    <tr><td><b>12</b> OC 黏土</td><td>膨脹線 → 濕側／乾側 → Hvorslev 面、無拉力線 → 完整狀態邊界 → 推出 SHANSEP</td><td>κ、h</td><td>回脹過的試體為什麼有尖峰、負孔隙水壓</td><td>F-10、F-11 的 m</td></tr>
+    <tr><td><b>13</b> 砂土</td><td>\(v_\lambda\) 取代 \(p'/p'_e\) → 峰值與 φ′ → Taylor 能量式解釋剪脹</td><td>沿用 Γ、λ、h、M</td><td>沒有 N 時怎麼算峰值與摩擦角</td><td>F-12</td></tr>
+    <tr><td><b>14</b> Cam-clay</td><td>彈性牆 → 流動法則、硬化律 → 降伏曲線與狀態邊界面方程式 → 應變</td><td>ν′；κ 由 \(N - \Gamma = \lambda - \kappa\) 補齊</td><td>破壞之前變形多少、何時降伏</td><td>F-8、F-13、F-14、F-15、HW7</td></tr>
+  </table></div>
+  <p class="roadmap-note">單元 11–13 只管「終點」：破壞落在 CSL 或 Hvorslev 面的哪一點。單元 14 才處理「路上」的應變。每一題的第一步都一樣：寫齊 N、Γ、λ、κ，算出剪前的 v。</p>
+
   <div class="callout pitfall"><div class="ct">符號提醒</div>
     <p>單元 3–10 用 MIT 記號：\(p = (\sigma_1+\sigma_3)/2\)、\(q = (\sigma_1-\sigma_3)/2\)。從這個單元開始改用 Atkinson &amp; Bransby 的 Cambridge 記號，<b>q 不再除以 2</b>，所以 \(s_u = q_f/2\)。期末考卷在 CSSM 題前面會寫「After this point, p′ = (σ′1 + σ′2 + σ′3)/3, q = σ′1 − σ′3」，看到這行就要換記號。</p>
   </div>
@@ -213,7 +223,7 @@
   <p>排水三軸壓縮的有效應力路徑就是總應力路徑：q′–p′ 上斜率 3 的直線。v 可以自由變化，所以路徑被限制在「包含這條直線、平行 v 軸」的<b>排水平面</b>上。把這條直線和 \(q' = Mp'\) 聯立：</p>
   <div class="eqbox">\[ q' = 3(p' - p'_0),\quad q' = Mp' \;\Rightarrow\; p'_f = \frac{3p'_0}{3-M},\qquad q_f = \frac{3Mp'_0}{3-M},\qquad v_f = \Gamma - \lambda\ln p'_f \]</div>
 
-  <div class="callout example"><div class="ct">例（2021 Q13、F-9）：NC 試體 p′0 = 200 kPa 做 CIDC</div>
+  <div class="callout example"><div class="ct">例（2021 Q13、F-9）：NC 試體 p′0 = 200 kPa 做 CIDC（含正規化的完整三小題在 11.6）</div>
     <p>\(p'_f = 3(200)/(3-1) = 300\) kPa，\(q_f = 300\) kPa。\(v_f = 3.1 - 0.2\ln 300 = 1.959\)。剪前 \(v_0 = 2.190\)，所以 \(\Delta v = -0.231\)，壓縮約 10.6 %。</p>
     <p>和 11.3 的不排水比較：同一個試體，排水 \(q_f = 300\)，不排水只有 94.5，相差三倍多。差別全在 v：排水試體被壓密到較小的 v，CSL 上對應的 p′ 較大。</p>
   </div>
@@ -238,18 +248,45 @@
   </div>
 </section>
 
-<section class="sec" id="s11-5" data-num="11.5" data-short="Roscoe surface &amp; p′e" data-title="The Roscoe Surface and the Equivalent Pressure p′e">
-  <div class="sec-head"><span class="sec-num">11.5</span><h2>The Roscoe Surface and the Equivalent Pressure p′e <span class="zh-sub">Roscoe 面與等效壓力 p′e</span></h2></div>
-  <p class="src">出處：L7 講義 p.12–15（Fig. 10-13 到 10-21）</p>
+<section class="sec" id="s11-5" data-num="11.5" data-short="Roscoe surface" data-title="The Roscoe Surface: One Surface for All NC Paths">
+  <div class="sec-head"><span class="sec-num">11.5</span><h2>The Roscoe Surface: One Surface for All NC Paths <span class="zh-sub">Roscoe 面：所有 NC 路徑共用一個曲面</span></h2></div>
+  <p class="src">出處：L7 講義 p.12–14（Fig. 10-13 到 10-19）</p>
 
   <div class="callout question"><div class="ct">開場問題</div>
     <p>排水路徑和不排水路徑在 q′–p′ 圖上會交叉。它們在三維空間裡也真的相交嗎？</p>
   </div>
 
+  <p>11.3、11.4 各自只看一個平面：不排水看 v 固定的水平面，排水看斜率 3 的直立面。這一節把兩種平面放回同一個 q′–p′–v 空間。</p>
   <p>把很多個排水平面與不排水平面上的路徑都放進 q′–p′–v 空間，所有 NC 試體的路徑都從 NCL 出發、停在 CSL，而且全部躺在<b>同一個曲面</b>上，這就是 <b>Roscoe 面</b>。Henkel（1960）的 Weald 黏土資料說明：排水試驗的「等含水量線」和同一含水量的不排水路徑重合。所以 Roscoe 面上每一條等 v 的截線，就是那個 v 的不排水有效應力路徑。</p>
 
+  <h3>The Roscoe surface is a state boundary <span class="zh-sub">Roscoe 面是狀態邊界</span></h3>
+  <p>土壤的狀態只能在 Roscoe 面上或面的內側，不能跑到外面。NC 試體一開始就在面上（NCL 是 Roscoe 面在 q = 0 的邊），剪動時一路貼著面走。回脹過的試體 v 較大，起點在面的內側：它先幾乎垂直上升（在面內，接近彈性），碰到 Roscoe 面後才沿面走到 CSL。所以 Roscoe 面是<b>狀態邊界面</b>。面內是彈性、碰到面才降伏，這是<a href="u12.html#s12-5">單元 12.5</a>「彈性段垂直上升」與<a href="u14.html#s14-2">單元 14</a> 彈性牆的伏筆。</p>
+  <p>不同 v 的等 v 截面形狀一樣、只是大小不同。下一節用等效壓力 \(p'_e\) 把它們縮放成同一條曲線，考卷要畫的正規化平面就是這樣來的。</p>
+
+  <div class="wide"><div id="w-u11-sbs3d" class="sbs3d" data-preset="nc" data-title="State Boundary Surface in p′–q–v Space · 三維狀態邊界面：NC 試體的 CIUC 與 CIDC"></div></div>
+
+  <div class="quiz" data-answer="2">
+    <div class="qh">小測驗</div>
+    <div class="qq">N = 3.25、λ = 0.2。下列哪一個 q = 0 的狀態不可能存在？</div>
+    <div class="opts">
+      <button class="opt">p′ = 200 kPa、v = 2.1903</button>
+      <button class="opt">p′ = 100 kPa、v = 2.20</button>
+      <button class="opt">p′ = 300 kPa、v = 2.20</button>
+    </div>
+    <div class="fb">q = 0 時，狀態邊界就是 NCL。p′ = 300 時 NCL 的 v = 3.25 − 0.2 ln 300 = 2.1092，v = 2.20 比 NCL 還鬆，落在邊界外面，不可能存在。p′ = 200、v = 2.1903 剛好在 NCL 上（NC 試體）；p′ = 100、v = 2.20 在 NCL 下方（NCL 的 v 是 2.3290），是回脹過的 OC 試體，在邊界內側。</div>
+  </div>
+</section>
+
+<section class="sec" id="s11-6" data-num="11.6" data-short="p′e &amp; normalized plane" data-title="Equivalent Pressure p′e and the Normalized Plane">
+  <div class="sec-head"><span class="sec-num">11.6</span><h2>Equivalent Pressure p′e and the Normalized Plane <span class="zh-sub">等效壓力 p′e 與正規化平面</span></h2></div>
+  <p class="src">出處：L7 講義 p.14–19（Fig. 10-20 到 10-28）；考古 F-9、F-10(c)</p>
+
+  <div class="callout question"><div class="ct">開場問題</div>
+    <p>考卷要你「Sketch the stress path in the p′/p′e – q/p′e plane. Specify the coordinates of NCL and CSL.」要標哪幾個點？</p>
+  </div>
+
   <h3>Equivalent pressure p′e <span class="zh-sub">等效壓力 p′e</span></h3>
-  <p>不同 v 的截面形狀一樣、大小不同。要把它們疊在一起，就需要一個「把 v 換成壓力」的量：</p>
+  <p>11.5 說 Roscoe 面在不同 v 的截面形狀一樣、大小不同。要把它們疊成一條曲線，就需要一個「把 v 換成壓力」的量：</p>
   <div class="eqbox">\[ p'_e = \exp\!\left[\frac{N - v}{\lambda}\right] \]</div>
   <p>\(p'_e\) 是與目前狀態 v 相同、位在 NCL 上那一點的 p′：從目前狀態沿水平線（等 v）往右碰到 NCL，讀橫座標。所以永遠 \(p'_e \ge p'\)，NC 試體剪前 \(p'_e = p'_0\)。</p>
   <div class="tablewrap"><table class="data">
@@ -262,24 +299,8 @@
     <p>排水試驗正規化時，每一點都要用<b>當下的 v</b> 算 \(p'_e\)，不能沿用剪前的 \(p'_0\)。F-9 的破壞點若用 200 正規化會得到 (1.5, 1.5)，跑到 NCL 外面，那是不可能的狀態。</p>
   </div>
 
-  <div class="wide"><div id="w-u11-sbs3d" class="sbs3d" data-preset="nc" data-title="State Boundary Surface in p′–q–v Space · 三維狀態邊界面：NC 試體的 CIUC 與 CIDC"></div></div>
 
-  <div class="quiz" data-num="635.1" data-tol="0.01">
-    <div class="qh">小測驗</div>
-    <div class="qq">F-9 的排水試驗破壞時 \(v_f = 1.9592\)，\(p'_{e,f}\) 是多少 kPa？（N = 3.25、λ = 0.2）</div>
-    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="p′e,f (kPa)"><button class="btn">檢查</button></div>
-    <div class="fb">\(p'_e = \exp[(3.25 - 1.9592)/0.2] = \exp(6.454) = 635.1\) kPa。所以 \(p'_f/p'_e = 300/635.1 = 0.472\)，和不排水試驗的正規化破壞點相同。</div>
-  </div>
-</section>
-
-<section class="sec" id="s11-6" data-num="11.6" data-short="Normalized plane" data-title="NCL and CSL on the Normalized Plane">
-  <div class="sec-head"><span class="sec-num">11.6</span><h2>NCL and CSL on the Normalized Plane <span class="zh-sub">正規化平面上的 NCL 與 CSL</span></h2></div>
-  <p class="src">出處：L7 講義 p.15–19（Fig. 10-20 到 10-28）；考古 F-9(b)、F-10(c)</p>
-
-  <div class="callout question"><div class="ct">開場問題</div>
-    <p>考卷要你「Sketch the stress path in the p′/p′e – q/p′e plane. Specify the coordinates of NCL and CSL.」要標哪幾個點？</p>
-  </div>
-
+  <h3>NCL and CSL on the normalized plane <span class="zh-sub">正規化平面上的 NCL 與 CSL</span></h3>
   <p>把 q′ 和 p′ 都除以 \(p'_e\) 後，所有 NC 試驗（排水、不排水、定 p′）都落在<b>同一條曲線</b>上，這就是 Roscoe 面的截面。Balasubramaniam（1969）的高嶺土資料證實了這一點。曲線的兩端是：</p>
   <div class="fcards">
     <div class="fcard"><div class="ft">NCL 點</div>\[ \left(\frac{p'}{p'_e}, \frac{q}{p'_e}\right) = (1,\ 0) \]</div>
@@ -307,8 +328,26 @@
     <figcaption>正規化平面（考古參數 N = 3.25、Γ = 3.1、λ = 0.2、M = 1）。NC 試體不論排水或不排水，都從 (1, 0) 沿 Roscoe 面彎到 (0.472, 0.472)。</figcaption>
   </figure>
 
-  <h3>The Roscoe surface is a state boundary <span class="zh-sub">Roscoe 面是狀態邊界</span></h3>
-  <p>回脹過的（輕度 OC）試體 v 較大、\(p'_e\) 卻沒變，所以正規化起點在 (1, 0) 的左邊。這些試體先幾乎垂直上升（在面內，接近彈性），碰到 Roscoe 面後沿著它走，最後到達<b>同一個</b>臨界狀態點。土壤的狀態只能在 Roscoe 面上或面內，不能跑到外面，所以 Roscoe 面是<b>狀態邊界面</b>。面內是彈性、碰到面才降伏，這是<a href="u14.html">單元 14</a> 彈性牆與降伏的伏筆。</p>
+  <p>回脹過的試體 v 較大、\(p'_e\) 比最大壓密壓力小，正規化起點落在 (1, 0) 的左邊，位置只由 \(R_p\) 決定（<a href="u12.html#s12-1">單元 12.1</a>）；但 CSL 點不變，所有試體最後都停在同一點。</p>
+
+  <div class="callout example"><div class="ct">F-9 完整解（2021 Q13、2019 彙編 Q16）<span class="xtag">考古 F-9</span></div>
+    <p>N = 3.25、Γ = 3.1、λ = 0.2、h = 0.6、M = 1，等向 NC 到 200 kPa，CIDC。</p>
+    <div class="tablewrap"><table class="data">
+      <tr><th>小題</th><th>計算</th><th class="num">答案</th></tr>
+      <tr><td>a. p′–q 路徑</td><td>\(q = 3(p'-200)\) 與 \(q = p'\) 聯立</td><td class="num">(200, 0) → (300, 300)</td></tr>
+      <tr><td>b. 正規化平面</td><td>起點在 NCL：\(p'_e = p'_0\)；終點 \(p'_{e,f} = \exp[(3.25-1.959)/0.2] = 635.1\)</td><td class="num">NCL (1, 0)；CSL (0.472, 0.472)</td></tr>
+      <tr><td>c. 破壞時 v</td><td>\(v_f = 3.1 - 0.2\ln 300\)</td><td class="num"><b>1.959</b></td></tr>
+    </table></div>
+    <p>剪前 \(v_0 = 2.1903\)，\(\Delta v = -0.231\)：濕側，壓縮。正規化路徑沿 Roscoe 面從 (1, 0) 彎到 (0.472, 0.472)，和不排水的 NC 路徑重合。h = 0.6 是給下一題（F-10，<a href="u12.html#s12-5">單元 12.5</a>）用的，NC 用不到。</p>
+  </div>
+
+
+  <div class="quiz" data-num="635.1" data-tol="0.01">
+    <div class="qh">小測驗</div>
+    <div class="qq">F-9 的排水試驗破壞時 \(v_f = 1.9592\)，\(p'_{e,f}\) 是多少 kPa？（N = 3.25、λ = 0.2）</div>
+    <div class="numrow"><input class="ans" type="text" inputmode="decimal" placeholder="p′e,f (kPa)"><button class="btn">檢查</button></div>
+    <div class="fb">\(p'_e = \exp[(3.25 - 1.9592)/0.2] = \exp(6.454) = 635.1\) kPa。所以 \(p'_f/p'_e = 300/635.1 = 0.472\)，和不排水試驗的正規化破壞點相同。</div>
+  </div>
 
   <div class="quiz" data-answer="0">
     <div class="qh">小測驗</div>
