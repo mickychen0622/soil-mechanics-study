@@ -61,7 +61,7 @@ document.addEventListener('sd:ready', () => {
   const row = SD.div(body, 'plot-row');
   const pq = new Plot(row, { w: 420, h: 330, xlim: [0, 300], ylim: [0, 300], xlabel: 'p′ (kPa)', ylabel: 'q (kPa)' });
   const pv = new Plot(row, { w: 420, h: 330, logx: true, xlim: [1, 1000], ylim: [1.8, 3.0], xlabel: 'p′ (kPa，對數)', ylabel: 'v' });
-  const pn = new Plot(body, { w: 640, h: 300, xlim: [0, 1.1], ylim: [0, 0.9], xlabel: 'p′/p′_e', ylabel: 'q/p′_e' });
+  const pn = new Plot(row, { w: 420, h: 330, xlim: [0, 1.1], ylim: [0, 0.9], xlabel: 'p′/p′_e', ylabel: 'q/p′_e' });
   pq.legend([{ label: 'CSL q = Mp′', c: 'red' }, { label: '有效應力路徑 ESP', c: 'blue', w: 2 }, { label: '總應力路徑 TSP', c: 'gray', dash: true }, { label: '起點 ○／破壞 ●', c: 'ink', line: false, marker: 'circle' }]);
   pv.legend([{ label: 'NCL', c: 'ink' }, { label: 'CSL', c: 'red' }, { label: '膨脹線（κ）', c: 'gray', dash: true }, { label: '路徑', c: 'blue', w: 2 }]);
   pn.legend([{ label: 'Roscoe 面（Cam-clay 形狀）', c: 'ink' }, { label: 'Hvorslev 面', c: 'ink', dash: '6 4' }, { label: '無拉力 q = 3p′', c: 'gray', dash: true }, { label: '本試驗', c: 'blue', w: 2 }]);
